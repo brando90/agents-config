@@ -30,6 +30,10 @@ Load the one matching your current environment. Machine docs contain only behavi
 - [`machine/macos-ai-apps/ai_agent_automatable_setup_codex_clauded.md`](machine/macos-ai-apps/ai_agent_automatable_setup_codex_clauded.md) — reusable shell-automatable trusted-agent setup for Codex, Claude Code, Cursor, ChatGPT, and Manus on macOS
 - [`machine/macos-ai-apps/manual_macos_permissions_checklist_ai_apps.md`](machine/macos-ai-apps/manual_macos_permissions_checklist_ai_apps.md) — reusable manual macOS Privacy & Security checklist for local AI apps
 
+## Personal devices
+
+- [`personal/devices.md`](personal/devices.md) — Brando's personal device registry (iPad, Eight Sleep Pod 6 Hub): identifiers, orders, Stanford Wi-Fi notes, and a Google Doc mirror. No passwords.
+
 ## Workflows
 
 - [`workflows/model-and-agent-selection.md`](workflows/model-and-agent-selection.md) — capability, total cost, judge validity and subset uncertainty for new model-calling experiments; loaded by Hard Rule 8 and Guideline 19.
