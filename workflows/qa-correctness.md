@@ -1,6 +1,6 @@
 # Workflow: QA — Proportionate Review
 
-**TLDR:** Quality assurance (QA) runs only when Brando explicitly asks ("do QA" / "light QA" = one review round, "mega QA" = the chain); otherwise agents verify deterministically and do not mention QA at all. Prefer a capable reviewer from the other company, allow a disclosed smaller-model fallback for ordinary changes, preserve strongest-model acceptance for critical changes, and run Mega QA only when Brando requests it.
+**TLDR:** Quality assurance (QA) runs only when Brando explicitly asks (`light QA` = **1 model, 1 stage** explicit in the response; `mid QA` or bare `qa`/`do QA` = **2 stages**, stepping up a tier or running a fresh ultra-critical pass; `mega QA` = **3-stage** sequential chain); otherwise agents verify deterministically and do not mention QA at all. Prefer a capable reviewer from the other company when unspecified, preserve strongest-model acceptance for critical changes, and run Mega QA only when Brando requests it.
 
 > **Design: QA is explicit opt-in (Hard Rule 3, Brando 09-14-2026).** No agent, hook or project file starts a reviewer on its own; Tier 1 deterministic checks are the default verification for every change, and Tier 2/3 run only on Brando's request. When a reviewer is dispatched, that reviewer finds AND fixes issues; when the task is routine writing/docs, deterministic checks plus self-review are the intended QA.
 
@@ -42,7 +42,7 @@ A review that identifies defects is a valid review, not an availability failure:
 
 ## QA Tiers
 
-**Tier 0/1 are ordinary verification and apply to every change. Tier 2 ("do QA" / "light QA") and Tier 3 ("mega QA") run only when Brando explicitly requests them.** The lists below say what each tier is suited for, so an agent knows what to run when Brando asks -- never a license to start it, and not a prompt to suggest or mention QA when he has not asked (Brando, 09-16-2026).
+**Tier 0/1 are ordinary verification and apply to every change. Light QA (Tier 2a), Mid QA / default `qa` (Tier 2b), and Mega QA (Tier 3) run only when Brando explicitly requests them.** The lists below say what each tier does, never a license to start it unrequested, and never a prompt to suggest or mention QA when he has not asked (Brando, 09-16-2026).
 
 ### Tier 0 — trivial
 
@@ -59,22 +59,21 @@ Required checks:
 
 Do not dispatch a fallback model reviewer for Tier 1 just because another reviewer stalled. If a previous model QA stalls during routine writing polish, kill it, record that it was skipped, and finish with deterministic checks.
 
-### Tier 2 — independent reviewer QA
+### Tier 2 — Light QA (1 model, 1 stage) and Mid QA (default `qa`, 2 stages)
 
 Use when changes affect code behavior, scripts, infra/auth, packaging/deployment, data/results, experiments, generated artifacts, nontrivial shared workflows/rules, or paper claims/numbers/tables/citations/experimental conclusions. Also use Tier 2 when the agent is uncertain about scientific or behavioral correctness.
 
-When Brando requests Tier 2, dispatch one independent reviewer before reporting done. The reviewer handles correctness (logic errors, edge cases, broken behavior, inconsistencies with project docs) and structural quality in a single pass. On repos with substantial source code, the reviewer also runs the structural checks defined in [`~/agents-config/workflows/qa-structural.md`](qa-structural.md). On markdown-only or config-only repos, structural checks are skipped, but correctness and consistency review still apply.
+- **Light QA (`light qa`, `[light-qa]`): explicit 1 model, 1 stage.** Run **one** independent reviewer round (opposite-company by default, or the single model/agent Brando named), apply verified findings cleanly, run deterministic checks, and finish without an automatic re-review. State explicitly in the reply and QA note that the run is **`Light QA (1 model, 1 stage: <model/harness>)`**.
+- **Mid QA (`mid qa`, bare `qa` / `do QA` / `QA it`, `[qa]`, `[mid-qa]`): default for `qa`, 2 sequential stages.**
+  - Run **Stage 1** with the requested reviewer/model (or default opposite-company reviewer), apply/reconcile fixes cleanly, then run **Stage 2** by stepping up **one tier smarter** — either a stronger model or higher thinking effort (for example, `mid qa` or `mid qa with agy carbon high orchestrator orch` steps Stage 2 up to a higher-tier model/effort).
+  - **Already at the highest model AND highest thinking effort:** still run **2 stages** (a fresh-context second pass at that top tier) and explicitly instruct Stage 2 in `$QA_PROMPT` to **think very, very critically** and try to break every claim, invariant, number, edge case, and citation.
+  - Apply Stage 2's verified findings cleanly and verify deterministically before reporting done.
 
-**Round budget (Brando 2026-08-20 — "otherwise I run out of tokens").** The default shape is ONE
-review round and done: builder X → opposite-CLI reviewer Y → X applies the fixes → X verifies the
-fixes with deterministic checks (tests, compile, targeted grep) → done. A FAIL/FIXED verdict with
-actionable findings does NOT trigger an automatic re-review; fixing the findings and passing the
-deterministic checks closes the round. Escalate to a SECOND round (X → Y → X → Y → X → done) only
-when the change is genuinely among the hardest — eval/scoring integrity, security/auth surfaces,
-or first-round findings whose fixes are themselves risky. Never run more than two rounds unless
-Brando explicitly asks (that territory is Mega QA, which only he invokes).
+On repos with substantial source code, Tier 2 reviewers also run the structural checks defined in [`~/agents-config/workflows/qa-structural.md`](qa-structural.md). On markdown-only or config-only repos, structural checks are skipped, but correctness and consistency review still apply.
 
-### Tier 3 — Mega QA (manual-only, by Brando)
+**Round budget (Brando 2026-08-20 — "otherwise I run out of tokens").** Do not exceed the requested tier (`1` stage for `light qa`, `2` stages for `mid qa` / default `qa`, `3` stages for `mega qa`) unless Brando asks for more rounds.
+
+### Tier 3 — Mega QA (manual-only, 3 stages, by Brando)
 
 Use only when **Brando himself** says "mega QA", "super QA", "extra careful QA", "deep QA", "final QA", "pre-arXiv QA", "pre-submission QA", or similar. **Mega QA never auto-triggers and is never agent-selected** — not on `git push`/merge to `main`, not from file-path heuristics, not from a project QA-gate hook, and not because an agent judges the moment high-stakes (end-of-day, pre-merge, pre-sleep included). A hook that gates pushes to `main` must never start any model-reviewer tier on its own (Hard Rule 3); mega is opt-in only via Brando's explicit request (or an opt-in he himself set, such as a `[mega-qa]` commit-message tag or an env flag). Run the sequential multi-model chain in the Mega QA section.
 
