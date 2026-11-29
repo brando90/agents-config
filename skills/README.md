@@ -10,6 +10,7 @@
 |---|---|
 | [`assistant`](assistant/SKILL.md) | How Brando works: label what ran (Lean-checked or reading, DT or no DT, harness, model), suggest model + effort + harness, short results-first replies, no branches. Loaded by Trigger Rule 87; reviewed every Monday. |
 | [`atlas`](atlas/SKILL.md) | macOS AppleScript control of the ChatGPT Atlas desktop app (tabs, bookmarks, history). |
+| [`backup-summary-slides`](backup-summary-slides/SKILL.md) | 5-slide executive backup summary for a research talk or paper deck: main takeaways, three core backing results, and related work vs. novelty; 3+2 batches with visual inspection, mandatory Mega QA, Google Slides plus `.pptx`/`.pdf` delivery. |
 | [`claude-app-session-sync`](claude-app-session-sync/SKILL.md) | Keep every Claude profile on the machine (any account, no hardcoded names) on the same agents-config (CLAUDE.md, skills, hooks) and list all their sessions in the Claude desktop app. |
 | [`experiment-dates`](experiment-dates/SKILL.md) | Apply, advance or backfill `_start_<DDMonYYYY>` and `_end_<DDMonYYYY>` lifecycle suffixes on experiment folders safely without breaking freeze hashes or cross-repo links. Loaded by Trigger Rule 88. |
 | [`mega-tech-report`](mega-tech-report/SKILL.md) | One `.tex` per research result in the repo's LaTeX folder, built into one chronological `mega_tech_report.pdf` (Rule 93); script, preamble and result template. |
