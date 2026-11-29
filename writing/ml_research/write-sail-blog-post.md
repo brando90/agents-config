@@ -1,5 +1,7 @@
 # write-sail-blog-post.md — SAIL Blog Post Skill (paper → lab-blog draft)
 
+**Loadable skill:** [`skills/sail-blog-writing/SKILL.md`](../../skills/sail-blog-writing/SKILL.md) (with Jekyll templates, category tags, and exemplars in [`sail-format-and-examples.md`](../../skills/sail-blog-writing/references/sail-format-and-examples.md)).
+
 **TLDR:** Reusable, paper-agnostic skill for turning a paper (arXiv/OpenReview link, repo path, or PDF) into a Stanford AI Lab (SAIL) blog deliverable: a full explainer-post draft in the SAIL format, plus a conference-roundup blurb (title / authors / links / 2–3-sentence TL;DR / hero image) ready for SAIL's "Papers and Talks at <VENUE>" form. Drafts go to the paper's repo for co-author review via PR — never straight to publication.
 
 ## When to use this skill
