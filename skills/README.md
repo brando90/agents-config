@@ -10,12 +10,12 @@
 |---|---|
 | [`assistant`](assistant/SKILL.md) | How Brando works: label what ran (Lean-checked or reading, DT or no DT, harness, model), suggest model + effort + harness, short results-first replies, no branches. Loaded by Trigger Rule 87; reviewed every Monday. |
 | [`atlas`](atlas/SKILL.md) | macOS AppleScript control of the ChatGPT Atlas desktop app (tabs, bookmarks, history). |
-| [`backup-summary-slides`](backup-summary-slides/SKILL.md) | 5-slide executive backup summary for a research talk or paper deck: main takeaways, three core backing results, and related work vs. novelty; 3+2 batches with visual inspection, mandatory Mega QA, Google Slides plus `.pptx`/`.pdf` delivery. |
+| [`backup-summary-slides`](backup-summary-slides/SKILL.md) | Five-slide backup or standalone summary: takeaways, three backing results, and related work versus novelty; preserves the live deck and shares defense-style verification and synchronized delivery. |
 | [`claude-app-session-sync`](claude-app-session-sync/SKILL.md) | Keep every Claude profile on the machine (any account, no hardcoded names) on the same agents-config (CLAUDE.md, skills, hooks) and list all their sessions in the Claude desktop app. |
 | [`experiment-dates`](experiment-dates/SKILL.md) | Apply, advance or backfill `_start_<DDMonYYYY>` and `_end_<DDMonYYYY>` lifecycle suffixes on experiment folders safely without breaking freeze hashes or cross-repo links. Loaded by Trigger Rule 88. |
 | [`fork-sync`](fork-sync/SKILL.md) | Onboard and keep Brando's working forks in sync with read-only `upstream` (`no_push`), enforce pre-prompt experiment non-interference checks, preserve `README.md` order, and stamp `AGENTS.md` / `CLAUDE.md` + `.cursor/rules/*.mdc`. |
 | [`mega-tech-report`](mega-tech-report/SKILL.md) | One `.tex` per research result in the repo's LaTeX folder, built into one chronological `mega_tech_report.pdf` (Rule 93); script, preamble and result template. |
-| [`phd-defense-slides`](phd-defense-slides/SKILL.md) | PhD-defense-style research talk decks from a paper and its results: Stanford template, 3-slide batches with visual inspection, mandatory Mega QA, Google Slides plus `.pptx`/`.pdf` delivery. |
+| [`phd-defense-slides`](phd-defense-slides/SKILL.md) | Doctoral-defense-style research talks: four-part narrative, Stanford template, three-slide batches, source and visual verification, Google Slides and synchronized repository artifacts. |
 | [`pi-local-herdr`](pi-local-herdr/SKILL.md) | Local Pi (Gemini and Ollama) and Herdr machine profiles. |
 | [`research-launch-stack`](research-launch-stack/SKILL.md) | Kesh-style paper launch bundle: project page, tweprint, blog draft, links, asset manifest. |
 | [`review-paper`](review-paper/SKILL.md) | Paper review in Brando's words (moved here from `writing/ml_research/`). |
