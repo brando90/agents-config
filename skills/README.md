@@ -13,6 +13,7 @@
 | [`claude-app-session-sync`](claude-app-session-sync/SKILL.md) | Keep every Claude profile on the machine (any account, no hardcoded names) on the same agents-config (CLAUDE.md, skills, hooks) and list all their sessions in the Claude desktop app. |
 | [`experiment-dates`](experiment-dates/SKILL.md) | Apply, advance or backfill `_start_<DDMonYYYY>` and `_end_<DDMonYYYY>` lifecycle suffixes on experiment folders safely without breaking freeze hashes or cross-repo links. Loaded by Trigger Rule 88. |
 | [`mega-tech-report`](mega-tech-report/SKILL.md) | One `.tex` per research result in the repo's LaTeX folder, built into one chronological `mega_tech_report.pdf` (Rule 93); script, preamble and result template. |
+| [`phd-defense-slides`](phd-defense-slides/SKILL.md) | PhD-defense-style research talk decks from a paper and its results: Stanford template, 3-slide batches with visual inspection, mandatory Mega QA, Google Slides plus `.pptx`/`.pdf` delivery. |
 | [`pi-local-herdr`](pi-local-herdr/SKILL.md) | Local Pi (Gemini and Ollama) and Herdr machine profiles. |
 | [`research-launch-stack`](research-launch-stack/SKILL.md) | Kesh-style paper launch bundle: project page, tweprint, blog draft, links, asset manifest. |
 | [`review-paper`](review-paper/SKILL.md) | Paper review in Brando's words (moved here from `writing/ml_research/`). |
