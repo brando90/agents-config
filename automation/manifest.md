@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/automation/manifest.md>
 
-**TLDR:** One row per automatic Claude or Codex job (rules in [automation rules](https://github.com/brando90/agents-config/blob/d8d65748130d71ee072e230383a0017d663dca24/rules/automation.md)). A job with no row does not run. Stop-email recipients for every job: brando.science@gmail.com and brandojazz@gmail.com.
+**TLDR:** One row per automatic Claude or Codex job (rules in [automation rules](../rules/automation.md)). A job with no row does not run. Stop-email recipients for every job: brando.science@gmail.com and brandojazz@gmail.com.
 
 ## Columns
 
