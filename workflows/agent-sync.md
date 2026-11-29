@@ -48,12 +48,14 @@ Shared state for all my agents lives in the private GitHub repo brando90/agent-s
 Paste-in for read-only web/mobile chat apps (ChatGPT GitHub connector, Claude.ai Project GitHub integration, Gemini Import code):
 
 ```text
-Shared state for all my agents lives in the private GitHub repo brando90/agent-sync. Read chats/BRIEF.md (and PRIORITIES.md) at the start of a task. Since chat apps are read-only for GitHub, never claim you pushed to the repo; when something should be written back or dispatched, give me a short copy-paste block for my coding agent or assistant (with suggested model + effort + harness).
+Shared state for all my agents lives in the private GitHub repo brando90/agent-sync. Read chats/BRIEF.md (and PRIORITIES.md) at the start of a task. Since chat apps are read-only for GitHub, never claim you pushed to the repo; when something should be written back or dispatched, give me a short copy-paste block for my coding agent or assistant (with suggested model + effort + harness). Before saying a screenshot, note or write-up is missing, check the Google Drive folder Agent Sync (human-readable) at https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6 and this repo's logs.
 ```
 
 ---
 
 ## SYNC.md
+
+This per-project `SYNC.md` is a fact file inside a project repository. It is separate from the private `brando90/agent-sync` repository and from the Google Drive folder Agent Sync (human-readable).
 
 One file per project, next to its work: `experiments/vb-priv/SYNC.md`, or `SYNC.md` at the root of a one-project repo.
 One `## <agent>` section per agent; each agent rewrites **only its own section**:
