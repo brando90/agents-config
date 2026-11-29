@@ -130,6 +130,7 @@ Read the linked rule **before** its action. Multiple rows may apply. Stanford Ne
 | [92](rules/research.md#trigger-rule-92) | Report/finish any research or experiment result → `results.md` in the experiment folder on main + one dated, well-titled Google Doc (bottom line, table of every eval metric, appendix); Doc and commit links in the message. |
 | [93](rules/research.md#trigger-rule-93) | Finish/report a research result or start numbering experiments → `NN_` experiment folders; one `results/NN_<slug>.tex` per result in the repo's LaTeX folder; `skills/mega-tech-report` builds `mega_tech_report.pdf` (all results, chronological); commit with `results.md`; Doc, commit and PDF links. |
 | [94](rules/services.md#trigger-rule-94) | Add/copy/move any event on Brando's calendar → his own addresses as guests, at the very least brandojazz@gmail.com (also brando.science@gmail.com, brando@vals.ai, brando9@stanford.edu); no other guests unless he says so. |
+| [95](rules/services.md#trigger-rule-95) | Save a screenshot, plot, advisor note, slide, PDF or write-up for Brando, or say one is missing → Drive folder Agent Sync (human-readable), project subfolder, Drive link in the brando90/agent-sync log; leave the file out of that repo. |
 
 ## Guidelines (best practices)
 
