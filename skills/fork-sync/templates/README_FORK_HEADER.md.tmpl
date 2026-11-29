@@ -1,0 +1,13 @@
+# Brando's fork: <REPO>
+
+This fork (`brando90/<REPO>`, of `<UPSTREAM_OWNER>/<UPSTREAM_REPO>`) is <FORK_PURPOSE>
+
+**Repo sync & non-interference rule ([`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md)):** Always pull/merge from `upstream/<DEFAULT_BRANCH>` (`<UPSTREAM_OWNER>/<UPSTREAM_REPO>`, read-only) before and after work, and verify `git diff --stat` shows no upstream changes touching our `experiments/` or shared inputs (<SHARED_PATHS>) before running any prompt or experiment. Never push to `<UPSTREAM_OWNER>/<UPSTREAM_REPO>`.
+
+Experiments added in this fork live in numbered dated folders under `experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/` straight on `<DEFAULT_BRANCH>` (see [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md)).
+
+Rule for this README: Brando's section stays on top, then the separator, then the upstream README unchanged below it. When syncing with upstream, keep that order.
+
+---
+
+# Original README (upstream, unchanged below)

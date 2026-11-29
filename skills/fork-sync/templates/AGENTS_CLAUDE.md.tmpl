@@ -1,0 +1,64 @@
+# Project: brando90/<REPO>
+
+**Doc link:** <https://github.com/brando90/<REPO>/blob/<DEFAULT_BRANCH>/AGENTS.md>
+
+**TLDR:** Brando's primary working fork of `<UPSTREAM_OWNER>/<UPSTREAM_REPO>`, kept separate from upstream. Sync from `upstream` before and after work, check that no upstream change perturbs our active experiments before running any prompt, and follow Brando's shared `agents-config`, experiment-folder, result-clarity, frontier-model, and Lean/`pytest` standards. `AGENTS.md` and `CLAUDE.md` are byte-identical.
+
+## Start here
+
+At each new non-trivial task, refresh and read the home-level index `~/agents-config/INDEX_RULES.md`, and follow its triggered rules:
+
+```bash
+if [ -d "$HOME/agents-config/.git" ]; then git -C "$HOME/agents-config" pull --ff-only
+else git clone https://github.com/brando90/agents-config.git "$HOME/agents-config"; fi
+```
+
+If you are offline, read <https://raw.githubusercontent.com/brando90/agents-config/main/INDEX_RULES.md>. Also read `~/agent-sync/PRIORITIES.md`, `~/agent-sync/coding/STATE.md`, and the last 20 lines of `~/agent-sync/coding/log.md` at task start, and append one log line (plus update `coding/STATE.md` if state changed) at task end.
+
+## 1. Fork identity, mandatory upstream sync, and experiment non-interference (Brando, <DATE>)
+
+- **Remotes:** `origin` = `https://github.com/brando90/<REPO>` (<FORK_PURPOSE>). `upstream` = `https://github.com/<UPSTREAM_OWNER>/<UPSTREAM_REPO>` (read/pull only, with push disabled via `git remote set-url --push upstream no_push`). **Never push to, or open a PR or issue on, `<UPSTREAM_OWNER>/<UPSTREAM_REPO>`.**
+- **Sync before and after any work:**
+  1. Before starting any work or running any prompt/experiment: `git fetch upstream`, check `git merge-base --is-ancestor upstream/<DEFAULT_BRANCH> HEAD`, merge `upstream/<DEFAULT_BRANCH>` into `<DEFAULT_BRANCH>` if `upstream` has new commits, and push `<DEFAULT_BRANCH>` to `origin`. Never start work on a stale `<DEFAULT_BRANCH>`.
+  2. After finishing: sync with `upstream/<DEFAULT_BRANCH>` again and push `<DEFAULT_BRANCH>` to `origin` so the fork's `<DEFAULT_BRANCH>` holds both upstream's newest commits and our work.
+  3. If `upstream` cannot be read or the history cannot be joined, say so plainly in the commit message and reply; never skip silently.
+- **Pre-prompt / experiment non-interference check (MANDATORY):** Whenever `upstream/<DEFAULT_BRANCH>` brings in new commits, inspect `git diff --stat <prev>..HEAD` before running any prompt or experiment. Verify that nothing new from `upstream` modified: (a) anything under `experiments/`, or (b) any shared file our active or frozen experiments read or import (<SHARED_PATHS>). If an upstream update touches any file used by an active or frozen experiment, **STOP and report the exact diff to Brando before running or continuing that experiment**—never silently run a prompt or experiment on altered upstream inputs. Resolve any merge conflict in `experiments/` in favor of this fork. Pin the `upstream/<DEFAULT_BRANCH>` commit SHA and input file hashes in every new experiment's `PROTOCOL.md` / manifest.
+- **`README.md` sync rule:** Keep Brando's section at the top of `README.md`, then `---`, then `# Original README (upstream, unchanged below)` and upstream's `README.md` unchanged below it. Resolve any `README.md` merge conflict preserving that exact order.
+
+## 2. Research workflow: numbered dated experiment folders straight to `<DEFAULT_BRANCH>`
+
+- **Directory & naming convention:** Put every new experiment in `experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/` (next free two-digit number, plain setup-descriptive name, local `America/Los_Angeles` `<DDMonYYYY>` date per `~/agents-config/rules/research.md` Trigger Rule 88 and `skills/experiment-dates`). Move completed/paused experiments to `experiments/archive/NN_<descriptive_setup>_start_<DDMonYYYY>_end_<DDMonYYYY>/`; put unstarted proposals in `experiments/ideas/<descriptive_setup>/` (no `_start_`/`_end_`). Update `experiments/README.md` and `experiments/STATUS.md` in the same commit as any new or moved folder; `git log --follow` is the authority for folder dates.
+- **Keep data and code together:** Put each experiment's `README.md` (question, hypothesis, decision criterion), `PROTOCOL.md`, `cc.md` / agent prompts, scripts, manifests, configs, logs, results, and `results.md` under its `experiments/NN_.../` folder. Link and pin shared upstream code rather than duplicating it.
+- **Merge with `<DEFAULT_BRANCH>` by default; prefer numbered experiment folders over branches:** Commit and push every study straight to `origin/<DEFAULT_BRANCH>` inside its own `experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/` folder. Do not create branches, PRs, or GitHub issues as substitutes for experiment folders. If any non-`<DEFAULT_BRANCH>` branch turns up locally or on `origin`, inspect its diff against `<DEFAULT_BRANCH>` so no unique work is lost, merge it into `<DEFAULT_BRANCH>` by default (no force-push; use `git merge -s ours` only after verifying all its contents are already landed/superseded on `<DEFAULT_BRANCH>`), push `<DEFAULT_BRANCH>` to `origin`, and delete the merged branch so only `<DEFAULT_BRANCH>` remains on `origin`. Never touch or delete branches on read-only `upstream` (`<UPSTREAM_OWNER>/<UPSTREAM_REPO>`). If two experiments pick the same number, keep the one already on `<DEFAULT_BRANCH>` and renumber the new folder to the next free number.
+- **Explicit pathspecs & no `.gitignore` edits:** Always stage with explicit pathspecs (`git add -- <files>`), never `git add -A`. Do not edit `.gitignore` unless Brando explicitly asks. Credentials, API keys, `.env`, and private secrets never enter Git.
+
+## 3. Scientific and empirical research standards
+
+- **Pre-registration & leak-free splits:** Commit `PROTOCOL.md` (locked scientific question, hypotheses, primary & secondary metrics, split/denominator, resampling unit, paired test, pass/fail decision rule, budget cap) **before** measured calls. Use `train` / `validation` / `test` splits only (never "dev set") with disjoint items/tasks/raters.
+- **Frontier models & model/harness selection:** Read `~/agents-config/workflows/model-and-agent-selection.md` before choosing unpinned models or harnesses. Include strongest reachable frontier models across families alongside open-weight models whenever evaluating general judge or model behavior (never extrapolate from small open-weight models alone). Record exact pinned model ID, effort/thinking mode, prompt, and harness (`single-call LLM` vs coding/agent harness) next to every result. No paid API spend without Brando's explicit go.
+- **Preflight & uninterrupted full-set evaluation:** Run an end-to-end preflight with positive and negative controls before broad admission. Execute the full declared model x task x seed/replicate manifest; keep missing, interrupted, malformed, and failed rows in the full denominator; never present a clean subset as the full evaluation or selectively rerun to improve scores.
+- **Proofs & mathematical claims (Lean 4 + deterministic `pytest`):** Every mathematical theorem or formal claim is machine-checked in Lean 4 (pinned toolchain, zero `sorry`, zero custom axioms, `#print axioms` showing only `propext`, `Classical.choice`, `Quot.sound`, compiler output saved; use `lake exe cache get`, never rebuild Mathlib) AND checked by a deterministic seeded `pytest` numerical test (exact fractions where rational, claimed-false statements tested as failing cases, identical output on two runs). Label anything not Lean-checked explicitly (`"numerically checked, Lean pending"`, `"analytical"`, or `"cited"`).
+- **Research precision & terminology:** Read every setting, definition, number, and citation from committed files before writing it; never fabricate numbers or citations. Every reported number must be printed by a script in the repo. Use one term per concept: `rating` for data, `rater` for humans, `judge` for the model, `task` preferred over `data point`, no `"calibrat*"` for judge validation, and tag VeriBench metrics `DT` (differential testing) or `no DT`.
+
+## 4. Result clarity, plots, live `results.md`, companion Google Docs, and reporting
+
+- **Every reported number, table, plot, and caption** must state:
+  1. **Data & split:** `train`, `validation`, or held-out `test`, exact `n`, and prior exposure (label in-sample numbers explicitly).
+  2. **Metric:** name, one-line definition, range/units, better direction, and baseline/reference scale; spell out acronyms on first use (e.g., ranked probability score (RPS), cross-entropy (CE), total variation distance (TVD), formal specification coverage (FSC)).
+  3. **Difference order in words:** always subtract the same metric on the same data and state the subtraction order and sign meaning in words.
+  4. **Uncertainty:** interval type and level, resampling unit, >= 1,000 bootstrap draws, and Holm-Bonferroni correction across declared cells.
+  5. **Model + effort + harness + selection details:** exact model ID, effort/thinking setting, harness, and search/optimizer details where judges are fitted or selected.
+- **Plots & result docs:** Always call `ax.grid(True)` on every Matplotlib data subplot (major gridlines, faint minor on log axes); axis labels themselves name metric, split, and difference order. Never rewrite frozen result files; add `HOW_TO_READ_RESULTS.md` in each experiment folder once results land.
+- **Live `results.md`, checkpoints, and companion Google Doc (Trigger Rules 37, 44, 92):** Create live `results.md` at launch (`**Status:** RUNNING`) and update it as phases complete; maintain `CKPT_<task>.md` for long or dispatched runs; mirror finished experiment results to one dated Google Doc (Rule 92) and include both the Doc link and GitHub commit link when reporting.
+- **Replies:** Keep replies short and results-first, state harness/model/effort, suggest model + effort + harness with hand-offs, and end with `TLDR-end: [project: task] ...`.
+
+## 5. Verification, opt-in QA, and hardware
+
+- **Deterministic checks (always mandatory before pushing):** Run `python -m pytest -q` (or `.venv/bin/python -m pytest -q`) when tests exist, `ruff check .` (when Python files change), `cmp -s CLAUDE.md AGENTS.md`, link resolution on edited Markdown docs, and `git diff --check`.
+- **Model-reviewer QA is explicit opt-in only (Hard Rule 3):** Run Light QA (one fresh-context cross-agent diff review), Mid QA (two stages), or Mega QA (three sequential fresh-context cross-company stages) only when Brando asks.
+- **SNAP / cluster GPUs:** Follow `~/agents-config/machine/snap.md`, kill zombie processes, and verify GPUs are freed (`nvidia-smi`) after completion.
+
+## 6. Sister repositories
+
+Keep claims and terminology consistent across sister repositories and cross-link rather than duplicate:
+<SISTER_REPOS>

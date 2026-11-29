@@ -1,0 +1,25 @@
+---
+description: Fork rules - keep brando90/<REPO> separate from upstream, always sync from upstream before/after work, and verify nothing new from upstream interferes with our experiments before running any prompt
+alwaysApply: true
+---
+
+# Repo rules (Brando, <DATE>)
+
+**Doc link:** <https://github.com/brando90/<REPO>/blob/<DEFAULT_BRANCH>/.cursor/rules/repo-rules.mdc>
+
+Read and follow the repository-root `AGENTS.md` before working in this project (`CLAUDE.md` is byte-identical).
+
+1. **Fork identity (`origin` vs `upstream`):**
+   - `origin` is `brando90/<REPO>` (<FORK_PURPOSE>).
+   - `upstream` is `<UPSTREAM_OWNER>/<UPSTREAM_REPO>` (pull/fetch only; `push` is disabled via `no_push`). **Never push to, or open a PR or issue on, `<UPSTREAM_OWNER>/<UPSTREAM_REPO>`.**
+2. **Always pull/sync from `upstream/<DEFAULT_BRANCH>` before and after any work:**
+   - Before starting any task or running any prompt/experiment, run `git fetch upstream`, verify `git merge-base --is-ancestor upstream/<DEFAULT_BRANCH> HEAD`, merge `upstream/<DEFAULT_BRANCH>` into `<DEFAULT_BRANCH>` if `upstream` advanced, and push `<DEFAULT_BRANCH>` to `origin`. Do the same after finishing. Never start work on a stale `<DEFAULT_BRANCH>`.
+   - If `upstream` cannot be read or merged, report it plainly in the commit message and reply; never skip silently.
+3. **Mandatory pre-prompt / experiment non-interference check:**
+   - Whenever `upstream/<DEFAULT_BRANCH>` brings in new commits, inspect `git diff --stat <prev>..HEAD` before running any prompt or experiment.
+   - Verify that nothing new from `upstream` changed anything under `experiments/` or any shared file our active/frozen experiments read or import (<SHARED_PATHS>).
+   - If an upstream update touches any file used by an active or frozen experiment, **STOP and report the exact diff to Brando before running or continuing that experiment**. Pin the `upstream/<DEFAULT_BRANCH>` commit SHA and input file hashes in every new experiment's `PROTOCOL.md` / manifest.
+4. **`README.md` sync order:**
+   - Keep Brando's section at the top of `README.md`, then `---`, then `# Original README (upstream, unchanged below)` and upstream's `README.md` unchanged below it. Preserve that order on any `README.md` merge.
+
+@AGENTS.md
