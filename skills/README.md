@@ -15,6 +15,7 @@
 | [`experiment-dates`](experiment-dates/SKILL.md) | Apply, advance or backfill `_start_<DDMonYYYY>` and `_end_<DDMonYYYY>` lifecycle suffixes on experiment folders safely without breaking freeze hashes or cross-repo links. Loaded by Trigger Rule 88. |
 | [`fork-sync`](fork-sync/SKILL.md) | Onboard and keep Brando's working forks in sync with read-only `upstream` (`no_push`), enforce pre-prompt experiment non-interference checks, preserve `README.md` order, and stamp `AGENTS.md` / `CLAUDE.md` + `.cursor/rules/*.mdc`. |
 | [`mega-tech-report`](mega-tech-report/SKILL.md) | One `.tex` per research result in the repo's LaTeX folder, built into one chronological `mega_tech_report.pdf` (Rule 93); script, preamble and result template. |
+| [`paper-title-writing`](paper-title-writing/SKILL.md) | Falsifiable, single-clause, direct-active Machine Learning (ML) and Artificial Intelligence (AI) paper titles (`7–11` words, no-colon default, shock-vs.-nitpick calibration, caveated scope check, and progressive-disclosure case study). |
 | [`phd-defense-slides`](phd-defense-slides/SKILL.md) | Doctoral-defense-style research talks: four-part narrative, Stanford template, three-slide batches, source and visual verification, Google Slides and synchronized repository artifacts. |
 | [`pi-local-herdr`](pi-local-herdr/SKILL.md) | Local Pi (Gemini and Ollama) and Herdr machine profiles. |
 | [`research-launch-stack`](research-launch-stack/SKILL.md) | Kesh-style paper launch bundle: project page, tweprint, blog draft, links, asset manifest. |
