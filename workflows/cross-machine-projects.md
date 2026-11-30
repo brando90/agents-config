@@ -100,4 +100,4 @@ Routine collection uses ordinary code rather than model turns. An optional prose
 
 **TLDR-end:** [agents-config: one-project] Keep one project identity and durable task records while using native Codex and Claude connections wherever possible. Extend the private agent board with explicit host/account mappings and separate authorized task controls; validate two hosts and two agent families before broadening coverage.
 
-**Snapshot:** Proposed first acceptance scope: 2 hosts, 2 agent families, 2 acknowledged tasks, 2 inspectable results, and 0 duplicate attempts. Implementation measurements are not yet available.
+**Proposed first acceptance scope:** 2 hosts, 2 agent families, 2 acknowledged tasks, 2 inspectable results, and 0 duplicate attempts. Implementation measurements are not yet available.

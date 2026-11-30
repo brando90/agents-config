@@ -22,7 +22,7 @@ Hard rules govern conflicts with older wording in a triggered procedure. Explici
 
 4. **Response envelope and titles.** Runs over 2 min open once with `TASK [proj: task]:` and `PREDICTED TIME [proj: task]:` Fitbit **N mins (± E)** from agent wall-clock steps. Substantive replies end with graded next steps ([Rule 41](rules/responses.md#trigger-rule-41)), then `**TLDR-end:** [proj: task]` (1–2 sentences; `[proj]` without a task); never open `TLDR-start`. Compact results: 1–2 sentences plus `.md`/`gdoc` links. Emails/status reports to Brando also end `TLDR-end:`; others get none. Restate the core deliverable (optional `›` step). Research updates open with a copy-ready status sentence plus a short collaborator message in Brando’s voice. [Details](rules/responses.md#hard-rule-4)
 
-5. **Snapshot.** In chat, immediately after the closing summary, show `**Snapshot:**` with the smallest real artifact sample (normally 5–15 lines, at most 25), or say why nothing tangible exists. [Details](rules/responses.md#hard-rule-5)
+5. **Retired 11-30-2026: no `Snapshot` section.** Do not add one to replies. The number stays so later rule numbers do not move. [Details](rules/responses.md#hard-rule-5)
 
 6. **Refresh configuration.** Follow the task-start/hourly refresh above, reread relevant changes, and preserve other owners’ work. Shared edits belong in both entry points. Review remains opt-in under Hard Rule 3. [Details](rules/maintenance.md#hard-rule-6)
 

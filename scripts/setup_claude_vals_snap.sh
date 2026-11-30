@@ -80,7 +80,7 @@ This profile is for Vals AI work, kept separate from the personal Claude Code lo
 ## Shared agent instructions
 Read `~/agents-config/CLAUDE.md` and follow its compact shared contract and
 `~/agents-config/INDEX_RULES.md` routing before working. Load only triggered
-detail sections; retain the exact closing TLDR-end and Snapshot protocol.
+detail sections; retain the exact closing TLDR-end protocol.
 EOF
 
 # Skip first-run onboarding (theme/login walkthrough) and pre-accept the folder-trust prompt for

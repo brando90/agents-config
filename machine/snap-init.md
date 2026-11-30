@@ -52,7 +52,7 @@ Check and fix my SNAP node setup. Run these checks and fix anything broken:
 
 4. **Verify agents-config is current:**
    - `git -C ~/agents-config pull --ff-only`
-   - `python3 ~/agents-config/scripts/check_instruction_docs.py` must pass; both entries should show `Always-visible safeguards`, `TLDR-end` and `Snapshot`
+   - `python3 ~/agents-config/scripts/check_instruction_docs.py` must pass; both entries should show `Always-visible safeguards` and `TLDR-end`
    - `cat ~/agents-config/INDEX_RULES.md` should show a `## Hard Rules` section
 
 5. **Verify tools:**
