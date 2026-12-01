@@ -29,6 +29,14 @@ Cursor watches its keybindings file. In Ghostty press **Command+Shift+comma** to
 
 To undo, remove the marked blocks from the live Cursor and Ghostty files, or restore the private backups (taking care not to overwrite newer edits). No shell startup files are installed by this command.
 
+## Assistant message shortcuts — 12-01-2026
+
+Codex Desktop sends with Enter when idle, queues with Enter while working, and steers with Cmd+Enter or Ctrl+Enter. Shift+Enter adds a line. In Antigravity, enable **Queue until after the current turn** and **Press Enter to send**. In T3 Code, choose Enter to send and Queue for follow-ups. In Cursor, choose Queue as the default and Steer for immediate delivery. Zed's agent panel uses its own immediate-send action, which interrupts generation.
+
+The [Mac helper](assistant-shortcuts/main.swift) translates Return in the Antigravity and Claude Desktop chat inputs. It checks the focused field before translating. In Claude it also checks whether a reply is streaming. It runs locally at login. Install with `bash ~/agents-config/dotfiles/assistant-shortcuts/install.sh`, then enable **Assistant Shortcuts** in macOS Privacy & Security → Device Control and Data Access (Accessibility on earlier macOS versions). macOS can require a fresh grant after a new local build.
+
+To stop the helper, run `launchctl bootout "gui/$(id -u)/com.brando.assistant-shortcuts"`. To remove it from future logins, remove `~/Library/LaunchAgents/com.brando.assistant-shortcuts.plist` and move `~/Applications/Assistant Shortcuts.app` to Trash.
+
 ## Legacy migration — 10-23-2026
 
 All 14 files tracked at `.dotfiles` revision `86f080658c572fcaa09b15fe1930c084332b93cf` were copied byte-for-byte to `legacy/`, including hidden shell files, editor configuration, setup scripts, original README and MIT license. `legacy-manifest.json` records the source revision and SHA-256 checksums; the installer verifies every checksum. The old GitHub repository retains its complete commit history as a read-only archive after the migration notice is published.

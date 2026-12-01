@@ -29,7 +29,7 @@ Where the binding comes from: **Zed** = Zed's default, **preset** = Zed's Cursor
 | Cmd+N, Cmd+R | New chat | agent::NewThread | Zed, preset, here |
 | Cmd+[ , Cmd+] | Previous, next chat | multi_workspace::PreviousThread, NextThread | here |
 | Cmd+W | Close chat | workspace::ToggleRightDock (hides the panel; the thread stays) | preset, here |
-| Cmd+Enter | Force send message (Zed's Cmd+Enter was send and follow; with Zed's `use_modifier_to_send` on it no longer sends normally) | agent::SendImmediately | here |
+| Cmd+Enter or Ctrl+Enter in the agent input | Interrupt the current generation and send the draft immediately | agent::SendImmediately | here |
 | Cmd+Enter with changes | Accept all changes | agent::KeepAll | preset, here |
 | Cmd+Shift+Backspace with changes | Reject all changes | agent::RejectAll (the preset puts it on Cmd+Backspace; both work) | preset, here |
 | Cmd+Shift+Backspace in the chat | Cancel generation | editor::Cancel (the preset's choice; Zed's own key there removes the first queued message) | preset, here |

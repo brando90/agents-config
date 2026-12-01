@@ -86,8 +86,14 @@
       // Cursor: Cmd+Shift+Backspace cancels generation (Zed's own key here removes the first queued message).
       "cmd-shift-backspace": "editor::Cancel",
       "cmd-[": "multi_workspace::PreviousThread",
-      "cmd-]": "multi_workspace::NextThread",
-      "cmd-enter": "agent::SendImmediately"
+      "cmd-]": "multi_workspace::NextThread"
+    }
+  },
+  {
+    "context": "AcpThread > Editor && !menu",
+    "bindings": {
+      "cmd-enter": "agent::SendImmediately",
+      "ctrl-enter": "agent::SendImmediately"
     }
   },
   {
