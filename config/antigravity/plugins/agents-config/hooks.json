@@ -1,0 +1,11 @@
+{
+  "agents-config-session-start": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "bash ~/agents-config/scripts/agy-session-start-agents-config.sh",
+        "timeout": 25
+      }
+    ]
+  }
+}

@@ -6,7 +6,7 @@
 
 ## Start here
 
-For each non-trivial task, refresh/read `~/agents-config/INDEX_RULES.md`; bootstrap if missing:
+At the start of every session (including short questions), refresh/read `~/agents-config/INDEX_RULES.md`; bootstrap if missing:
 
 ```bash
 if [ -d "$HOME/agents-config/.git" ]; then
