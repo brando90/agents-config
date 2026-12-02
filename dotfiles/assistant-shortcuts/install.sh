@@ -7,7 +7,7 @@ binary="$bundle/Contents/MacOS/AssistantShortcuts"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/Assistant Shortcuts.app/Contents/MacOS" "$(dirname "$bundle")" "$(dirname "$agent")"
-swiftc -O "$src/main.swift" "$src/GrokQueue.swift" "$src/GeminiSteer.swift" -o "$work/Assistant Shortcuts.app/Contents/MacOS/AssistantShortcuts"
+swiftc -O "$src/main.swift" "$src/ClaudeChat.swift" "$src/GrokQueue.swift" "$src/GeminiSteer.swift" -o "$work/Assistant Shortcuts.app/Contents/MacOS/AssistantShortcuts"
 "$work/Assistant Shortcuts.app/Contents/MacOS/AssistantShortcuts" --self-test
 cat > "$work/Assistant Shortcuts.app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
