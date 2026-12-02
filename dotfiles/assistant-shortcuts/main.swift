@@ -4,12 +4,14 @@ import ApplicationServices
 enum Client: String, CaseIterable {
     case claude = "com.anthropic.claudefordesktop"
     case antigravity = "com.google.antigravity"
-    case antigravityIDE = "com.google.antigravity-ide"
+    case grok = "com.anysphere.sand"
+    case gemini = "com.google.GeminiMacOS"
 
     func accepts(_ name: String) -> Bool {
         switch self {
         case .claude: return name == "Write your prompt to Claude"
-        case .antigravity, .antigravityIDE: return name == "Message input"
+        case .antigravity: return name == "Message input"
+        case .grok, .gemini: return false  // Their adapters validate the composer.
         }
     }
 }
@@ -23,7 +25,8 @@ func translated(_ flags: CGEventFlags, for client: Client, responding: Bool) -> 
     let plain = flags.subtracting(chordFlags)
     switch client {
     case .claude: return responding ? plain : nil
-    case .antigravity, .antigravityIDE: return plain.union(.maskAlternate)
+    case .antigravity: return plain.union(.maskAlternate)
+    case .grok, .gemini: return nil
     }
 }
 
@@ -84,6 +87,8 @@ func claudeIsResponding(_ composer: AXUIElement) -> Bool {
 final class ComposerTap {
     let client: Client
     let app: AXUIElement
+    let grokQueue: GrokQueue?
+    let geminiSteer: GeminiSteer?
     var port: CFMachPort?
     var source: CFRunLoopSource?
 
@@ -91,6 +96,8 @@ final class ComposerTap {
         self.client = client
         self.app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.08)
+        self.grokQueue = client == .grok ? GrokQueue(pid: pid, app: app) : nil
+        self.geminiSteer = client == .gemini ? GeminiSteer() : nil
         let mask = CGEventMask(1) << CGEventType.keyDown.rawValue
         port = CGEvent.tapCreateForPid(pid: pid, place: .headInsertEventTap, options: .defaultTap,
             eventsOfInterest: mask, callback: { _, type, event, context in
@@ -98,7 +105,15 @@ final class ComposerTap {
                 let target = Unmanaged<ComposerTap>.fromOpaque(context).takeUnretainedValue()
                 if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
                     if let port = target.port { CGEvent.tapEnable(tap: port, enable: true) }
-                } else if type == .keyDown { target.apply(to: event) }
+                } else if type == .keyDown {
+                    if let queue = target.grokQueue {
+                        if queue.handle(event) { return nil }
+                    } else if let steer = target.geminiSteer {
+                        if steer.handle(app: target.app, event: event) { return nil }
+                    } else {
+                        target.apply(to: event)
+                    }
+                }
                 return .passUnretained(event)
             }, userInfo: Unmanaged.passUnretained(self).toOpaque())
         if let port {
@@ -163,12 +178,18 @@ if CommandLine.arguments.contains("--self-test") {
             let bare = translated([], for: client, responding: busy)
             precondition(bare == (client == .claude && busy ? .maskCommand : nil))
             for chord: CGEventFlags in [.maskCommand, .maskControl] {
-                let expected: CGEventFlags? = client == .claude ? (busy ? [] : nil) : .maskAlternate
+                let expected: CGEventFlags?
+                switch client {
+                case .claude: expected = busy ? [] : nil
+                case .antigravity: expected = .maskAlternate
+                case .grok, .gemini: expected = nil
+                }
                 precondition(translated(chord, for: client, responding: busy) == expected)
             }
         }
     }
-    print("Passed Return and modifier checks for all three targets.")
+    GeminiSteer.selfTest()
+    print("Passed shortcut and Gemini queue-selection checks.")
 } else {
     _ = NSApplication.shared
     NSApp.setActivationPolicy(.accessory)
