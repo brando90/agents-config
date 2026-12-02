@@ -164,3 +164,13 @@ Canonical bidirectional mapping **name ↔ email ↔ github** for Brando's resea
     - **Missing.** Search the project subfolder and the parent Drive folder, then `log.md` and `STATE.md` in `brando90/agent-sync` (your side, then the other side). Report the artifact missing only after both searches.
     - **Repos.** Experiment tables, paper-source PDFs and repo `assets/` stay where Rules 28, 35, 39 and 40 put them. This Drive folder is the copy Brando and the other agents (Grok Bot, Claude Code, Codex, Cursor) can open.
     **Why:** Brando, 11-21-2026. Sanmi Koyejo's 11-16-2026 Discord review of the judges position paper reached one agent, and a later agent could not find it in Drive or in `brando90/agent-sync`.
+
+## Trigger Rule 96
+
+96. **Use your own browser first; Brando's real Chrome is the fallback.** _Trigger: you are about to read, sign in to, fill in or post on a website, in any client, while Brando may be working on his Mac._ Driving his Chrome opens tabs and windows in front of what he is doing, which distracts him. Work down this list and stop at the first route that finishes the task:
+    - **1. A connector, API or command-line tool that fits** (Rule 62).
+    - **2. The agent's own browser.** Claude: the desktop app's built-in browser pane (`mcp__Claude_Browser__*`, or `mcp__remote-devices__Claude_Browser__*` in a cloud session linked to his Mac). Codex: its in-app browser. These work in the background and keep their own sign-ins, so try the site there before assuming a login is missing. On 12-02-2026 the built-in pane was already signed in to GitHub as `brando90`.
+    - **3. His real Chrome (Claude in Chrome)** only when the agent's own browser cannot finish the task: the site refuses it (WhatsApp Web, Rule 63), the account is signed in only in his Chrome, or he asks for Chrome. Say in one line why you moved. Rules that name Claude in Chrome as the route (for example Rule 86) keep it as the fallback; try the agent's own browser first.
+    - **4. Computer use** last, in the background where possible (Rule 62).
+    Close any tab you opened in his Chrome when you finish. Sign-in and approval handling stay as in Rule 34; this rule only decides which browser comes first.
+    **Why:** Brando, 12-02-2026, after an agent opened his Chrome to post a GitHub comment: "use ur browser if you can please otherwise it distracts me", and asked for it as a rule in agents-config. Same preference as Rule 63 (09-27-2026), now general.

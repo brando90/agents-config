@@ -131,6 +131,7 @@ Read the linked rule **before** its action. Multiple rows may apply. Stanford Ne
 | [93](rules/research.md#trigger-rule-93) | Finish/report a research result or start numbering experiments → `NN_` experiment folders; one `results/NN_<slug>.tex` per result in the repo's LaTeX folder; `skills/mega-tech-report` builds `mega_tech_report.pdf` (all results, chronological); commit with `results.md`; Doc, commit and PDF links. |
 | [94](rules/services.md#trigger-rule-94) | Add/copy/move any event on Brando's calendar → his own addresses as guests, at the very least brandojazz@gmail.com (also brando.science@gmail.com, brando@vals.ai, brando9@stanford.edu); no other guests unless he says so. |
 | [95](rules/services.md#trigger-rule-95) | Save a screenshot, plot, advisor note, slide, PDF or write-up for Brando, or say one is missing → Drive folder Agent Sync (human-readable), project subfolder, Drive link in the brando90/agent-sync log; leave the file out of that repo. |
+| [96](rules/services.md#trigger-rule-96) | Use any website → connector/API/CLI first, then your own browser (Claude built-in pane, Codex in-app browser); his real Chrome only if that cannot finish it; close tabs you opened there. |
 
 ## Guidelines (best practices)
 

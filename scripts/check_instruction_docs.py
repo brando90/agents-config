@@ -13,7 +13,7 @@ BUDGETS = {
     'CLAUDE.md': (8200, 1060, 200),
     'INDEX_RULES.md': (29000, 3610, 250),
 }
-EXPECTED = {'hard': set(range(1, 12)), 'trigger': set(range(6, 96)),
+EXPECTED = {'hard': set(range(1, 12)), 'trigger': set(range(6, 97)),
             'guideline': set(range(14, 26))}
 LINK = re.compile(r'\]\((?:<([^>]+)>|([^\s)]+))(?:\s+"[^"]*")?\)')
 
