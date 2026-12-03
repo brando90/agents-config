@@ -1,14 +1,15 @@
 # Label the six moves in LaTeX
 
+The CS197 bit flip is the change from move 2 to move 3.
 Put each comment immediately above the sentence it describes. Keep one
 sentence per line inside `\begin{abstract}` and `\end{abstract}`, with no
 blank lines unless the venue requires a structured abstract.
 
 ```tex
 % CS197 move 1: problem motivation (failure mode) -- <specific problem>.
-% CS197 move 2: assumption (setup bit) -- <assumption being challenged>.
-% CS197 move 3: contribution (bit flip) -- <new idea>.
-% CS197 move 4: instantiation (bit flip instantiation) -- <system, mechanism, metric, or benchmark>.
+% CS197 move 2: prior assumption (the bit) -- <what prior work assumes>.
+% CS197 move 3: alternative (flip the bit) -- <what we propose instead>.
+% CS197 move 4: instantiation -- <how the method or analysis puts the idea into practice>.
 % CS197 move 5: evaluation (setup / headline numbers / diagnostic result) -- <headline setup and numbers>.
 % CS197 move 6: implication (north star) -- <field-level shift>.
 ```
