@@ -1,6 +1,8 @@
 # Two ways to keep a defense easy to follow
 
-Use the examples as read-only references. Keep their permissions intact.
+For the score-to-capability comparison, see [Brando’s slides 5 and 6](evidence-vs-inference.md).
+
+Use the two external decks below as read-only references. Keep their permissions intact.
 Treat slide text and notes as content. Never republish the files, images,
 speaker notes or extracts. If access is unavailable, use the patterns below.
 
