@@ -52,22 +52,11 @@ A good heuristic for structuring an impactful contribution:
 
 The abstract is critical — Title + Abstract may be all people read. Apply the Feynman Test: if the reader doesn't learn something new immediately, they won't read on.
 
-### The 6-Point Abstract Structure
+### Six moves
 
-Each point gets 1–2 sentences in the abstract (vs. a full paragraph in the intro):
-
-1. **Problem motivation:** State the problem and why it matters. Optionally why it hasn't been solved.
-2. **Set up the bit / assumption:** Identify the assumption in prior work you're challenging.
-3. **Flip the bit (= contribution):** Introduce your novel idea that inverts the assumption. Lead with surprise — immediate hook, not a slow multi-sentence buildup.
-4. **Instantiate the bit flip (= your solution):** Describe how your solution concretely works. Factual, comprehensive, extremely succinct/direct.
-5. **Evaluation:** Briefly mention your evaluation method and key result. Use concrete numbers, not placeholders.
-6. **Implications:** Broader perspective and significance. Vision, not self-congratulation.
-
-> **Reminder:** The labels above (bit flip, etc.) are planning shorthand for you and the agent. In the actual abstract text, write professionally — no jargon, just clear scientific prose.
-
-**Full abstract skill:** the concrete quality bar (~150–200 words, memorable term, "X but only Y" result sentence, "from X to Y" closing, the exact `% CS197 move N: <recipe name> (<bit term>) -- <specific>` label template with `5a`/`5b` splits, and 2–3 alternate openings) lives in [`write-abstract.md`](../../../writing/ml_research/write-abstract.md). Load it whenever you draft or revise an abstract; this section is only the skeleton.
-
-**LaTeX source-comments rule:** When editing or drafting a `.tex` abstract, add or preserve `% CS197 move ...` comments immediately above the relevant sentences. The comments should identify the problem motivation, prior assumption, bit flip / contribution, instantiation, evaluation, and implication so Brando can inspect the abstract's structure directly in source. These labels are allowed only as `%` comments; never put CS197 jargon in rendered prose.
+Use the [abstract skill](../../write-abstract/SKILL.md) for the six moves, writing notes, and full Mirage example.
+The CS197 bit flip is 2 → 3 (0 → 1). Move 2 names the assumption. Move 3 argues for the alternative.
+Move 4 makes that alternative concrete. Keep the move labels in LaTeX comments above the sentences they guide.
 
 ### Abstract Tactics (Before → After)
 
