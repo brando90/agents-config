@@ -1,5 +1,7 @@
 # ML Research Paper Writing Guide
 
+Use the [`ml-research-writing` skill](../../skills/ml-research-writing/SKILL.md) to start this workflow.
+
 **When to load:** Any time you (a) edit `.tex` files for an ML research paper (NeurIPS, ICML, ICLR, etc.); (b) generate numbers / tables / claims that will land in such a paper; (c) decide what experimental artifacts (datasets, generations, results files) to keep, archive, delete, or cite for such a paper; (d) answer questions like "did the proofs compile?" / "how many runs passed?" / "does claim X hold up?" in the context of such a paper. Mirrors `INDEX_RULES.md` Trigger Rule 13.
 
 ---

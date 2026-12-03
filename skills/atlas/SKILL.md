@@ -1,100 +1,68 @@
 ---
-name: "atlas"
-description: "macOS-only AppleScript control for the ChatGPT Atlas desktop app. Use only when the user explicitly asks to control Atlas tabs/bookmarks/history on macOS and the \"ChatGPT Atlas\" app is installed; do not trigger for general browser tasks or non-macOS environments."
+name: atlas
+description: Use when someone explicitly asks to control tabs, find bookmarks, or search history in the installed ChatGPT Atlas app on macOS.
 ---
 
+<a id="atlas-control-macos"></a>
 
-# Atlas Control (macOS)
+# Control ChatGPT Atlas on a Mac
 
-Portability update, 10-24-2026: local script paths now use the shared agents-config source; the bundled Apache-2.0 license is preserved.
+Use the bundled [Atlas command-line tool](scripts/atlas_cli.py) for the requested
+Atlas task. Tab commands talk to the running app through AppleScript. Bookmarks
+and history come from its local browser profile.
 
-Use the bundled CLI to control Atlas and inspect local browser data.
+<a id="quick-start"></a>
 
-## Quick Start
+## Find the installed app
 
-Set a stable path to the CLI:
+The tool looks for `ChatGPT Atlas.app` in `/Applications` or `~/Applications`.
+Use the shared source path so the same commands work from any linked client.
+The bundled tool carries its [Apache 2.0 license](LICENSE.txt).
 
 ```bash
 export ATLAS_CLI="$HOME/agents-config/skills/atlas/scripts/atlas_cli.py"
+uv run --python 3.12 python "$ATLAS_CLI" app-name
 ```
 
-The shared source is `~/agents-config/skills/atlas`; installed client paths link to it.
+If macOS denies AppleScript access, allow the terminal to control ChatGPT Atlas
+in System Settings → Privacy & Security → Automation.
 
-Then run:
+<a id="tabs-workflow"></a>
+
+## Find the tab before acting on it
+
+List the tabs. Use `tabs --json` for structured output or `tabs` for a table.
 
 ```bash
-uv run --python 3.12 python "$ATLAS_CLI" app-name
 uv run --python 3.12 python "$ATLAS_CLI" tabs --json
 ```
 
-The CLI requires the Atlas app bundle in `/Applications` or `~/Applications`:
+Append one of these commands to `uv run --python 3.12 python "$ATLAS_CLI"`.
+For an existing tab, substitute its listed window ID and one-based tab index.
 
-- `ChatGPT Atlas`
+| Request | Command |
+|---|---|
+| Focus a tab | `focus-tab <window_id> <tab_index>` |
+| Open a new tab | `open-tab "https://chatgpt.com/"` |
+| Reload a tab | `reload-tab <window_id> <tab_index>` |
+| Close a tab | `close-tab <window_id> <tab_index>` |
 
-If AppleScript fails with a permissions error, grant Automation permission in System Settings > Privacy & Security > Automation, allowing your terminal to control ChatGPT Atlas.
+<a id="bookmarks-and-history"></a>
 
-## Tabs Workflow
+## Find a bookmark or history entry
 
-1. List tabs to get `window_id` and `tab_index`:
+Use the same command prefix with the arguments below. The tool queries a
+temporary copy of the history database to avoid locks.
 
-```bash
-uv run --python 3.12 python "$ATLAS_CLI" tabs
-```
+| Request | Command |
+|---|---|
+| List up to 100 bookmarks | `bookmarks --limit 100` |
+| Find bookmarks matching “docs” | `bookmarks --search "docs"` |
+| Find up to 50 history entries for “openai docs” | `history --search "openai docs" --limit 50` |
+| List today's history in local time | `history --today --limit 200 --json` |
 
-2. Focus a tab using the `window_id` and `tab_index` from the listing:
+<a id="references"></a>
 
-```bash
-uv run --python 3.12 python "$ATLAS_CLI" focus-tab <window_id> <tab_index>
-```
-
-3. Open a new tab:
-
-```bash
-uv run --python 3.12 python "$ATLAS_CLI" open-tab "https://chatgpt.com/"
-```
-
-Optional maintenance commands:
-
-```bash
-uv run --python 3.12 python "$ATLAS_CLI" reload-tab <window_id> <tab_index>
-uv run --python 3.12 python "$ATLAS_CLI" close-tab <window_id> <tab_index>
-```
-
-## Bookmarks and History
-
-Atlas stores Chromium-style profile data under `~/Library/Application Support/com.openai.atlas/browser-data/host/`.
-
-List bookmarks:
-
-```bash
-uv run --python 3.12 python "$ATLAS_CLI" bookmarks --limit 100
-```
-
-Search bookmarks:
-
-```bash
-uv run --python 3.12 python "$ATLAS_CLI" bookmarks --search "docs"
-```
-
-Search history:
-
-```bash
-uv run --python 3.12 python "$ATLAS_CLI" history --search "openai docs" --limit 50
-```
-
-History for today (local time):
-
-```bash
-uv run --python 3.12 python "$ATLAS_CLI" history --today --limit 200 --json
-```
-
-The history command copies the SQLite database to a temporary location to avoid lock errors.
-
-If history looks stale or empty, ask the user which Atlas install they are using, then check both Atlas data roots and inspect the one with the most recent `History` file:
-
-- `~/Library/Application Support/com.openai.atlas/browser-data/host/`
-- `~/Library/Application Support/com.openai.atlas.beta/browser-data/host/`
-
-## References
-
-Read `references/atlas-data.md` in the skill folder (for example, `~/agents-config/skills/atlas/references/atlas-data.md`) when adjusting data paths or timestamps.
+If history looks stale or empty, ask which Atlas installation the user uses.
+Check the standard and beta data roots and inspect the profile with the newest
+`History` file. See [Atlas profile paths, timestamps and AppleScript commands](references/atlas-data.md).

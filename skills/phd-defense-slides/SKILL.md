@@ -1,88 +1,114 @@
 ---
 name: phd-defense-slides
-description: Use when creating or revising a doctoral-defense, paper, or conference talk deck in Brando's slide style.
+description: Use when building a paper or conference talk in Brando’s slide style, producing a doctoral defense deck, or revising an existing research talk.
 ---
 
-# Doctor of Philosophy (PhD) defense slides
+<a id="doctor-of-philosophy-phd-defense-slides"></a>
 
-**Doc link:** <https://github.com/brando90/agents-config/blob/main/skills/phd-defense-slides/SKILL.md>
+# Build a research talk in Brando’s defense style
 
-**TLDR:** (Too long; didn't read.) Build a source-grounded research talk in Brando's Stanford defense style, inspecting each three-slide batch and delivering synchronized artifacts.
-
-This skill is for paper, defense, and conference talk decks (typically 10–14 slides). For daily Vals/Sanmi updates, use [daily research slides](../../workflows/daily-research-slides.md).
-
-For a Stanford computer science defense across papers, use [phd-defense-stanford](../phd-defense-stanford/SKILL.md) for the storyboard and timing in place of the short outline below. Keep the production checks here.
+Give each slide a claim, a source and a reason to be in the talk. Inspect the
+slides three at a time, then deliver the verified deck and its matching exports.
 
 ## Preserve the current deck
 
-**Existing deck:** Export or download the user's live Google Slides file before editing; preserve their text, notes, order, and layouts except where the request calls for changes. Recheck the live revision before writing back and reconcile any intervening edits. A stale local export must not overwrite newer work.
+For an existing deck, export the live Google Slides file before editing. Keep
+its text, notes, order and layouts except where the user requested changes.
+Recheck the live revision before writing back and reconcile intervening edits.
+For a new deck, copy the user's template or [Brando's defense template](https://docs.google.com/presentation/d/15acWF6e3MXNZskXCW49vFIrDur10-1E9upjWOHwoQtM/edit).
 
-**New deck:** Copy the user's chosen template, or Brando's [PhD-defense Google Slides template](https://docs.google.com/presentation/d/15acWF6e3MXNZskXCW49vFIrDur10-1E9upjWOHwoQtM/edit), then pick matching layouts for each slide's role.
+<a id="pipeline"></a>
+<a id="1-storyboard"></a>
 
-## Visual style
+## Choose a claim for each slide
 
-Inherit the current deck's layouts. For a new deck, use the template rather than blank slides; these are the default visual settings.
+Plan 10–14 slides for a short talk, or use the count the user named. Start with
+why the problem matters. Establish the phenomenon, ask whether the component
+under study is needed, and show what works and where it fails. Close with what
+the audience learned and what comes next. Separate contributions of the paper
+from later follow-up results.
 
-- **Canvas and color:** clean white canvas; Stanford crimson (`#8C1515`) accent; charcoal/slate hierarchy.
-- **Type:** bold claim headlines, up to two lines at 22 points (pt); 13pt single-line subtitles; 15pt crimson takeaway lines. Use concise metric cards with a bold value and a short label.
-- **Corner tags:** uniform uppercase role tags, used consistently (`METHOD`, `RESULT`, `IMPACT`, `MITIGATIONS`, `SYNTHESIS`, `NEXT STEPS`, or the closest matching role).
-- **Charts:** custom plots in the same crimson/slate/charcoal palette, with exact source labels, units, and available confidence intervals. State the subtraction order and what positive/negative values mean beside each difference; label whether higher or lower is better. Redraw a paper figure only from verified source numbers.
-- **Evidence:** keep decisive values, denominators, scope, and caveats that change the conclusion on the slide, plus a short source cue (paper or results path and commit). Put full source links, methods, and remaining detail in speaker notes, following [statistics reporting](../../workflows/statistics-reporting.md).
-- **Language:** expand acronyms and define metric symbols on first use, including in standalone backup slides. Load [scientific-terminology](../scientific-terminology/SKILL.md) before drafting; reuse one term per concept.
+For a Stanford computer science defense spanning several papers, use the
+[Stanford defense storyboard and timing](../phd-defense-stanford/SKILL.md).
+For Vals or Sanmi daily updates, use the [daily deck workflow](../../workflows/daily-research-slides.md).
 
-## Pipeline
+Render the template as a contact sheet (a grid of slide thumbnails). Choose a
+role and matching layout for each claim. Before locking the outline, check the
+claims, numbers, confidence intervals, sample sizes and model names in the
+named paper's LaTeX source or PDF and its canonical experiment results
+(`RESULTS.md`, `STATUS.md` or the repository equivalent).
 
-Do the four phases in order. Do not skip inspection, and do not start the next batch until the current one is visually clean.
+<a id="visual-style"></a>
 
-### 1. Storyboard
+## Lay out the claim and its evidence
 
-Plan 10–14 slides (or the count the user named). Use the source-backed arc: **Part 1 — why it matters → Part 2 — establish the phenomenon → Part 3 — is the questioned component needed? → Part 4 — what works and what does not → synthesis and next steps.** Adapt the question to the paper; distinguish follow-up results from the paper's contributions.
+Inherit the existing deck’s layouts. A new deck uses these template defaults.
 
-Assign each slide a role, layout, and claim. Verify planned numbers, confidence intervals, sample sizes, model names, and claims against the named paper's LaTeX source or Portable Document Format (PDF) export and canonical experiment results (`RESULTS.md`, `STATUS.md`, or the repo's equivalent) before writing. Render a contact sheet (a grid of slide thumbnails) of the template, then lock the outline.
+- **Type and color.** Use a white canvas, Stanford crimson (`#8C1515`) accents
+  and charcoal/slate for hierarchy. Set bold 22-point headlines on at most two
+  lines, 13-point subtitles on one line and 15-point crimson takeaways. Pair a
+  bold metric value with a short label.
+- **Role tags.** Use consistent uppercase corner tags such as `METHOD`,
+  `RESULT`, `IMPACT`, `MITIGATIONS`, `SYNTHESIS` and `NEXT STEPS`.
+- **Charts.** Use the same crimson/slate/charcoal palette. Include exact source
+  labels, units, available confidence intervals and whether higher or lower is
+  better. Beside each difference, show the subtraction order and what either
+  sign means. Redraw paper figures only from verified source numbers.
+- **Evidence on screen.** Give the decisive values, denominators, scope and any
+  caveat that changes the conclusion. Add a short cue to the paper or results
+  path and commit. Put full source links, methods and remaining detail in the
+  notes. Follow [statistics reporting](../../workflows/statistics-reporting.md).
+- **Terms.** Read [scientific-terminology](../scientific-terminology/SKILL.md)
+  before drafting. Define acronyms and metric symbols when they first appear,
+  including in a standalone backup slide.
 
-### 2. Batched build
+<a id="2-batched-build"></a>
 
-Edit **three slides at a time**. After each batch, render those slides to images and inspect every one for overflow, clipping, alignment, hierarchy, leftover template text, and inconsistent type or tags. Fix all defects before starting the next batch.
+## Build and inspect three slides at a time
 
-> ❌️ Draft all 12 slides, then look at a PDF once at the end.
-> ✅ Build slides 1–3, render, inspect, fix; then 4–6; and so on.
+Build slides 1–3, render each to an image and check for overflow, clipping,
+alignment, hierarchy, leftover template text and inconsistent type or tags.
+Fix this batch before starting slides 4–6. Repeat through the end.
 
-### 3. Finish pass
+<a id="3-finish-pass"></a>
 
-Remove unused template slides, media, comments, and visible note icons without deleting the user's notes or comments. Standardize font sizes and corner tags. Check PowerPoint (`.pptx`) archive integrity with `python3 -m zipfile -t <deck>.pptx` and confirm it opens in a slide editor or `python-pptx`. Render with [the slide sync script](../../scripts/sync_slide_decks.py), which uses LibreOffice (`soffice`) or the supported Keynote fallback. Convert rendered pages to images with `pdftoppm` or an equivalent renderer and inspect a full-deck contact sheet.
+## Inspect the whole deck
 
-Package validation is not a substitute for looking at the rendered slides.
+Remove unused template slides, media, comments and visible note icons.
+Preserve the user's notes and comments. Standardize type sizes and corner tags.
+Test the PowerPoint archive with `python3 -m zipfile -t <deck>.pptx` and open
+it in a slide editor or with `python-pptx`.
 
-### 4. Source and visual verification
+Render the deck with the [slide sync script](../../scripts/sync_slide_decks.py)
+using LibreOffice (`soffice`) or its Keynote fallback. Convert the pages to
+images with `pdftoppm` or equivalent and inspect a full-deck contact sheet.
 
-**Default:** verify sources, package integrity, and rendered slides yourself. A model-reviewer quality assurance (QA) pass runs only at the tier Brando explicitly requests under [Hard Rule 3](../../rules/safety-and-models.md#hard-rule-3); loading this skill is not a request. If he asks, follow [the QA tiers](../../workflows/qa-correctness.md#qa-tiers) for that tier, including [Trigger Rule 97](../../rules/safety-and-models.md#trigger-rule-97) for Mega QA.
+<a id="4-source-and-visual-verification"></a>
 
-- **Facts:** check every number, confidence interval, sample size (`n`), model name, citation, and claim against the named sources. Follow [statistics reporting](../../workflows/statistics-reporting.md); any new summary statistic must be reproducible from existing data and documented. Remove unsupported numbers from slides and notes; mark unavailable statistics honestly. Label interpretations as interpretations and retain their supporting evidence.
-- **Visuals:** inspect every rendered slide again for the defects in the batched-build pass.
-- **Close the loop:** fix, re-validate, and re-render before delivery. Record what you removed or tightened.
+## Verify every claim against its source
 
-> ❌️ Leave a plausible-looking interval or "about 2×" cost on a slide because it seems right.
-> ✅ Use verified source values or documented calculations from existing data, with their uncertainty and limitations.
+Check each number, interval, sample size, model name, citation and claim
+against the named paper version and results files. For a new summary statistic,
+document the calculation from existing data. If you cannot verify an interval
+or a claim such as “about 2× the cost,” remove it from slides and notes and
+record what the source lacks. Keep unknowns off the slide face after a
+documented search. Label interpretations and show the evidence for them.
 
-## Delivery
+Inspect each rendered slide again. Fix defects, validate the package,
+re-render and record what you removed or tightened. A model review requires
+Brando’s explicit tier under [Hard Rule 3](../../rules/safety-and-models.md#hard-rule-3).
+If requested, use the [tier procedure](../../workflows/qa-correctness.md#qa-tiers),
+including [Rule 97](../../rules/safety-and-models.md#trigger-rule-97) for Mega QA.
 
-**Repository artifacts:** Follow [Trigger Rule 40](../../rules/writing.md#trigger-rule-40). Usually keep these under `slides/<slug>/` in the project repo:
+<a id="delivery"></a>
+<a id="boundaries"></a>
 
-- the verified `<deck>.pptx`
-- its rendered `<deck>.pptx.pdf` and generated text/notes `<deck>.pptx.md`
-- the hash manifest `.slide-sync.json` at the **repo root**
+## Deliver the deck and its exports
 
-Run `python3 ~/agents-config/scripts/sync_slide_decks.py <path/to/deck>.pptx` from the project repo, then repeat with `--check`. Regenerate after every deck change; never hand-edit derivatives. Existing `.txt` and `.sha256.json` files may remain as supplemental exports/provenance, but do not replace these required artifacts. Record source paper/results revisions, source and destination deck links, and build time in notes or supplemental provenance. Date the deck title or filename and opening slide, with dated updates in notes, per [Trigger Rule 90](../../rules/responses.md#trigger-rule-90).
+Use [the delivery procedure](references/delivery.md) to synchronize the
+PowerPoint, PDF, text/notes and root hash manifest, then verify the final
+Google Slides file, destination and access. A deck request authorizes the
+specified sharing. Emailing collaborators or posting the talk needs a separate
+request.
 
-**Google delivery:** Edit the named live deck in place when supported, preserving intervening edits. Otherwise upload the verified `.pptx` and convert it to a **new** native Google Slides file; return the new edit link and identify which file changed. Keep the prior deck. Read back the final text/notes and inspect the converted rendering; if conversion changes content, reconcile the repo export and regenerate its siblings.
-
-**Sharing and filing:** At creation or copy, set “Anyone with the link” to Viewer by default, or Editor when readers must fill it in; keep private or sealed content restricted under [Trigger Rule 68](../../rules/services.md#trigger-rule-68). Preserve existing-file permissions. File human-readable copies in the project's [Agent Sync Drive folder](../../rules/services.md#trigger-rule-95), inheriting its authorized access, and report the verified link and access level.
-
-**Repository publication:** When committing is authorized, include the deck, both generated siblings, and root manifest together; verify the staged set with `python3 ~/agents-config/scripts/sync_slide_decks.py --check-staged`. Follow the project's branch policy and any no-commit/no-push request. If a connector cannot transfer binaries, use local Git or another supported route; report delivery incomplete if the required artifacts cannot be synchronized.
-
-## Boundaries
-
-- **Source of truth:** the paper version and results files the user named, not a stale draft or another agent's recap.
-- **No invented evidence:** unknown after a documented search stays off the slide face.
-- **External actions:** creation-time sharing follows Rule 68 above; drafting and uploading a deck does not authorize emailing collaborators or posting the talk.
-- **Daily decks stay separate:** do not apply this 10–14-slide defense format to the Vals or Sanmi daily update decks.
+[Canonical skill on GitHub](https://github.com/brando90/agents-config/blob/main/skills/phd-defense-slides/SKILL.md)

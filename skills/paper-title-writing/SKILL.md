@@ -1,118 +1,131 @@
 ---
 name: paper-title-writing
-description: Use when naming a machine learning (ML) or artificial intelligence (AI) research paper, critiquing or tightening a working title, calibrating title boldness against caveats before submission, or renaming a paper after new results.
+description: Use when naming a machine learning or artificial intelligence paper, tightening a working title before submission, or revising its claim after new results.
 ---
 
-# Paper title writing
+<a id="paper-title-writing"></a>
 
-**Doc link:** <https://github.com/brando90/agents-config/blob/main/skills/paper-title-writing/SKILL.md>
+# Put the paper’s finding in its title
 
-**TLDR:** (Too long; didn't read.) Write falsifiable, single-clause, direct-active titles (`7–11` words, no-colon default) for Machine Learning (ML) and Artificial Intelligence (AI) papers, calibrated against verified results and boundary conditions so the claim hits hard without inviting reviewer nitpicks.
+Give the reader a claim they could test. “An Empirical Study of Reference
+Answers in Large Language Model Evaluation” names the topic. “Single
+References Bias LLM Judges Against Valid Alternatives” says what changes
+and for whom.
 
-Pair this skill with [scientific-terminology](../scientific-terminology/SKILL.md) (one term per concept across title, abstract, and headings), [write-abstract](../../writing/ml_research/write-abstract.md), and [ml_research_writing](../../writing/ml_research/ml_research_writing.md). For the structural benchmark breakdown and the full `judge-reference-anchoring` evolution, read [worked examples](references/examples.md).
+<a id="five-step-workflow"></a>
+<a id="1-gather-ground-truth"></a>
 
-## Core philosophy: falsifiable claims, not topic labels
+## Read the result and its exceptions
 
-A paper title at top ML and AI venues — Conference on Neural Information Processing Systems (NeurIPS), International Conference on Machine Learning (ICML), International Conference on Learning Representations (ICLR), Association for the Advancement of Artificial Intelligence (AAAI), and Conference on Language Modeling (COLM) — is the paper's sharpest **falsifiable scientific claim**, not a library catalog label. Readers and Area Chairs (ACs) scan hundreds of submissions; a title that names only a topic wastes the highest-leverage line in the paper.
+Read the abstract, introduction, contributions, headline tables and figures,
+and limitations or `RESULTS.md` before drafting. Record the decisive numbers
+as reported, with the models, benchmarks and splits. Collect null, reversed
+and inconclusive results too. Note the venue, the author’s preferred terms,
+any required system name and the author’s preference about colons.
 
-- **Kill topic labels:** cut openings like *"A Study of X in Y"*, *"Towards Better Z"*, *"Investigating..."*, *"Understanding..."*, *"On the Role of..."*, and *"Exploring..."*.
-- **State what breaks, flips, or holds:** name the specific mechanism or evaluation default (such as single-reference Large Language Model (LLM) grading) and what it does to the target quantity.
-- **No internal jargon:** never leak course or lab planning shorthand (*bit flip*, *north star*, *killer demo*) into a title ([Trigger Rule 23](../../rules/responses.md#trigger-rule-23)).
+<a id="core-philosophy-falsifiable-claims-not-topic-labels"></a>
+<a id="the-single-clause-mirage-archetype"></a>
+<a id="direct-active-voice-and-verb-craft"></a>
+<a id="2-diagnose-the-current-title-if-given"></a>
 
-> ❌️ `An Empirical Study of Reference Answers in Large Language Model Evaluation`
-> ✅ `Single References Bias LLM Judges Against Valid Alternatives`
+## Diagnose the working title
 
-## The single-clause "Mirage" archetype
+Give a short diagnosis on each of these five questions.
 
-Use *Are Emergent Abilities of Large Language Models a Mirage?* (Schaeffer, Miranda, and Koyejo, NeurIPS 2023, <https://arxiv.org/abs/2304.15004>) as the **structural benchmark** — never as a vocabulary template. Copy its geometry, **never** reuse the words *Mirage* or *Emergent* in unrelated papers ([structural breakdown](references/examples.md#structural-exemplar-arxiv230415004)).
+1. **Who does what?** Make the mechanism the subject of an active verb.
+   Single references can *bias judges*. Judges can *reject answers* or
+   *conflate agreement with correctness*. “Judges bias answers” assigns the
+   action to the wrong thing. Prefer one direct verb over a causative chain
+   (“make judges penalize”), a linking verb (“exhibit bias”), a verbless
+   label or a passive.
+2. **Can the verb be tested?** Choose a verb the result warrants, such as
+   *bias*, *distort*, *corrupt*, *conflate*, *reverse*, *break* or *fail to*.
+   Replace *affect*, *influence* or *hurt* with the observed effect. Cut
+   *badly*, *heavily* and *significantly* as intensifiers.
+3. **Does it fit in one clause?** Aim for 7–11 words. Compress a 6–8-word
+   tail such as “Valid Answers That Differ from the Reference” to 2–3 words
+   such as “Valid Alternatives.” Keep the author’s chosen anchors, such as
+   *Bias* or *Reference Anchoring*. Use Title Case. Omit project acronyms
+   such as FSC or DT. Use familiar ones such as LLM or RL only when natural
+   for the venue and approved by the author.
+4. **What assumption is at stake?** Name a practice readers take for granted
+   and two familiar concepts it puts in tension, such as agreement and
+   correctness or metric choice and scaling. Cut topic-label openings such
+   as “Towards Better…” and “Investigating…”. Keep lab shorthand out of the
+   title. For a question that challenges a field-wide assumption in nine
+   words, see the [Schaeffer, Miranda and Koyejo example](references/examples.md#structural-exemplar-arxiv230415004).
+   Borrow the structure. Reserve *Mirage* and *Emergent* for papers about
+   those concepts. [Reader-facing terminology](../../rules/responses.md#trigger-rule-23)
+5. **Which result invites an objection?** State the precise objection a
+   reviewer could raise. Check the subject, object and downstream claims
+   against the paper’s boundary conditions before drafting alternatives.
 
-- **Default to NO colon (`7–11` words):** pack the entire tension into one unified clause where every word carries grammatical load. Two-part colon titles dilute momentum and invite 16-word sprawl.
-- **When a colon earns its place:** use `:` only when (a) a named benchmark, dataset, or system must lead (`VeriBench: ...`), or (b) the author explicitly preserves a memorable conceptual hook paired with one concrete active claim (`One Answer Key, Many Correct Answers: ...`). Never put two claims after a colon.
-- **Attack a sacred default + collide two familiar concepts:** name an unquestioned community practice (grading against a single answer key; reading nonlinear metrics as phase shifts) and place two familiar concepts in unsettling tension (*Agreement* vs. *Correctness*, *Metric Choice* vs. *Scaling*).
-- **Choose Declarative vs. Question deliberately:**
-  - **Declarative** (`Single References Bias LLM Judges Against Correct Answers`) hits hardest when causal or empirical evidence is decisive across tested settings.
-  - **Question** (`Do [Subject] [Active Verb]...?`) fits when challenging an entrenched community paradigm or when genuine caveats and boundary conditions need both punch and scientific cover. Never use a vague open-ended question (*"How Do Judges Use References?"*).
+<a id="the-shock-vs-nitpick-dial-and-anti-overclaim-checks"></a>
 
-> ❌️ `Are Biased LLM Judges a Mirage in Reinforcement Learning?` (cliché copycat vocabulary)
-> ✅ `Do Single References Bias LLM Judges Against Valid Alternatives?` (structural transfer: one clause, sacred default challenged, active verb)
+## Narrow the claim where the evidence changes
 
-## Direct active voice and verb craft
+“Against Correct Answers” includes correct answers that match the reference
+and receive a boost. “Against Valid Alternatives” specifies which correct
+answers lose credit. Scope the noun (*Single References*, *Single-Reference
+Grading*, *Fixed Answer Keys*) before adding a hedge such as *mostly*.
 
-Rank every candidate against this strict syntactic hierarchy before showing it to the author:
+Check adjacent settings in both directions. In the judge paper, listing
+multiple valid answers removes the gap for listed answers. One-to-one
+paraphrases also showed a null result, while structurally distinct correct
+formalizations showed anchoring. The [two experiment records](references/examples.md#scoping-precision-single-references-across-multi-answer-and-1-to-1-tasks)
+show why both “all reference grading fails” and “all specification tasks are
+unaffected” would mislead. Likewise, an effect on open judges or training
+questions cannot establish failure across frontier judges or held-out data.
 
-1. **Direct active (target):** `[Causal Mechanism / System] + [Sharp Transitive Verb] + [Object] + [Contrast]` — *Single References Bias LLM Judges Against Valid Alternatives*.
-2. **Avoid causative chains:** *Single References Make LLM Judges Penalize...* or *...Cause Judges to Reject...* — wastes two verb slots and softens impact.
-3. **Avoid weak state or linking verbs:** *LLM Judges Exhibit Reference Bias* or *...Suffer from Anchoring* — static diagnosis instead of active mechanism.
-4. **Cut verbless noun phrases and passives:** *Reference Anchoring in LLM Judges* or *Valid Answers Are Penalized by Judges* — hides agency completely.
+<a id="3-generate-a-calibrated-portfolio"></a>
 
-Apply four craft rules inside direct active voice:
+## Draft alternatives a coauthor can choose between
 
-- **Pin grammatical agency to the causal mechanism:** with transitive verbs like *bias*, *corrupt*, or *distort*, make the **mechanism** the subject (*Single References Bias LLM Judges...*), **not** the victim or instrument (*LLM Judges Bias Valid Answers* is semantically backwards — judges do not bias answers). If the **model or judge** is the subject, pair it with a verb the system actually performs: *conflate* (*Single-Reference LLM Judges Conflate Agreement with Correctness*), *mistake X for Y*, *grade X over Y*, or *reject*.
-- **Use sharp falsifiable verbs, never informal intensifiers:** prefer *bias*, *corrupt*, *distort*, *conflate*, *reverse*, *break*, or *fail to* over mild verbs (*penalize*, *affect*, *impact*, *influence*, *hurt*) and cut conversational or vague intensifiers (*badly*, *severely*, *heavily*, *very*, *significantly*).
-- **Compress trailing clauses:** replace 6–8 word relative-clause tails (*...Valid Answers That Differ from the Reference*) with 2–3 tight words (*...Valid Alternatives*, *...Correct Answers*). Titles lose force when the final four words explain the noun.
-- **Honor author anchors and terminology rules:** preserve author-chosen anchor terms (*Bias*, *Reference Anchoring*) while fixing syntax around them. Follow [scientific-terminology](../scientific-terminology/SKILL.md): one term per concept, Title Case, and **no niche or newly coined acronyms in the title** (avoid project codes like Formal Specification Coverage (`FSC`) or Differential Testing (`DT`) in titles; use universally standard initialisms like `LLM` or Reinforcement Learning (`RL`) only when natural for the venue and approved by the author).
+Give 5–7 candidates while brainstorming or three finalists for a decision.
+Use a single-clause declarative when the evidence is decisive across the
+tested settings. Use a pointed yes/no question when challenging an
+entrenched view or when a genuine boundary condition matters. “Do Single
+References Bias LLM Judges Against Valid Alternatives?” gives the reader
+a test. “How Do Judges Use References?” leaves it unspecified.
 
-> ❌️ `LLM Judges Badly Bias Valid Answers That Differ from the Reference` (inverted subject agency, informal *Badly*, 7-word tail bloat)
-> ✅ `Single References Bias LLM Judges Against Valid Alternatives` (mechanism as subject, sharp verb *Bias*, 2-word tail, 8 words)
+| Choice | What earns its place |
+|---|---|
+| Max Shock | Write the strongest defensible declarative with a direct active verb in 7–10 words. |
+| Best Overall / Reviewer-Proof | Use 8–11 words. Narrow the subject or object enough to answer the strongest objection. |
+| Best Hook + Claim | Use a colon only if a benchmark, dataset or system must lead (e.g., “VeriBench: …”) or the author wants a memorable hook (“One Answer Key, Many Correct Answers: …”). Put one active claim after it. |
+| Question or downstream impact | A question can expose the assumption. A downstream title, such as one about reinforcement learning rewards, needs co-primary evidence verified on held-out data. |
 
-## The shock-vs.-nitpick dial and anti-overclaim checks
+<a id="4-compare-in-a-compact-evaluation-table"></a>
+<a id="5-converge-on-three-team-ready-choices"></a>
 
-Adversarial reviewers attack any gap between a sweeping title and a conditional result. Check every caveat, boundary condition, and null or inconclusive table entry *before* drafting candidates.
+## Compare candidates and recommend three
 
-- **Scope with surgical noun modifiers, never hedging adverbs:** narrow the subject noun (*Single References*, *Single-Reference Grading*, *Fixed Answer Keys*) instead of inserting weak adverbs (*largely*, *mostly*, *often*, *sometimes*, *can*).
-- **Turn the object phrase to set the Shock-vs.-Nitpick dial:**
-  - **Max Shock:** `...Against Correct Answers` — maximum visceral punch in 8 words, carrying a known nitpick if *matching* correct answers receive a boost while *differing* correct answers lose credit.
-  - **Reviewer-Proof Precision:** `...Against Valid Alternatives`, `...Against Other Correct Answers`, or `...Toward Agreement Over Correctness` — closes the matching-answer nitpick with zero loss of active force.
-- **Check adjacent mechanisms so scoping protects both directions:** in `~/judge-reference-anchoring`, scoping to *Single References* accurately protects against multi-reference answer lists (which eliminate the gap for listed answers) **and** 1-to-1 paraphrased equivalence checks (null in `~/judge-reference-anchoring/experiments/01_vb_fsc_judge_anchoring/`, VeriBench FSC `no DT`), without falsely claiming all specification tasks are null (real structurally distinct `5/5` formalizations in `~/judge-reference-anchoring/experiments/04_vb_fsc_human_rated_frontier_anchoring_start_29Nov2026/`, `no DT`, **do** anchor at `+0.639` to `+0.697` across frontier judges; see [the scoping check](references/examples.md#scoping-precision-single-references-across-multi-answer-and-1-to-1-tasks)).
-- **Never overclaim downstream scope:** if an effect holds on open judges or training questions rather than uniformly across frontier judges or held-out splits, do not assert universal failure in a declarative main title.
-
-> ❌️ `References Mostly Corrupt LLM Judges and Ruin RL Training` (hedging adverb *Mostly*, false attack on multi-reference/gold utility, overclaimed RL scope)
-> ✅ `Single-Reference Grading Biases LLM Judges Toward Agreement Over Correctness` (surgical subject scope, exact conceptual tension, 9 words)
-
-## Five-step workflow
-
-Run these five steps in order whenever creating, diagnosing, or revising a paper title.
-
-### 1. Gather ground truth
-
-Read the paper's actual abstract, introduction, contribution list, headline tables/figures, and limitations or `RESULTS.md` files before proposing a single word. Extract:
-- **Decisive empirical numbers** and their exact scope (models, benchmarks, splits).
-- **Null, reversed, or inconclusive conditions** (e.g., frontier vs. open-weight differences, training vs. held-out limits, 1-to-1 paraphrase vs. distinct valid solutions).
-- **Target venue and author constraints** (must-keep anchor words, system name, colon preference).
-
-Never invent, round up, or guess a paper statistic.
-
-### 2. Diagnose the current title (if given)
-
-Critique the working title across **five dimensions** in tight bullets:
-1. **Voice and agency:** direct active vs. causative/linking/passive, and whether the subject truly performs the verb.
-2. **Verb strength and register:** sharp falsifiable verb vs. mild (*penalize*, *affect*) or informal (*badly*, *heavily*) wording.
-3. **Word count and tail bloat:** distance from the `7–11` word single-clause target; colon overhead; trailing `that/which` clauses.
-4. **Conceptual friction:** what sacred field default is challenged and which two concepts collide.
-5. **Scope and nitpick risk:** exact rebuttal attack an adversarial reviewer will raise from the paper's caveats.
-
-### 3. Generate a calibrated portfolio
-
-Produce **`3` finalists** when converging for a coauthor decision, or **`5–7` candidates** during open brainstorming:
-- **Option A — Max Shock (Single-Clause Declarative):** no colon, direct active voice, `7–10` words, punchiest defensible object phrase.
-- **Option B — Max Scientific Precision / Reviewer-Proof:** no colon, direct active voice, `8–11` words, surgical subject modifier + airtight object or tension phrase.
-- **Option C — Upgraded Hook + Claim (Colon Format):** preserves a required benchmark name or memorable author hook before `:`, paired with a compressed direct-active claim after `:`.
-- **Optional Option D (Question) or Option E (Downstream Impact):** add a `Do [Subject] [Active Verb]...?` question when paradigm friction or caveats warrant cover, or a downstream-impact title (e.g., RL rewards) only when the downstream evidence is co-primary and held-out verified.
-
-### 4. Compare in a compact evaluation table
-
-Present candidates side by side using these exact five columns (count hyphenated compounds like `Single-Reference` as 1 word):
+Count a hyphenated compound such as “Single-Reference” as one word. Give
+each candidate a row using these five columns.
 
 | Candidate | Words | Voice | Core Contrast | Reviewer Nitpick Risk |
 |---|---:|---|---|---|
-| `<Title A>` | 8 | Direct active | `<X vs. Y>` | `<Low/Med + specific angle>` |
+| Single References Bias LLM Judges Against Correct Answers | 8 | Direct active | Reference agreement vs. correctness | Medium. Matching correct answers can gain credit. |
 
-### 5. Converge on three team-ready choices
+Close with the top three labeled choices, **Max Shock**, **Best Overall /
+Reviewer-Proof** and **Best Hook + Claim**. Give each a 1–2 sentence rationale.
+See the [complete worked comparison](references/examples.md) for the original
+16-word title, rejected drafts, counts and finalist decisions.
 
-Close with the **top 3 labeled recommendations** (**Max Shock**, **Best Overall / Reviewer-Proof**, **Best Hook + Claim**), giving a 1–2 sentence rationale for each so coauthors can pick their preferred point on the boldness-precision curve in one read.
+<a id="verification-and-boundaries"></a>
 
-## Verification and boundaries
+## Check the wording before delivery
 
-- **Deterministic checks (always):** verify exact word counts, test subject–verb agency aloud, confirm zero unverified claims against the paper's caveats, and check term alignment with the abstract under [scientific-terminology](../scientific-terminology/SKILL.md).
-- **No auto-triggered model quality assurance (QA):** following [Hard Rule 3](../../rules/safety-and-models.md#hard-rule-3), running this skill never starts a model-reviewer QA pass on its own; run model QA only when Brando explicitly requests a tier (`light QA`, `mid QA` / `qa`, or `mega QA`).
-- **Edit scope:** propose title candidates in chat by default. Modify `.tex` `\title{...}` blocks, abstracts, or slide decks only when asked; when updating a `.tex` title across a repository, propagate terminology cleanly ([scientific-terminology](../scientific-terminology/SKILL.md)) and recompile fresh Portable Document Format (PDF) files per [Trigger Rule 35](../../rules/writing.md#trigger-rule-35).
+Recount the words, read the subject and verb aloud, test every claim against
+the recorded caveats and match the terms to the abstract. Use
+[scientific-terminology](../scientific-terminology/SKILL.md), the
+[abstract skill](../write-abstract/SKILL.md) and the
+[research writing skill](../ml-research-writing/SKILL.md).
+
+Propose titles in chat by default. Edit the title, abstract or slides only
+when asked. For a LaTeX title change, carry terminology changes through the
+paper and [recompile the PDF](../../rules/writing.md#trigger-rule-35).
+Start a model review only at Brando’s requested tier under
+[the review rule](../../rules/safety-and-models.md#hard-rule-3).
+
+[Skill source](https://github.com/brando90/agents-config/blob/main/skills/paper-title-writing/SKILL.md)

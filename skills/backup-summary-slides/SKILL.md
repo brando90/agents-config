@@ -1,96 +1,102 @@
 ---
 name: backup-summary-slides
-description: Use when appending backup summary slides to a research talk or creating a standalone five-slide executive summary of a paper.
+description: Use when appending five backup slides to a research talk for questions, or turning a paper into a standalone five-slide executive summary.
 ---
 
-# Backup summary slides
+<a id="backup-summary-slides"></a>
 
-**Doc link:** <https://github.com/brando90/agents-config/blob/main/skills/backup-summary-slides/SKILL.md>
+# Summarize a paper in five slides
 
-**TLDR:** (Too long; didn't read.) Append or build five slides covering the takeaways, three backing results, and novelty for questions and answers or a short pitch. Preserve the existing deck and inspect each batch.
+Give the audience the takeaways, three results that support them and a final
+slide explaining what the paper contributes.
 
-For a full talk, use [phd-defense-slides](../phd-defense-slides/SKILL.md) first; for daily Vals/Sanmi updates, use [daily research slides](../../workflows/daily-research-slides.md).
+<a id="shared-conventions"></a>
+<a id="preserve-the-existing-deck"></a>
 
-## Shared conventions
+## Start from the deck the user will present
 
-Read and apply the shared [visual style](../phd-defense-slides/SKILL.md#visual-style), [finish pass](../phd-defense-slides/SKILL.md#3-finish-pass), [source and visual verification](../phd-defense-slides/SKILL.md#4-source-and-visual-verification), and [delivery](../phd-defense-slides/SKILL.md#delivery) guidance. The five-slide architecture and two batches below replace the full-talk outline and count. Model-reviewer quality assurance (QA) remains explicit opt-in under [Hard Rule 3](../../rules/safety-and-models.md#hard-rule-3); this skill does not trigger it.
+For an appendix, download the linked live deck or open the latest local
+PowerPoint. Append after the last slide. Preserve the main deck’s text, order,
+layouts, notes and comments unless the user requested an edit. Clone its
+layouts and recheck for intervening live edits before writing back. For a
+standalone pitch, use the user's template or the
+[defense template](../phd-defense-slides/SKILL.md#preserve-the-current-deck).
 
-## Preserve the existing deck
+Use the [defense visual style](../phd-defense-slides/SKILL.md#lay-out-the-claim-and-its-evidence)
+and read [scientific-terminology](../scientific-terminology/SKILL.md) before
+drafting. Use the [full talk workflow](../phd-defense-slides/SKILL.md) first if
+the request includes the main talk. For Vals and Sanmi updates, use the
+[daily deck workflow](../../workflows/daily-research-slides.md).
 
-Always start from the user's latest deck so no edits are lost.
+<a id="pipeline"></a>
+<a id="1-storyboard"></a>
+<a id="five-slide-architecture"></a>
 
-- **Pull first:** Follow [preserve the current deck](../phd-defense-slides/SKILL.md#preserve-the-current-deck): download the live linked deck before editing and recheck for intervening edits before writing back. For a local PowerPoint (`.pptx`) file, use its latest version.
-- **Append, don't replace:** Add the five backup slides after the existing slides. Do not rewrite, reorder, or restyle the main deck unless the user asked for that.
-- **Inherit the look:** Clone layouts from the current deck; for a standalone summary use the user's template or the linked defense template. Apply the shared visual style and load [scientific-terminology](../scientific-terminology/SKILL.md) before drafting.
-- **Corner tags:** Use uniform uppercase `BACKUP · k/5` tags, where `k` is the backup slide number (`BACKUP · 1/5` through `BACKUP · 5/5`).
+## Choose the three results before drafting
 
-> ❌️ Edit a stale local `.pptx` while the user has already changed the Google Slides file.
-> ✅ Export the live deck the user linked, then append the five backup slides to that copy.
+Open the named paper’s LaTeX source or PDF and its canonical experiment results
+(`RESULTS.md`, `STATUS.md` or equivalent). Lock the takeaways and the three
+results that most directly support them. Extract the prior work and contribution
+claims from the paper's Related Work or Introduction. Leave a comparison off
+the slide if you cannot verify its citation and year there.
 
-## Five-slide architecture
+Keep the following order and use uppercase `BACKUP · k/5` corner tags throughout.
 
-Keep this order and these roles. Do not collapse results onto the takeaways slide, and do not invent a fourth "results" slide.
+<a id="backup--15--main-takeaways"></a>
 
-### `BACKUP · 1/5` — Main Takeaways
+**BACKUP · 1/5 — Main takeaways.** Give three to four self-contained takeaways.
+State the headline claim, then its mechanism or practical impact and the
+mitigation or implication. Include a boundary condition when the paper shows
+where the finding weakens or fails. Save the raw numbers and tables for the
+evidence slides.
 
-Three to four crisp, self-contained executive takeaways that synthesize the whole talk or paper:
+<a id="backup--2545--main-three-backing-results"></a>
 
-1. **Headline claim** — the central finding, stated so it stands alone.
-2. **Mechanism or impact** — how it arises, or what it changes in practice.
-3. **Mitigation or implication** — what to do about it, or what follows.
-4. **Boundary condition** — where it holds, weakens, or does not apply (include this when the paper or results support one).
+**BACKUP · 2/5 through 4/5 — One result per slide.** Show one major empirical
+or theoretical result supporting a takeaway. Give the verified values,
+available confidence intervals, sample sizes, baselines and decisive caveats.
+Keep the denominator, subtraction order and direction of comparison on screen.
+Put source links and remaining methods in notes. Define terms again when
+the summary must stand alone.
 
-No raw tables of numbers here; point the audience to the next three slides for the evidence.
+<a id="backup--55--related-work-and-novelty--contribution"></a>
 
-### `BACKUP · 2/5`–`4/5` — Main three backing results
+**BACKUP · 5/5 — Related work and contribution.** Attribute each prior line of
+work with its author, year and claim as the paper states it. Use a crimson or
+otherwise highlighted block for what is strictly new, in the paper’s own terms.
+Label later follow-up results separately.
 
-One major empirical or theoretical result per slide, each directly backing the takeaways. Show verified values, available confidence intervals, sample sizes (`n`), baselines, and decisive caveats. Keep the denominator, subtraction order, and direction of each comparison visible; put full source links and remaining methods in speaker notes. Define terms again when the summary must stand alone.
+<a id="2-batched-build-3--2"></a>
 
-Pick the three results that most strongly support the takeaways, not a tour of every experiment.
+## Inspect slides 1–3 before building slides 4–5
 
-### `BACKUP · 5/5` — Related work and novelty / contribution
+Render the first three slides to images. Check each for overflow, clipping,
+alignment, hierarchy, leftover template text and inconsistent type or tags.
+Fix every defect in that batch, then build and inspect the last two.
 
-Contrast prior literature streams with **exact verified citations from the paper's actual Related Work or Introduction**. Never invent a citation, year, or paper title.
+<a id="3-finish-pass"></a>
+<a id="4-source-and-visual-verification"></a>
 
-- **Prior work:** short, attributed bullets (author, year, and the claim as the paper states it).
-- **What is strictly new:** a clear crimson or otherwise highlighted block stating the novelty and contributions of *this* paper, in the paper's own terms. Label later follow-up results separately.
+## Check the join with the main talk
 
-> ❌️ Cite a well-known paper from memory because it "must be" in the related work.
-> ✅ Copy citations and years from the named paper's Related Work or Introduction, or leave the comparison off the slide face.
+Apply the [whole-deck finish pass](../phd-defense-slides/SKILL.md#inspect-the-whole-deck)
+to the new slides. Inspect a contact sheet of all five and, for an appendix,
+the entire deck. Confirm the original slides kept their text, order, notes
+and rendered appearance. Apply the [source checks](../phd-defense-slides/SKILL.md#verify-every-claim-against-its-source),
+including every slide 5 citation and year. Keep unknowns off the slides after
+a documented search. Fix, validate and re-render before delivery. Model review
+requires an explicit tier under [Hard Rule 3](../../rules/safety-and-models.md#hard-rule-3).
 
-## Pipeline
+<a id="delivery"></a>
+<a id="boundaries"></a>
 
-Do the phases in order. Do not skip inspection, and do not start the second batch until the first is visually clean.
+## Deliver the complete updated deck
 
-### 1. Storyboard
+Record the original main-deck slide count and source deck link and revision in
+notes or supplemental provenance. Use [the shared delivery procedure](../phd-defense-slides/SKILL.md#deliver-the-deck-and-its-exports)
+for the complete deck, synchronized PDF and text, root hash manifest, dates,
+Drive sharing and verified destination link. Keep the artifacts beside the
+existing deck where appropriate. Email or public posting needs a separate
+request.
 
-Confirm the source of truth: the named paper's LaTeX source or Portable Document Format (PDF) export, and the experiment `RESULTS.md` / `STATUS.md` (or the repo's equivalent canonical results). Lock the takeaways and the three backing results against those sources before writing slide text. For slide 5, extract the related-work streams and contribution claims from the paper; do not draft citations from memory.
-
-### 2. Batched build (`3 + 2`)
-
-Edit in two small batches: slides 1–3, then slides 4–5. After each batch, render those slides to images and inspect every one for overflow, clipping, alignment, hierarchy, leftover template text, and inconsistent type or `BACKUP · k/5` tags. Fix all defects before starting the next batch.
-
-> ❌️ Draft all five backup slides, then look at a PDF once at the end.
-> ✅ Build `BACKUP · 1/5`–`3/5`, render, inspect, fix; then `BACKUP · 4/5`–`5/5`.
-
-### 3. Finish pass
-
-Apply the shared finish pass to the new slides, retaining the original deck's notes and comments. Inspect a contact sheet (a grid of slide thumbnails) of all five backup slides and, if appended, the full deck so the join is clean.
-
-Package validation is not a substitute for looking at the rendered slides.
-
-### 4. Source and visual verification
-
-Apply the shared verification checks. Check every related-work citation and year on slide 5 against the paper's Related Work or Introduction, and confirm the original slide text, order, notes, and rendered appearance are preserved. Fix, re-validate, and re-render before delivery.
-
-## Delivery
-
-Follow the shared [delivery contract](../phd-defense-slides/SKILL.md#delivery) for the **complete updated deck**, including synchronized PDF/text siblings, the root hash manifest, dates, Drive sharing and filing, and an accurate destination link. Keep artifacts beside the existing deck where appropriate. Record the original main-deck slide count and source deck link/revision in notes or supplemental provenance so preservation can be checked.
-
-## Boundaries
-
-- **Source of truth:** the paper version, results files, and live deck the user named, not a stale draft or another agent's recap.
-- **No invented evidence or citations:** unknown after a documented search stays off the slide face.
-- **Do not silently rewrite the main deck:** backup slides append; main-deck edits need an explicit ask.
-- **External actions:** creation-time sharing follows the shared delivery contract; drafting and uploading a deck does not authorize emailing collaborators or posting the talk.
-- **Daily decks stay separate:** do not apply this 5-slide backup format to the Vals or Sanmi daily update decks.
+[Canonical skill on GitHub](https://github.com/brando90/agents-config/blob/main/skills/backup-summary-slides/SKILL.md)

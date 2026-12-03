@@ -1,5 +1,7 @@
 # llm-judge-recipe.md — Karpathy's recipe for building and validating an LLM judge
 
+Use the [`llm-judge-recipe` skill](../skills/llm-judge-recipe/SKILL.md) to start this workflow.
+
 **TLDR:** Build an LLM judge (automatic grader, rubric scorer, reward model) the way Karpathy trains a neural net. Become one with the human labels, then earn trust in the end-to-end pipeline through sanity checks *before* tuning: a byte-level input audit, the untuned judge's score distribution, a label-reproduction test, controls, and human and dumb baselines. Only then overfit the training split, regularize, test once and apply. The worked example is the VeriBench coverage-judge search. Weeks of failed studies there came down to one skipped check: the judge never saw the files the raters saw. The "overfit" step never approached the human ceiling on the training labels, and nobody tested whether it could.
 
 ## References (origin)

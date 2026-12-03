@@ -1,66 +1,84 @@
 ---
 name: review-paper
-description: "Review an ML paper the way Brando does: judge whether it matters and is good evidence, name the experiments that would move the score, and write a kind but direct review. Use when asked to review, referee or give feedback on a paper (ICLR, NeurIPS, ICML, TMLR, workshop) or to draft a reviewer response."
+description: Use when reviewing a machine learning paper for a venue, giving a collaborator feedback on a draft, turning Brando’s notes into a review, or drafting a reviewer response.
 ---
 
-# review-paper: Brando's way of reviewing an ML paper
+<a id="review-paper-brandos-way-of-reviewing-an-ml-paper"></a>
 
-**TLDR:** Read for the main claim, check the evidence claim by claim, name the one experiment that would change your mind, split major from minor issues, be kind but direct, and give a score with a confidence and what would raise it. Brando's own chat advice (10-20-2026) is the source; his words win over this file.
+# Review a machine learning paper
 
-## When to use this skill
+Give the authors a reason for your judgment and one feasible experiment that
+could change it. Brando’s own advice (10-20-2026) takes precedence here.
 
-Brando, or someone he is helping (a student, a collaborator), has a paper to review: an ICLR (International Conference on Learning Representations), NeurIPS, ICML or TMLR submission, a workshop paper, or a draft a friend wants feedback on. Typical prompts:
+<a id="when-to-use-this-skill"></a>
 
-> Review this paper (PDF / OpenReview link / path). Use the review-paper skill.
-> I brain-dumped my thoughts on this paper, turn them into a professional review.
+## Start with the paper or Brando’s notes
 
-Inputs: the paper (link, path or PDF), the venue and its review form if known, and optionally Brando's raw notes. Do not block if some are missing. If there are no notes from Brando, you write a first review from the paper and label it as a draft for him.
+“Review this paper” can mean a conference or journal submission, a workshop
+paper, or a friend’s draft. Read the paper from its link, local path or PDF.
+Use the venue and form if known. Start with what you have. Without Brando’s
+notes, label the review as a draft for him.
 
-## Philosophy (Brando's, keep it)
+“I brain-dumped my thoughts” asks for a different edit. Keep Brando’s claims
+and how strongly he feels about them. Soften the tone where needed and add
+no claims of your own.
 
-1. **Novelty is what venues want, so it matters most as a reviewer. Practicality is underappreciated, and Brando weights it more.** Novel alone is trivial: "I can count the quarters in my drawer and no one knows that, but who cares." Ask: do I actually think this matters? Is it good evidence?
-2. **Independent judgment first.** A good reviewer has read many good papers and knows what it takes. Measure the paper against that, not against a rubric.
-3. **Negative or imperfect results in the appendix, instead of hidden, are a green flag.** Say so in the review when you see it.
-4. **It should be easy to understand, so writing matters.** AI helps writing, but to Brando AI-polished prose often makes a paper harder to read. Flag prose that is smooth but empty.
-5. **Professional, kind but direct. Review the paper, not the people.**
-6. **Authors will try to get accepted no matter what: their career depends on it.** So give them incentives to improve the work. The paper will very likely be accepted somewhere (even a workshop, even arXiv), so make it better. Tell them which experiments you want to see in order to shift your score, and if they run them, raise the score. Brando often does.
-7. **Escalate broken promises.** If an author agrees to a change (for example toning down the title) and the camera-ready ignores it, escalate to the area chair or program chairs. This is rare. Do not threaten it in the first review.
-8. **Brain-dump, then polish.** Brando often reads the paper, brain-dumps raw opinions, and has AI draft a professional version, because his raw take can be too opinionated. When doing that step: keep his claims and his strength of opinion, soften only the tone, add no new claims, and keep the result short and plain.
+<a id="philosophy-brandos-keep-it"></a>
+<a id="step-by-step-about-2-3-hours-per-paper-timebox-it"></a>
 
-## Step by step (about 2-3 hours per paper; timebox it)
+## Decide what the paper establishes
 
-1. **Read once for the main claim, then write the summary in 3 lines.** If you cannot, that is already feedback for the authors (the paper is unclear).
-2. **Check the evidence claim by claim.** For each claim ask: does the evidence actually support it? Look for held-out tests, baselines (strong and fairly tuned), seeds, error bars or confidence intervals, ablations, and whether the metric measures the claim. Overclaiming is the number one issue: compare the title, abstract and conclusion with what the tables show.
-3. **Ask: what one experiment would change my mind?** Write it into the review. It is the most useful thing authors get. Make it concrete (which data, which baseline, which comparison) and feasible in a rebuttal window.
-4. **Split into major and minor issues.** Major means it could flip the decision. Minor means typos, clarity, formatting, missing citations. Keep minor issues short, one line each.
-5. **Be kind but direct.** Name what is good first and mean it. State problems plainly, with the evidence. No sarcasm, no guessing at motives.
-6. **Give the score, your confidence in it, and what would raise it.** Example: "Score 5, confidence 3. I would go to 6 if the baseline is retuned and the result holds across 3 seeds."
-7. **Check the tone and clarity.** Read the review as the author would. Cut the opinionated edges that do not help them improve the paper.
+Timebox a full review to about 2–3 hours. Read the venue’s official reviewer
+guide first. Use your own judgment about what makes a good paper. Venues
+prize novelty, and Brando gives practical value more weight than reviewers
+often do. As he puts it, “I can count the quarters in my drawer and no one
+knows that, but who cares.”
 
-## Output template
+1. **Write a three-line summary.** What does the paper claim, how does it test
+   the claim, and what does it find? If you cannot tell after one read, say
+   where the paper lost you. Flag smooth, AI-polished prose when it obscures
+   the claim.
+2. **Trace each claim to evidence.** Compare the title, abstract and
+   conclusion with the tables. Quote the relevant table, figure or section.
+   Does the metric measure the claimed effect? Look for held-out tests, strong
+   and fairly tuned baselines, seeds, uncertainty intervals or error bars,
+   and ablations. Give credit when the appendix reports a negative result.
+3. **Name the experiment that could move your score.** Specify the data,
+   baseline, comparison and result you would find persuasive. Choose
+   something feasible during rebuttal. Honor that commitment if the authors
+   run it and the result meets your criterion.
 
+<a id="output-template"></a>
+
+## Draft the review in the venue’s form
+
+For example, the International Conference on Learning Representations asks
+for summary, strengths, weaknesses, questions, rating and confidence. Use
+this outline when the venue leaves the form open.
+
+```text
+Summary (3 lines): claim, test, finding.
+What I like: 1–3 specific strengths.
+Major issues: for each, give the evidence, why it could flip the decision,
+and what would fix it.
+The experiment that would change my mind: one concrete comparison.
+Minor issues: one line per typo, clarity issue, formatting error or citation.
+Score and confidence: give both and say what would raise the score.
 ```
-Summary (3 lines): what the paper claims, how it tests it, what it finds.
 
-What I like: 1-3 specific points (including honest negative results if present).
+For example, “Score 5, confidence 3. I would go to 6 if the baseline is
+retuned and the result holds across 3 seeds.”
 
-Major issues (could flip my decision):
-1. <issue> - <evidence from the paper> - <what would fix it>
-2. ...
+<a id="rules-for-the-agent-using-this-skill"></a>
 
-The experiment that would change my mind: <one concrete experiment>.
+## Return a private draft
 
-Minor issues: <short bullets>
+Read it once as the author. Open with a genuine strength and state problems
+plainly. Cut sarcasm, guesses about motives and filler such as “delve” or
+“robust framework.” The author should be able to read it in a few minutes.
 
-Score: <n>, confidence: <n>. Would raise it if: <specific things>.
-```
-
-Match the venue's own form fields if it has them (ICLR asks for summary, strengths, weaknesses, questions, rating, confidence). Read the official reviewer guide on the venue site first; for ICLR it is short and worth 5 minutes.
-
-## Rules for the agent using this skill
-
-- Do not invent facts about the paper. Quote the table, figure or section you rely on.
-- Do not run code or experiments for a review unless Brando asks. Say which check you did not do.
-- Do not paste confidential submission text into public places. Reviews of unpublished submissions stay private.
-- Keep the review short enough to read in a few minutes. Plain words, no filler, no "delve" or "robust framework".
-- Never submit a review on a venue site for Brando. Return the draft; he submits.
+Run code or experiments only if Brando asks. Say which checks you did not
+perform. Keep unpublished submissions private and return the draft to Brando
+for submission. If an author later omits an agreed change from the
+camera-ready paper, such as narrowing the title, escalate to the area chair
+or program chairs. Reserve that step for a broken promise.

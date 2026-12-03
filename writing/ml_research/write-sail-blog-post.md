@@ -8,7 +8,7 @@
 
 Trigger when the user asks for a SAIL / lab blog post about a paper, or when the SAIL blog team calls for papers for a conference roundup (e.g., "SAIL at ICML 2026"). Typical invocation:
 
-> Use the write-sail-blog-post skill from `~/agents-config/writing/ml_research/`.
+> Use the `sail-blog-writing` skill.
 > Paper: `<arXiv link | repo path | PDF>`
 > Venue + status: `<e.g. accepted at ICML 2026 Math-AI workshop>`
 > Target: `<explainer post | roundup blurb | both (default)>`

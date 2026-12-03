@@ -1,44 +1,92 @@
 ---
 name: claude-app-session-sync
-description: "Keep all Claude accounts in sync from agents-config (shared CLAUDE.md import, repo skills and refresh hooks in every profile), and make every Claude Code session of every account (any ~/.claude or ~/.claude-<name> profile, plus CLAUDE_CONFIG_DIR) appear in the Claude desktop app's session list. Use when Brando says sessions are missing from the Claude app, after using clauded-vals / clauded-su in a terminal, after signing in to a different account in the app, or on a new Mac."
+description: Use when terminal sessions are missing from the Claude desktop app after using clauded, clauded-vals, or clauded-su, when switching app accounts, or when syncing Claude profiles on a new Mac or after adding a skill.
 ---
 
-# claude-app-session-sync: all Claude accounts in sync
+<a id="claude-app-session-sync-all-claude-accounts-in-sync"></a>
 
-**TLDR:** Two scripts, no hardcoded account names: both discover every `~/.claude` and `~/.claude-<name>` profile on the machine (plus `CLAUDE_CONFIG_DIR` and `--profile-dir <path>`), so a new account is picked up by rerunning them. `sync_claude_profiles.py` makes every profile load the same agents-config (CLAUDE.md import, every repo skill, the two refresh hooks). `sync_claude_app_sessions.py` lists all their sessions in the app. The Claude desktop app lists only sessions that have an index record. Terminal sessions (`clauded`, `clauded-vals`, `clauded-su`) leave only a transcript, so they never show up. Run `sync_claude_app_sessions.py`: it adds the missing records for the signed-in app account and copies missing transcripts into `~/.claude`, so each session can be opened and resumed. Quit the app (Cmd+Q) and reopen it afterwards.
+# Bring Claude profiles and terminal sessions into sync
 
-## Profiles: same agents-config everywhere
+Use the profile script for missing instructions, skills or hooks. Use the
+session script when a terminal conversation is missing from the desktop app.
+Both use Python 3, discover local profiles by directory, and preview changes
+when run without `--apply`.
 
-```bash
-python3 ~/agents-config/skills/claude-app-session-sync/sync_claude_profiles.py          # dry run per profile
-python3 ~/agents-config/skills/claude-app-session-sync/sync_claude_profiles.py --apply
-```
+<a id="profiles-same-agents-config-everywhere"></a>
 
-For each discovered profile it adds, if missing: the `@~/agents-config/CLAUDE.md` import, a symlink to every `skills/<name>` folder, and the `auto-update-tools.sh` / `refresh-agents-config.sh` hooks. Skills are symlinks into the repo, so a `git pull` updates all accounts at once. It never replaces an existing skill, hook or text, backs up each edited file as `<file>.bak-ac-sync-<date>`, and is idempotent. Rerun it after adding a skill to `skills/` (new sessions pick it up). Settings that are per account (model, effort, theme, the personal Herdr hook) stay as they are. Verified 11-02-2026: Vals had no hooks and no skills, Stanford had no CLAUDE.md import; all three now report "already in sync".
+## Give each profile the shared instructions
 
-## Sessions: why Vals sessions were missing (found 11-02-2026)
-
-- App index: `~/Library/Application Support/Claude/claude-code-sessions/<account uuid>/<org uuid>/local_<uuid>.json`, one folder per signed-in account/org. The app shows only the folder of the account it is signed in as.
-- Personal sessions were already copied into the Vals folder once by hand (75 records). The terminal sessions under `~/.claude-vals/projects` and `~/.claude-su/projects` have no record at all, and the app resumes only from `~/.claude/projects`.
-- Interactive sessions are listed; headless worker runs (`entrypoint` sdk-cli, `claude -p`) are skipped unless `--include-headless`, so the list is not flooded.
-
-## Use
+Run the [profile sync](scripts/sync_claude_profiles.py) from the canonical checkout.
+It discovers `~/.claude`, `~/.claude-<name>` and `CLAUDE_CONFIG_DIR`. Supply
+`--profile-dir <path>` for an additional profile (repeatable).
 
 ```bash
-python3 ~/agents-config/skills/claude-app-session-sync/sync_claude_app_sessions.py            # dry run: counts and a sample
-python3 ~/agents-config/skills/claude-app-session-sync/sync_claude_app_sessions.py --apply    # write, with a backup first
+python3 ~/agents-config/skills/claude-app-session-sync/scripts/sync_claude_profiles.py
+python3 ~/agents-config/skills/claude-app-session-sync/scripts/sync_claude_profiles.py --apply
 ```
 
-Then Cmd+Q the Claude app (closing the window is not enough: a running app does not reread the index) and reopen it.
+It appends the shared `CLAUDE.md` import, links missing repo skills and adds
+the `auto-update-tools.sh` and `refresh-agents-config.sh` hooks where missing.
+Existing text, skills, hooks and account-specific settings (model, effort,
+theme and the personal Herdr hook) stay in place. Each existing file the
+script edits gets a `<file>.bak-ac-sync-<date>` backup.
 
-- `--all-accounts` fills every signed-in app account/org folder instead of only the current one.
-- Target is the signed-in account (`CLAUDE_CODE_ACCOUNT_UUID` / `CLAUDE_CODE_ORGANIZATION_UUID`), else the most recently used folder; `--target <account>/<org>` overrides it.
-- Additive and idempotent: it never overwrites a record or a transcript; a second run reports 0 to create. Every `--apply` first copies the target folder to `claude-code-sessions-backup-<date-time>/` next to it; restore by copying that back.
-- Titles come from the transcript's own title, else the first prompt. Sessions from a non-default profile get a `[<name>]` prefix taken from its folder name, e.g. `[vals]` (`--no-tag` to drop it).
-- Needs Python 3 only. No credentials are read or copied; only session metadata and transcripts move.
+A pull updates linked skills for every account. Rerun the script when adding
+a skill or a profile, then start a new session. A clean preview reports
+`already in sync` for each profile.
 
-## Limits
+<a id="use"></a>
 
-- A session resumed from the app is written into `~/.claude/projects`, so later turns live there and not in the original profile; the original transcript stays untouched.
-- Billing follows the account the app is signed in as, not the profile the session started in. Switch accounts in the app for Vals-funded work.
-- The index format is the app's private format (verified on app 4.4212.0, CLI 2.1.309). If a later update stops listing the records, check the fields against a record the app wrote itself.
+## Make terminal sessions appear in the app
+
+The app displays the index for its signed-in account and organization.
+Interactive terminal sessions can have transcripts without index records. The
+[session sync](scripts/sync_claude_app_sessions.py) adds missing records and copies
+missing non-default transcripts to `~/.claude/projects` so the app can resume
+them. It moves only session metadata and transcripts and leaves existing
+records, transcripts and credentials alone.
+
+```bash
+python3 ~/agents-config/skills/claude-app-session-sync/scripts/sync_claude_app_sessions.py
+python3 ~/agents-config/skills/claude-app-session-sync/scripts/sync_claude_app_sessions.py --apply
+```
+
+**Choose the target.** The preview shows the target folder, counts and a
+sample. The script uses `CLAUDE_CODE_ACCOUNT_UUID` and
+`CLAUDE_CODE_ORGANIZATION_UUID` if they identify an existing index. Otherwise
+it picks the most recently modified account/org folder. Use the same options
+on the preview and apply runs.
+
+| To | Option |
+|---|---|
+| Fill a particular app index | `--target <account>/<org>` |
+| Fill every signed-in account/org index | `--all-accounts` |
+| Also list headless workers (e.g. `sdk-cli`, `claude -p`) | `--include-headless` |
+| Omit the non-default profile prefix, e.g. `[vals]` | `--no-tag` |
+
+The script takes the title from the transcript, then the first prompt. It
+indexes profiles with a `projects` directory under `~/.claude*`. It also
+considers `CLAUDE_CONFIG_DIR`, but looks up transcripts under the directory's
+basename in the home folder. Only the profile script accepts `--profile-dir`.
+
+**Reload and verify.** Quit Claude with Cmd+Q and reopen it to reread the
+index. Closing the window alone leaves the app running. A second preview
+should show zero records to create. Before writing each target, the script
+copies its index to `claude-code-sessions-backup-<date-time>/` in the Claude
+application support folder. Restore that copy to its original target if
+needed. If two targets hit the same second-stamped backup name, rerun the
+preview and apply the remaining `--target` individually after the second changes.
+
+<a id="limits"></a>
+
+## Resume under the intended account
+
+New turns from the desktop app are written to `~/.claude/projects`. The
+original profile keeps its transcript. Billing follows the app's signed-in
+account, so switch to the Vals account in the app for Vals-funded work.
+
+<a id="sessions-why-vals-sessions-were-missing-found-11-02-2026"></a>
+
+For an app upgrade or a recurring Vals issue, compare the index with a native
+record. The [index layout and observed versions](references/session-index.md)
+give the baseline for that comparison.

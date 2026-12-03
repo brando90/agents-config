@@ -87,3 +87,23 @@ Why must the subject be scoped to ***Single References*** or ***Single-Reference
    Names the exact mechanism from the abstract's closing claim (*agreement* vs. *correctness*), covers both matching boosts and differing-reference penalties simultaneously, and pre-empts both the multi-reference fix and 1-to-1 equivalence nitpicks.
 3. **Upgraded Hook + Claim (`14` words): `One Answer Key, Many Correct Answers: Single References Bias LLM Judges Against Valid Alternatives`**
    Best colon option when coauthors want to preserve the original `One Answer Key, Many Correct Answers:` hook while upgrading verb force (*Bias*), grammatical agency (*Single References*), and tail compression (*Valid Alternatives*).
+
+## Diagnose word choice
+
+For readers and area chairs scanning titles at NeurIPS, ICML, ICLR, AAAI or
+COLM, the test is whether someone who knows the field can name the result
+that would refute the title.
+
+| Wording to inspect | What to try |
+|---|---|
+| “A Study of X in Y,” “Towards Better Z,” “Investigating…,” “Understanding…,” “On the Role of…,” “Exploring…” | Name the practice or mechanism and the quantity it changes. Keep “bit flip,” “north star” and “killer demo” in planning notes. |
+| “Are Biased LLM Judges a Mirage in Reinforcement Learning?” | “Do Single References Bias LLM Judges Against Valid Alternatives?” Reuse the single-clause question when its assumption matters. |
+| “Single References Make LLM Judges Penalize…” or “…Cause Judges to Reject…” | “Single References Bias LLM Judges Against Correct Answers.” Give the causal mechanism one transitive verb. |
+| “LLM Judges Exhibit Reference Bias,” “…Suffer from Anchoring,” “Reference Anchoring in LLM Judges,” “Valid Answers Are Penalized by Judges” | Say what the system actually does. “Single-Reference LLM Judges Conflate Agreement with Correctness.” Other possibilities include “mistake X for Y,” “grade X over Y” and “reject.” |
+| “LLM Judges Badly Bias Valid Answers That Differ from the Reference” | “Single References Bias LLM Judges Against Valid Alternatives.” Check the subject, remove the intensifier and compress the tail. “Correct Answers” or “Other Correct Answers” changes the scope. |
+| “References Mostly Corrupt LLM Judges and Ruin RL Training” | “Single-Reference Grading Biases LLM Judges Toward Agreement Over Correctness.” This names the grading setup and its effect without asserting a held-out training effect. |
+
+Check vague verbs (*penalize*, *affect*, *impact*, *influence*, *hurt*),
+intensifiers (*badly*, *severely*, *heavily*, *very*, *significantly*) and
+hedges (*largely*, *mostly*, *often*, *sometimes*, *can*) against the measured
+result. A scoped noun can do more work than all three.

@@ -1,5 +1,7 @@
 # Technical Explainer Style
 
+Use the [`technical-explainer-style` skill](../../skills/technical-explainer-style/SKILL.md) to start this workflow.
+
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/writing/explanations/technical-explainer-style.md>
 
 **TLDR:** House style for teaching documents — explainers, notation references, derivation walkthroughs, onboarding notes. Bolded claim-sentences carry the argument, `\boxed{}` marks definitions and results, and `\underbrace{}_{\text{plain English}}` annotates terms in place. Explicitly **not** for paper prose: Trigger Rule 13 governs there, and several rules below directly conflict with it.

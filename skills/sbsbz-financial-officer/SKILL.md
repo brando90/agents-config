@@ -1,26 +1,40 @@
 ---
 name: sbsbz-financial-officer
-description: Prepare the Stanford Bachata Sensual & Brazilian Zouk (SBSBZ) Financial Officer (FO) work so a human FO only reviews and clicks submit. Use when Brando or the FO mentions an instructor, DJ or food invoice or quote, paying an instructor, a reimbursement, GSC/ASSU funding or a GrantEd request, the club budget, balance or ledger, or "do the FO tasks". Finds the documents (a given path, Downloads, WhatsApp, Gmail, Drive), checks them against Stanford funding rules, and writes GrantEd-ready packets, corrected-invoice requests and ledger rows in a private folder.
+description: Use when preparing Stanford Bachata Sensual & Brazilian Zouk (SBSBZ) invoices, checking club reimbursements, drafting GrantEd requests, or reconciling the club ledger.
 ---
 
-# Skill: SBSBZ Financial Officer prep agent
+<a id="skill-sbsbz-financial-officer-prep-agent"></a>
 
-**Doc link:** <https://github.com/brando90/agents-config/blob/main/skills/sbsbz-financial-officer/SKILL.md>
+# Prepare club finances for the financial officer
 
-**TLDR:** Turn invoices, quotes and funding needs into packets an FO can submit in GrantEd (Stanford's student-group funding system) in minutes. The agent finds and copies the source files, extracts the facts, runs `scripts/invoice_check.py`, drafts the GrantEd fields, attachments, messages and ledger rows, and reports what blocks payment. The FO signs in and submits; nothing in this skill pays anyone.
+Identify the payment, the session date and the funding that covers it.
+Give the financial officer (FO) the exact GrantEd fields and attachments
+they need, along with any reason to hold the request. The officer signs
+in and submits it.
 
-Copies: agents-config/skills is canonical. Put a Drive copy in the Marketing folder's "Agent skills and prompts" folder (<https://drive.google.com/drive/folders/1U3EmA7i5W0O1hrDmYw37QiYi9aDxEG05>). Installed copies live in `~/.claude/skills/sbsbz-financial-officer/` and `~/.codex/skills/sbsbz-financial-officer/`; these are managed links to the canonical agents-config skill, not independent copies.
+Use the [invoice checker](scripts/invoice_check.py) for invoices and the
+[funding policy](references/policy.md) for eligibility. For updates to
+the skill itself, see [where the copies live](references/maintenance.md).
 
-## Limits that bind
+<a id="limits-that-bind"></a>
+
+## Check authority and protect private records
+
 - **The FO submits.** GrantEd needs the FO's own SUNet login and completed training, so agents prepare exact field values and attachments and stop there. Agents never sign in with someone's credentials. They never submit GrantEd funding or payment requests or assuepay payments, and never send money (Venmo, Zelle, bank). Brando or the FO does those steps.
 - **Messages are drafts until Brando says "send".** When he does, follow Trigger Rule 26 (default BCC only `brando.science@gmail.com`; other copies only when requested).
 - **The repository is public.** Invoices, chat extracts, payee contact or tax details, statements, balances and receipts go in `events/MM-DD-YYYY-fo-<task>/private/`. Give that folder a `.gitignore` containing `private/`, and confirm it with `git check-ignore`. Commit only skill or process changes.
 - **Chats are personal.** Extract finance facts only (date, chat name, amount, who taught, who paid), never surrounding conversation.
 
-## Current state (re-verify every run)
+<a id="current-state-re-verify-every-run"></a>
+
+## Verify the current officers and balance
+
 As of 10-09-2026 the FO role is in transition. Read the newest "Team responsibilities" doc and the officers chat before naming the FO. Lorena's guide says the President cannot be the FO; check with Stanford Student Enterprises (SSE) before Brando takes the role. Balances in old exports are stale: ask the FO for a fresh GrantEd statement before quoting any number.
 
-## Finding the inputs
+<a id="finding-the-inputs"></a>
+
+## Find the invoice and supporting records
+
 1. **A path Brando gives, or `~/Downloads`** (`ls -t ~/Downloads | head`). The same invoice often also sits in WhatsApp. Compare `shasum -a 256` and keep one copy.
 2. **WhatsApp desktop data**, read-only:
    ```bash
@@ -30,13 +44,16 @@ As of 10-09-2026 the FO role is in transition. Read the newest "Team responsibil
    ```
    It queries a temporary copy of `ChatStorage.sqlite`, prints only attachments and finance keyword hits, copies the media and writes `manifest.json` with SHA-256 hashes. If a file "is not downloaded on this Mac", open that chat in the WhatsApp app through background computer use (`net.whatsapp.WhatsApp`) and download it. Useful chats: "SBSZ Official Officers Chat", the FO's 1:1 chat, and per-instructor groups named `Awesome <Name> Bachata Teacher (…)`. Captions matter: an instructor's rate can sit in the caption of a rate-sheet image rather than in the image.
 3. **Email:** Gmail and Stanford Outlook connectors. Search `invoice`, `quote`, `GrantEd`, `GSC funding`, `banking@sse.stanford.edu`.
-4. **Drive:** see `references/sources.md` for the onboarding guide, the statement export and the Accounting sheet.
+4. **Drive:** see [sources.md](references/sources.md) for the onboarding guide, the statement export and the Accounting sheet.
 
-## Workflow A: an invoice or quote arrives (most common)
+<a id="workflow-a-an-invoice-or-quote-arrives-most-common"></a>
+
+## A. Check an invoice or quote
+
 1. Make `events/MM-DD-YYYY-fo-<payee>/` with the `.gitignore`, then copy the sources into `private/source/` (step above).
 2. Read the invoice: run `pdftotext -layout`, render it with `pdftoppm -r 70 -png -singlefile` and look at the page; open images directly.
 3. From the chats and the FO, collect: the agreed rate and the message it came from, each date taught, who actually taught (announcements are sometimes wrong), what was already paid and by whom, and the funding status.
-4. Write `private/<payee>-<MM-DD-YYYY>-facts.json` following `references/invoice-facts.example.json`. Unknown values stay `null`; never guess.
+4. Write `private/<payee>-<MM-DD-YYYY>-facts.json` following [invoice-facts.example.json](references/invoice-facts.example.json). Unknown values stay `null`; never guess.
 5. Run `python3 scripts/invoice_check.py private/<facts>.json --out private/<payee>-check-report.md`. Exit 2 means blocked, 1 means fixes needed, 0 means no fixes. The verdict also says whether the next step is a funding request, waiting for approval, or FO review of the payment.
 6. Write `private/packet.md` containing:
    - the verdict and findings
@@ -59,7 +76,10 @@ As of 10-09-2026 the FO role is in transition. Read the newest "Team responsibil
 
 Ask for future sessions' invoices at least a month ahead. A recurring outside instructor also needs OSE's non-student registration: the Non-Student Involvement Form, a HireRight background check and Core 10 training (policy P9). Start it with the first invoice.
 
-## Workflow B: GSC Quick Grant packet (monthly)
+<a id="workflow-b-gsc-quick-grant-packet-monthly"></a>
+
+## B. Prepare the monthly GSC Quick Grant
+
 Build it from the class plan (dates × instructor × agreed rate) and any social quotes:
 
 - One funding line per session or expense, each in the right account.
@@ -67,12 +87,15 @@ Build it from the class plan (dates × instructor × agreed rate) and any social
 - Submit at least one month ahead (ASSU). GSC itself needs 3 weekly meetings for ≤$500 and 4 for ≤$1,000.
 - GSC's weekly cutoff is Sunday 5 PM.
 - List every session on the GSC Funding Calendar at least 14 days ahead (mandatory).
-- Fill the answers from `references/gsc-quick-grant-answers.md` with measured attendance.
+- Fill the answers from [gsc-quick-grant-answers.md](references/gsc-quick-grant-answers.md) with measured attendance.
 - Plan a sign-in sheet with names and emails at every session.
 
 Output: `private/grant-packet-<month>.md`, ready to paste.
 
-## Workflow C: payment request after the session
+<a id="workflow-c-payment-request-after-the-session"></a>
+
+## C. Prepare payment after a session
+
 Before paying, all of these must hold:
 
 - approved funding covering that date, since unapproved payment requests are rejected
@@ -83,10 +106,16 @@ Before paying, all of these must hold:
 
 The `invoice_check.py` draft holds the field values: Service Payment, vendor, service date, amount, account, description, attachments. After the FO submits, confirm with the payee that payment arrived and add the ledger row.
 
-## Workflow D: someone paid out of pocket
+<a id="workflow-d-someone-paid-out-of-pocket"></a>
+
+## D. Check an out-of-pocket expense
+
 Collect itemized receipts and proof of payment, and match each to an approved funding line. Without prior approval, expect rejection: say so. Paying a person for a service by Venmo, Zelle or Apple Cash is not allowed, so those payments are not reimbursable (policy P3). Never let Stanford pay a vendor whom an organizer already paid for the same session.
 
-## Workflow E: ledger and status digest (monthly, or when asked)
+<a id="workflow-e-ledger-and-status-digest-monthly-or-when-asked"></a>
+
+## E. Reconcile the ledger and summarize deadlines
+
 Compare the newest GrantEd statement export with the Accounting sheet. List:
 
 - open applications and their status
@@ -97,10 +126,16 @@ Compare the newest GrantEd statement export with the Accounting sheet. List:
 
 Write `private/status-MM-DD-YYYY.md` and send Brando or the FO a five-line summary.
 
-## Rules
-`references/policy.md` lists each rule with its source and whether it is official or from club notes. Cite the source when a rule decides an outcome.
+<a id="rules"></a>
 
-## Lessons
+## Cite the policy behind each decision
+
+[policy.md](references/policy.md) lists each rule with its source and whether it is official or from club notes. Cite the source when a rule decides an outcome.
+
+<a id="lessons"></a>
+
+## Check for recurring mistakes
+
 - 10-09-2026, first test on a guest instructor's invoice for a 10-01-2026 class: five fixes and five checks.
 
   The fixes:
@@ -115,6 +150,8 @@ Write `private/status-MM-DD-YYYY.md` and send Brando or the FO a five-line summa
 - 09-23-2026: a $1,000 request for a 10-02-2026 party, sent nine days ahead, was not decided in time.
 - 06-30-2025: GSC took back unspent allocations at fiscal-year end.
 
-## Copy-paste prompt (Claude, Codex or ChatGPT agent on Brando's Mac)
+<a id="copy-paste-prompt-claude-codex-or-chatgpt-agent-on-brandos-mac"></a>
+
+## Start from an example request
 
 > Act as the prep agent for the Stanford Bachata Sensual & Brazilian Zouk (SBSBZ) Financial Officer. Read `~/agents-config/skills/sbsbz-financial-officer/SKILL.md`; use `~/sbsbz` as the work repository and follow it for: [the invoice/quote/funding task]. Find the source files (a path I give, `~/Downloads`, WhatsApp via `scripts/wa_finance_find.py`, email, Drive) and copy them into `events/MM-DD-YYYY-fo-<task>/private/`, which is gitignored. Extract the facts, run `scripts/invoice_check.py`, and write `private/packet.md` with the GrantEd field values, attachments, drafted messages and ledger rows. The FO signs in to GrantEd and submits; you never sign in, submit, pay or send messages unless I say send. Keep chat content and payee details out of git. Report the verdict, the fixes and the decisions I need to make.

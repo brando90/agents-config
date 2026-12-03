@@ -71,12 +71,15 @@ Prior work showed that unfaithful reasoning can diverge from what drives final a
 [^turpin2023]: Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023). Language models don't always say what they think: Unfaithful explanations in chain-of-thought prompting. In NeurIPS 2023. arXiv:2305.04388.
 ```
 
-## Google Doc -> `StanfordVL/sail-blog` conversion checklist
+<a id="google-doc---stanfordvlsail-blog-conversion-checklist"></a>
+
+## Convert the approved Google Doc
 
 1. Finalize the draft in Google Docs with two SAIL editor passes (put citations in Docs footnotes).
 2. Fork `StanfordVL/sail-blog` and check out the **`source`** branch (never commit posts only to `master`, which is overwritten on deploy).
 3. Export the Google Doc as a zipped Web Page (`File -> Download -> Web Page (.html, zipped)`), convert HTML to Markdown, clean line wraps while keeping list newlines, and convert footnotes to `[^key]`.
-4. Place `_posts/YYYY-MM-DD-<slug>.md` and `assets/img/posts/YYYY-MM-DD-<slug>/` (including `feature-img` and `thumbnail`), preview with `bundle install && ./scripts/serve_jekyll`, and open a PR to `StanfordVL/sail-blog:source`.
+4. Copy `new_post_template.md` to `_posts/YYYY-MM-DD-<slug>.md`. Place high-resolution PNGs or GIFs, the `feature-img` and the `thumbnail` in `assets/img/posts/YYYY-MM-DD-<slug>/`. Verify the tags against `_data/post_categories.yml`.
+5. Preview with `bundle install && ./scripts/serve_jekyll`. Open a pull request to `StanfordVL/sail-blog:source` and notify the assigned editor.
 
 ## Reference exemplars and quality bar
 
@@ -90,3 +93,27 @@ Prior work showed that unfaithful reasoning can diverge from what drives final a
 | **Method** | Notation dump | Diagram-level walkthrough; "see our paper for details" for heavy notation |
 | **Results** | Wall of raw tables | Takeaway sentence first, paired with the one figure or compact table that proves it |
 | **Review loop** | Unreviewed post or direct `master` push | Co-author sign-off -> Google Doc SAIL editor passes -> `StanfordVL/sail-blog:source` PR |
+
+## Address the pitch
+
+Check the latest SAIL call or the `StanfordVL/sail-blog` repository for
+current editors. The Fall 2026 call listed Leon, Nitya, Jessica, Max and
+Joachim. Send from Brando’s signed-in account in his concise first-person
+voice. Blind carbon copy only `brando.science@gmail.com` and add a visible
+copy only on request. End external email with `Brando (drafted with <agent>)`
+and his standard signature. Omit `TLDR-end:` and `Assistant:` lines.
+[Email signature](../../../personal/email-signature.md) · [Mail rule](../../../rules/services.md#trigger-rule-26)
+
+## Stage a draft without the paper repository
+
+Stage the Markdown, HTML and images together in
+`~/Documents/agent-reports/<MM-DD-YYYY>-<slug>-sail-blog/`. This avoids
+creating a duplicate checkout or temporary files in the home directory.
+[Checkout rule](../../../rules/maintenance.md#trigger-rule-19)
+
+Mirror the packet to Google Drive in `Agent Sync (human-readable)/<slug>-sail-blog/`.
+Share by link when the Drive API is available. Append a single line with
+the Drive link to your side’s `log.md` in `brando90/agent-sync`. Keep the
+artifacts in Drive. Attach the draft in an email to the lead author for early
+feedback, and request the GitHub repository URL and access if it is private.
+[Drive delivery](../../../rules/services.md#trigger-rule-95) · [Link access](../../../rules/services.md#trigger-rule-68)

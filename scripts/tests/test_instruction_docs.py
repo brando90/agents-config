@@ -63,6 +63,18 @@ class InstructionDocsTests(unittest.TestCase):
         self.assertTrue(any('missing link' in e for e in errors))
         self.assertTrue(any('missing anchor' in e for e in errors))
 
+    def test_skill_references_and_cross_directory_anchors(self):
+        skill = self.root / 'skills/demo'
+        refs = skill / 'references'
+        refs.mkdir(parents=True)
+        (skill / 'SKILL.md').write_text(
+            '[guide](references/guide.md) [policy](../../rules/contract.md#trigger-rule-22)\n')
+        (refs / 'guide.md').write_text('[back](../SKILL.md#missing) [source](missing.md)\n')
+        self.assertEqual(self.errors(), [
+            'skills/demo/references/guide.md: missing anchor ../SKILL.md#missing',
+            'skills/demo/references/guide.md: missing link missing.md',
+        ])
+
     def test_swapped_numbered_routes_are_detected(self):
         p = self.root / 'INDEX_RULES.md'
         text = p.read_text().replace('[trigger 46]', '[46]').replace('[trigger 51]', '[51]')

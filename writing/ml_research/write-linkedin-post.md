@@ -1,5 +1,7 @@
 # write-linkedin-post.md — LinkedIn Post Skill (paper → announcement draft)
 
+Use the [`write-linkedin-post` skill](../../skills/write-linkedin-post/SKILL.md) to start this workflow.
+
 **TLDR:** Reusable, paper-agnostic skill for turning a paper into a LinkedIn announcement in the CoDaPO house style: excitement + title + venue, institutional collaboration credit, problem → diagnosis → method (➡️ components) → exact-number results bullets → links + hashtags. ~350–500 words, professional register. Drafts go to the paper's repo + PR + per-paper email — never posted directly.
 
 ## When to use this skill

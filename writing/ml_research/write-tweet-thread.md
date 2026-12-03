@@ -1,5 +1,7 @@
 # write-tweet-thread.md — X/Twitter Thread Skill (paper → tweprint draft)
 
+Use the [`write-tweet-thread` skill](../../skills/write-tweet-thread/SKILL.md) to start this workflow.
+
 **TLDR:** Reusable, paper-agnostic skill for turning a paper (arXiv/OpenReview link, repo path, or PDF) into an announcement thread for X/Twitter in the CoDaPO/tweprint house style: 6–9 numbered tweets, every tweet ≤280 chars (programmatically checked), exact numbers only, hook → problem → method → results → insight → links. Drafts go to the paper's repo + PR + per-paper email for co-author review — never posted directly.
 
 ## When to use this skill

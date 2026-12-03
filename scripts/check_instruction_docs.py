@@ -94,6 +94,13 @@ def check(root=ROOT):
     paths = entries + [root / 'INDEX_RULES.md', root / 'CATALOG.md'] + rule_files
     paths += [root / p for p in ('README.md', 'docs/setup-reference.md', 'docs/reference/background.md', 'workflows/repo-init.md', 'workflows/question-screenshot-ingest.md', 'workflows/broad-investigation.md', 'machine/snap-init.md') if (root / p).is_file()]
     paths += sorted((root / 'docs/instruction-audit').glob('*.md'))
+    # Follow skill links relative to their source, including links into shared rules.
+    for folder in ('skills', 'writing'):
+        paths += sorted((root / folder).rglob('*.md'))
+    for name in ('ml-research-practice', 'llm-judge-recipe', 'daily-research-slides'):
+        guide = root / 'workflows' / (name + '.md')
+        if guide.is_file():
+            paths.append(guide)
     link_count = 0
     for path in paths:
         if not path.is_file():

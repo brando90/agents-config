@@ -1,5 +1,7 @@
 # Interactive HTML Explainer Skill
 
+Use the [`interactive-html-explainer` skill](../../skills/interactive-html-explainer/SKILL.md) to start this workflow.
+
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/writing/explanations/interactive-html-explainer.md>
 
 **TLDR:** Reusable skill for building a single-file interactive HTML explainer with Mermaid diagrams, KaTeX equations and D3 visualizations. Use it when Brando asks for a polished teaching artifact, not paper prose or a publication-ready web app.

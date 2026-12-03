@@ -1,57 +1,97 @@
 ---
 name: sbsbz-cardinal-print-flyers
-description: Print Stanford Bachata Sensual & Brazilian Zouk (SBSBZ) club flyers on Stanford Cardinal Print from Brando's Mac. Use when Brando asks to print, reprint or "print again" SBSBZ flyers, posters or handouts (for example "print all 3, 25 each"). Submits color, one-sided, Letter jobs through the installed CardinalPrint driver, verifies them, records a private receipt and tells Brando how to release them.
+description: Use when Brando asks to print club flyers, posters or handouts for Stanford Bachata Sensual & Brazilian Zouk (SBSBZ) on Cardinal Print, including “print again.”
 ---
 
-# Skill: print SBSBZ flyers on Cardinal Print
+<a id="skill-print-sbsbz-flyers-on-cardinal-print"></a>
 
-**Doc link:** <https://github.com/brando90/agents-config/blob/main/skills/sbsbz-cardinal-print-flyers/SKILL.md>
+# Print the club flyers on Cardinal Print
 
-**TLDR:** When Brando asks for SBSBZ flyers to be printed, submit the current print-ready PDFs to Stanford Cardinal Print with `scripts/print_flyers.sh` (default 25 color, one-sided Letter copies per design), confirm every job reached Stanford's server, and tell him the job numbers so he can release them at any Cardinal Print device within 48 hours.
+<a id="brandos-standing-preferences"></a>
 
-Google Drive copy: the "Agent skills and prompts" folder in the club's shared Marketing folder, <https://drive.google.com/drive/folders/1U3EmA7i5W0O1hrDmYw37QiYi9aDxEG05>. agents-config is the canonical skill source; update the Drive guide when this procedure changes. Installed copies for local agents live in `~/.claude/skills/sbsbz-cardinal-print-flyers/` (Claude Code) and `~/.codex/skills/sbsbz-cardinal-print-flyers/` (Codex and the ChatGPT desktop agent); these are managed links to the canonical agents-config skill, not independent copies.
+On Brando’s Mac, “print” authorizes submitting the job and its cost. Use 25
+color, one-sided, US Letter copies of each current design unless he specifies
+another quantity. A reprint is a fresh submission even if earlier jobs are
+waiting. Tell him about those jobs so he can choose which to release. The
+printing request covers no email, social post or WhatsApp message.
 
-## Brando's standing preferences
+<a id="procedure"></a>
 
-- **"Print" means print now.** He has already approved the spend. Do not stop to ask whether he is sure, and do not refuse because an earlier batch is still waiting on the server. Submit, then mention any earlier unreleased jobs in the report so he can release only the ones he wants. (On 10-09-2026 an agent declined a reprint because the 13:31 batch was still queued; Brando answered "Again duh".)
-- **Default quantity:** 25 copies of each current design unless he names another number.
-- **Brazilian Zouk always appears on the flyer**, even when its schedule is tentative ("Schedule tentative - stay tuned"). Never invent a Zouk day, time, room or instructor.
-- Remove panels for events whose date has passed before printing.
-- No email, social post or WhatsApp message is part of printing. Printing does not authorize advertising.
+## Find the latest approved designs
 
-## Procedure
+Work in `~/sbsbz`. Check the `DISPATCH-REPORT.md` in newer
+`events/*print*/assets/` or `events/*flyer*/` event trees for the latest set
+Brando or the last print task approved. For example, the approved set in
+`events/10-09-2026-three-flyer-print/assets/` contained these three files.
 
-1. **Find the current print set.** Use the newest one-page Letter PDFs Brando or the last print task approved. As of 10-09-2026 these are the three designs in `~/sbsbz/events/10-09-2026-three-flyer-print/assets/`:
-   - `A-Campus-Casual-Bachata-and-Zouk-10-09-2026.pdf`
-   - `B-Your-First-Class-Bachata-and-Zouk-10-09-2026.pdf`
-   - `C-Just-Come-Dance-Bachata-and-Zouk-10-09-2026.pdf`
+- `A-Campus-Casual-Bachata-and-Zouk-10-09-2026.pdf`
+- `B-Your-First-Class-Bachata-and-Zouk-10-09-2026.pdf`
+- `C-Just-Come-Dance-Bachata-and-Zouk-10-09-2026.pdf`
 
-   If a newer `events/*print*/assets/` or `events/*flyer*/` folder exists, check its `DISPATCH-REPORT.md` and use the newer set. Previous receipts are in `events/*/private/print-receipt*.json` and `lpstat -W completed -o CardinalPrint | head`.
-2. **Check the files are current and correct** (stale-artifact guard). Each PDF must be one Letter page. Confirm the Zouk wording with `pdftotext FILE - | grep -i zouk`, and look at the matching PNG preview if a flyer changed since the last print. If a flyer needs an edit, rebuild it with the event folder's `build_flyers.py` and check the rendered page before printing.
-3. **Dry run, then submit** from any directory:
+Confirm that each PDF is one Letter page. Remove panels for past events.
+Check each flyer with `pdftotext FILE - | grep -i zouk`. Always include
+Brazilian Zouk, using “Schedule tentative - stay tuned” when the schedule is
+unconfirmed. Never invent a day, time, room or instructor. Inspect the matching
+PNG preview if the flyer changed. If it needs edits, rebuild it with the
+event folder's `build_flyers.py` and inspect the rendered page.
 
-   ```bash
-   # the script ships in this skill's folder; use whichever installed copy exists
-   S=$(ls ~/agents-config/skills/sbsbz-cardinal-print-flyers/scripts/print_flyers.sh \
-         ~/.claude/skills/sbsbz-cardinal-print-flyers/scripts/print_flyers.sh \
-         ~/.codex/skills/sbsbz-cardinal-print-flyers/scripts/print_flyers.sh 2>/dev/null | head -1)
-   A=~/sbsbz/events/10-09-2026-three-flyer-print/assets
-   $S --dry-run "$A"/A-*.pdf "$A"/B-*.pdf "$A"/C-*.pdf
-   $S --copies 25 --receipt ~/sbsbz/events/MM-DD-YYYY-flyer-print/private/print-receipt.json \
-      "$A"/A-*.pdf "$A"/B-*.pdf "$A"/C-*.pdf
-   ```
+Previous receipts are under `events/*/private/print-receipt*.json`. Check
+recent local job history with `lpstat -W completed -o CardinalPrint | head`.
 
-   The script passes every option explicitly because the installed driver defaults to **monochrome and duplex**: `-o media=Letter -o sides=one-sided -o CNColorMode=color -o ColorModel=RGB -o CNDuplex=None -o fit-to-page`.
-4. **Verify.** The script waits for the local queue to drain and checks each job's state, copies, color mode and the CUPS (Common Unix Printing System) error log. It prints `VERIFIED` and exits 0 only if every job is `completed`, in color, with no error-log lines. Re-check any job later with `$S --verify JOBID ...`.
-   - `popup - failed to obtain popup information` in the error log means Stanford's sign-in popup did not answer and the job was cancelled (job 856 on 10-08-2026). Resubmit that file once. If it fails again, report it; the fallback is uploading the PDF at <https://cardinalprintcenter.stanford.edu> (color, one-sided, copies set there).
-   - "Completed" means Stanford's server accepted the job. Nothing on the Mac can confirm paper came out; say so.
-5. **Record.** Keep the receipt under the event folder's `private/` directory. Do not commit receipts or job attributes: this repository is public.
-6. **Report to Brando** in a few lines: job numbers with design names and copies, color and one-sided, any earlier jobs still waiting, and how to release.
+## Preview the jobs and submit
 
-## Releasing the jobs (tell Brando)
+Use the bundled [print script](scripts/print_flyers.sh). Managed copies under
+`~/.claude/skills/` and `~/.codex/skills/` also work. This example uses the
+three dated designs above. Substitute the verified event, approved files and
+requested quantity.
 
-At any Cardinal Print device, scan a Stanford ID card, use Mobile Key, or log in with the SUNet ID. Jobs are held for 48 hours, then deleted automatically ([Cardinal Print FAQ](https://uit.stanford.edu/service/cardinal-print/faq), [student instructions](https://uit.stanford.edu/service/cardinal-print/students)).
+```bash
+script="$HOME/agents-config/skills/sbsbz-cardinal-print-flyers/scripts/print_flyers.sh"
+event="$HOME/sbsbz/events/10-09-2026-three-flyer-print"
+files=("$event"/assets/A-*.pdf "$event"/assets/B-*.pdf "$event"/assets/C-*.pdf)
+receipt="$event/private/print-receipt-$(date +%Y%m%d-%H%M%S).json"
 
-## Copy-paste prompt (Claude, Codex or ChatGPT agent on Brando's Mac)
+"$script" --dry-run "${files[@]}"
+"$script" --copies 25 --receipt "$receipt" "${files[@]}"
+```
 
-> Print the current Stanford Bachata Sensual & Brazilian Zouk (SBSBZ) flyers on Stanford Cardinal Print. Brando approves the print job and its cost; do not ask again. Default: 25 copies of each current design, color, one-sided, US Letter. Read `~/agents-config/skills/sbsbz-cardinal-print-flyers/SKILL.md`; use `~/sbsbz` as the work repository and follow it. If that file is missing, use the newest one-page Letter PDFs under `~/sbsbz/events/*print*/assets/` (as of 10-09-2026: the A Campus Casual, B Your First Class and C Just Come Dance designs). Make sure Brazilian Zouk appears on each flyer, marked "Schedule tentative - stay tuned" if no schedule is confirmed, and never invent Zouk times. Submit each PDF with `lp -d CardinalPrint -n 25 -o media=Letter -o sides=one-sided -o CNColorMode=color -o ColorModel=RGB -o CNDuplex=None -o fit-to-page FILE.pdf`; the driver defaults to black-and-white duplex, so keep every option. Then confirm each job left the local queue with state "completed", in color, and with no `[Job N]` lines in `/var/log/cups/error_log`. Resubmit a file once if its job was cancelled with "failed to obtain popup information". Save a private receipt in the event folder's `private/` directory and do not commit it. Do not send emails, social posts or WhatsApp messages. Report the job numbers, designs and copies, any earlier jobs still waiting, and that jobs are released at any Cardinal Print device with a Stanford ID, Mobile Key or SUNet login within 48 hours. No external rules file exists for this prompt; everything you need is above.
+Inspect the dry run before submitting. The installed driver defaults to
+monochrome and duplex. The script supplies all these options.
+`-o media=Letter -o sides=one-sided -o CNColorMode=color -o ColorModel=RGB -o CNDuplex=None -o fit-to-page`.
+
+## Verify acceptance and handle a cancelled job
+
+The script waits for the jobs to leave the local queue. Check the returned
+copies, sides and color for each job. A successful exit and `VERIFIED` mean
+all jobs completed in color with no matching lines in the CUPS (Common Unix
+Printing System) error log. Use `"$script" --verify JOBID ...` to check again.
+
+If a job was cancelled with `popup - failed to obtain popup information`,
+Stanford's sign-in popup failed to answer. Resubmit **that file once**. If
+the retry fails, report it. The fallback is [Cardinal Print Center](https://cardinalprintcenter.stanford.edu),
+where the uploader sets color, one-sided printing and copies.
+
+<a id="releasing-the-jobs-tell-brando"></a>
+
+## Give Brando the release instructions
+
+Keep receipts and job attributes private in the event folder’s `private/`
+directory, outside public Git. Report each job number, design and copies,
+the color and one-sided settings, and earlier jobs still waiting. Say which
+jobs Stanford’s server accepted. Physical printing can only be confirmed at
+release.
+
+At any Cardinal Print device, scan a Stanford ID, use Mobile Key or sign in
+with a SUNet ID. Jobs expire after 48 hours. [Student instructions](https://uit.stanford.edu/service/cardinal-print/students)
+and [Cardinal Print FAQ](https://uit.stanford.edu/service/cardinal-print/faq)
+
+<a id="copy-paste-prompt-claude-codex-or-chatgpt-agent-on-brandos-mac"></a>
+
+## Hand off the task on another local client
+
+Use the [standalone prompt](references/mac-prompt.md) when starting a fresh
+client session on Brando's Mac. The installed skill directories link to this
+canonical agents-config skill. When the procedure changes, update the Drive
+guide in the club’s shared Marketing folder, [Agent skills and prompts](https://drive.google.com/drive/folders/1U3EmA7i5W0O1hrDmYw37QiYi9aDxEG05).
+
+[Canonical skill on GitHub](https://github.com/brando90/agents-config/blob/main/skills/sbsbz-cardinal-print-flyers/SKILL.md)

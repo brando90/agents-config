@@ -1,5 +1,7 @@
 # Daily research slides for Vals and Sanmi
 
+Use the [`daily-research-slides` skill](../skills/daily-research-slides/SKILL.md) to start this workflow.
+
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/workflows/daily-research-slides.md>
 
 **TLDR:** Keep the Vals/Nikil and Sanmi decks separate, preserving each deck’s original title and two template slides plus about 2–3 dated research slides per audience per day and a weekday 5:30 p.m. Pacific refresh. Update the day’s existing slides from verified evidence; preserve detailed reasoning in notes or an archive and keep material caveats visible.

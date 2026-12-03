@@ -1,5 +1,7 @@
 # Derivation PDF for maths requests (Trigger Rule 91)
 
+Use the [`write-derivation-pdf` skill](../../skills/write-derivation-pdf/SKILL.md) to start this workflow.
+
 Date: 11-21-2026
 
 **TLDR:** When Brando asks for maths, a derivation or equations, he gets a LaTeX-typeset PDF with the detailed derivation, not plain-text maths. The `.tex`, `.md` and `.pdf` live in the project's GitHub experiment folder on main and in his Google Drive. Source: Brando, 11-21-2026: "we should create an ac rule for pdfs maths. I always want to receive something like this, ideally with a detailed derivation."

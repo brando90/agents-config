@@ -1,26 +1,29 @@
-# Atlas Data Paths (macOS)
+<a id="atlas-data-paths-macos"></a>
 
-Atlas stores Chromium-style profile data under:
+# Find the Atlas profile on macOS
 
-- `~/Library/Application Support/com.openai.atlas/browser-data/host/Local State`
-- Profiles under: `~/Library/Application Support/com.openai.atlas/browser-data/host/<profile>`
+The command-line tool reads the standard install. When investigating missing
+history, compare the modification times of `History` in both installations.
 
-Key files in the active profile:
+| Installation | Data root |
+|---|---|
+| Standard | `~/Library/Application Support/com.openai.atlas/browser-data/host/` |
+| Beta | `~/Library/Application Support/com.openai.atlas.beta/browser-data/host/` |
 
-- `History` (SQLite DB, table `urls`)
-- `Bookmarks` (JSON)
+Read `Local State` under the data root. `profile.last_used` names the active
+profile directory. The tool falls back to `Default` when that directory is
+unavailable. Each profile holds `Bookmarks` (JSON) and `History` (SQLite,
+table `urls`). Chromium stores `last_visit_time` in microseconds since
+1601-01-01 UTC. The history command displays local time.
 
-The active profile is derived from `profile.last_used` in `Local State`, with a fallback to `Default`.
+<a id="applescript-assumptions"></a>
 
-## AppleScript Assumptions
+## Address a window or tab
 
-Atlas appears to expose a Safari-style AppleScript dictionary with:
+Use ChatGPT Atlas as a single AppleScript target. The tool uses these
+entries in its Safari-style dictionary.
 
-- `every window`
-- `every tab of w`
-- `active tab index`
-- `make new tab with properties {URL:"..."}`
-- `close tab <n>`
-- `reload tab <n>`
-
-Treat Atlas as a single app with one AppleScript target.
+- `every window` and `every tab of w` to enumerate tabs
+- `active tab index` to focus a tab
+- `make new tab with properties {URL:"..."}` to open one
+- `close tab <n>` and `reload tab <n>` to act on its tab index

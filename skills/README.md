@@ -4,6 +4,17 @@
 
 **TLDR:** Every skill is a folder with a `SKILL.md`, and all of them live in this one folder. `config/pi/skills` is a link to it, so the Pi installer and the auto-sync service link every skill here into `~/.codex/skills`, `~/.claude/skills` and `~/.agents/skills`.
 
+## Write a skill
+
+Use [Pedro Cattori’s skill guide](https://github.com/pcattori/skills/blob/main/skill-write/SKILL.md)
+and the [Stanford defense example](phd-defense-stanford/SKILL.md).
+Match the folder and frontmatter name. Describe when to load the skill
+in the words someone would use to ask for it. Give the reader one task
+heading, short instructions and relative links to supporting material.
+Keep detailed guides at their existing paths so older links work.
+Run `python3 scripts/check_instruction_docs.py` from the repository root
+to check links and section anchors, including those in references.
+
 ## Skills
 
 | Skill | What it does |
@@ -12,20 +23,34 @@
 | [`atlas`](atlas/SKILL.md) | macOS AppleScript control of the ChatGPT Atlas desktop app (tabs, bookmarks, history). |
 | [`backup-summary-slides`](backup-summary-slides/SKILL.md) | Five-slide backup or standalone summary: takeaways, three backing results, and related work versus novelty; preserves the live deck and shares defense-style verification and synchronized delivery. |
 | [`claude-app-session-sync`](claude-app-session-sync/SKILL.md) | Keep every Claude profile on the machine (any account, no hardcoded names) on the same agents-config (CLAUDE.md, skills, hooks) and list all their sessions in the Claude desktop app. |
+| [`daily-research-slides`](daily-research-slides/SKILL.md) | Keep the Vals and Sanmi daily research decks separate and current. |
 | [`experiment-dates`](experiment-dates/SKILL.md) | Apply, advance or backfill `_start_<DDMonYYYY>` and `_end_<DDMonYYYY>` lifecycle suffixes on experiment folders safely without breaking freeze hashes or cross-repo links. Loaded by Trigger Rule 88. |
 | [`fork-sync`](fork-sync/SKILL.md) | Onboard and keep Brando's working forks in sync with read-only `upstream` (`no_push`), enforce pre-prompt experiment non-interference checks, preserve `README.md` order, and stamp `AGENTS.md` / `CLAUDE.md` + `.cursor/rules/*.mdc`. |
+| [`interactive-html-explainer`](interactive-html-explainer/SKILL.md) | Build a one-page lesson with a diagram, equations and an interactive chart. |
+| [`llm-judge-recipe`](llm-judge-recipe/SKILL.md) | Validate a model judge against human ratings and check for bias. |
 | [`mega-qa`](mega-qa/SKILL.md) | Mega QA (mega² QA): four independent frontier reviewers at top reasoning, each on a clean worktree of one commit, no GitHub writes. Loaded by Trigger Rule 97. Before a non-trivial merge, result, or paper claim, and when Brando says mega QA (12-02-2026). |
 | [`mega-tech-report`](mega-tech-report/SKILL.md) | One `.tex` per research result in the repo's LaTeX folder, built into one chronological `mega_tech_report.pdf` (Rule 93); script, preamble and result template. |
+| [`ml-research-practice`](ml-research-practice/SKILL.md) | Predict metric values, trace one example and explain unexpected results. |
+| [`ml-research-writing`](ml-research-writing/SKILL.md) | Match manuscript claims to evidence and apply the research writing conventions. |
 | [`paper-title-writing`](paper-title-writing/SKILL.md) | Falsifiable, single-clause, direct-active Machine Learning (ML) and Artificial Intelligence (AI) paper titles (`7–11` words, no-colon default, shock-vs.-nitpick calibration, caveated scope check, and progressive-disclosure case study). |
 | [`phd-defense-slides`](phd-defense-slides/SKILL.md) | Doctoral-defense-style research talks: four-part narrative, Stanford template, three-slide batches, source and visual verification, Google Slides and synchronized repository artifacts. |
 | [`phd-defense-stanford`](phd-defense-stanford/SKILL.md) | Stanford computer science doctoral defenses across papers. Includes a recurring contribution map, two restricted references and [slides 5 and 6 on evidence versus inference](phd-defense-stanford/references/evidence-vs-inference.md). |
 | [`pi-local-herdr`](pi-local-herdr/SKILL.md) | Local Pi (Gemini and Ollama) and Herdr machine profiles. |
+| [`question-screenshot-ingest`](question-screenshot-ingest/SKILL.md) | Turn a “Q go” screenshot into a numbered research question packet. |
 | [`research-launch-stack`](research-launch-stack/SKILL.md) | Kesh-style paper launch bundle: project page, tweprint, blog draft, links, asset manifest. |
 | [`review-paper`](review-paper/SKILL.md) | Paper review in Brando's words (moved here from `writing/ml_research/`). |
 | [`sail-blog-writing`](sail-blog-writing/SKILL.md) | Stanford AI Lab (SAIL) blog skill: full explainers, teaser posts, roundup blurbs, editor pitch & co-author review flow. |
-| [`scientific-terminology`](scientific-terminology/SKILL.md) | One term per concept in ML research writing; define once, reuse exactly, no stylistic synonyms. Loaded by Trigger Rule 85. |
 | [`sbsbz-cardinal-print-flyers`](sbsbz-cardinal-print-flyers/SKILL.md) | Stanford Bachata flyer printing. |
 | [`sbsbz-financial-officer`](sbsbz-financial-officer/SKILL.md) | Stanford Bachata financial-officer duties and invoice checks. |
+| [`scientific-terminology`](scientific-terminology/SKILL.md) | One term per concept in ML research writing; define once, reuse exactly, no stylistic synonyms. Loaded by Trigger Rule 85. |
+| [`technical-explainer-style`](technical-explainer-style/SKILL.md) | Teach a method through claim sentences, definitions and examples. |
+| [`write-abstract`](write-abstract/SKILL.md) | Turn a title and rough ideas into a one-paragraph abstract with alternate openings. |
+| [`write-blog-post`](write-blog-post/SKILL.md) | Draft or revise a post in Brando’s personal voice. |
+| [`write-derivation-pdf`](write-derivation-pdf/SKILL.md) | Typeset and verify a derivation with assumptions and limits. |
+| [`write-intro`](write-intro/SKILL.md) | Expand an abstract into an introduction with support for each claim. |
+| [`write-linkedin-post`](write-linkedin-post/SKILL.md) | Draft a LinkedIn paper announcement with checked results and credits. |
+| [`write-poster`](write-poster/SKILL.md) | Build and proof two conference poster layouts from a paper. |
+| [`write-tweet-thread`](write-tweet-thread/SKILL.md) | Draft a numbered research thread and check each post’s length. |
 
 Personal skills with private content go in the Git-ignored `config/pi/private-skills/` and are never committed.
 

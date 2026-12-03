@@ -1,4 +1,7 @@
 # write-blog-post.md - Brando Blog Post Skill
+
+Use the [`write-blog-post` skill](../../skills/write-blog-post/SKILL.md) to start this workflow.
+
 **TLDR:** Reusable workflow for converting Brando's rough idea dumps into polished personal blog posts in the style of his recent `~/brandomiranda/` posts. Load `rules.md` and `blog_writing.md`, infer the strongest argument, draft or edit the post, then verify mechanics and unresolved facts.
 
 ---

@@ -1,12 +1,14 @@
 # write-abstract.md — CS197 Six-Move Abstract Skill
 
+Use the [`write-abstract` skill](../../skills/write-abstract/SKILL.md) to start this workflow.
+
 **TLDR:** Reusable, paper-agnostic skill for writing the abstract of a top-tier ML / CS paper using the CS197 (Stanford) six-move bit-flip architecture compressed to ~150 words. Pass a title and free-form rough ideas (and optionally a draft path for context); the skill produces a first draft plus 2–3 alternate openings to choose from.
 
 ## When to use this skill
 
 Trigger when the user asks for help drafting or revising the **abstract** of a research paper aimed at NeurIPS, ICML, ICLR, Nature, Science, or similar top venues. Typical invocation:
 
-> Use the write-abstract skill from `~/agents-config/writing/`.
+> Use the `write-abstract` skill.
 > Title: `<paper title>`
 > Rough ideas: `<free-form paragraph or notes about the paper>`
 > Draft path (optional, for context): `<path to draft directory, .tex file, or .pdf>`
@@ -128,7 +130,7 @@ Abstracts get rewritten *many* times. After producing the first draft, also prod
 - Always include `% CS197 move ...` source comments in `.tex` abstracts, immediately above the relevant sentences. These comments are part of the deliverable and should be preserved across revisions.
 - If writing to `.md` or stdout (no output path), use plain prose (no LaTeX wrapping).
 - Do NOT delete the existing abstract file. Edit in place.
-- Do NOT compile — abstract changes are usually iterated many times before compile is worth running. The user will compile when ready.
+- Iterate inline drafts without compiling. When the edit changes the rendered paper, follow the [paper build rule](../../rules/writing.md#trigger-rule-35) and check the complete manuscript.
 
 ## Deliverable
 

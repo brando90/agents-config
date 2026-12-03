@@ -1,12 +1,14 @@
 # write-poster.md — Conference Poster Skill (Stanford beamerposter)
 
+Use the [`write-poster` skill](../../skills/write-poster/SKILL.md) to start this workflow.
+
 **TLDR:** Reusable, paper-agnostic skill for turning a finished (or draft) paper into a top-tier conference poster. Pass a paper as an arXiv/OpenReview link, a repo path, or a PDF; the skill ingests it, distills it into the six-move poster architecture following Rylan Schaeffer's design rules (motivation / clear intuitive results / takeaway, "make it so stupidly obvious"), builds on [RylanSchaeffer/Stanford-LaTeX-Poster-Template](https://github.com/RylanSchaeffer/Stanford-LaTeX-Poster-Template) (gemini theme, XeLaTeX), compiles, and visually QA's the rendered PDF before delivering.
 
 ## When to use this skill
 
 Trigger when the user asks to make, draft, or revise a **poster** for a paper, conference, or workshop. Typical invocation:
 
-> Use the write-poster skill from `~/agents-config/writing/ml_research/`.
+> Use the `write-poster` skill.
 > Paper: `<arXiv link | OpenReview link | repo path | PDF path>`
 > Venue: `<e.g. ICML 2026 AI4Math workshop>`
 > Poster spec (optional): `<size + orientation, e.g. 36×24 in landscape>`
@@ -138,4 +140,4 @@ Check, fix, recompile, re-look until clean:
 1b. **Collaborator delivery: one email per poster/paper.** When posters for multiple papers ship in the same session, send a separate email per paper to that paper's author group (author sets differ even when they overlap) — never batch two papers' posters into one email. Attach that paper's Draft A + Draft B PDFs and link its PR.
 2. A summary in the reply: how the paper mapped to the six moves/blocks, which figures were reused vs. rebuilt, poster size + color used (and whether the size was venue-verified or assumed), any `[TODO: ...]` flags (QR URLs, missing numbers), and `git diff --stat` if committed.
 3. Remind the user to proof at 100% zoom before printing — colors and figure DPI on screen lie.
-4. Run QA per Hard Rule 3 (a second agent reviews `main.tex` + the rendered preview) before reporting done.
+4. Always inspect the rendered poster. Use a second agent to review `main.tex` and the preview only when requested under [Hard Rule 3](../../rules/safety-and-models.md#hard-rule-3).

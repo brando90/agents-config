@@ -1,5 +1,7 @@
 # ml-research-practice.md — Expect-then-verify ML research skill
 
+Use the [`ml-research-practice` skill](../skills/ml-research-practice/SKILL.md) to start this workflow.
+
 **TLDR:** Before you run any ML experiment, evaluation or judge study, write down what every measurement should read, including the score of an agent that follows your instructions *exactly*. Then look at the raw outputs, run controls, and treat every gap between expected and observed as a bug until you can explain it. The lessons are Rylan Schaeffer's CS229 lecture (02-19-2025), turned into checks. They are hardened against the VeriBench `sorry`-mandate defect Amy Lu found in 08-2026, which none of these checks were in place to catch.
 
 ## References (origin)

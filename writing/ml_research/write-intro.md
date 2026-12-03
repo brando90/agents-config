@@ -1,5 +1,7 @@
 # write-intro.md — CS197 Six-Move Introduction Skill
 
+Use the [`write-intro` skill](../../skills/write-intro/SKILL.md) to start this workflow.
+
 **TLDR:** Reusable, paper-agnostic skill for writing the Introduction section of an ML / CS paper using the CS197 (Stanford) six-move bit-flip architecture. Pass an abstract path and a draft path; the skill auto-detects edit-in-place vs context-only mode and writes a first draft.
 
 ## References (origin conversations)
@@ -14,7 +16,7 @@ These are the source conversations that produced this skill — kept for traceab
 
 Trigger when the user asks for help drafting or revising the **Introduction** section of a research paper aimed at NeurIPS, ICML, ICLR, Nature, Science, or similar top venues. Typical invocation:
 
-> Use the write-intro skill from `~/agents-config/writing/`.
+> Use the `write-intro` skill.
 > Abstract: `<path to abstract file>`
 > Draft: `<path to draft directory or file>`
 > Write me a first draft.

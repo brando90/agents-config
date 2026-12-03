@@ -1,80 +1,101 @@
 ---
 name: mega-qa
-description: "Mega QA (mega² QA): independent adversarial review by Gemini, Claude, Codex, and Cursor/Grok, each at top reasoning, on its own clean worktree of one fixed commit. Use before merging a non-trivial pull request, research result, or paper claim, and whenever Brando says mega QA."
+description: Use when Brando requests mega QA or before merging a non-trivial pull request, research result, or paper claim.
 ---
 
-# Mega QA (mega² QA) — 12-02-2026
+<a id="mega-qa-mega²-qa--12-02-2026"></a>
 
-**As of:** 12-02-2026
+# Run four independent reviews before merging
 
-**Doc link:** <https://github.com/brando90/agents-config/blob/main/skills/mega-qa/SKILL.md>
+Give four reviewers the same commit and prompt. Collect their reports before deciding
+whether to merge. [Rule 97](../../rules/safety-and-models.md#trigger-rule-97)
 
-**TLDR:** Four frontier reviewers, one shared prompt, four clean worktrees of one commit, no GitHub writes. The orchestrator consolidates, fixes, and re-checks. A crash is not a pass.
+<a id="when"></a>
 
-Loaded by [Trigger Rule 97](../../rules/safety-and-models.md#trigger-rule-97). The older three-stage fix chain is [Trigger Rule 10](../../rules/safety-and-models.md#trigger-rule-10) and is not what the words "mega QA" mean.
+## Identify what calls for four reviewers
 
-## When
+Brando’s standing instruction of 12-02-2026 covers changes to behavior, results,
+experiments, shared policy, or a paper’s claims, numbers or citations. He can also ask
+explicitly with “mega QA,” “mega^2 QA,” “mega2 QA” or “mega squared QA,” or set the
+corresponding tag or flag. A hook alone cannot start a review. For typo, comment or
+formatting changes alone, deterministic checks suffice unless he requests review.
 
-Run this before merging any non-trivial pull request, research result, or paper claim, and whenever Brando says "mega QA", "mega^2 QA", "mega2 QA", or "mega squared QA". Brando set that standing use on 12-02-2026. It is the opt-in. A git hook does not start it (Hard Rule 3).
+Light and mid quality assurance (QA) require their own request. Leave them out of replies
+unless requested. The
+[three-stage review chain](../../rules/safety-and-models.md#trigger-rule-10) has its own
+trigger phrases.
 
-Non-trivial means a change to behavior, results, experiments, shared policy, or a paper claim, number, or citation. Typo-only, comment-only, and formatting-only edits stay at deterministic checks.
+<a id="reviewers"></a>
 
-Light QA and mid QA stay word-triggered. Do not mention them when they were not requested.
+## Select one reviewer per provider
 
-## Reviewers
+Choose each provider’s best available reasoning model and effort. Record the actual model
+identifier and effort, resolving aliases such as `opus`. These launch forms are from
+12-02-2026. If a named model has been superseded, use the current frontier model and record
+the substitution.
 
-All four providers Brando has, each at that provider's top reasoning setting. Use whatever is state of the art at the time, and record the actual model id and effort. Commands below are the 12-02-2026 forms. If a named id is no longer the frontier, substitute the current one and say so. Resolve a floating alias such as `opus` to the real id. Do not use the deprecated Gemini CLI (Hard Rule 7). Omit `--new-project` on `agy` (Trigger Rule 19).
-
-| Provider | Launch |
+| Seat | Launch from its worktree |
 |---|---|
-| Gemini (`agy`) | `agy -p <prompt> --model gemini-4-carbon --effort high` (or `xhigh`; `agy` has no `max`) |
+| Gemini | `agy -p <prompt> --model gemini-4-carbon --effort high` (or `xhigh` where available). Use `agy` without `--new-project`. There is no `max` setting. The deprecated Gemini CLI is excluded. |
 | Claude Code | `claude -p <prompt> --model opus --effort max` |
 | Codex | `codex exec -c model_reasoning_effort=xhigh <prompt>` |
-| Cursor / Grok | One seat. The installed `agent` or `grok` print mode, at the highest model and reasoning that CLI's help lists that day. Use `agent` when it is signed in, otherwise `grok`. |
+| Cursor or Grok | Use `agent` in print mode when signed in, otherwise `grok` in print mode. Check that CLI’s help for its highest model and effort. Together these tools fill one seat. |
 
-A missing provider is not filled by a second pass from a provider that already ran. Record the gap. Do not count it as a pass.
+<a id="isolation"></a>
 
-## Isolation
+## Pin the commit and isolate the reviewers
 
-1. Pin the commit under review (`QA_SHA`). Do not move it while reviews are in flight.
-2. Give each reviewer its own clean worktree at that commit, detached so it cannot grow a branch ([worktrees](../../workflows/git-worktrees.md)):
+Set `QA_SHA` once. For each reviewer, create a separate clean, detached
+[worktree](../../workflows/git-worktrees.md) at that commit:
 
 ```bash
 WT="$HOME/.worktrees/<project>/<reviewer>"
 git worktree add --detach "$WT" "$QA_SHA"
 ```
 
-3. Send every reviewer the same prompt. Do not include another reviewer's findings or the builder's defense.
-4. Reviewers must not commit, push, comment, or open or edit a GitHub issue or pull request. Findings come back as text. Delete the worktrees after the reports are saved ([Rule 19](../../rules/maintenance.md#trigger-rule-19)).
+Give each reviewer the same prompt without the builder’s defense or another reviewer’s
+findings. Reviewers return text only. They may inspect the commit but may not edit the
+branch, commit, push, comment, or open or edit an issue or pull request on GitHub.
 
-## What the prompt requires at the end
+<a id="what-the-prompt-requires-at-the-end"></a>
 
-A severity-ranked list, Blocker then Major then Minor, each item with file and evidence. Then one final line, exactly:
+## Ask for counterexamples and a verdict
 
-```
+Require findings in severity order (Blocker, Major, Minor). Each finding names a file and
+gives evidence. Require exactly one of these final lines:
+
+```text
 VERDICT: MERGE
 ```
 
-or
-
-```
+```text
 VERDICT: DO-NOT-MERGE
 ```
 
-Ask for counterexamples. Reviewers do not edit the branch under review.
+<a id="orchestrator"></a>
 
-## Orchestrator
+## Reconcile the reports before merging
 
-1. Wait until every reviewer has reported or failed. Do not merge while one is still running.
-2. Consolidate. Deduplicate. Drop findings already fixed. Note which reviewer found each remaining item.
-3. A crashed, timed-out, or off-task reviewer is noted. It is not a pass and not `VERDICT: MERGE`. Do not merge while a seat is missing unless Brando waives that seat.
-4. Fix the valid issues on the branch under review. Reject a finding only with evidence.
-5. Re-check the fixes (diff, the cited finding, and the repo's deterministic checks) before merge. A `VERDICT: DO-NOT-MERGE` blocks the merge until its blockers are fixed or rejected with evidence. Do not start another four-reviewer round for a fix that does not change the claim under review.
+1. Wait for every reviewer to report or fail. Record a crash, timeout or off-task response
+   as a missing seat. A second review from a provider already represented cannot fill it.
+   Only Brando can waive a missing seat.
+2. Save the reports, then
+   [remove the review worktrees](../../rules/maintenance.md#trigger-rule-19). Deduplicate
+   findings, drop those already fixed and name the reviewers who found each remaining issue.
+3. Fix valid issues on the branch under review. Reject a finding only with evidence. A
+   `VERDICT: DO-NOT-MERGE` blocks the merge until its blockers have been fixed or rejected
+   with evidence.
+4. Re-check each cited finding against the diff and run the repository’s deterministic
+   checks before merging. A fix that leaves the claim under review intact does not need
+   another four-reviewer round.
 
-## Lessons from the first run (veribench-deps pull request #15)
+<a id="lessons-from-the-first-run-veribench-deps-pull-request-15"></a>
 
-- Run all four reviews before merging. That merge landed before three of the four reports came back, and an issue was closed by mistake.
-- Write `Refs #N`, not `Fixes #N`, unless the issue is truly resolved.
-- When consolidating someone else's branch, merge their commits, or `git mv`, rather than copying files, so they keep authorship.
-- Check provenance claims (hashes, "X uses Y") against the repo itself.
-- Check specs for vacuity. A type with only one inhabitant is a warning sign.
+## Check issue links, authorship and scientific claims
+
+In `veribench-deps` pull request #15 the merge landed before three reports arrived, and an
+issue closed by mistake. Use `Refs #N` unless the change resolves the issue. When
+consolidating a collaborator’s work, merge their commits or use `git mv` to preserve
+authorship. Check hashes and statements such as “X uses Y” against the repo. Look for
+vacuous specifications: a type with just one inhabitant deserves a counterexample check.
+[Canonical skill](https://github.com/brando90/agents-config/blob/main/skills/mega-qa/SKILL.md)
