@@ -29,4 +29,4 @@ These findings give researchers a reason to test whether an apparent ability per
 
 A useful AI prompt is “Draft a sentence under each comment in active scientific prose. Keep my meaning and qualifications. Flag anything the evidence does not establish.” If the result sounds stronger than the note or the evidence, narrow it. When editing an existing LaTeX abstract, add any missing move comments and update them if the claim changes. Keep course terms in the comments.
 
-For a move that takes two sentences, use distinct labels such as `4a` and `4b`. Move 4 describes what the authors built or did. Move 5 gives the evidence from testing it. In a real manuscript, record the table, figure, or run behind each number in its comment.
+For a move that takes two sentences, use distinct labels such as `4a` and `4b`. In Mirage, move 3 proposes that the scoring rule can produce the apparent jump. Move 4 describes the mathematical model of that effect. Move 5 reports what happened in the tests. In a real manuscript, record the table, figure, or run behind each number in its comment.

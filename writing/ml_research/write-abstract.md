@@ -14,11 +14,11 @@ Follow the [six-move recipe](https://docs.google.com/presentation/d/1XoQ24_KofQU
 1. **Motivate the problem.** What fails or puzzles you, and why does it matter?
 2. **State the prior assumption.** What does the closest prior work take for granted?
 3. **Offer the alternative.** What do you propose or show instead?
-4. **Make it concrete.** Which method, benchmark, metric, or analysis puts that idea into practice?
+4. **Make the alternative from move 3 concrete.** What did you build, model, or measure? Describe the method, benchmark, metric, or analysis you used.
 5. **Give the evidence.** State the comparison, setting, metric, and finding. Give decisive values when available and verify each at its source.
 6. **Draw the implication.** What follows, and where does it hold? Brando favors closing with a short list of concrete contributions.
 
-In [Michael Bernstein’s Stanford CS197 course](https://web.stanford.edu/class/cs197/lectures/cs197-02-research-contribution.pdf#page=9), the *bit flip* is **2 → 3**. Name whose assumption you challenge. Move 4 explains how you put the idea into practice.
+In [Michael Bernstein’s Stanford CS197 course](https://web.stanford.edu/class/cs197/lectures/cs197-02-research-contribution.pdf#page=9), the *bit flip* is **2 → 3**. Move 2 names the prior assumption. Move 3 states your alternative.
 
 ## Draft from the comments
 
