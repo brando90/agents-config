@@ -11,6 +11,8 @@ description: Use when creating or revising a doctoral-defense, paper, or confere
 
 This skill is for paper, defense, and conference talk decks (typically 10–14 slides). For daily Vals/Sanmi updates, use [daily research slides](../../workflows/daily-research-slides.md).
 
+For a Stanford computer science defense across papers, use [phd-defense-stanford](../phd-defense-stanford/SKILL.md) for the storyboard and timing in place of the short outline below. Keep the production checks here.
+
 ## Preserve the current deck
 
 **Existing deck:** Export or download the user's live Google Slides file before editing; preserve their text, notes, order, and layouts except where the request calls for changes. Recheck the live revision before writing back and reconcile any intervening edits. A stale local export must not overwrite newer work.
