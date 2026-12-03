@@ -4,7 +4,7 @@ Write what you really mean after each `%`. A comment can be informal, skeptical,
 
 ## Worked example
 
-This is a teaching rewrite of [Are Emergent Abilities of Large Language Models a Mirage?](https://arxiv.org/abs/2304.15004). The [paper walkthrough](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.g2dc59faafd3_0_206) shows the published wording. The [drafting slide](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.h7231e03a7955545c_0_0) has the full annotated abstract in its speaker notes.
+This is a teaching rewrite of [Are Emergent Abilities of Large Language Models a Mirage?](https://arxiv.org/abs/2304.15004). The [paper walkthrough](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.g2dc59faafd3_0_206) shows the published wording. The drafting slides pair each LaTeX comment with sample prose for [moves 1–3](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.h7231e03a7955545c_0_0) and [moves 4–6](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.mirage_latex_moves_4_5_6).
 
 ```tex
 \begin{abstract}
