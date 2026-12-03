@@ -20,7 +20,7 @@ We model how a discontinuous scoring rule can turn gradual changes in model beha
 We confirm three predictions about metric choice with the InstructGPT/GPT-3 family and two more in a meta-analysis of BIG-Bench tasks.
 % CS197 move 5b: evidence -- Can we make this happen on vision tasks too?
 We also produce apparent jumps on vision tasks by changing the metric.
-% CS197 move 6: implication -- A jump alone cannot tell us what changed inside the model.
+% CS197 move 6: Broader Implications -- A jump alone cannot tell us what changed inside the model.
 These findings give researchers a reason to test whether an apparent ability persists under other scoring rules before attributing it to scale.
 \end{abstract}
 ```
