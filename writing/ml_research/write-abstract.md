@@ -1,31 +1,36 @@
 ---
 name: write-abstract
-description: Use when drafting a machine learning paper abstract from notes, revising an abstract, or trying different opening sentences.
+description: Use when drafting or revising a machine learning paper abstract from notes, evidence, or a manuscript.
 ---
 
 # Write a research abstract
 
-Open with what goes wrong and why it matters. “Models can pass every test and still return the wrong answer on a valid input” gives the reader a problem to solve.
+Start with the working title, the author’s notes, and the strongest result. What can readers now explain or do?
 
-## Build one paragraph
+## Sketch the six moves
 
-Start from the working title and the author’s latest notes. Check the manuscript for terminology and evidence. Aim for about 150 words unless the venue specifies otherwise.
+Follow the [six-move recipe](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.g2dc59faafd3_0_189). Allow 1–2 sentences per move in the abstract and a paragraph per move in the introduction. Aim for one abstract paragraph of about 150 words, subject to venue limits.
 
-Use the [six moves from the teaching slide](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.g2dc59faafd3_0_189). Give each move 1–2 sentences in the abstract. In the introduction, expand each move into a paragraph.
-
-1. **Motivate the problem.** What goes wrong, and why does it matter?
+1. **Motivate the problem.** What fails or puzzles you, and why does it matter?
 2. **State the prior assumption.** What does the closest prior work take for granted?
-3. **Offer the alternative.** What do you propose or show that challenges that assumption?
-4. **Make it concrete.** What method, benchmark, metric, or analysis puts the idea into practice?
-5. **Give the evidence.** What did you compare, and what did you find? Give the setting, metric, and decisive values. Trace each number to its source.
-6. **Draw the implication.** What can readers now conclude, and where does that conclusion hold?
+3. **Offer the alternative.** What do you propose or show instead?
+4. **Make it concrete.** Which method, benchmark, metric, or analysis puts that idea into practice?
+5. **Give the evidence.** State the comparison, setting, metric, and finding. Give decisive values when available and verify each at its source.
+6. **Draw the implication.** What follows, and where does it hold? Brando favors closing with a short list of concrete contributions.
 
-In [Michael Bernstein’s Stanford CS197 course](https://web.stanford.edu/class/cs197/lectures/cs197-02-research-contribution.pdf#page=9), the *bit flip* is **2 → 3**. Move 2 names the assumption. Move 3 argues for an alternative. Keep the course term in planning notes or source comments.
+In [Michael Bernstein’s Stanford CS197 course](https://web.stanford.edu/class/cs197/lectures/cs197-02-research-contribution.pdf#page=9), the *bit flip* is **2 → 3**. Name whose assumption you challenge. Move 4 explains how you put the idea into practice.
 
-Write in active voice. The [Mirage abstract](https://arxiv.org/abs/2304.15004) makes the authors’ action clear in “we present an alternative explanation.” Brando likes to close the abstract with a short, concrete list of contributions. An inline list can keep the abstract to one paragraph.
+## Draft from the comments
 
-## Revise and deliver
+Write one blunt `%` comment per move, directly above the sentence it guides. Keep the labels in the source so only the prose appears in the PDF. This pair comes from the [Mirage teaching rewrite](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.h7231e03a7955545c_0_0).
 
-For a project directory, edit the existing abstract in place. Treat a single manuscript as context unless asked to edit it. When editing LaTeX, keep the [six move labels](../../skills/write-abstract/references/latex.md) in comments and [check the rebuilt paper](../../rules/writing.md#trigger-rule-35).
+```tex
+% CS197 move 3: alternative (flip the bit) -- Same answers, different metric. Where did the jump go?
+We show that rescoring fixed model outputs can turn a sharp jump into a smooth trend.
+```
 
-Give the draft inline or summarize the file changes. Offer two or three alternate openings led by a failure, a comparison, or a question. Flag missing evidence and terms that differ from the manuscript.
+For the AI writing pass, turn each note into a precise, active-voice sentence. Preserve the claim’s scope and check each sentence against the evidence. Flag gaps. See the [complete LaTeX example](../../skills/write-abstract/references/latex.md).
+
+Read it aloud. Could a colleague tell what you did and what you found? For active voice, see the [published Mirage abstract](https://arxiv.org/abs/2304.15004).
+
+Revise in place for a project directory. A single manuscript is context unless the author asks for edits. Follow its terminology and [rebuild after substantive LaTeX edits](../../rules/writing.md#trigger-rule-35). Return the draft or edit summary with two or three alternate openings (failure, comparison, or question).

@@ -1,19 +1,32 @@
-# Label the six moves in LaTeX
+# Draft an abstract in LaTeX comments
 
-The CS197 bit flip is the change from move 2 to move 3.
-Put each comment immediately above the sentence it describes. Keep one
-sentence per line inside `\begin{abstract}` and `\end{abstract}`, with no
-blank lines unless the venue requires a structured abstract.
+Write what you really mean after each `%`. A comment can be informal, skeptical, or still a question. Keep one finished sentence per source line, with its comment immediately above. Leave out blank lines inside a single-paragraph abstract.
+
+## Worked example
+
+This is a teaching rewrite of [Are Emergent Abilities of Large Language Models a Mirage?](https://arxiv.org/abs/2304.15004). The [paper walkthrough](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.g2dc59faafd3_0_206) shows the published wording. The [drafting slide](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.h7231e03a7955545c_0_0) has the full annotated abstract in its speaker notes.
 
 ```tex
-% CS197 move 1: problem motivation (failure mode) -- <specific problem>.
-% CS197 move 2: prior assumption (the bit) -- <what prior work assumes>.
-% CS197 move 3: alternative (flip the bit) -- <what we propose instead>.
-% CS197 move 4: instantiation -- <how the method or analysis puts the idea into practice>.
-% CS197 move 5: evaluation (setup / headline numbers / diagnostic result) -- <headline setup and numbers>.
-% CS197 move 6: implication (north star) -- <field-level shift>.
+\begin{abstract}
+% CS197 move 1: problem -- If a score jumps without warning, how can we predict what a larger model will do?
+On some tasks, language model scores rise so abruptly with scale that it is hard to predict when performance will improve.
+% CS197 move 2: prior assumption (the bit) -- A jump in the score must mean a new ability kicked in.
+Prior work interprets sharp gains at larger model sizes as evidence of new abilities.
+% CS197 move 3: alternative (flip the bit) -- Same answers, different metric. Where did the jump go?
+We show that rescoring fixed model outputs can turn a sharp jump into a smooth trend.
+% CS197 move 4: method -- Spell out how the scoring rule could produce that curve.
+We model how a discontinuous scoring rule can turn gradual changes in model behavior into abrupt changes in the reported score.
+% CS197 move 5a: evidence -- Did the predictions hold? Counts from arXiv:2304.15004, abstract.
+We confirm three predictions about metric choice with the InstructGPT/GPT-3 family and two more in a meta-analysis of BIG-Bench tasks.
+% CS197 move 5b: evidence -- Can we make this happen on vision tasks too?
+We also produce apparent jumps on vision tasks by changing the metric.
+% CS197 move 6: implication -- A jump alone cannot tell us what changed inside the model.
+These findings give researchers a reason to test whether an apparent ability persists under other scoring rules before attributing it to scale.
+\end{abstract}
 ```
 
-Label format (Brando, 09-25-2026): `move N: <recipe name> (<bit term>) -- <what this sentence does>`, so the recipe step and the CS197 term are both visible. Split any move that spans sentences into `4a`/`4b`, `5a`/`5b`/`5c`, and never reuse a bare move number for two sentences. Record in the comment why a wording was chosen when it protects a claim (e.g. "target" instead of "test" when a property is proposed but unmeasured) and the artifact path behind each number.
+## Revise without losing the claim
 
-Split move 5 into `5a`, `5b`, etc. when the abstract separately states the benchmark artifact, metric, headline result, and calibration caveat. Keep these labels in comments only; never put CS197 jargon in rendered prose. If an existing `.tex` abstract lacks the comments, add them. If the prose changes, update the comments so they remain accurate.
+A useful AI prompt is “Draft a sentence under each comment in active scientific prose. Keep my meaning and qualifications. Flag anything the evidence does not establish.” If the result sounds stronger than the note or the evidence, narrow it. When editing an existing LaTeX abstract, add any missing move comments and update them if the claim changes. Keep course terms in the comments.
+
+For a move that takes two sentences, use distinct labels such as `4a` and `4b`. Move 4 describes what the authors built or did. Move 5 gives the evidence from testing it. In a real manuscript, record the table, figure, or run behind each number in its comment.
