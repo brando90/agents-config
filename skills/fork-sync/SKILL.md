@@ -118,4 +118,4 @@ Fill every placeholder below before writing files into the target fork:
 4. Text below `# Original README (upstream, unchanged below)` in `README.md` matches `git show upstream/<DEFAULT_BRANCH>:README.md` verbatim (or record exact difference if upstream has no `README.md`).
 5. All relative Markdown links in `AGENTS.md`, `CLAUDE.md`, `README.md`, and `.cursor/rules/*.mdc` resolve on disk.
 6. Project deterministic checks pass (`python -m pytest -q` if tests exist, `ruff check .` if Python files changed, `git diff --check` is empty, `.gitignore` untouched unless requested).
-7. Model-reviewer QA (Light/Mid/Mega QA) is **explicit opt-in only** per Hard Rule 3.
+7. Light and mid QA are **explicit opt-in only** per Hard Rule 3. Mega QA is [Trigger Rule 97](../../rules/safety-and-models.md#trigger-rule-97).

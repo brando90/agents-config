@@ -11,9 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 BUDGETS = {
     'AGENTS.md': (8200, 1060, 200),
     'CLAUDE.md': (8200, 1060, 200),
-    'INDEX_RULES.md': (29000, 3610, 250),
+    # 12-03-2026: 29000 -> 29300 bytes and 3610 -> 3650 words for Trigger Rule 97.
+    'INDEX_RULES.md': (29300, 3650, 250),
 }
-EXPECTED = {'hard': set(range(1, 12)), 'trigger': set(range(6, 97)),
+EXPECTED = {'hard': set(range(1, 12)), 'trigger': set(range(6, 98)),
             'guideline': set(range(14, 26))}
 LINK = re.compile(r'\]\((?:<([^>]+)>|([^\s)]+))(?:\s+"[^"]*")?\)')
 

@@ -53,7 +53,7 @@ Package validation is not a substitute for looking at the rendered slides.
 
 ### 4. Source and visual verification
 
-**Default:** verify sources, package integrity, and rendered slides yourself. A model-reviewer quality assurance (QA) pass runs only at the tier Brando explicitly requests under [Hard Rule 3](../../rules/safety-and-models.md#hard-rule-3); loading this skill is not a request. If he asks, follow [the QA tiers](../../workflows/qa-correctness.md#qa-tiers) for that tier, including [Trigger Rule 10](../../rules/safety-and-models.md#trigger-rule-10) for Mega QA.
+**Default:** verify sources, package integrity, and rendered slides yourself. A model-reviewer quality assurance (QA) pass runs only at the tier Brando explicitly requests under [Hard Rule 3](../../rules/safety-and-models.md#hard-rule-3); loading this skill is not a request. If he asks, follow [the QA tiers](../../workflows/qa-correctness.md#qa-tiers) for that tier, including [Trigger Rule 97](../../rules/safety-and-models.md#trigger-rule-97) for Mega QA.
 
 - **Facts:** check every number, confidence interval, sample size (`n`), model name, citation, and claim against the named sources. Follow [statistics reporting](../../workflows/statistics-reporting.md); any new summary statistic must be reproducible from existing data and documented. Remove unsupported numbers from slides and notes; mark unavailable statistics honestly. Label interpretations as interpretations and retain their supporting evidence.
 - **Visuals:** inspect every rendered slide again for the defects in the batched-build pass.

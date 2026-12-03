@@ -1,6 +1,6 @@
 # Workflow: QA — Proportionate Review
 
-**TLDR:** Quality assurance (QA) runs only when Brando explicitly asks (`light QA` = **1 model, 1 stage** explicit in the response; `mid QA` or bare `qa`/`do QA` = **2 stages**, stepping up a tier or running a fresh ultra-critical pass; `mega QA` = **3-stage** sequential chain); otherwise agents verify deterministically and do not mention QA at all. Prefer a capable reviewer from the other company when unspecified, preserve strongest-model acceptance for critical changes, and run Mega QA only when Brando requests it.
+**TLDR:** Quality assurance (QA) runs only when Brando explicitly asks (`light QA` = **1 model, 1 stage** explicit in the response; `mid QA` or bare `qa`/`do QA` = **2 stages**, stepping up a tier or running a fresh ultra-critical pass; `mega QA` = [Trigger Rule 97](../rules/safety-and-models.md#trigger-rule-97), four independent reviewers); otherwise agents verify deterministically and do not mention light or mid QA at all. Prefer a capable reviewer from the other company when unspecified, preserve strongest-model acceptance for critical changes, and run the Trigger Rule 10 chain only for its own phrases.
 
 > **Design: QA is explicit opt-in (Hard Rule 3, Brando 09-14-2026).** No agent, hook or project file starts a reviewer on its own; Tier 1 deterministic checks are the default verification for every change, and Tier 2/3 run only on Brando's request. When a reviewer is dispatched, that reviewer finds AND fixes issues; when the task is routine writing/docs, deterministic checks plus self-review are the intended QA.
 
@@ -12,7 +12,7 @@
 
 ## Review fallback and acceptance
 
-This is the canonical reviewer-selection procedure for Hard Rule 8, a requested Tier 2 and each requested Mega QA stage. It applies only once a review is actually running -- because Brando requested QA (Hard Rule 3) or a separate acceptance gate such as Trigger Rule 43 applies; the table says which reviewer is eligible, not that a review must be started. **Select the acceptance requirements before calling models.** A smaller reviewer is an explicit exception to strongest-model acceptance defaults, not a change to global master settings. Routine execution-worker selection and quota recovery follow [reliable dispatch](reliable-agent-dispatch.md); they cannot waive this procedure, reset its attempt budget, change a measured model, or satisfy a mandatory missing reviewer.
+This is the canonical reviewer-selection procedure for Hard Rule 8, a requested Tier 2 and each requested Rule 10 stage. It applies only once a review is actually running -- because Brando requested QA (Hard Rule 3) or a separate acceptance gate such as Trigger Rule 43 applies; the table says which reviewer is eligible, not that a review must be started. **Select the acceptance requirements before calling models.** A smaller reviewer is an explicit exception to strongest-model acceptance defaults, not a change to global master settings. Routine execution-worker selection and quota recovery follow [reliable dispatch](reliable-agent-dispatch.md); they cannot waive this procedure, reset its attempt budget, change a measured model, or satisfy a mandatory missing reviewer.
 
 | Change being reviewed | Eligible acceptance review |
 |---|---|
@@ -20,7 +20,7 @@ This is the canonical reviewer-selection procedure for Hard Rule 8, a requested 
 | Security/authentication, permissions or spending controls, evaluation/scoring integrity, substantive scientific claims/results, uncertain correctness, or shared rules controlling review, permissions, spending or publication | A strongest-model reviewer is required. A smaller critic may inform the work but cannot approve it or fill a required stage. |
 | Benchmark reference data (gold answers, labels, theorem statements, oracle outputs) | Trigger Rule 43: **both Claude and Codex at their strongest tier** must check each accepted change. A same-company fallback cannot waive this requirement. |
 
-Every explicitly requested Mega QA acceptance stage retains its strongest-model floor; use the critical fallback path even for an otherwise ordinary change.
+Every explicitly requested Rule 10 acceptance stage retains its strongest-model floor; use the critical fallback path even for an otherwise ordinary change. Trigger Rule 97 does not use this fallback to drop a provider: a missing seat stays missing and is not a pass.
 
 Classify by consequences, not file extension: editing a security rule in Markdown is critical. If the boundary is uncertain, use the critical requirements. Mixed ordinary and critical changes inherit the critical requirements unless their review and acceptance can actually be separated. An explicit user-required reviewer/model/effort or other stricter project gate remains required; do not silently replace it. Reassess the classification when findings or fixes change the risk. A smaller review becomes advisory for newly critical scope; obtain the required acceptance review within the remaining original attempt budget, or leave acceptance pending.
 
@@ -42,7 +42,7 @@ A review that identifies defects is a valid review, not an availability failure:
 
 ## QA Tiers
 
-**Tier 0/1 are ordinary verification and apply to every change. Light QA (Tier 2a), Mid QA / default `qa` (Tier 2b), and Mega QA (Tier 3) run only when Brando explicitly requests them.** The lists below say what each tier does, never a license to start it unrequested, and never a prompt to suggest or mention QA when he has not asked (Brando, 09-16-2026).
+**Tier 0/1 are ordinary verification and apply to every change. Light QA (Tier 2a) and Mid QA / default `qa` (Tier 2b) run only when Brando explicitly requests them.** Mega QA (Trigger Rule 97) also runs on the standing occasions in that rule. The lists below say what each tier does. They are never a license to start light or mid QA unrequested, and never a prompt to mention those tiers when he has not asked (Brando, 09-16-2026).
 
 ### Tier 0 — trivial
 
@@ -71,11 +71,13 @@ Use when changes affect code behavior, scripts, infra/auth, packaging/deployment
 
 On repos with substantial source code, Tier 2 reviewers also run the structural checks defined in [`~/agents-config/workflows/qa-structural.md`](qa-structural.md). On markdown-only or config-only repos, structural checks are skipped, but correctness and consistency review still apply.
 
-**Round budget (Brando 2026-08-20 — "otherwise I run out of tokens").** Do not exceed the requested tier (`1` stage for `light qa`, `2` stages for `mid qa` / default `qa`, `3` stages for `mega qa`) unless Brando asks for more rounds.
+**Round budget (Brando 2026-08-20 — "otherwise I run out of tokens").** Do not exceed the requested tier (`1` stage for `light qa`, `2` stages for `mid qa` / default `qa`, `3` stages for the Rule 10 chain) unless Brando asks for more rounds. Mega QA (Trigger Rule 97) is four reviewers, not a third stage of this chain.
 
-### Tier 3 — Mega QA (manual-only, 3 stages, by Brando)
+### Tier 3 — Mega QA is Trigger Rule 97; the 3-stage chain is separate
 
-Use only when **Brando himself** says "mega QA", "super QA", "extra careful QA", "deep QA", "final QA", "pre-arXiv QA", "pre-submission QA", or similar. **Mega QA never auto-triggers and is never agent-selected** — not on `git push`/merge to `main`, not from file-path heuristics, not from a project QA-gate hook, and not because an agent judges the moment high-stakes (end-of-day, pre-merge, pre-sleep included). A hook that gates pushes to `main` must never start any model-reviewer tier on its own (Hard Rule 3); mega is opt-in only via Brando's explicit request (or an opt-in he himself set, such as a `[mega-qa]` commit-message tag or an env flag). Run the sequential multi-model chain in the Mega QA section.
+**Mega QA** (also mega² QA) is [Trigger Rule 97](../rules/safety-and-models.md#trigger-rule-97) and [`skills/mega-qa/SKILL.md`](../skills/mega-qa/SKILL.md): four independent frontier reviewers on clean worktrees of one commit. Run it when he says "mega QA" or "mega^2 QA", on a `[mega-qa]` tag, and before merging a non-trivial pull request, research result, or paper claim (Brando, 12-02-2026). A git hook still must not start any reviewer (Hard Rule 3).
+
+The **3-stage chain** in the next section runs only when Brando says "super QA", "extra careful QA", "deep QA", "final QA", "pre-arXiv QA", or "pre-submission QA". It is not what "mega QA" means, and it does not run on merge, from a file-path heuristic, from a project hook, or because the moment feels high-stakes.
 
 ### Paper-writing rule of thumb
 
@@ -189,15 +191,15 @@ QA summary.
 
 ---
 
-## Mega QA — Sequential Multi-Model Chain
+## Rule 10 chain — Sequential Multi-Model Chain
 
-> **Trigger:** Brando himself says "mega QA", "super QA", "extra careful QA",
-> "deep QA", or similar. This is **manual-only** — it never runs automatically
-> and an agent never selects it: not on `git push`/merge to `main`, not from
-> file-path heuristics, not from a project QA-gate hook, and not from an
-> agent's own judgment that the moment is high-stakes. A push-gate hook may
-> require Tier 1/2 QA, but only Brando's explicit request invokes the mega
-> chain (token budget: multi-round chains are expensive).
+> **Trigger:** Brando himself says "super QA", "extra careful QA", "deep QA",
+> "final QA", "pre-arXiv QA", or "pre-submission QA". The words "mega QA" and
+> "mega^2 QA" are Trigger Rule 97, not this chain. This chain is **manual-only**
+> — it never runs automatically and an agent never selects it: not on
+> `git push`/merge to `main`, not from file-path heuristics, not from a project
+> QA-gate hook, and not from an agent's own judgment that the moment is
+> high-stakes. A push-gate hook must not start it (Hard Rule 3).
 
 When Brando invokes it, run all available models **sequentially**. Each model
 does full QA (correctness + structural, with authority to fix), then the next
@@ -236,11 +238,11 @@ code as improved by the previous reviewer.
 ### Configuring rounds
 
 Default is **3 stages** with Codex and Claude Code (see Chain order above).
-The user can request more rounds ("mega QA xN"); cycle the chain, using a
+The user can request more rounds ("super QA xN"); cycle the chain, using a
 fresh context each time.
 
-- If CC built: "mega QA" → Codex → CC → Codex (3 stages)
-- If CC built: "mega QA x2" → the chain twice (6 stages)
+- If CC built: "super QA" → Codex → CC → Codex (3 stages)
+- If CC built: "super QA x2" → the chain twice (6 stages)
 - If Codex built: swap CC and Codex positions in the examples above.
 
 Each stage uses the same QA prompt and verdict format. The final report includes
@@ -253,11 +255,12 @@ Apply [Review fallback and acceptance](#review-fallback-and-acceptance) separate
 
 ### When Brando typically invokes it
 
-These are moments **Brando** may choose to type "mega QA" — they are context for
-him, never justification for an agent to start the chain itself:
+These are moments **Brando** may choose to type one of this chain's phrases.
+They are context for him, never justification for an agent to start the chain
+itself. Before a non-trivial merge, research result, or paper claim, run
+Mega QA (Trigger Rule 97), not this chain:
 
 - End of work day / before sleep — let it run overnight
-- Before merging to main or a shared branch
 - After a long multi-commit feature branch
 - Reviewing the overall state of a repo (not just the latest changes)
 
@@ -272,7 +275,7 @@ unresolved issue or a missing mandatory review.
 
 ## When to Skip Review
 
-- By default: no model review runs unless Brando requests QA (Hard Rule 3). Deterministic checks still apply to every change.
+- By default: light QA, mid QA, and the Rule 10 chain do not run unless Brando requests them (Hard Rule 3). Mega QA runs when Trigger Rule 97 says so. Deterministic checks still apply to every change.
 - Even when QA was requested for a batch of work, typo fixes, comment-only edits and strictly nonbehavioral configuration edits may stay at Tier 0/1.
 - Benchmark reference (gold) data keeps its separate both-family acceptance (Trigger Rule 43) regardless.
 - User explicitly says "skip review" or "no QA."

@@ -74,10 +74,10 @@ These are repository-chosen growth guardrails, not vendor guarantees:
 
 | File | Bytes at most | Whitespace words at most | Lines at most |
 |---|---:|---:|---:|
-| Each entry point | 6,144 | 1,000 | 200 |
-| Index | 22,528 | 3,200 | 250 |
+| Each entry point | 8,200 | 1,060 | 200 |
+| Index | 29,300 | 3,650 | 250 |
 
-Never eagerly import the index or detail collection into an entry; read them as ordinary task files. The index budget is also below Antigravity’s 24,000-byte per-file cap. Put a new universal constraint in the compact contract; place task-specific detail in one canonical rule/workflow and add a precise trigger. Do not grow the entry points by copying each new procedure into both. Remove superseded wording, retain stable IDs, and update the matching source and summary together. A needed exception to a local size target should be justified with measured size and loading impact rather than compressing away a safety or scientific requirement.
+Never eagerly import the index or detail collection into an entry; read them as ordinary task files. The index is past Antigravity's 24,000-byte per-file cap, so that client reads it as an explicit task file rather than an imported always-on rule. Put a new universal constraint in the compact contract; place task-specific detail in one canonical rule/workflow and add a precise trigger. Do not grow the entry points by copying each new procedure into both. Remove superseded wording, retain stable IDs, and update the matching source and summary together. A needed exception to a local size target should be justified with measured size and loading impact rather than compressing away a safety or scientific requirement.
 
 ```bash
 python3 scripts/check_instruction_docs.py
@@ -87,7 +87,7 @@ bash -n scripts/install_codex_su_node.sh scripts/setup_claude_vals_snap.sh scrip
 git diff --check
 ```
 
-The checker verifies shared entry parity, byte/word/line budgets, all 81 numbered rule routes, and relative file/fragment destinations in the new instruction layer. Nine regression cases cover a valid tree, hidden single-line growth, entry drift, missing/duplicate rule IDs, a missing route, broken destinations fenced examples, swapped numbered routes and a missing index. No model calls run inside these checks.
+The checker verifies shared entry parity, byte/word/line budgets, every numbered rule route, and relative file/fragment destinations in the new instruction layer. Nine regression cases cover a valid tree, hidden single-line growth, entry drift, missing/duplicate rule IDs, a missing route, broken destinations fenced examples, swapped numbered routes and a missing index. No model calls run inside these checks.
 
 ## Runtime verification and requested review
 

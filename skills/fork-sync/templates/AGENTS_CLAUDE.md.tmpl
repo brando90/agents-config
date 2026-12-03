@@ -55,7 +55,7 @@ If you are offline, read <https://raw.githubusercontent.com/brando90/agents-conf
 ## 5. Verification, opt-in QA, and hardware
 
 - **Deterministic checks (always mandatory before pushing):** Run `python -m pytest -q` (or `.venv/bin/python -m pytest -q`) when tests exist, `ruff check .` (when Python files change), `cmp -s CLAUDE.md AGENTS.md`, link resolution on edited Markdown docs, and `git diff --check`.
-- **Model-reviewer QA is explicit opt-in only (Hard Rule 3):** Run Light QA (one fresh-context cross-agent diff review), Mid QA (two stages), or Mega QA (three sequential fresh-context cross-company stages) only when Brando asks.
+- **Model-reviewer QA (Hard Rule 3):** Run Light QA (one fresh-context cross-agent diff review) or Mid QA (two stages) only when Brando asks. Mega QA is agents-config Trigger Rule 97: four independent frontier reviewers before a non-trivial merge, result, or paper claim, and when he says mega QA.
 - **SNAP / cluster GPUs:** Follow `~/agents-config/machine/snap.md`, kill zombie processes, and verify GPUs are freed (`nvidia-smi`) after completion.
 
 ## 6. Sister repositories

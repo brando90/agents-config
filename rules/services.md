@@ -87,7 +87,7 @@ For a user-authorized account task, complete routine sign-in using available aut
 - **cxv** = Codex Vals AI ChatGPT workspace (`codex-vals` / `codexd-vals`, profile `~/.codex-vals`); recipe in `workflows/multi-account-agent-clis.md`. The agent board still labels live Codex processes as `cxd` until it learns `CODEX_HOME`.
 - These are account/profile shorthand, not guaranteed executable commands or independent budgets; verify the actual signed-in account and available allowance before dispatch.
 - **QA** = quality assurance review, explicit opt-in only (see Hard Rule 3)
-- **mega qa** / **mega QA** = run the Mega QA chain (Trigger Rule 10). "mega" is very rarely a git remote (typical remotes are `origin`/`upstream`). Default reading: `git push mega qa` → `git push` then run mega QA — two separate actions.
+- **mega qa** / **mega QA** / **mega^2 QA** = Trigger Rule 97 (four independent reviewers, `skills/mega-qa`). The Trigger Rule 10 three-stage chain is "super QA", "deep QA", or "final QA", not these words. "mega" is very rarely a git remote (typical remotes are `origin`/`upstream`). Default reading: `git push mega qa` → `git push` then run Mega QA — two separate actions.
 
 ---
 

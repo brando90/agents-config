@@ -18,7 +18,7 @@ Hard rules govern conflicts with older wording in a triggered procedure. Explici
 
 2. **Sync, then verify before pushing.** `git fetch` first; if upstream moved, rebase and re-test; never force-push a shared branch. Never fabricate unavailable source content; mark it unresolved. Inspect the diff and run the relevant deterministic checks. Report actual evidence and limitations, not an untested success claim. [Details](rules/maintenance.md#hard-rule-2)
 
-3. **Quality assurance (QA) is opt-in.** Only a tier Brando explicitly requests or sets for this work in a runbook, `[qa]`/`[light-qa]`/`[mid-qa]`/`[mega-qa]` commit tag or env flag starts a model reviewer (`light QA` = explicit 1 model, 1 stage; `mid QA` / default `qa` = 2 stages, stepping up one tier smarter or 2nd top-tier ultra-critical pass; `mega QA` = Trigger Rule 10). Hooks cannot impose unsolicited QA; do not mention QA when unrequested. Benchmark-reference acceptance (43) remains separate. [Details](rules/safety-and-models.md#hard-rule-3)
+3. **Quality assurance (QA) is opt-in.** Only a tier Brando explicitly requests or sets for this work in a runbook, `[qa]`/`[light-qa]`/`[mid-qa]`/`[mega-qa]` commit tag or env flag starts a model reviewer (`light QA` = explicit 1 model, 1 stage; `mid QA` / default `qa` = 2 stages, stepping up one tier smarter or 2nd top-tier ultra-critical pass; `mega QA` = Trigger Rule 97). Hooks cannot impose unsolicited QA; do not mention QA when unrequested. Benchmark-reference acceptance (43) remains separate. [Details](rules/safety-and-models.md#hard-rule-3)
 
 4. **Response envelope and titles.** Runs over 2 min open once with `TASK [proj: task]:` and `PREDICTED TIME [proj: task]:` Fitbit **N mins (± E)** from agent wall-clock steps. Substantive replies end with graded next steps ([Rule 41](rules/responses.md#trigger-rule-41)), then `**TLDR-end:** [proj: task]` (1–2 sentences; `[proj]` without a task); never open `TLDR-start`. Compact results: 1–2 sentences plus `.md`/`gdoc` links. Emails/status reports to Brando also end `TLDR-end:`; others get none. Restate the core deliverable (optional `›` step). Research updates open with a copy-ready status sentence plus a short collaborator message in Brando’s voice. [Details](rules/responses.md#hard-rule-4)
 
@@ -46,7 +46,7 @@ Read the linked rule **before** its action. Multiple rows may apply. Stanford Ne
 | [7](rules/maintenance.md#trigger-rule-7) | Create a PR → concise Summary and Test plan, relevant report/doc links; no unsolicited dashboard. |
 | [8](rules/maintenance.md#trigger-rule-8) | Checks and requested review pass → commit/push; unresolved critical findings or failed review block landing. |
 | [9](rules/research.md#trigger-rule-9) | Launch graphics-processor work → estimate resources, assign devices, respect allocation approval/SNAP pre-approval, verify and clean up. |
-| [10](rules/safety-and-models.md#trigger-rule-10) | Explicit Mega QA → three sequential review stages; preserve required model/family gates. |
+| [10](rules/safety-and-models.md#trigger-rule-10) | Three-stage chain for super/deep/final QA; the words mega QA are Rule 97. |
 | [11](rules/maintenance.md#trigger-rule-11) | Requested QA passes and ultimate-utils reaches master → version, build and publish the package. |
 | [12](rules/workers.md#trigger-rule-12) | New session/background work → inspect existing workers; clean only >24-hour processes confirmed idle. |
 | [13](rules/writing.md#trigger-rule-13) | Research paper work or validity question → load research-writing guide; preserve evidence and source format. |
@@ -132,6 +132,7 @@ Read the linked rule **before** its action. Multiple rows may apply. Stanford Ne
 | [94](rules/services.md#trigger-rule-94) | Add/copy/move any event on Brando's calendar → his own addresses as guests, at the very least brandojazz@gmail.com (also brando.science@gmail.com, brando@vals.ai, brando9@stanford.edu); no other guests unless he says so. |
 | [95](rules/services.md#trigger-rule-95) | Save a screenshot, plot, advisor note, slide, PDF or write-up for Brando, or say one is missing → Drive folder Agent Sync (human-readable), project subfolder, Drive link in the brando90/agent-sync log; leave the file out of that repo. |
 | [96](rules/services.md#trigger-rule-96) | Use any website → connector/API/CLI first, then your own browser (Claude built-in pane, Codex in-app browser); his real Chrome only if that cannot finish it; close tabs you opened there. |
+| [97](rules/safety-and-models.md#trigger-rule-97) | Mega QA (mega²) → four independent frontier reviewers before a non-trivial merge, result, or paper claim, or when he says mega QA (`skills/mega-qa`). |
 
 ## Guidelines (best practices)
 

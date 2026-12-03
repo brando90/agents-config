@@ -11,4 +11,4 @@ alwaysApply: true
 - If any non-`<DEFAULT_BRANCH>` branch exists locally or on `origin`, inspect its diff against `<DEFAULT_BRANCH>` so no work is lost, merge it into `<DEFAULT_BRANCH>` by default (no force-push; use `-s ours` only after verifying its contents are already landed/superseded on `<DEFAULT_BRANCH>`), push `<DEFAULT_BRANCH>` to `origin`, and delete the merged branch so only `<DEFAULT_BRANCH>` remains on `origin`.
 - Never push to, open a PR/issue on, or delete branches on read-only `upstream` (`<UPSTREAM_OWNER>/<UPSTREAM_REPO>`).
 - Run mandatory deterministic checks before pushing: `python -m pytest -q` (if tests exist), `ruff check .` (when Python changes), `cmp -s CLAUDE.md AGENTS.md`, link resolution on edited Markdown files, and `git diff --check`.
-- Model-reviewer QA (Light QA, Mid QA, or Mega QA) is explicit opt-in only per `agents-config` Hard Rule 3.
+- Light QA and Mid QA are explicit opt-in only per `agents-config` Hard Rule 3. Mega QA is Trigger Rule 97 (four independent reviewers) before a non-trivial merge, result, or paper claim, and when Brando says mega QA.
