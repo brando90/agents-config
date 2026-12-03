@@ -1,41 +1,38 @@
 ---
 name: write-abstract
-description: Use when drafting a machine learning paper abstract from a title and notes, revising an existing abstract, or trying alternate opening sentences.
+description: Use when drafting a machine learning paper abstract from notes, revising an abstract, or trying different opening sentences.
 ---
 
 # Write a research abstract
 
-Name the failure in the first sentence. What could a reader conclude from
-the usual evidence, and where would that conclusion break down?
-
-Read the title and rough ideas first. Check the draft for terminology,
-methods and results. Flag any mismatch and trace each number to its source.
-Use the [abstract guide](../../writing/ml_research/write-abstract.md) for
-the source comments, examples and revision checklist, together with the
-[paper writing guide](../ml-research-writing/SKILL.md).
+Name the failure in the first sentence. A reader should know what goes
+wrong and why it matters before you introduce the method.
 
 ## Build one paragraph
 
-Aim for about 150 words unless the venue specifies otherwise.
+Start from the working title and the author’s latest notes. Check the
+draft for terminology and evidence. Aim for about 150 words unless the
+venue asks for a different length or structure.
 
-1. Show what goes wrong and why it matters.
-2. Identify the assumption behind the failure.
-3. Say what the authors introduce or show.
-4. Name the method, benchmark or metric and explain how it works.
-5. Give the decisive comparison, including the metric, setting and values.
-6. Close with what the evidence lets the reader do or infer.
+1. **Problem.** What goes wrong in a concrete case?
+2. **Assumption.** What did prior work take for granted?
+3. **Contribution.** What do the authors introduce or show?
+4. **Mechanism.** Name the method, benchmark or metric. How does it work?
+5. **Evidence.** Give the decisive comparison, including the setting,
+   metric and values. Trace each number to its source.
+6. **Implication.** What can the reader now conclude or do differently?
 
-Cover the method name and reread the paragraph. Can the reader still say
-what changed and why the result matters?
+**Test the opening.** “Models can pass every test and still return the
+wrong answer on a valid input” gives the reader a problem to solve.
+“Code generation has advanced rapidly” leaves them waiting for one.
 
-## Give the author a choice
+## Revise and deliver
 
-Offer two or three alternate first sentences. Vary what the reader sees
-first, keeping the evidence fixed. Flag missing facts and terms worth
-reusing in the [introduction](../write-intro/SKILL.md).
+For a project directory, edit the existing abstract in place. Treat a
+single manuscript as context unless asked to edit it. In LaTeX, keep
+the [six move labels](../../skills/write-abstract/references/latex.md)
+in comments and [check the rebuilt paper](../../rules/writing.md#trigger-rule-35).
 
-In LaTeX, replace the existing abstract in place. Use one sentence per
-line with no intervening blank lines. Keep the Stanford CS197 labels in
-`% CS197 move ...` comments immediately above the sentences they describe.
-Follow the [paper build rule](../../rules/writing.md#trigger-rule-35)
-for source edits. Return the file change summary or the inline draft.
+Give the draft inline or summarize the file changes. Offer two or three
+alternate first sentences led by a failure, a comparison or a question.
+Flag missing evidence and terms that differ from the manuscript.
