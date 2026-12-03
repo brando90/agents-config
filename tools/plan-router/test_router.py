@@ -294,10 +294,14 @@ print(json.dumps({'usage':{'input_tokens':7, 'output_tokens':3},'received':value
             path = self.base / 'auth.stdout'
             path.write_text(json.dumps({'authMethod': method,'loggedIn':True,'apiProvider':'firstParty'}))
             self.assertEqual(r.auth_ok(self.plan, path), expected)
-        self.plan['argv'] += ['--dangerously-skip-permissions']
+        self.plan['argv'] += ['--dangerously-skip-permissions']  # no-approval mode is allowed since 12-01-2026
         self.write_config([self.plan])
-        with self.assertRaisesRegex(ValueError, 'bypass'):
+        self.assertTrue(r.config(self.config)['plans'])
+        self.plan['argv'] += ['--sandbox=off']
+        self.write_config([self.plan])
+        with self.assertRaisesRegex(ValueError, 'sandbox-off'):
             r.config(self.config)
+        self.plan['argv'].remove('--sandbox=off')
         repo = self.base / 'repo'
         (repo / '.git').mkdir(parents=True)
         with self.assertRaisesRegex(ValueError, 'Git'):
