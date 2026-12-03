@@ -9,9 +9,11 @@ Read the abstract, then the draft, figures and bibliography. Write down
 the claim each abstract sentence makes. If the paper cannot support one,
 flag it before carrying it into the introduction.
 
-Use the [introduction guide](../../writing/ml_research/write-intro.md)
+Use the [introduction guide](references/guide.md)
 for input paths, citation conventions and first-draft markers. Apply the
-[paper writing guide](../ml-research-writing/SKILL.md) throughout.
+[paper writing guide](../ml-research-writing/SKILL.md) throughout. Keep
+planning terms such as “bit flip” in source comments. Describe the
+assumption itself in the text readers see.
 
 ## Give each paragraph a job
 

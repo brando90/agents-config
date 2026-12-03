@@ -6,7 +6,7 @@ description: Use when preparing a daily research update for the Vals or Sanmi de
 # Update the daily research slides
 
 Start with the decision each audience needs to make. Read the
-[daily deck workflow](../../workflows/daily-research-slides.md) for the
+[daily deck workflow](references/guide.md) for the
 destinations, ownership and sharing boundaries. Use the existing decks
 and schedule. Leave them alone when there is no material change.
 
@@ -25,5 +25,7 @@ Preserve the title and both original template slides at the front.
 Aim for two or three research slides per audience per day across projects.
 Preserve unique evidence and comments before consolidating earlier updates.
 
-Read back the date, order, notes and links. Inspect the rendered slides
-and confirm that each audience can access only the material intended for it.
+Read back the date, order, notes and links, and inspect the rendered slides.
+Recheck who can open each deck before adding sensitive details. Keep private
+source code, task contents, sealed measurements and credentials out of the
+slides, and leave the sharing settings as they are.

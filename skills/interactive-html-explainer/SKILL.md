@@ -10,7 +10,7 @@ before showing the result. Use the same example, labels and units throughout.
 
 ## Connect the views
 
-Follow the [page guide](../../writing/explanations/interactive-html-explainer.md)
+Follow the [page guide](references/guide.md)
 and [teaching style](../technical-explainer-style/SKILL.md). Draw the flow
 with Mermaid, typeset the relation with KaTeX and use D3 to show what
 changes. Explain each symbol beside the equation. Close with the answer

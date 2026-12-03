@@ -10,7 +10,7 @@ they can reason through before introducing the general machinery.
 
 ## Make the reasoning easy to scan
 
-Follow the [teaching guide](../../writing/explanations/technical-explainer-style.md).
+Follow the [teaching guide](references/guide.md).
 Bold the sentences that carry the argument. Read them in isolation to
 check that the reasoning still follows. Define each symbol on first use.
 Annotate unfamiliar terms directly under the expression and box the

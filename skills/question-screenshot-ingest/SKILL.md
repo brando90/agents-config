@@ -6,7 +6,7 @@ description: Use when Brando includes the exact phrase “Q go” with one or mo
 # Turn a screenshot into a research question
 
 Preserve the original images before interpreting the handwriting.
-Follow the [question packet workflow](../../workflows/question-screenshot-ingest.md)
+Follow the [question packet workflow](references/guide.md)
 for the directory layout, filenames and publication checks.
 
 ## Separate the transcription from the proposal
@@ -23,6 +23,7 @@ conditions in the protocol. Prepare the coding prompt and issue draft.
 The intake ends with a verified packet. Leave experiment execution for
 a separate request.
 
-Check each image, document and relative link. Follow the project's issue
-and publication rules. When an issue is created, put its verified link in
-both the packet and the question index.
+Check each image, document and relative link. Open the GitHub issue from
+`issue.md`, commit only this packet's files, push to `main` and verify
+`origin/main`. Put the verified issue link in both the packet and the
+question index.

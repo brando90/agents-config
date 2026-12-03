@@ -11,7 +11,9 @@ and the [Stanford defense example](phd-defense-stanford/SKILL.md).
 Match the folder and frontmatter name. Describe when to load the skill
 in the words someone would use to ask for it. Give the reader one task
 heading, short instructions and relative links to supporting material.
-Keep detailed guides at their existing paths so older links work.
+Keep procedures in `references/` and examples close to the step they explain.
+The original writing and workflow URLs show the same short skill text.
+When updating a skill, update its paired guide and adjust relative links.
 Run `python3 scripts/check_instruction_docs.py` from the repository root
 to check links and section anchors, including those in references.
 

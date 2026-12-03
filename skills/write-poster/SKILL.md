@@ -11,7 +11,7 @@ axes, caption and numbers against the paper.
 
 ## Build both layouts
 
-Read the [poster workflow](../../writing/ml_research/write-poster.md)
+Read the [poster workflow](references/guide.md)
 for the Stanford template, source files, dimensions and rendering commands.
 Verify the venue size and orientation or label the assumption. Prepare
 both the standard and visual versions with the same claims and credits.

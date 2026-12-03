@@ -11,7 +11,7 @@ items and changes to the material the raters saw.
 
 ## Establish what the judge sees
 
-Follow the [judge validation recipe](../../workflows/llm-judge-recipe.md).
+Follow the [judge validation recipe](references/guide.md).
 Compare the exact inputs for humans and the model. Trace a rating through
 the prompt, response parser, scale conversion and aggregation. Reproduce
 known labels and run the prescribed controls before comparing candidates.

@@ -10,7 +10,7 @@ leaves open. Give a counterexample when it helps the reader see a limit.
 
 ## Make each step checkable
 
-Follow the [derivation guide](../../writing/ml_research/write-derivation-pdf.md).
+Follow the [derivation guide](references/guide.md).
 Define every symbol in a table and at first use. Put one equation on each
 line, justify the transition beside it and box the result. For a sum of
 terms, explain what each term measures and which changes it misses.

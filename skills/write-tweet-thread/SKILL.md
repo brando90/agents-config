@@ -11,7 +11,7 @@ three versions.
 
 ## Give each post one job
 
-Use the [thread guide](../../writing/ml_research/write-tweet-thread.md),
+Use the [thread guide](references/guide.md),
 [tweprint workflow](../../workflows/tweprints.md) and [example](../../writing/ml_research/assets/codapo_example_x_thread.md).
 Plan six to nine numbered posts. Move from the problem to the insight and
 mechanism. Give each result family its own post with the metric, comparison

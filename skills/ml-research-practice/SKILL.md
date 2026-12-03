@@ -11,7 +11,7 @@ the solver actually receives with the scorer's inputs.
 
 ## Trace one example
 
-Use the [measurement template and controls](../../workflows/ml-research-practice.md).
+Use the [measurement template and controls](references/guide.md).
 Write down the unit, denominator, expected range and failure conditions
 for each metric. Follow one item from raw input through the response,
 parser and aggregation. Calculate its score by hand.

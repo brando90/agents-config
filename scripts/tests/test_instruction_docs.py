@@ -63,6 +63,19 @@ class InstructionDocsTests(unittest.TestCase):
         self.assertTrue(any('missing link' in e for e in errors))
         self.assertTrue(any('missing anchor' in e for e in errors))
 
+    def test_original_skill_url_keeps_the_same_text_and_link_target(self):
+        skill = self.root / 'skills/write-intro'
+        (skill / 'references').mkdir(parents=True)
+        (skill / 'references/guide.md').write_text('# Guide\n')
+        (skill / 'SKILL.md').write_text('# Intro\n[Details](references/guide.md#guide)\n')
+        guide = self.root / 'writing/ml_research/write-intro.md'
+        guide.parent.mkdir(parents=True)
+        guide.write_text('# Intro\n[Details](../../skills/write-intro/references/guide.md#guide)\n')
+        self.assertEqual(self.errors(), [])
+        guide.write_text('# Stale intro\n')
+        self.assertIn('writing/ml_research/write-intro.md differs from skills/write-intro/SKILL.md',
+                      self.errors())
+
     def test_skill_references_and_cross_directory_anchors(self):
         skill = self.root / 'skills/demo'
         refs = skill / 'references'

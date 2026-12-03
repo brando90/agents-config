@@ -6,8 +6,8 @@ description: Use when drafting or editing a machine learning paper, checking whe
 # Write a machine learning paper
 
 State what a reader should believe after seeing the evidence. Identify the
-comparison that could change their mind. Use the [research writing guide](../../writing/ml_research/ml_research_writing.md)
-for the scientific and LaTeX conventions.
+comparison that could change their mind. Use the [research writing guide](references/guide.md)
+for Scientific Rigor, Sentence-Level Prose Discipline and the LaTeX source rules.
 
 ## Choose the argument
 

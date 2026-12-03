@@ -1,24 +1,26 @@
-# Derivation PDF for maths requests (Trigger Rule 91)
+---
+name: write-derivation-pdf
+description: Use when preparing a typeset mathematical derivation for Brando, explaining a proof step by step, or deriving a metric or loss for a research note.
+---
 
-Use the [`write-derivation-pdf` skill](../../skills/write-derivation-pdf/SKILL.md) to start this workflow.
+# Show the derivation and its limits
 
-Date: 11-21-2026
+Start page one with what follows from the assumptions and what the result
+leaves open. Give a counterexample when it helps the reader see a limit.
 
-**TLDR:** When Brando asks for maths, a derivation or equations, he gets a LaTeX-typeset PDF with the detailed derivation, not plain-text maths. The `.tex`, `.md` and `.pdf` live in the project's GitHub experiment folder on main and in his Google Drive. Source: Brando, 11-21-2026: "we should create an ac rule for pdfs maths. I always want to receive something like this, ideally with a detailed derivation."
+## Make each step checkable
 
-## Structure of the PDF
+Follow the [derivation guide](../../skills/write-derivation-pdf/references/guide.md).
+Define every symbol in a table and at first use. Put one equation on each
+line, justify the transition beside it and box the result. For a sum of
+terms, explain what each term measures and which changes it misses.
 
-1. **Title and date** (`MM-DD-YYYY`), project and experiment folder.
-2. **What this shows and does not show** (top of page 1, plain words plus equations): the claim, the assumptions, and the limits of the metric or loss: which moments or features it can learn (for example only first moments, only linear features), what it cannot see, when it is blind. Brando, 11-21-2026: "that should be super explicit".
-3. **Notation table**: every symbol, its type and meaning. Define each symbol again where it first appears in the derivation.
-4. **Derivation**: every step shown, one equation per line, the justification of each step beside it, final formulas boxed.
-5. **Per-term table** when a loss or metric has several terms: term, what it measures, gradient or effect, what it can and cannot learn.
-6. **Results and checks**: numeric sanity checks and the experiment that tests any claim that one loss or method beats another (also at limited data). An untested claim is labelled untested.
-7. **Sources**: which repo files, runs or papers each number came from.
+Check a simple numerical case. Distinguish an algebraic property from an
+empirical advantage that still needs a comparison.
 
-## Delivery
+## Inspect the output
 
-- **GitHub:** `<experiment folder>/<NAME>_<MM-DD-YYYY>.{tex,md,pdf}` committed to main (no branch, no PR). In the `.md`, use GitHub math (`$...$`, `$$...$$`) and open it on GitHub to check that it renders.
-- **Drive:** upload the same three files (the PDF first) into the project's Drive folder; share each as anyone-with-the-link, comment access; if comment access fails, view.
-- **Google Docs:** equations are real Docs equations or images rendered from the LaTeX; never plain text or raw LaTeX.
-- **Check before sending:** compile with `pdflatex` (twice), render every page with `pdftoppm -r 80 -png`, look at each page (nothing cut off, symbols defined), open the Drive link, then send the PDF link first and the Doc and GitHub links as they are ready.
+Compile twice and render every page. Verify the notation, line breaks
+and margins. Check the Markdown rendering and follow the
+[delivery rule](../../rules/writing.md#trigger-rule-91) for the dated
+source, Markdown and PDF. Lead with the verified PDF link.

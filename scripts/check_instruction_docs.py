@@ -2,6 +2,7 @@
 """Check the portable instruction layer; no model calls or third-party packages."""
 from pathlib import Path
 import argparse
+import os
 import re
 import unicodedata
 from urllib.parse import unquote, urlsplit
@@ -17,6 +18,52 @@ BUDGETS = {
 EXPECTED = {'hard': set(range(1, 12)), 'trigger': set(range(6, 98)),
             'guideline': set(range(14, 26))}
 LINK = re.compile(r'\]\((?:<([^>]+)>|([^\s)]+))(?:\s+"[^"]*")?\)')
+
+
+SKILL_GUIDES = {
+    'daily-research-slides': 'workflows/daily-research-slides.md',
+    'interactive-html-explainer': 'writing/explanations/interactive-html-explainer.md',
+    'llm-judge-recipe': 'workflows/llm-judge-recipe.md',
+    'ml-research-practice': 'workflows/ml-research-practice.md',
+    'ml-research-writing': 'writing/ml_research/ml_research_writing.md',
+    'question-screenshot-ingest': 'workflows/question-screenshot-ingest.md',
+    'sail-blog-writing': 'writing/ml_research/write-sail-blog-post.md',
+    'technical-explainer-style': 'writing/explanations/technical-explainer-style.md',
+    'write-abstract': 'writing/ml_research/write-abstract.md',
+    'write-blog-post': 'writing/blog/write-blog-post.md',
+    'write-derivation-pdf': 'writing/ml_research/write-derivation-pdf.md',
+    'write-intro': 'writing/ml_research/write-intro.md',
+    'write-linkedin-post': 'writing/ml_research/write-linkedin-post.md',
+    'write-poster': 'writing/ml_research/write-poster.md',
+    'write-tweet-thread': 'writing/ml_research/write-tweet-thread.md',
+}
+
+
+def guide_copy(source, guide):
+    """Keep the same skill text at its original URL, adjusting only local links."""
+    def relocate(match):
+        target = match[1]
+        parts = urlsplit(target)
+        if parts.scheme or not parts.path or target.startswith(('/', '~')):
+            return match[0]
+        dest = os.path.normpath(source.parent / parts.path)
+        path = os.path.relpath(dest, guide.parent)
+        return '](' + parts._replace(path=path).geturl() + ')'
+    return re.sub(r'\]\(([^\s)]+)\)', relocate, source.read_text())
+
+
+def check_skill_guides(root):
+    errors = []
+    for name, relative in SKILL_GUIDES.items():
+        source = root / 'skills' / name / 'SKILL.md'
+        guide = root / relative
+        if not source.exists() and not guide.exists():
+            continue  # A small instruction test fixture may omit the pair.
+        if not source.is_file() or not guide.is_file():
+            errors.append(f'Missing skill or original guide: {name} / {relative}')
+        elif guide.read_text() != guide_copy(source, guide):
+            errors.append(f'{relative} differs from skills/{name}/SKILL.md')
+    return errors
 
 
 def prose(text):
@@ -50,7 +97,7 @@ def anchors(text):
 
 
 def check(root=ROOT):
-    errors, counts = [], {}
+    errors, counts = check_skill_guides(root), {}
     for name, (byte_cap, word_cap, line_cap) in BUDGETS.items():
         path = root / name
         if not path.is_file():
@@ -97,9 +144,9 @@ def check(root=ROOT):
     # Follow skill links relative to their source, including links into shared rules.
     for folder in ('skills', 'writing'):
         paths += sorted((root / folder).rglob('*.md'))
-    for name in ('ml-research-practice', 'llm-judge-recipe', 'daily-research-slides'):
-        guide = root / 'workflows' / (name + '.md')
-        if guide.is_file():
+    for relative in SKILL_GUIDES.values():
+        guide = root / relative
+        if guide.is_file() and guide not in paths:
             paths.append(guide)
     link_count = 0
     for path in paths:

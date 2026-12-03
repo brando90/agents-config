@@ -11,7 +11,7 @@ release only after the work is public.
 
 ## Explain the result
 
-Follow the [announcement guide](../../writing/ml_research/write-linkedin-post.md)
+Follow the [announcement guide](references/guide.md)
 and [worked example](../../writing/ml_research/assets/codapo_example_linkedin.md).
 Credit the collaboration in the form the authors prefer. Ask the question
 the paper answers, explain what the authors found and show how the method
