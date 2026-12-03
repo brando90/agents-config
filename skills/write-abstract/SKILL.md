@@ -34,30 +34,34 @@ Move 2 names the assumption. Move 3 argues for the alternative.
 
 ## Write the LaTeX comments first
 
+For a new draft, follow Brando’s process.
+
 > I write one blunt note per move. A line starting with `%` stays in the source file. It never appears in the PDF.
 >
 > I ask AI to turn each comment into one precise, active-voice sentence. Then I check that the evidence supports what it wrote.
 
-Illustrative rewrite of the [Mirage abstract](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.g2dc59faafd3_0_206) from [moves 1–3](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.h7231e03a7955545c_0_0) and [moves 4–6](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.mirage_latex_moves_4_5_6).
+When annotating an existing abstract, **change only the `%` comments**. Preserve every word, number, symbol, and punctuation mark in the original prose, even apparent typos. After removing the comments and joining the lines, compare the prose with the original. Revise the prose only when the author asks.
+
+The [Mirage abstract](https://arxiv.org/abs/2304.15004) below keeps the original text. The comments show [moves 1–3](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.h7231e03a7955545c_0_0) and [moves 4–6](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.mirage_latex_moves_4_5_6).
 
 ```tex
 \begin{abstract}
 % CS197 move 1 - Motivate the problem: Why do some abilities seem to show up all at once?
-On some tasks, scores jump abruptly as language models grow, making progress hard to predict.
-% CS197 move 2 - State the prior assumption (set up bit, 0): A jump in the score must mean a new ability kicked in.
-Prior work interprets sharp gains at larger model sizes as evidence of new abilities.
+Recent work claims that large language models display emergent abilities, abilities not present in smaller-scale models that are present in larger-scale models.
+% CS197 move 2 - State the prior assumption (set up bit, 0): Did the model suddenly gain an ability?
+What makes emergent abilities intriguing is two-fold: their sharpness, transitioning seemingly instantaneously from not present to present, and their unpredictability, appearing at seemingly unforeseeable model scales.
 % CS197 move 3 - Offer the alternative (new bit, 1): Same answers, different metric. Where did the jump go?
-We show that rescoring fixed model outputs can turn a sharp jump into a smooth trend.
-% CS197 move 4 - Make the alternative/new bit/1 concrete: How could the scoring rule itself cause a jump?
-We model how gradual gains in token accuracy can produce a sharp jump in whole-answer accuracy.
-% CS197 move 5 - Give the evidence: Does the metric make a difference on real tasks?
-We confirm three predictions about metric choice on the InstructGPT/GPT-3 family and two more in a BIG-Bench meta-analysis.
+Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.
+% CS197 move 4 - Make the alternative/new bit/1 concrete: Which metrics make a jump appear?
+Specifically, nonlinear or discontinuous metrics produce apparent emergent abilities, whereas linear or continuous metrics produce smooth, continuous predictable changes in model performance.
+% CS197 move 5 - Give the evidence: Does this hold for language and vision tasks?
+We present our alternative explanation in a simple mathematical model, then test it in three complementary ways: we (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.
 % CS197 move 6 - Broader Implications: What should we check before calling an ability new?
-Before attributing a jump to a new ability, researchers should check whether the jump persists under other scoring rules.
+Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.
 \end{abstract}
 ```
 
-## Check the draft
+## Check a new draft
 
 Voice is how you sound on the page. Imagine a colleague asking, “What did you do, and what did you find?” Name the comparison, metric, and result. Verify each number against its source and flag missing evidence. Keep the broader implications within what the results support.
 
