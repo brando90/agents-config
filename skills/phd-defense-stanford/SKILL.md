@@ -35,6 +35,23 @@ Show the comparison that distinguishes the explanations. State the strongest
 claim the evidence supports and the condition under which it could fail.
 Keep a caveat in the main talk if moving it to backup would change that claim.
 
+## Match the human-checked opening
+
+In Brando’s defense, inspect slides 1–4 in Motion before editing. The title
+slide is static. Slides 2–4 use native **Appear** object animations. Keep
+the title and sources visible at entry. Leave the slide transition at None.
+
+For a score-to-capability example, follow slide 4’s four clicks as adapted
+on slides 5 and 6. Reveal the reported claim, then both cards and the arrow
+together, then the comparison with its qualification, then the chapter
+handoff. Group backgrounds with their text or use **With previous** for
+objects that belong on the same click. Use **On click** to start each step.
+
+Play from the opening frame through every click after saving. Check that
+no empty cards, stray arrows or unqualified numbers appear early. Static
+exports cannot show timing. If the editing tool lacks animation controls,
+use the editor’s Motion panel and verify playback before calling it done.
+
 ## Rehearse the ending first
 
 Return to the opening decision. What can the listener now decide, and what
