@@ -9,6 +9,9 @@ records the sha256 of the deck *and* of each derivative, so `--check` cannot be 
 into passing on stale output; `--check-staged` applies the same gate to git's index and
 is what the installed pre-commit hook runs.
 
+For a PowerPoint kept solely as a backup of a live presentation, an explicit
+"backup_only": true on its manifest entry tracks just the exported file's hash.
+
 Naming: derivatives keep the FULL source filename and append an extension, e.g.
     "Thesis Plan.pptx"  ->  "Thesis Plan.pptx.pdf"  +  "Thesis Plan.pptx.md"
 That makes the derivation unambiguous, survives filenames with spaces/parens/em-dashes
@@ -158,6 +161,10 @@ def sha256_of(path: Path) -> str:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def is_backup_only(deck: Path, entry: dict) -> bool:
+    return deck.suffix.lower() == ".pptx" and entry.get("backup_only") is True
 
 
 def expected_derivatives(deck: Path) -> dict[str, Path]:
@@ -687,6 +694,11 @@ def check_worktree(root: Path, decks: list[Path]) -> list[str]:
             problems.append(f"  {rel}: deck changed since its derivatives were generated")
             continue
         recorded = entry.get("derivatives", {})
+        if is_backup_only(deck, entry):
+            for path in expected_derivatives(deck).values():
+                if path.exists():
+                    problems.append(f"  {rel}: unexpected companion for backup ({path.name})")
+            continue
         for kind, path in expected_derivatives(deck).items():
             drel = as_rel(path, root)
             info = recorded.get(drel)
@@ -778,6 +790,11 @@ def check_staged(root: Path) -> tuple[list[str], bool]:
             problems.append(f"  {rel}: staged deck does not match its staged derivatives")
             continue
         recorded = entry.get("derivatives", {})
+        if is_backup_only(Path(rel), entry):
+            for path in expected_derivatives(Path(rel)).values():
+                if index_blob(root, path.as_posix()) is not None:
+                    problems.append(f"  {rel}: unexpected staged companion for backup ({path})")
+            continue
         for kind, path in expected_derivatives(Path(rel)).items():
             drel = path.as_posix()
             info = recorded.get(drel)
@@ -908,14 +925,6 @@ def main() -> int:
         return 0
 
     soffice = None if args.md_only else find_soffice()
-    if not args.md_only and soffice is None and sys.platform != "darwin":
-        print(
-            "error: no PDF renderer. Install LibreOffice (`brew install --cask libreoffice`\n"
-            "or your distro's `libreoffice`), or pass --md-only.",
-            file=sys.stderr,
-        )
-        return 2
-
     try:
         with generation_lock(root), contextlib.ExitStack() as sources:
             return sync_decks(root, decks, args, soffice, sources)
@@ -928,11 +937,29 @@ def sync_decks(root: Path, decks: list[Path], args, soffice: str | None,
                sources: contextlib.ExitStack) -> int:
     manifest = load_manifest(root)
     entries = manifest.setdefault("decks", {})
+    if not args.md_only and soffice is None and sys.platform != "darwin" and any(
+        not is_backup_only(deck, entries.get(as_rel(deck, root), {})) for deck in decks
+    ):
+        print(
+            "error: no PDF renderer. Install LibreOffice (`brew install --cask libreoffice`\n"
+            "or your distro's `libreoffice`), or pass --md-only.",
+            file=sys.stderr,
+        )
+        return 2
     failures = 0
     synced = 0
 
     for deck in decks:
         rel = as_rel(deck, root)
+        entry = entries.setdefault(rel, {})
+        if is_backup_only(deck, entry):
+            digest = sha256_of(deck)
+            if entry.get("source_sha256") != digest or entry.get("derivatives"):
+                synced += 1
+            entry["source_sha256"] = digest
+            entry["derivatives"] = {}
+            print(f"recorded backup: {rel}")
+            continue
         # Hash and consume the same private bytes even when an editor saves or
         # restores the original. Keep the copy beside it for relative media links;
         # omit private copies from discovery, and always clean them up on exit.
@@ -942,7 +969,6 @@ def sync_decks(root: Path, decks: list[Path], args, soffice: str | None,
         shutil.copyfile(deck, source)
         digest = sha256_of(source)
         wanted = expected_derivatives(deck)
-        entry = entries.setdefault(rel, {})
         recorded = entry.setdefault("derivatives", {})
 
         if entry.get("source_sha256") != digest:

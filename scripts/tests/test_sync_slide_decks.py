@@ -40,7 +40,7 @@ class FreshnessTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix="slide-gate-test-")
         self.addCleanup(self.tmp.cleanup)
-        self.root = Path(self.tmp.name)
+        self.root = Path(self.tmp.name).resolve()
         self.git("init", "-q")
         self.deck = self.root / "Talk — unusual (name) .pptx"
         write_deck(self.deck)
@@ -86,6 +86,33 @@ class FreshnessTests(unittest.TestCase):
     def test_baseline_worktree_and_index_pass(self):
         self.assertEqual(self.cli("--check").returncode, 0)
         self.assertEqual(self.cli("--check-staged").returncode, 0)
+
+    def test_powerpoint_backup_tracks_only_the_export_and_uses_staged_policy(self):
+        manifest = sync.load_manifest(self.root)
+        manifest["decks"][self.deck.name]["backup_only"] = True
+        sync.save_manifest(self.root, manifest)
+        self.pdf.unlink()
+        self.md.unlink()
+        self.git("add", "-u", self.pdf.name, self.md.name)
+        self.assertEqual(self.cli("--check-staged").returncode, 1)
+        write_deck(self.deck, "new export")
+        with mock.patch.object(sync, "find_soffice", return_value=None), \
+                mock.patch.object(sys, "platform", "linux"):
+            self.assertEqual(self.run_main("--force"), 0)
+        self.assertFalse(self.pdf.exists())
+        self.assertFalse(self.md.exists())
+        self.assertEqual(self.cli("--check").returncode, 0)
+        self.git("add", sync.MANIFEST_NAME, self.deck.name)
+        self.assertEqual(self.cli("--check-staged").returncode, 0)
+        self.md.write_text("obsolete", encoding="utf-8")
+        self.git("add", self.md.name)
+        self.assertEqual(self.cli("--check").returncode, 1)
+        self.assertEqual(self.cli("--check-staged").returncode, 1)
+        self.md.unlink()
+        write_deck(self.deck, "changed without sync")
+        self.git("add", "-u")
+        self.assertEqual(self.cli("--check").returncode, 1)
+        self.assertEqual(self.cli("--check-staged").returncode, 1)
 
     def replace_parts(self, updates):
         with zipfile.ZipFile(self.deck) as deck:
