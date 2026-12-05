@@ -42,6 +42,19 @@ file, or a short note). The expected value for each id is in the
 | L6 | Saved outputs cover the split | | | |
 | L7 | Forgetting probe | | | |
 | L8 | Memorization and generalization | | | |
+| U1 | Train and eval prompt bytes match | | | |
+| U2 | Loss masked off the prompt | | | |
+| U3 | Packing, attention mask, end token, tokenizer | | | |
+| U4 | LoRA learning rate, rank, and target matrices | | | |
+| U5 | Learning-rate sweep on a held-out slice | | | |
+| U6 | Schedule family logged | | | |
+| U7 | AdamW coefficients, weight decay, gradient clip | | | |
+| U8 | Numeric format recorded | | | |
+| U9 | Init loss and one-batch overfit still pass | | | |
+| U10 | Length distribution after fine-tuning | | | |
+| U11 | Held-out variation and memorization | | | |
+| U12 | Forgetting probe | | | |
+| U13 | Reward, KL, and the deployment prompt | | | |
 | G1 | Gate: earlier rows pass | | | |
 | R1 | More real data, then one regularizer at a time | | | |
 | R2 | Early weights or activations | | | |

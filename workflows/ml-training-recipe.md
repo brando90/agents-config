@@ -37,5 +37,25 @@ log-spaced, and report seed noise with the
 Copy the [check log](../skills/ml-training-recipe/assets/check-log.md) into the experiment directory
 and fill pass, fail, or skip with evidence on every row.
 
+## LLM-era updates (2026)
+
+Karpathy's order still gates the run. Language-model work changed the
+details: the prompt bytes, the loss mask, the adapter learning rate, and
+the schedule. Do the
+[2026 checks](../skills/ml-training-recipe/references/checklist.md#llm-era-updates-2026)
+before you trust a fine-tune. Each check cites the source it follows.
+Those sources were read on 12-05-2026.
+
+A formatting change can move accuracy by tens of points, including after
+instruction tuning
+([Sclar et al., 2023](https://arxiv.org/abs/2310.11324)).
+Match the training prompt to the evaluation prompt, few-shot examples
+included
+([Tulu 3](https://arxiv.org/abs/2411.15124)).
+For LoRA with the usual 1/rank scaling, sweep the learning rate. In that
+study the rate that won sat near 10 times the full fine-tune rate, and
+the authors mark a higher factor on very short runs as preliminary
+([LoRA Without Regret](https://thinkingmachines.ai/blog/lora/)).
+
 Load `ml-research-practice` to predict what an evaluation measures, and
 `llm-judge-recipe` when a model grades the outputs.
