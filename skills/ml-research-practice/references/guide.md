@@ -18,6 +18,7 @@
   | 10: hill-climb the right hills | Anton Osika's tweet of 10-22-2024 recalling Jonas Adler on AlphaFold (slide 28); Sutton, "The Bitter Lesson", 2019, <http://www.incompleteideas.net/IncIdeas/BitterLesson.html> |
 - Motivating failure: `brando90/veribench`, `research_archive/experiments/70_fixing_judge_sepc_amy_spotted_mistake/ISSUE_MAP.md` (Amy Lu, 08-18-2026) and `experiments/101_neurips_te1_judge_validation_audit/README.md`.
 - Sibling skill: [`llm-judge-recipe.md`](../../../workflows/llm-judge-recipe.md) (Karpathy's recipe applied to building and validating LLM judges).
+- Sibling skill: [`ml-training-recipe.md`](../../../workflows/ml-training-recipe.md) (Karpathy's training sanity checks, before regularization or a hyperparameter search).
 
 ## When to use this skill
 

@@ -19,6 +19,8 @@ parser and aggregation. Calculate its score by hand.
 Try a known good answer, a known bad answer and an answer that follows
 the prompt literally. If a [model grades the answers](../skills/llm-judge-recipe/SKILL.md),
 check which evidence it sees and how it maps that evidence to a score.
+When the run trains or fine-tunes a model, pass the
+[training sanity checks](../skills/ml-training-recipe/SKILL.md) before tuning.
 
 ## Explain surprises before scaling
 

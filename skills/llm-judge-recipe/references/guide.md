@@ -11,6 +11,7 @@
   - `experiments/101_neurips_te1_judge_validation_audit/` (the NeurIPS-era judge);
   - earlier negative studies 75, 76, 83, 92 and 92c.
 - Sibling skill: [`ml-research-practice.md`](../../../workflows/ml-research-practice.md) (expect-then-verify; Rylan Schaeffer's CS229 lessons).
+- Sibling skill: [`ml-training-recipe.md`](../../../workflows/ml-training-recipe.md) (the same recipe for training and fine-tuning runs).
 
 ## When to use this skill
 

@@ -13,9 +13,10 @@ BUDGETS = {
     'AGENTS.md': (8200, 1060, 200),
     'CLAUDE.md': (8200, 1060, 200),
     # 12-03-2026: 29000 -> 29300 bytes and 3610 -> 3650 words for Trigger Rule 97.
-    'INDEX_RULES.md': (29300, 3650, 250),
+    # 12-05-2026: 29300 -> 29400 bytes for Trigger Rule 98.
+    'INDEX_RULES.md': (29400, 3650, 250),
 }
-EXPECTED = {'hard': set(range(1, 12)), 'trigger': set(range(6, 98)),
+EXPECTED = {'hard': set(range(1, 12)), 'trigger': set(range(6, 99)),
             'guideline': set(range(14, 26))}
 LINK = re.compile(r'\]\((?:<([^>]+)>|([^\s)]+))(?:\s+"[^"]*")?\)')
 
@@ -25,6 +26,7 @@ SKILL_GUIDES = {
     'interactive-html-explainer': 'writing/explanations/interactive-html-explainer.md',
     'llm-judge-recipe': 'workflows/llm-judge-recipe.md',
     'ml-research-practice': 'workflows/ml-research-practice.md',
+    'ml-training-recipe': 'workflows/ml-training-recipe.md',
     'ml-research-writing': 'writing/ml_research/ml_research_writing.md',
     'question-screenshot-ingest': 'workflows/question-screenshot-ingest.md',
     'sail-blog-writing': 'writing/ml_research/write-sail-blog-post.md',
