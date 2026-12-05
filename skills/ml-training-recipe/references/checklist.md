@@ -4,10 +4,11 @@ Run these checks in order. Each one states the result you expect before
 you measure it. A failure stops the run until you fix it or record why
 the row does not apply.
 
-Andrej Karpathy, "A Recipe for Training Neural Networks," 04-25-2019:
-<https://karpathy.github.io/2019/04/25/recipe/>. Read the post. Lines in
-quotation marks are short excerpts. The language-model section carries
-the same process over to fine-tuning and to metrics on generated text.
+This checklist follows Andrej Karpathy,
+"[A Recipe for Training Neural Networks](https://karpathy.github.io/2019/04/25/recipe/)"
+(04-25-2019). Read the post. Lines in quotation marks are short excerpts.
+The language-model section carries the same process over to fine-tuning
+and to metrics on generated text.
 
 ## Record every check
 

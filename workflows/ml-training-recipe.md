@@ -5,6 +5,10 @@ description: Use when training or fine-tuning a model, running Karpathy's traini
 
 # Earn trust in the run before you tune
 
+The checklist follows Andrej Karpathy,
+"[A Recipe for Training Neural Networks](https://karpathy.github.io/2019/04/25/recipe/)"
+(04-25-2019).
+
 Write the loss and each metric you expect before the first step. A failed
 check stops the run. Record every check in the experiment directory.
 
