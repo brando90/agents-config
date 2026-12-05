@@ -55,6 +55,17 @@ file, or a short note). The expected value for each id is in the
 | U11 | Held-out variation and memorization | | | |
 | U12 | Forgetting probe | | | |
 | U13 | Reward, KL, and the deployment prompt | | | |
+| U14 | Tanh tail fraction at init, dead columns | | | |
+| U15 | Per-tensor update-to-data ratio | | | |
+| U16 | Residual output scale at init | | | |
+| U17 | Global gradient norm beside the clip | | | |
+| U18 | Token batch, micro-batch, mean loss | | | |
+| U19 | Weight decay only on dim >= 2 | | | |
+| U20 | Bfloat16 autocast, no gradient scaler | | | |
+| U21 | Completion-token loss beside validation loss | | | |
+| U22 | Two trainers match on a frozen debug state | | | |
+| U23 | Validation bits per byte and fixed-prompt samples | | | |
+| U24 | Training text spreads work across tokens | | | |
 | G1 | Gate: earlier rows pass | | | |
 | R1 | More real data, then one regularizer at a time | | | |
 | R2 | Early weights or activations | | | |

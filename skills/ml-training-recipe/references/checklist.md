@@ -418,7 +418,7 @@ is a copy.
 ## LLM-era updates (2026)
 
 The short list is in [SKILL.md](../SKILL.md#llm-era-updates-2026).
-The sourced notes for U1–U13 are in [llm-era.md](llm-era.md).
+The sourced notes for U1–U24 are in [llm-era.md](llm-era.md).
 Fill those log rows when that note says they apply. They do not
 replace the 2019 order above.
 
@@ -428,7 +428,7 @@ replace the 2019 order above.
 
 **Expected:** D1 through D4, S1 through S16, and O1 through O3 are pass
 or a justified skip. Each of L1 through L8, and U1, U2, U3, U4, U9, U10,
-U11, and U12, is included when that row says it applies. U5, U6, U7, U8,
+U11, U12, and U14 through U24, is included when that row says it applies. U5, U6, U7, U8,
 and U13 stay empty while this row is fail. A reported learning rate,
 schedule, or reinforcement-learning result needs those rows filled when
 they apply.
