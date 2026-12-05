@@ -12,7 +12,7 @@ If your client does not list a skill, open its `SKILL.md` under `~/agents-config
 | What are you doing? | Skills to read | Shared rules |
 |---|---|---|
 | Design an experiment, check a scorer or explain a surprising result | [Research practice](ml-research-practice/SKILL.md) | [76](../rules/research.md#trigger-rule-76) |
-| Train, fine-tune or tune against an evaluation | [Training recipe](ml-training-recipe/SKILL.md) · [Checklist](ml-training-recipe/references/checklist.md) · [Check log](ml-training-recipe/assets/check-log.md) | [98](../rules/research.md#trigger-rule-98) |
+| Train, fine-tune or tune against an evaluation | [Training recipe](ml-training-recipe/SKILL.md) · [Optional diagnostics](ml-training-recipe/references/checklist.md) | [98](../rules/research.md#trigger-rule-98) |
 | Build or validate a large language model judge or reward model | [Judge recipe](llm-judge-recipe/SKILL.md) | [77](../rules/research.md#trigger-rule-77) |
 | Write a paper or report | [Research writing](ml-research-writing/SKILL.md) · [Scientific terminology](scientific-terminology/SKILL.md) | [13](../rules/writing.md#trigger-rule-13), [85](../rules/writing.md#trigger-rule-85) |
 | Review a paper | [Paper review](review-paper/SKILL.md) | [13](../rules/writing.md#trigger-rule-13) |
@@ -51,7 +51,7 @@ to check links and section anchors, including those in references.
 | [`mega-tech-report`](mega-tech-report/SKILL.md) | One `.tex` per research result in the repo's LaTeX folder, built into one chronological `mega_tech_report.pdf` (Rule 93); script, preamble and result template. |
 | [`ml-research-practice`](ml-research-practice/SKILL.md) | Predict metric values, trace one example and explain unexpected results. |
 | [`ml-research-writing`](ml-research-writing/SKILL.md) | Match manuscript claims to evidence and apply the research writing conventions. |
-| [`ml-training-recipe`](ml-training-recipe/SKILL.md) | Karpathy's sanity checks before a training or fine-tuning run is tuned: data, skeleton, one-batch overfit, a no-update baseline, raw outputs, then a wide search. Loaded by Trigger Rule 98. |
+| [`ml-training-recipe`](ml-training-recipe/SKILL.md) | Check the data, loss, scoring and training loop before tuning. Includes a no-update test for pretrained models. See Rule 98. |
 | [`paper-title-writing`](paper-title-writing/SKILL.md) | Falsifiable, single-clause, direct-active Machine Learning (ML) and Artificial Intelligence (AI) paper titles (`7–11` words, no-colon default, shock-vs.-nitpick calibration, caveated scope check, and progressive-disclosure case study). |
 | [`phd-defense-slides`](phd-defense-slides/SKILL.md) | Doctoral-defense-style research talks: four-part narrative, Stanford template, three-slide batches, source and visual verification, Google Slides and synchronized repository artifacts. |
 | [`phd-defense-stanford`](phd-defense-stanford/SKILL.md) | Stanford computer science doctoral defenses across papers. Includes a recurring contribution map, two restricted references and [slides 5 and 6 on evidence versus inference](phd-defense-stanford/references/evidence-vs-inference.md). |

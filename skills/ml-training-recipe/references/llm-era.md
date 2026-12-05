@@ -1,11 +1,9 @@
 # LLM-era updates (2026)
 
-The short list is in [SKILL.md](../SKILL.md#llm-era-updates-2026).
-This note is the longer source for each U row. Checked against the
-linked sources on 12-05-2026. A number here is from the cited setup.
-It is not a universal constant. Skip a row, with the reason, when the
-run is not that kind of training. These rows do not replace Karpathy's
-2019 order in the [checklist](checklist.md).
+Use the [short recipe](../SKILL.md) for a routine run. This reference
+explains the optional diagnostic rows U1–U24 in the [full log](../assets/check-log.md).
+Consult the relevant section when debugging. The numerical settings
+below describe the cited experiments. Check them against your own setup.
 
 As of 12-05-2026: U14–U24 are the later Karpathy checks, from the
 makemore part 3 lecture, the GPT-2 reproduction, llm.c, nanochat, and
@@ -16,10 +14,9 @@ build-nanogpt `6104ab1b5392`, llm.c `f1e2ace65149`, nanochat
 
 ### U1. Train prompt and eval prompt are the same bytes
 
-**Expected:** the saved training prompt and the saved evaluation prompt
-use the same chat template, the same system text, and the same number of
-few-shot examples. A fine-tune gain is larger than the spread across
-formats you might actually ship.
+**Expected:** for a matched evaluation, check the chat template, system
+text and example count against training. For a deliberate format change,
+compare the base and tuned models within each format on the same items.
 
 **Do:** this sharpens L1 and L2. [Sclar et al., 2023](https://arxiv.org/abs/2310.11324)
 changed only formatting, on Llama-2-13B among other models, and saw
@@ -34,8 +31,8 @@ chain-of-thought prompt used at evaluation. The
 downstream benchmarks, and its supervised-fine-tuning chapter starts with
 a baseline whose only job is to show that the template behaves.
 
-**Fail:** training and evaluation differ by a role tag, a newline, or a
-few-shot block, or the reported gain is smaller than the format spread.
+**Fail:** an unintended role tag, newline or example changes the prompt,
+or the conclusion ignores a gain that disappears under another format.
 
 ### U2. Loss is masked off the prompt
 
@@ -522,9 +519,8 @@ gradients, at
 [the quick start](https://github.com/karpathy/llm.c/blob/master/README.md#L22).
 The test compares logits and loss
 with PyTorch, then runs 10 Adam steps and checks that the losses match.
-"A few optimizer steps" in the short list is those 10 steps. The readme
-does not say the logits match again after each step. Check the loss on
-those steps, and say so. Skip this row when there is only one trainer.
+Compare the losses at each step. The test checks logits only at the
+start. Skip this row when there is only one trainer.
 S4 is two runs of the same code. This row is two codebases.
 
 **Fail:** a second trainer exists and this comparison was never run, or

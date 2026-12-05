@@ -1,31 +1,19 @@
 # Checks before you tune a training run
 
-Run these checks in order. Each one states the result you expect before
-you measure it. A failure stops the run until you fix it or record why
-the row does not apply.
+Start with the [short recipe](../SKILL.md). Look up a specific check
+here when it fails or when you need a more detailed audit. Each entry
+gives an expected result, a procedure and a failure condition.
 
-This checklist follows Andrej Karpathy,
-"[A Recipe for Training Neural Networks](https://karpathy.github.io/2019/04/25/recipe/)"
-(04-25-2019). Read the post. Lines in quotation marks are short excerpts.
-The language-model section carries the same process over to fine-tuning
-and to metrics on generated text. Later details are the short list in
-[SKILL.md](../SKILL.md#llm-era-updates-2026) and the notes in
-[llm-era.md](llm-era.md). They do not replace the 2019 order.
+The training sequence comes from Andrej Karpathy’s
+[A Recipe for Training Neural Networks](https://karpathy.github.io/2019/04/25/recipe/).
+The language-model checks extend it to fine-tuning and generation.
 
 ## Record every check
 
-Copy the [check log](../assets/check-log.md) into the experiment directory,
-next to the saved outputs. Fill the observed value, the evidence path, and
-pass, fail, or skip. A skip needs a reason in the observed column. Leave
-the blank template in this skill directory unchanged. Keep secrets and
-private data out of the log; point at repository paths.
-
-Regularization, dropout, augmentation, weight decay, and the
-hyperparameter search wait until the gate row is pass.
-
-Karpathy's process adds one unverified piece at a time. At every step,
-"we make concrete hypotheses about what will happen and then either
-validate them with an experiment or investigate until we find some issue."
+Use the experiment log from the short recipe. For a detailed audit,
+copy the [full log](../assets/check-log.md) into the experiment directory.
+Record relevant checks as pass, fail or skip with evidence or a reason.
+Keep private data out of the log. Fix failed checks before tuning.
 
 ## Data
 
@@ -312,28 +300,25 @@ which one did what.
 
 ## Language-model fine-tuning and generation metrics
 
-L1, L2, L4, L5, L7, and L8 are required when the run fine-tunes a
-language model or the metric scores generated text. L3 is required when
-the run loads a pretrained checkpoint. L6 is required whenever the
-evaluation writes a row per item. Mark a row skip, with the reason, when
-it does not apply.
+Use L1–L8 to investigate language-model results. L3 also applies to any
+pretrained checkpoint. Use L6 whenever evaluation saves per-item results.
 
 ### L1. Chat template and the raw prompt
 
-**Expected:** training and evaluation apply the same template, and the
-saved token ids match that choice.
+**Expected:** the saved token IDs match the intended template for each
+condition. For a matched comparison, use the same prompt format.
 
 **Do:** dump the token ids and the decoded text after the template, for a
 training row and an evaluation row. Diff the raw string against the
 templated string so a missing role or an extra newline is visible.
 
-**Fail:** training saw one format and evaluation scored another, or the
-only comparison was the template's name.
+**Fail:** a format change went unnoticed, or the only comparison was
+the template’s name.
 
 ### L2. Prompt-format sensitivity
 
-**Expected:** the base model's score under each format you might ship is
-written down. A fine-tune gain has to exceed that spread.
+**Expected:** report base and fine-tuned scores within each format.
+A gain that changes sign across formats limits the claim you can make.
 
 **Do:** change one surface detail at a time, such as a system prompt, an
 answer prefix, or a trailing newline. Re-score the same items.
@@ -417,27 +402,20 @@ is a copy.
 
 ## LLM-era updates (2026)
 
-The short list is in [SKILL.md](../SKILL.md#llm-era-updates-2026).
-The sourced notes for U1–U24 are in [llm-era.md](llm-era.md).
-Fill those log rows when that note says they apply. They do not
-replace the 2019 order above.
+See the [language-model reference](llm-era.md) for U1–U24. Use the
+sections that match the architecture, objective and evaluation.
 
 ## Gate
 
 ### G1. Earlier rows pass
 
-**Expected:** D1 through D4, S1 through S16, and O1 through O3 are pass
-or a justified skip. Each of L1 through L8, and U1, U2, U3, U4, U9, U10,
-U11, U12, and U14 through U24, is included when that row says it applies. U5, U6, U7, U8,
-and U13 stay empty while this row is fail. A reported learning rate,
-schedule, or reinforcement-learning result needs those rows filled when
-they apply.
+**Expected:** the applicable checks in the [short recipe](../SKILL.md)
+pass before regularization or a hyperparameter search.
 
-**Do:** fill this row only after those rows are filled. Later rows stay
-empty until this one is pass.
+**Do:** record the evidence and explain any skips. When debugging a
+failure, rerun the affected check after fixing its cause.
 
-**Fail:** a regularization or search row is filled while this row is
-unfilled or fail.
+**Fail:** a required check failed or lacks evidence when tuning starts.
 
 ## Regularize
 

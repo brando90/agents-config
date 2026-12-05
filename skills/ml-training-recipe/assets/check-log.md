@@ -1,13 +1,11 @@
 # Training check log
 
-Copy this file into the experiment directory and fill it in there. Leave
-this copy blank. On the experiment copy, put the date `MM-DD-YYYY` in the
-title and again in the first line of the body.
-
-Write `pass`, `fail`, or `skip` in Result. A skip needs the reason in
-Observed. Point Evidence at a path in the repository (a dump, a metric
-file, or a short note). The expected value for each id is in the
-[training checklist](../references/checklist.md).
+Optional detailed audit. The [short recipe](../SKILL.md) includes the
+routine log format. For a deeper investigation, copy the table into the
+experiment directory and keep the relevant rows. Date the copy and record
+each result as pass, fail or skip. Include the observed value, evidence
+path or reason for skipping. See the [detailed checks](../references/checklist.md)
+and [language-model examples](../references/llm-era.md) for expected results.
 
 | Id | Check | Result | Observed | Evidence |
 |---|---|---|---|---|
