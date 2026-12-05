@@ -4,6 +4,23 @@
 
 **TLDR:** Every skill is a folder with a `SKILL.md`, and all of them live in this one folder. `config/pi/skills` is a link to it, so the Pi installer and the auto-sync service link every skill here into `~/.codex/skills`, `~/.claude/skills` and `~/.agents/skills`.
 
+## Machine learning skills
+
+Pick every row that applies. Read the linked skill before the corresponding step.
+If your client does not list a skill, open its `SKILL.md` under `~/agents-config/skills/` directly.
+
+| What are you doing? | Skills to read | Shared rules |
+|---|---|---|
+| Design an experiment, check a scorer or explain a surprising result | [Research practice](ml-research-practice/SKILL.md) | [76](../rules/research.md#trigger-rule-76) |
+| Train, fine-tune or tune against an evaluation | [Training recipe](ml-training-recipe/SKILL.md) · [Checklist](ml-training-recipe/references/checklist.md) · [Check log](ml-training-recipe/assets/check-log.md) | [98](../rules/research.md#trigger-rule-98) |
+| Build or validate a large language model judge or reward model | [Judge recipe](llm-judge-recipe/SKILL.md) | [77](../rules/research.md#trigger-rule-77) |
+| Write a paper or report | [Research writing](ml-research-writing/SKILL.md) · [Scientific terminology](scientific-terminology/SKILL.md) | [13](../rules/writing.md#trigger-rule-13), [85](../rules/writing.md#trigger-rule-85) |
+| Review a paper | [Paper review](review-paper/SKILL.md) | [13](../rules/writing.md#trigger-rule-13) |
+
+For example, when fine-tuning a judge, use research practice to define the evaluation,
+the training recipe to check the run before a sweep, and the judge recipe to compare
+predictions with human ratings.
+
 ## Write a skill
 
 Use [Pedro Cattori’s skill guide](https://github.com/pcattori/skills/blob/main/skill-write/SKILL.md)

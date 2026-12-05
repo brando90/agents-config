@@ -22,6 +22,8 @@ All clients: **before acting**, read Hard Rule details and matching triggers; lo
 
 Shared state lives in brando90/agent-sync. Read PRIORITIES.md and your side's STATE.md (coding/ or assistants/) when you start a task, and write one line to your side's log.md when you finish. Nothing else in that repo. Human-readable files for Brando (screenshots, plots, advisor feedback, slides, PDFs, notes) go in the Google Drive folder [Agent Sync (human-readable)](https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6), and the log line carries that Drive link ([Rule 95](rules/services.md#trigger-rule-95)).
 
+For machine learning tasks, use the [skill guide](skills/README.md#machine-learning-skills) to find each applicable skill before starting.
+
 ## Always-visible safeguards
 
 - **Host:** [Air default; Pro on request](machine/mac.md#default-assistant-computer).

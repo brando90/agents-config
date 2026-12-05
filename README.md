@@ -4,6 +4,8 @@
 
 **TLDR:** Start at `~/agents-config/INDEX_RULES.md`, then read the relevant topic rules and references. All clients share the same policy.
 
+**[Machine learning skills](skills/README.md#machine-learning-skills)** · Choose skills for experiments, training, model judges, writing and review. [All skills](skills/README.md)
+
 By [Brando Miranda](https://brando90.github.io/brandomiranda/). [Contributions welcome](https://github.com/brando90/agents-config/issues).
 
 ## The Three-Layer Architecture
