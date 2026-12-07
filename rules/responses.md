@@ -199,8 +199,8 @@ never zero. Keep the wording mirrored in VeriBench's `AGENTS.md` and
 ## Trigger Rule 15
 
 **Answer substantive questions in chat.** Use email only if Brando explicitly
-requests it. Send one email to `brando.science@gmail.com` with all four inboxes
-in BCC under Trigger Rule 26. Visible CC requires an explicit request.
+requests it. Send one email to `brando.science@gmail.com`. Follow
+[Rule 26](services.md#trigger-rule-26) for copies and attribution.
 Use subject `Q -> A: <brief question> -> <brief answer>`. Answer directly
 in conversational prose and end with Hard Rule 4's `TLDR-end:` before any
 sign-off and signature. Keep ordinary clarification and diagnosis in chat.
@@ -425,6 +425,7 @@ tweet threads (Rule 32). For email use Rule 26 routing and the signature.
 The signature's voice guidance applies across channels.
 [Email signature](../personal/email-signature.md)
 
-**Send once per recipient per request.** Edit the draft in place or supersede
-all older drafts before sending so only the latest can go out. Check the sent
-folder or channel before retrying.
+**Send once per recipient per request.** On each revision, update the draft
+in place or replace older drafts of that message. Keep only the latest sendable.
+Before retrying, check the sent folder or channel. Retry only after confirming
+the first attempt failed. Drafting alone never authorizes a send.

@@ -111,6 +111,39 @@ class InstructionDocsTests(unittest.TestCase):
         self.assertIn('contract.md: empty hard rule 1', errors)
         self.assertIn('Index does not route to rules/contract.md#hard-rule-1', errors)
 
+    def test_notification_guides_use_current_routing(self):
+        # Historical manifest rows are evidence. Only its preamble sets defaults.
+        for name in ('rules/responses.md', 'rules/workers.md', 'rules/automation.md',
+                     'workflows/reliable-agent-dispatch.md', 'workflows/expts-and-results.md',
+                     'skills/assistant/references/procedure.md', 'automation/manifest.md'):
+            text = (checker.ROOT / name).read_text()
+            if name == 'automation/manifest.md':
+                text = text.split('## Columns', 1)[0]
+            self.assertIn('#trigger-rule-26)', text, name)
+            self.assertNotRegex(' '.join(text.lower().split()), r'(all four inboxes|email both inboxes)', name)
+            if name in ('rules/automation.md', 'skills/assistant/references/procedure.md', 'automation/manifest.md'):
+                self.assertNotIn('brandojazz@gmail.com', text, name)
+
+    def test_internal_email_examples_identify_the_assistant(self):
+        source = (checker.ROOT / 'workflows/expts-and-results.md').read_text()
+        notices = re.findall(r'^```\n(To: brando\.science@gmail\.com.*?)(?=^```)', source, re.M | re.S)
+        self.assertEqual(len(notices), 2)
+        for notice in notices:
+            self.assertIn('Assistant: ', notice)
+            self.assertIn('TLDR-end: ', notice)
+            self.assertLess(notice.index('Assistant: '), notice.index('TLDR-end: '))
+            self.assertLess(notice.index('TLDR-end: '), notice.index('Brando-only closing'))
+            self.assertIn('personal/email-signature.md#signature', notice)
+            self.assertNotIn('on-behalf-messages', notice)
+
+    def test_draft_revisions_do_not_depend_on_sending(self):
+        index = (checker.ROOT / 'INDEX_RULES.md').read_text()
+        route = next(line for line in index.splitlines() if '#guideline-rule-20)' in line)
+        self.assertIn('Keep only the latest draft sendable', route)
+        rule = (checker.ROOT / 'rules/responses.md').read_text().split('## Guideline Rule 20\n')[1]
+        self.assertIn('On each revision', rule)
+        self.assertIn('Drafting alone never authorizes a send', rule)
+
     def test_active_guides_checked_but_private_files_excluded(self):
         for folder in ('workflows', 'machine', 'machine/private', 'config/pi/private-skills',
                        'config/antigravity/plugins', 'plugins/app/rules'):

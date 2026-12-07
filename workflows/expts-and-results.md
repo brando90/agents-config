@@ -541,21 +541,21 @@ Full results at: experiments/<NN>_<name>/results_summary/<file>.md
 Experiment plan at: experiments/<NN>_<name>/experiment_plan.md
 Optional existing external report: <URL, only if relevant; omit this line otherwise>
 
+Assistant: <actual assistant name, identifying writer and sender if different>
 TLDR-end: [<project>: <task>] <Verified outcome in 1–2 sentences; include a real decision/deadline only if applicable.>
-
-<drafted-with sign-off and email signature from ~/agents-config/personal/email-signature.md>
+<Brando-only closing from personal/email-signature.md#signature>
 ```
 
 ### Rules
 
 1. **Send only when Trigger Rule 14 fires.** Default QA, ordinary edits, routine experiment runs, and exploratory reads do not email by default.
-2. **No CC by default.** Internal notifications go to `brando.science@gmail.com` and explicitly BCC all four inboxes under Trigger Rule 26, including sender and To addresses. Visible CC requires an explicit request.
+2. **Follow [Rule 26](../rules/services.md#trigger-rule-26).** Send to `brando.science@gmail.com`. Use only that address for BCC by default. Add other copies only on request.
 3. **Subject line** must include the experiment number, name, pass rate, and a short takeaway. Keep it scannable from a phone notification.
 4. **[PASS]/[FAIL] tags** on every individual item — Brando skims these first.
 5. **Exact model IDs** in the Config section — never "Claude" or "GPT", always the full ID.
 6. **Link the experiment-folder Markdown report.** It is sufficient under `== LINKS ==`. Include an existing external report URL when relevant, but do not create or update W&B artifacts without an explicit user request, and do not delay an otherwise authorized completion notification for them.
 7. **Include file paths** to the full results and experiment plan so Brando can jump straight to the details.
-8. **End the body with `TLDR-end: [proj: task]`** under Hard Rule 4, then append the sign-off and signature from `~/agents-config/personal/email-signature.md`. Verify the summary matches the final body.
+8. **Check the close.** Verify `Assistant:` and `TLDR-end:`, then use the [Brando-only closing](../personal/email-signature.md#signature). Rule 70 notices end at the summary.
 9. **If an explicitly tracked task failed entirely**, still send the email. Subject: `[QA] <name> — FAILED (<reason>)`. Include the error details and what you think went wrong. Link the partial Markdown report; an existing external report URL may be included as optional historical evidence.
 
 ---
@@ -608,19 +608,19 @@ Links:
 - <repo URL(s) or PR link(s) if applicable>
 - <doc path(s)>
 
+Assistant: <actual assistant name, identifying writer and sender if different>
 TLDR-end: [<project>: <task>] <Verified outcome in 1–2 sentences; include a real decision/deadline only if applicable.>
-
-<drafted-with sign-off and email signature from ~/agents-config/personal/email-signature.md>
+<Brando-only closing from personal/email-signature.md#signature>
 ```
 
 ### Rules (explicitly tracked-task emails)
 
 1. **Send only for explicitly tracked significant tasks** — after the final commit/push/QA, not before.
-2. **No CC by default.** Use `To: brando.science@gmail.com` and explicitly BCC all four inboxes under Trigger Rule 26, including sender and To addresses; preserve additional recipients Brando explicitly names.
+2. **Follow [Rule 26](../rules/services.md#trigger-rule-26).** Send to `brando.science@gmail.com`. Use only that address for BCC by default. Add other copies only on request.
 3. **Subject line** must be scannable from a phone lock screen — task in 5-8 words, outcome tag (DONE / PARTIAL / BLOCKED).
 4. **List every touched file** under WHAT CHANGED with a one-liner. No walls of prose.
 5. **Include commit SHAs and push status** so Brando can pull/verify from any machine.
-6. **End the body with `TLDR-end: [proj: task]`** under Hard Rule 4, then append the sign-off and signature from `~/agents-config/personal/email-signature.md`. Verify the summary matches the final body.
+6. **Check the close.** Verify `Assistant:` and `TLDR-end:`, then use the [Brando-only closing](../personal/email-signature.md#signature). Rule 70 notices end at the summary.
 7. **If the task is BLOCKED or PARTIAL**, still send the email. Subject: `[Task] <desc> — BLOCKED (<reason>)` or `— PARTIAL`. Explain what's done, what's not, what's needed to unblock.
 
 ---

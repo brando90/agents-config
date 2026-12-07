@@ -26,8 +26,8 @@ headless and background agents, and anything that restarts them.
    [automation/manifest.md](../automation/manifest.md). Stop an unlisted job when found.
 4. **Gate every launch at 80%.** Read both the all-model and Fable weekly meters before
    each launch. Stop launching new calls when either reaches 80%.
-5. **Email both inboxes when a loop stops.** For completion, a limit, an error or a kill,
-   email `brando.science@gmail.com` and `brandojazz@gmail.com`. Include what ran, why it
+5. **Email Brando once when a loop stops.** For completion, a limit, an error or
+   a kill, follow [Rule 26](services.md#trigger-rule-26). Include what ran, why it
    stopped, the log path and the suggested next step, even if it is "done, ignore".
 6. **Get Brando's yes for each restart.** This applies to manual restarts and restarts from
    watchdogs, cron, launchd keep-alive or tmux. Stop normally with SIGTERM. Keep all files

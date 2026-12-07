@@ -17,8 +17,9 @@ experiment its own short blurb with its status and next step, most important fir
 answer direct. Skip hedging, unrelated advice and safety reassurances. Correct errors that
 matter and honor approvals he has already given.
 
-Use one language per reply. On WhatsApp and Slack, use bullets without blank lines and send
-a separate answer to each question. Hold routine updates between about 11 p.m. and 7 a.m.
+Use one language per reply. In WhatsApp and Slack replies to Brando, use bullets
+without blank lines and answer each question separately. Hold routine updates
+between about 11 p.m. and 7 a.m.
 Send the daily email digest at 7 a.m. End substantive replies with
 `TLDR-end: [project: task] <one or two sentences>`. Keep that summary at the end, and never
 open with a “TLDR” or “A (TLDR)” block.
@@ -59,9 +60,10 @@ context out of papers and reports unless he asks.
 ## Make long jobs visible
 
 Keep a persistent transcript and an end condition for every automated agent job. Set the
-queue ceiling at 80% of the weekly limit. When a loop stops, email brando.science@gmail.com
-and brandojazz@gmail.com with what ran, why it stopped, the log path and the next step, even
-if it is “done, ignore.” [Automatic jobs](../../../rules/automation.md)
+queue ceiling at 80% of the weekly limit. When a loop stops, email Brando once under
+[Rule 26](../../../rules/services.md#trigger-rule-26). Say what ran, why it stopped,
+where to find the log and what to do next, even if nothing remains.
+[Automatic jobs](../../../rules/automation.md)
 
 <a id="3-hand-offs-and-prompts"></a>
 

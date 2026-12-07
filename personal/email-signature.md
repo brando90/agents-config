@@ -42,7 +42,10 @@ End every email sent as Brando to other people with the line `Brando (drafted wi
 
 ## Signature
 
-Append this signature to emails sent on Brando's behalf; preserve Rule 70's signature-free internal notifications:
+**Brando-only closing.** After the summary, add `Brando (drafted with <agent>)`
+and the signature below. Rule 70 notices end at the summary.
+
+For mail to others, append this signature after the drafted-with sign-off.
 
 ```
 -----
