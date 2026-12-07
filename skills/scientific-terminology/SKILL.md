@@ -15,6 +15,16 @@ Define a new term on first use. Give the type or units when relevant.
 Repeat the chosen term in the prose, figures and tables. Switching from
 “score” to “degree” can make a reader look for a second metric.
 
+## Terms of art keep their standard meaning
+
+Check a term's standard definition before using it. In machine learning,
+"calibrated" means predicted probabilities agree with observed frequencies;
+use it only with the diagnostic reported beside the claim (reliability
+diagram, expected calibration error or another calibration error). For a map
+or model fitted to human ratings write "fitted"; for a check against human
+ratings write "validated against human ratings"; for a trained model write
+"learned".
+
 ## Carry a rename through the paper
 
 Follow the [rename procedure](references/procedure.md). Check captions,
