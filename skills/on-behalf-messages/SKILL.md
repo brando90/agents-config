@@ -50,3 +50,10 @@ In a Markdown-rendered channel (Slack and similar), a line of dashes directly
 under `Sincerely, Brando Miranda (crafted with love with SOTA AI)` turns that
 line into a bold heading. Leave a blank line before and after `-----`.
 Plain-text email can keep the separator on the next line, as in his sent mail.
+
+## Send one message per recipient
+
+Send exactly one message to each recipient for each ask. When a draft is
+revised, discard or supersede every older draft before anything goes out, so
+only the latest text can be sent. On 12-07-2026 two near-identical direct
+messages went to the same person.
