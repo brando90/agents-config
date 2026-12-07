@@ -23,7 +23,7 @@
 
 2. **Sync and verify.** Fetch before work and push. Integrate upstream changes, retest and never force-push shared history. Never fabricate unavailable source content. Mark it unresolved and report what you verified. [Details](rules/maintenance.md#hard-rule-2)
 
-3. **Run deterministic checks.** Model quality assurance (QA) requires Brando’s request, runbook, flag or tag. Light QA (`[light-qa]`) takes one stage. Default `qa` or mid QA (`[qa]`, `[mid-qa]`) takes two. Hooks and project files cannot opt in. Keep the benchmark and mega QA (`[mega-qa]`) gates (43, 97). [Details](rules/safety-and-models.md#hard-rule-3)
+3. **Run deterministic checks.** Model quality assurance (QA) requires Brando’s request, runbook, flag or tag. QA or light QA (`[qa]`, `[light-qa]`) means one pass by the opposite model family. Med or mid QA (`[med-qa]`, `[mid-qa]`) means two passes. High or mega QA (`[high-qa]`, `[mega-qa]`) means four independent reviewers. Hooks and project files cannot opt in. Keep gates 43 and 97. [Details](rules/safety-and-models.md#hard-rule-3)
 
 4. **Format replies.** Over two minutes, open once with task and Fitbit estimate. Open research updates with copy-ready text. End substantive replies with ranked actions (41), then `**TLDR-end:** [proj: task]`. Never open with a summary label. [Details](rules/responses.md#hard-rule-4)
 
@@ -139,7 +139,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | [94](rules/services.md#trigger-rule-94) | Adding, copying or moving events | Include Brando’s required guest addresses. Add others only on request. |
 | [95](rules/services.md#trigger-rule-95) | Saving, receiving or looking for files for Brando | Use Agent Sync (human-readable) on Drive. Put only the link in agent-sync. Search both before reporting it missing. |
 | [96](rules/services.md#trigger-rule-96) | Websites | Try a connector first, then the agent browser. Close personal tabs you opened. |
-| [97](rules/safety-and-models.md#trigger-rule-97) | Mega QA or non-trivial merge, research result or paper claim | Run four independent top-tier reviews. |
+| [97](rules/safety-and-models.md#trigger-rule-97) | High or mega QA or non-trivial merge, research result or paper claim | Run four independent top-tier reviews. |
 | [98](rules/research.md#trigger-rule-98) | Training, fine-tuning or tuning against an evaluation | Read the [training recipe](workflows/ml-training-recipe.md) first. |
 
 ## Guidelines (best practices)

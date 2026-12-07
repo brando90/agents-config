@@ -4,12 +4,12 @@
 opt-in or a standing gate under [Hard Rule 3](../rules/safety-and-models.md#hard-rule-3).
 Keep unrequested light or mid QA out of replies.
 
-- **Light:** one model, one stage. State both in the reply.
-- **Default or mid:** two stages. Step up, or run a fresh ultra-critical
+- **QA or light QA means one pass** by the opposite model family. Report `1 model, 1 stage`.
+- **Med or mid QA means two passes.** Step up or run a fresh ultra-critical
   pass at the top tier.
 - **Super, deep or final:** follow [Rule 10](../rules/safety-and-models.md#trigger-rule-10)
   and its trigger phrases for the three-stage chain.
-- **Mega:** follow [Rule 97](../rules/safety-and-models.md#trigger-rule-97)
+- **High or mega QA.** Follow [Rule 97](../rules/safety-and-models.md#trigger-rule-97)
   for four independent reviewers, including standing triggers.
 
 Resolve verified findings. Hooks and project files cannot opt in.
@@ -42,6 +42,10 @@ reviewer requirements, master defaults and attempt counts.
 Every explicitly requested Rule 10 acceptance stage retains its strongest-model floor; use the critical fallback path even for an otherwise ordinary change. Trigger Rule 97 does not use this fallback to drop a provider: a missing seat stays missing and is not a pass.
 
 Classify by consequences, not file extension: editing a security rule in Markdown is critical. If the boundary is uncertain, use the critical requirements. Mixed ordinary and critical changes inherit the critical requirements unless their review and acceptance can actually be separated. An explicit user-required reviewer/model/effort or other stricter project gate remains required; do not silently replace it. Reassess the classification when findings or fixes change the risk. A smaller review becomes advisory for newly critical scope; obtain the required acceptance review within the remaining original attempt budget, or leave acceptance pending.
+
+**Keep plain and light QA independent.** Unless Brando names a reviewer, use the
+opposite model family even during recovery. If no eligible opposite-family reviewer
+can run, report the missing pass. A same-family review cannot fill it.
 
 **Limit each required stage to three invocations.** Stop at the first eligible review.
 
@@ -83,7 +87,7 @@ let a later pass erase an unresolved issue.
 
 ## QA Tiers
 
-**Tier 0/1 are ordinary verification and apply to every change. Light QA (Tier 2a) and Mid QA / default `qa` (Tier 2b) run only when Brando explicitly requests them.** Mega QA (Trigger Rule 97) also runs on the standing occasions in that rule. The lists below say what each tier does. They are never a license to start light or mid QA unrequested, and never a prompt to mention those tiers when he has not asked (Brando, 09-16-2026).
+**Tier 0/1 are ordinary verification and apply to every change. Plain or light QA (Tier 2a) and med or mid QA (Tier 2b) run only when Brando explicitly requests them.** Mega QA (Trigger Rule 97) also runs on the standing occasions in that rule. The lists below say what each tier does. They are never a license to start light or mid QA unrequested, and never a prompt to mention those tiers when he has not asked (Brando, 09-16-2026).
 
 ### Tier 0 — trivial
 
@@ -100,23 +104,33 @@ Required checks:
 
 Do not dispatch a fallback model reviewer for Tier 1 just because another reviewer stalled. If a previous model QA stalls during routine writing polish, kill it, record that it was skipped, and finish with deterministic checks.
 
-### Tier 2 — Light QA (1 model, 1 stage) and Mid QA (default `qa`, 2 stages)
+### Tier 2 — Default QA or light QA (one pass) and med or mid QA (two passes)
 
 Use when changes affect code behavior, scripts, infra/auth, packaging/deployment, data/results, experiments, generated artifacts, nontrivial shared workflows/rules, or paper claims/numbers/tables/citations/experimental conclusions. Also use Tier 2 when the agent is uncertain about scientific or behavioral correctness.
 
-- **Light QA (`light qa`, `[light-qa]`): explicit 1 model, 1 stage.** Run **one** independent reviewer round (opposite-company by default, or the single model/agent Brando named), apply verified findings cleanly, run deterministic checks, and finish without an automatic re-review. State explicitly in the reply and QA note that the run is **`Light QA (1 model, 1 stage: <model/harness>)`**.
-- **Mid QA (`mid qa`, bare `qa` / `do QA` / `QA it`, `[qa]`, `[mid-qa]`): default for `qa`, 2 sequential stages.**
+- **QA or light QA means one pass.** For `qa`, `do QA`, `do the QA`, `QA it`, `light QA`,
+  `[qa]` or `[light-qa]`, use the opposite model family unless Brando names a reviewer.
+  Claude reviews Codex’s work and Codex reviews Claude’s. Apply verified fixes, run
+  deterministic checks and stop. Report `1 model, 1 stage` and the actual reviewer.
+- **Med or mid QA means two passes.** Use this tier for `med QA`, `medium QA`, `mid QA`,
+  `[med-qa]` or `[mid-qa]`.
   - Run **Stage 1** with the requested reviewer/model (or default opposite-company reviewer), apply/reconcile fixes cleanly, then run **Stage 2** by stepping up **one tier smarter** — either a stronger model or higher thinking effort (for example, `mid qa` or `mid qa with agy carbon high orchestrator orch` steps Stage 2 up to a higher-tier model/effort). When invoking `agy -p` for QA or batch evals, **omit `--new-project`** — `agy -p` already creates a fresh conversation under `default-cli-project`, whereas `--new-project` leaks permanent empty duplicate entries into the Antigravity Desktop GUI project sidebar.
   - **Already at the highest model AND highest thinking effort:** still run **2 stages** (a fresh-context second pass at that top tier) and explicitly instruct Stage 2 in `$QA_PROMPT` to **think very, very critically** and try to break every claim, invariant, number, edge case, and citation.
   - Apply Stage 2's verified findings cleanly and verify deterministically before reporting done.
 
 On repos with substantial source code, Tier 2 reviewers also run the structural checks defined in [`~/agents-config/workflows/qa-structural.md`](qa-structural.md). On markdown-only or config-only repos, structural checks are skipped, but correctness and consistency review still apply.
 
-**Round budget (Brando 2026-08-20 — "otherwise I run out of tokens").** Do not exceed the requested tier (`1` stage for `light qa`, `2` stages for `mid qa` / default `qa`, `3` stages for the Rule 10 chain) unless Brando asks for more rounds. Mega QA (Trigger Rule 97) is four reviewers, not a third stage of this chain.
+**Stay within the requested tier.** A model or effort choice does not add passes.
+Apply fixes and verify them deterministically within that budget. Use the
+[full trigger list](../rules/safety-and-models.md#hard-rule-3) for routing.
 
-### Tier 3 — Mega QA is Trigger Rule 97; the 3-stage chain is separate
+### Tier 3 — High or mega QA
 
-**Mega QA** (also mega² QA) is [Trigger Rule 97](../rules/safety-and-models.md#trigger-rule-97) and [`skills/mega-qa/SKILL.md`](../skills/mega-qa/SKILL.md): four independent frontier reviewers on clean worktrees of one commit. Run it when he says "mega QA" or "mega^2 QA", on a `[mega-qa]` tag, and before merging a non-trivial pull request, research result, or paper claim (Brando, 12-02-2026). A git hook still must not start any reviewer (Hard Rule 3).
+**High or mega QA means four independent reviewers.** Follow
+[Rule 97](../rules/safety-and-models.md#trigger-rule-97) and the
+[Mega QA skill](../skills/mega-qa/SKILL.md) for `high QA`, `mega QA`, `[high-qa]`,
+`[mega-qa]`, other Rule 97 aliases and its standing gates. Use clean worktrees of
+one commit. A hook cannot request review.
 
 The **3-stage chain** in the next section runs only when Brando says "super QA", "extra careful QA", "deep QA", "final QA", "pre-arXiv QA", or "pre-submission QA". It is not what "mega QA" means, and it does not run on merge, from a file-path heuristic, from a project hook, or because the moment feels high-stakes.
 
@@ -235,7 +249,7 @@ QA summary.
 ## Rule 10 chain — Sequential Multi-Model Chain
 
 > **Trigger:** Brando himself says "super QA", "extra careful QA", "deep QA",
-> "final QA", "pre-arXiv QA", or "pre-submission QA". The words "mega QA" and
+> "final QA", "pre-arXiv QA", or "pre-submission QA". The words "high QA", "mega QA" and
 > "mega^2 QA" are Trigger Rule 97, not this chain. This chain is **manual-only**
 > — it never runs automatically and an agent never selects it: not on
 > `git push`/merge to `main`, not from file-path heuristics, not from a project

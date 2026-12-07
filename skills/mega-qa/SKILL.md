@@ -1,6 +1,6 @@
 ---
 name: mega-qa
-description: Use when Brando requests mega QA or a non-trivial merge, research result or paper claim triggers the four-reviewer rule.
+description: Use when Brando requests high QA or mega QA or a non-trivial merge, research result or paper claim triggers the four-reviewer rule.
 ---
 
 # Run four independent reviews

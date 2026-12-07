@@ -141,8 +141,28 @@ class InstructionDocsTests(unittest.TestCase):
                 else:
                     self.assertIn(phrase, text, f'{name} lost {phrase}')
         index = checker.prose((checker.ROOT / 'INDEX_RULES.md').read_text())
-        for tag in ('[light-qa]', '[qa]', '[mid-qa]', '[mega-qa]'):
+        for tag in ('[light-qa]', '[qa]', '[med-qa]', '[mid-qa]', '[high-qa]', '[mega-qa]'):
             self.assertIn(tag, index)
+
+    def test_qa_tiers_keep_plain_qa_with_light_and_opposite_family(self):
+        for name in ('AGENTS.md', 'CLAUDE.md', 'INDEX_RULES.md',
+                     'rules/safety-and-models.md', 'workflows/qa-correctness.md'):
+            text = ' '.join((checker.ROOT / name).read_text().replace('**', '').split())
+            with self.subTest(name=name):
+                self.assertRegex(text, r'QA or light QA[^.]*one pass')
+                self.assertIn('opposite model family', text)
+                self.assertRegex(text, r'Med or mid QA[^.]*two passes')
+                self.assertRegex(text, r'High or mega QA[^.]*four independent reviewers')
+        for name in ('rules/safety-and-models.md', 'workflows/qa-correctness.md'):
+            text = (checker.ROOT / name).read_text()
+            light, rest = text.split('- **QA or light QA means one pass.**', 1)[1].split(
+                '- **Med or mid QA means two passes.**', 1)
+            for tag in ('[qa]', '[light-qa]'):
+                self.assertIn(tag, light)
+                self.assertNotIn(tag, rest)
+            for tag in ('[med-qa]', '[mid-qa]'):
+                self.assertNotIn(tag, light)
+                self.assertIn(tag, rest)
 
     def test_current_rules_have_scannable_leads_and_short_prose_lines(self):
         for path in sorted((checker.ROOT / 'rules').glob('*.md')):
