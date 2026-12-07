@@ -100,9 +100,9 @@ Check the latest SAIL call or the `StanfordVL/sail-blog` repository for
 current editors. The Fall 2026 call listed Leon, Nitya, Jessica, Max and
 Joachim. Send from Brando’s signed-in account in his concise first-person
 voice. Blind carbon copy only `brando.science@gmail.com` and add a visible
-copy only on request. End external email with `Brando (drafted with <agent>)`,
-his standard signature, and `Crafted with love with SOTA AI.`
-(SOTA: state of the art). Omit `TLDR-end:` and `Assistant:` lines.
+copy only on request. Use the greeting and closing block in the
+[on-behalf messages skill](../../on-behalf-messages/SKILL.md).
+Omit `TLDR-end:` and `Assistant:` lines.
 [Email signature](../../../personal/email-signature.md) · [Mail rule](../../../rules/services.md#trigger-rule-26)
 
 ## Stage a draft without the paper repository

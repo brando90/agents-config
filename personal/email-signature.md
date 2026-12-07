@@ -9,7 +9,7 @@
 
 ## Assistant attribution
 
-Every assistant-generated email addressed only to Brando himself, including signature-free notifications, must include `Assistant: <actual assistant name>` in the body; name writer and sender separately if different. Emails to other people (collaborators, raters, outside contacts) carry no `Assistant:` or `TLDR-end:` line; the `Brando (drafted with <agent>)` sign-off names the assistant (Brando, 11-17-2026).
+Every assistant-generated email addressed only to Brando himself, including signature-free notifications, must include `Assistant: <actual assistant name>` in the body; name writer and sender separately if different. Emails to other people (collaborators, raters, outside contacts) carry no `Assistant:` or `TLDR-end:` line; use the greeting and closing block in [`skills/on-behalf-messages/SKILL.md`](../skills/on-behalf-messages/SKILL.md) (Brando, 11-17-2026; format 12-07-2026).
 
 ## Voice rules for emails sent as Brando
 
@@ -21,11 +21,11 @@ Every assistant-generated email addressed only to Brando himself, including sign
 
 ## Closing summary
 
-Every drafted or sent email addressed only to Brando himself (`brando.science@gmail.com`, `[RUN START]`/`[RUN DONE]` notifications, results emails to him) ends its substantive body with `TLDR-end: [proj: task]` and 1–2 sentences, following [Hard Rule 4](../rules/responses.md#hard-rule-4). State the outcome and any real decision/deadline; do not invent an action or deadline. Put the summary after any decisions, links or verification evidence and immediately before the drafted-with sign-off and signature. For internal notifications that omit a signature under Rule 70, it is the final body text.
+Every drafted or sent email addressed only to Brando himself (`brando.science@gmail.com`, `[RUN START]`/`[RUN DONE]` notifications, results emails to him) ends its substantive body with `TLDR-end: [proj: task]` and 1–2 sentences, following [Hard Rule 4](../rules/responses.md#hard-rule-4). State the outcome and any real decision/deadline; do not invent an action or deadline. Put the summary after any decisions, links or verification evidence and immediately before any signature. For internal notifications that omit a signature under Rule 70, it is the final body text.
 
-Emails to other people (collaborators, raters, outside contacts) carry no `TLDR-end:` line; they end like a normal email, with the drafted-with sign-off and signature, then the closing line below. Brando, 11-17-2026, on a rater email that ended with `TLDR-end:` and `Assistant:` lines: "it should be something we are not embarrassed to send my team".
+Emails to other people (collaborators, raters, outside contacts) carry no `TLDR-end:` line; they use the greeting and closing block in [`skills/on-behalf-messages/SKILL.md`](../skills/on-behalf-messages/SKILL.md). Brando, 11-17-2026, on a rater email that ended with `TLDR-end:` and `Assistant:` lines: "it should be something we are not embarrassed to send my team".
 
-Before sending an email to Brando himself, check that the closing summary is present, matches the final body and precedes any sign-off/signature; an opening status sentence does not replace it. Before sending to anyone else, check that no `TLDR-end:` or `Assistant:` line is left and that the message ends with `Crafted with love with SOTA AI.` (SOTA: state of the art). Keep existing send triggers; do not resend old emails just to change their format.
+Before sending an email to Brando himself, check that the closing summary is present, matches the final body and precedes any sign-off/signature; an opening status sentence does not replace it. Before sending to anyone else, check that no `TLDR-end:` or `Assistant:` line is left and that the message matches the skill. Keep existing send triggers; do not resend old emails just to change their format.
 
 ## Research-result emails
 
@@ -36,23 +36,13 @@ _Trigger: an agent emails collaborators about experiment or research results._ C
 - **Short.** After the takeaway: at most 5 bullets of key numbers, each against its baseline and with its uncertainty (Hard Rule 11), then one line on the next step. Methods and extra tables go in the linked doc, not the body.
 - **One summary slide when there are results.** Make a one-slide Google Slides deck: a title that states the finding, the key plot or table, a one-line caption. Share it by link ([Trigger Rule 68](../rules/services.md#trigger-rule-68)) and put the link right after the takeaway. No results, no slide.
 
-## Drafted-with sign-off
+## On-behalf close
 
-End every email sent as Brando to other people with the line `Brando (drafted with <agent>)`, where `<agent>` is the agent that actually drafted it: `Brando (drafted with Claude)` from Claude, `Brando (drafted with Codex)` from Codex, and so on (Antigravity, Grok, …), then the signature below. Brando uses many agents and is happy to say so; this line is not a chatbot tell (Brando, 10-09-2026).
-
-## Closing line
-
-Every AI-generated email or message drafted or sent on Brando's behalf ends with this exact line. Put it last, after `Brando (drafted with <agent>)` and, on email, after the signature:
-
-```
-Crafted with love with SOTA AI.
-```
-
-SOTA means state of the art. The line covers outbound email, Slack, Discord, X direct messages, GitHub or doc comments, texts, and drafts he will paste or send. Messages only to Brando, including Rule 70 run notifications, stay free of this line: they go to him, not out on his behalf (12-07-2026).
+Messages drafted or sent on Brando's behalf use the greeting and this closing block from [`skills/on-behalf-messages/SKILL.md`](../skills/on-behalf-messages/SKILL.md). The older `Brando (drafted with <agent>)` line is retired for those messages (12-07-2026). Messages only to Brando, including Rule 70 run notifications, keep their own format.
 
 ## Signature
 
-Append this signature to emails sent on Brando's behalf; preserve Rule 70's signature-free internal notifications:
+The Stanford block below is the one from Brando's sent mail. The skill copies it exactly, after `Sincerely, Brando Miranda (crafted with love with SOTA AI)`. Preserve Rule 70's signature-free internal notifications:
 
 ```
 -----

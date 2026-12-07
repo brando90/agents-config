@@ -536,7 +536,7 @@ Optional existing external report: <URL, only if relevant; omit this line otherw
 
 TLDR-end: [<project>: <task>] <Verified outcome in 1–2 sentences; include a real decision/deadline only if applicable.>
 
-<drafted-with sign-off and email signature from ~/agents-config/personal/email-signature.md>
+<on-behalf close from ~/agents-config/skills/on-behalf-messages/SKILL.md only when this email goes out on Brando's behalf; a notice only to him stops at the TLDR-end line>
 ```
 
 ### Rules
@@ -603,7 +603,7 @@ Links:
 
 TLDR-end: [<project>: <task>] <Verified outcome in 1–2 sentences; include a real decision/deadline only if applicable.>
 
-<drafted-with sign-off and email signature from ~/agents-config/personal/email-signature.md>
+<on-behalf close from ~/agents-config/skills/on-behalf-messages/SKILL.md only when this email goes out on Brando's behalf; a notice only to him stops at the TLDR-end line>
 ```
 
 ### Rules (explicitly tracked-task emails)
