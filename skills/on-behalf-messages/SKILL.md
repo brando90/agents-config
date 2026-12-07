@@ -21,10 +21,9 @@ Professional, when the recipient is a doctor or a professor:
 `Hi <Dr X / Professor Y>,`
 
 Write the content in Brando's first person. Leave out `TLDR-end:` and
-`Assistant:` on messages to other people. Then append this closing block
-exactly. It is the block from his sent mail, and the lines under `-----`
-are the same Stanford signature in
-[personal/email-signature.md](../../personal/email-signature.md).
+`Assistant:` on messages to other people. Then append this closing block.
+The words and the Stanford lines are the block from his sent mail, also
+stored in [personal/email-signature.md](../../personal/email-signature.md).
 
 ```
 Hi <Name>!
@@ -32,7 +31,9 @@ Hi <Name>!
 <CONTENT>
 
 Sincerely, Brando Miranda (crafted with love with SOTA AI)
+
 -----
+
 Brando Miranda
 Ph.D. Student
 Computer Science, Stanford University
@@ -42,4 +43,10 @@ website: https://brando90.github.io/brandomiranda/
 ```
 
 Use `Hi <Dr X / Professor Y>,` in place of `Hi <Name>!` for the professional
-greeting. Copy the closing block unchanged.
+greeting. Copy the closing block unchanged, including the blank lines around
+`-----`.
+
+In a Markdown-rendered channel (Slack and similar), a line of dashes directly
+under `Sincerely, Brando Miranda (crafted with love with SOTA AI)` turns that
+line into a bold heading. Leave a blank line before and after `-----`.
+Plain-text email can keep the separator on the next line, as in his sent mail.

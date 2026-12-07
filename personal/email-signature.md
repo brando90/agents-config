@@ -42,7 +42,7 @@ Messages drafted or sent on Brando's behalf use the greeting and this closing bl
 
 ## Signature
 
-The Stanford block below is the one from Brando's sent mail. The skill copies it exactly, after `Sincerely, Brando Miranda (crafted with love with SOTA AI)`. Preserve Rule 70's signature-free internal notifications:
+The Stanford block below is the one from Brando's sent mail. The skill copies it after `Sincerely, Brando Miranda (crafted with love with SOTA AI)`. In a Markdown-rendered channel, leave a blank line before and after `-----` so that line does not become a heading. Preserve Rule 70's signature-free internal notifications:
 
 ```
 -----
