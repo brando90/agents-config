@@ -122,6 +122,13 @@ class InstructionDocsTests(unittest.TestCase):
             for folder in ('workflows', 'machine', 'config/antigravity/plugins', 'plugins/app/rules')
         ])
 
+    def test_installed_dependency_docs_do_not_affect_local_results(self):
+        for folder in ('config/pi/adapter/node_modules/pkg', 'skills/demo/.venv/lib/pkg'):
+            path = self.root / folder / 'README.md'
+            path.parent.mkdir(parents=True)
+            path.write_text('[CI](.github/workflows/ci.yml)')
+        self.assertEqual(self.errors(), [])
+
     def test_startup_files_keep_critical_decisions_visible(self):
         for name in ('AGENTS.md', 'CLAUDE.md', 'INDEX_RULES.md'):
             text = checker.prose((checker.ROOT / name).read_text()).lower()
