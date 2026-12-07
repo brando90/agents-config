@@ -75,7 +75,7 @@ These are repository-chosen growth guardrails, not vendor guarantees:
 | File | Bytes at most | Whitespace words at most | Lines at most |
 |---|---:|---:|---:|
 | Each entry point | 8,200 | 1,060 | 200 |
-| Index | 29,300 | 3,650 | 250 |
+| Index | 29,500 | 3,650 | 250 |
 
 Never eagerly import the index or detail collection into an entry; read them as ordinary task files. The index is past Antigravity's 24,000-byte per-file cap, so that client reads it as an explicit task file rather than an imported always-on rule. Put a new universal constraint in the compact contract; place task-specific detail in one canonical rule/workflow and add a precise trigger. Do not grow the entry points by copying each new procedure into both. Remove superseded wording, retain stable IDs, and update the matching source and summary together. A needed exception to a local size target should be justified with measured size and loading impact rather than compressing away a safety or scientific requirement.
 

@@ -14,7 +14,8 @@ BUDGETS = {
     'CLAUDE.md': (8200, 1060, 200),
     # 12-03-2026: 29000 -> 29300 bytes and 3610 -> 3650 words for Trigger Rule 97.
     # 12-05-2026: 29300 -> 29400 bytes for Trigger Rule 98.
-    'INDEX_RULES.md': (29400, 3650, 250),
+    # 12-07-2026: 29400 -> 29500 bytes so Guideline 20 can name the on-behalf closing line.
+    'INDEX_RULES.md': (29500, 3650, 250),
 }
 EXPECTED = {'hard': set(range(1, 12)), 'trigger': set(range(6, 99)),
             'guideline': set(range(14, 26))}

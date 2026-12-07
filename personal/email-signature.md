@@ -23,9 +23,9 @@ Every assistant-generated email addressed only to Brando himself, including sign
 
 Every drafted or sent email addressed only to Brando himself (`brando.science@gmail.com`, `[RUN START]`/`[RUN DONE]` notifications, results emails to him) ends its substantive body with `TLDR-end: [proj: task]` and 1–2 sentences, following [Hard Rule 4](../rules/responses.md#hard-rule-4). State the outcome and any real decision/deadline; do not invent an action or deadline. Put the summary after any decisions, links or verification evidence and immediately before the drafted-with sign-off and signature. For internal notifications that omit a signature under Rule 70, it is the final body text.
 
-Emails to other people (collaborators, raters, outside contacts) carry no `TLDR-end:` line; they end like a normal email, with the drafted-with sign-off and signature below. Brando, 11-17-2026, on a rater email that ended with `TLDR-end:` and `Assistant:` lines: "it should be something we are not embarrassed to send my team".
+Emails to other people (collaborators, raters, outside contacts) carry no `TLDR-end:` line; they end like a normal email, with the drafted-with sign-off and signature, then the closing line below. Brando, 11-17-2026, on a rater email that ended with `TLDR-end:` and `Assistant:` lines: "it should be something we are not embarrassed to send my team".
 
-Before sending an email to Brando himself, check that the closing summary is present, matches the final body and precedes any sign-off/signature; an opening status sentence does not replace it. Before sending to anyone else, check that no `TLDR-end:` or `Assistant:` line is left. Keep existing send triggers; do not resend old emails just to change their format.
+Before sending an email to Brando himself, check that the closing summary is present, matches the final body and precedes any sign-off/signature; an opening status sentence does not replace it. Before sending to anyone else, check that no `TLDR-end:` or `Assistant:` line is left and that the message ends with `Crafted with love with SOTA AI.` (SOTA: state of the art). Keep existing send triggers; do not resend old emails just to change their format.
 
 ## Research-result emails
 
@@ -39,6 +39,16 @@ _Trigger: an agent emails collaborators about experiment or research results._ C
 ## Drafted-with sign-off
 
 End every email sent as Brando to other people with the line `Brando (drafted with <agent>)`, where `<agent>` is the agent that actually drafted it: `Brando (drafted with Claude)` from Claude, `Brando (drafted with Codex)` from Codex, and so on (Antigravity, Grok, …), then the signature below. Brando uses many agents and is happy to say so; this line is not a chatbot tell (Brando, 10-09-2026).
+
+## Closing line
+
+Every AI-generated email or message drafted or sent on Brando's behalf ends with this exact line. Put it last, after `Brando (drafted with <agent>)` and, on email, after the signature:
+
+```
+Crafted with love with SOTA AI.
+```
+
+SOTA means state of the art. The line covers outbound email, Slack, Discord, X direct messages, GitHub or doc comments, texts, and drafts he will paste or send. Messages only to Brando, including Rule 70 run notifications, stay free of this line: they go to him, not out on his behalf (12-07-2026).
 
 ## Signature
 
