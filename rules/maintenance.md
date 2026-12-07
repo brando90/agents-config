@@ -2,91 +2,299 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/rules/maintenance.md>
 
-**TLDR:** Read the matching rule sections when routed here by `~/agents-config/INDEX_RULES.md`; this is on-demand policy, not startup reading. Existing rule numbers remain stable.
+**TLDR:** Read the matching sections when routed here by `~/agents-config/INDEX_RULES.md`.
 
 ## Hard Rule 2
 
-2. **Sync before pushing; verify before pushing.** Before any `git push`: (a) `git fetch` and check whether the upstream branch has advanced (`git fetch origin && git status -sb`). When several agents or machines share a repo (for example Codex on another machine pushing to `main`), your local copy can be behind: a blind push is rejected (non-fast-forward) or, worse, you built on stale state. If upstream moved, integrate first (`git pull --rebase`, or rebase your branch onto the updated base) and re-run the relevant tests before pushing; **never force-push a shared branch** to paper over divergence. (b) Also `git fetch` at the *start* of a task so you work from current `main` (or branch from current `main` when a non-research repo uses feature branches), not a stale local copy; this is how you catch that another agent already did, or is doing, the same work before you duplicate it. (c) Then review the diff for secrets, unintended changes and broken imports; never fabricate unavailable source content, mark it unresolved; run the relevant deterministic checks and report actual evidence and limitations, not an untested success claim. In research repos, do not create branches or pull requests — work in numbered experiment folders straight on `main` ([Trigger Rule 39](research.md#trigger-rule-39)). In non-research repos where a feature branch is explicitly used, push it, open a pull request, and merge it once verified ([Trigger Rule 81](#trigger-rule-81)). **Why (Brando, 06-28-2026):** parallel agents and machines routinely diverge from the remote; syncing first turns a messy merge or duplicated-work problem into a clean rebase.
+**Fetch at task start and verify before pushing.**
+
+1. Fetch at task start to base work on current `main` and catch overlapping work.
+   In research repos, use numbered experiment folders directly on `main` without branches
+   or pull requests. [Trigger Rule 39](research.md#trigger-rule-39)
+2. Before any `git push`, run `git fetch origin && git status -sb`. If upstream advanced,
+   run `git pull --rebase` or rebase onto the updated base, then rerun the relevant tests.
+   Never force-push a shared branch.
+3. Check the diff for secrets, unintended changes and broken imports. Never fabricate
+   unavailable source content. Mark it unresolved. Run the relevant deterministic checks and report observed
+   results and limitations.
+4. For an explicit feature branch in a non-research repo, branch from current `main`,
+   push it, open a pull request and merge it once verified. [Trigger Rule 81](#trigger-rule-81)
 
 ## Hard Rule 6
 
-6. **Refresh agents-config before each new user task.** At the start of every non-trivial user request: (1) `git -C ~/agents-config pull` to fetch remote changes, (2) re-read `~/agents-config/INDEX_RULES.md` into your active context so the current session has the latest rules and doc references, (3) if the pull brought changes, also re-read any changed machine or workflow files relevant to your current environment. For long sessions (over 1 hour), also refresh mid-task — check with `date` and compare to your last pull. Publish only your owned agents-config changes after verification; model review remains opt-in under Hard Rule 3.
+**Refresh agents-config before each new non-trivial request.** Run
+`git -C ~/agents-config pull --ff-only`. Reread
+`~/agents-config/INDEX_RULES.md` and any changed machine or workflow files relevant to
+your environment. In long sessions, check `date` and refresh when an hour has elapsed since
+the last pull. Publish only verified changes you own. Apply Hard Rule 3 for model review.
 
 ## Hard Rule 7
 
-7. **Agent CLI freshness.** Claude Code's `SessionStart` hook (`~/.claude/settings.json`) runs `~/agents-config/scripts/auto-update-tools.sh` on every session start. Major CLIs: `codex`, `claude` / `clauded`, `antigravity` (Google — replaces the deprecated Gemini CLI; install per https://antigravity.google). The old Gemini CLI must not be installed or used. Example extras: Cursor, Mistral, Harmonic, Axiom, and similar installed tools. If one looks stale, use the right package manager or print a one-line reminder with the exact update command. Never assume `npm` for a Homebrew-installed binary.
+**Use the supported update hook and package manager.** Claude Code's `SessionStart`
+hook in `~/.claude/settings.json` runs `~/agents-config/scripts/auto-update-tools.sh`
+at each session start. Major tools include `codex`, `claude` / `clauded` and
+`antigravity` (install per https://antigravity.google). Extras include Cursor, Mistral,
+Harmonic and Axiom. If a tool looks stale, use its package manager or give a one-line
+reminder with the exact update command. For a Homebrew-installed binary, use Homebrew
+and never assume `npm`.
+Never install or use the deprecated Gemini CLI.
 
 ## Trigger Rule 6
 
-6. **Commit, push, and re-read agents-config after any edit.** _Trigger: you or the user modify any file under `~/agents-config/`._ (1) Re-read the changed file(s) so your context stays current for the rest of the conversation. (2) Commit and push to the remote before continuing with the next task — other agents on other machines pull from this repo, so stale config causes drift. Also ensure project-level config files that reference agents-config (e.g., a project's `CLAUDE.md`) stay consistent.
+**Reread and publish agents-config edits.**
+
+_Trigger: you or the user modify a file under `~/agents-config/`._
+
+Reread the changed files. Keep project-level references, such as a project's `CLAUDE.md`,
+consistent. Commit and push before starting the next task.
 
 ## Trigger Rule 7
 
-7. **Keep PRs short.** _Trigger: creating a pull request._ The PR description must start with a **Summary** section of at most 10 concise bullet points (fewer for small changes). Follow with a short **Test plan** (2–3 bullets). Include links to the experiment-folder Markdown report and relevant docs; link an existing optional Weights & Biases (W&B) report when relevant, but do not create one unless the user explicitly requests it. After these two sections, an optional **Appendix** may contain extended details, file lists, or context — but assume the reader stops after the summary. No walls of text.
+**Open a short pull request.**
+
+_Trigger: creating a pull request._
+
+- Start with **Summary** (at most 10 concise bullets, fewer for small changes).
+- Follow with **Test plan** (2–3 bullets). Include links to the experiment-folder Markdown
+  report and relevant docs. Link an existing Weights & Biases (W&B) report when relevant.
+  Create one only on explicit request.
+- Use an optional **Appendix** for extended context or file lists. Keep the summary
+  self-contained for readers who stop there.
 
 ## Trigger Rule 8
 
-8. **Commit and push once verification passes.** _Trigger: the deterministic checks pass and, if Brando requested QA (Hard Rule 3), its verdict is PASS or FIXED with 0 critical issues._ Immediately `git commit` and `git push` without asking the user. Only escalate to the human if a requested QA verdict includes critical issues (CRITICAL_ISSUES > 0) or is FAIL. Major-only issues in non-active files (archives, historical results) do not block the commit.
+**Commit and push immediately after verification.**
+
+_Trigger: deterministic checks pass and any quality assurance (QA) Brando requested
+under Hard Rule 3 returned PASS or FIXED with zero critical issues._
+
+Run `git commit` and `git push` without asking. Escalate to Brando only for a
+requested QA result of FAIL or CRITICAL_ISSUES > 0. Major-only issues in inactive files,
+such as archives or historical results, do not block the commit.
 
 ## Trigger Rule 11
 
-11. **Publish ultimate-utils to PyPI after QA-gated push to `master`.** _Trigger: QA passes on `~/ultimate-utils/` and changes are pushed to `master`._ After the QA-approved code is on `master`: (1) bump the `version` field in `~/ultimate-utils/pyproject.toml` (patch increment, e.g., `0.10.3` → `0.10.4`), (2) commit and push the version bump to `master`, (3) build and upload: `cd ~/ultimate-utils && bash scripts/publish_to_pypi.sh` (handles token auth from `~/keys/push-pypi-all.txt`, builds, checks, and uploads). This keeps Git and PyPI in sync so other machines and downstream users get the latest via `pip install ultimate-utils --upgrade`.
+**Publish ultimate-utils to PyPI.**
+
+_Trigger: QA passes on `~/ultimate-utils/` and changes are pushed to `master`._
+
+1. Increment the patch `version` in `~/ultimate-utils/pyproject.toml`
+   (for example, `0.10.3` → `0.10.4`).
+2. Commit and push the version bump to `master`.
+3. Build, check and upload with `cd ~/ultimate-utils && bash scripts/publish_to_pypi.sh`.
+   The script authenticates with `~/keys/push-pypi-all.txt`. Users upgrade with
+   `pip install ultimate-utils --upgrade`.
 
 ## Trigger Rule 17
 
-17. **Run user tasks end-to-end; never ask mid-task.** _Trigger: any user task._ Flow: smoke → full E2E → deterministic verification, plus QA only if Brando requested it (Hard Rule 3) → commit + `git push` (Trigger Rule 8) → only then surface to the user. If mid-task verification is needed, run the deterministic checks for the task first; dispatch a reviewer only when Brando requested QA. Halt at smoke only on explicit ask ("smoke only", "stop after smoke").
+**Finish the authorized task end to end without stopping to ask.**
+
+_Trigger: any user task._
+
+Run the smoke check, full end-to-end work and deterministic verification. Run model review
+only if Brando requested it under Hard Rule 3. If checking mid-task, start with the
+deterministic checks. Commit and `git push` under Trigger Rule 8 before reporting.
+Stop after the smoke check only on an explicit request such as "smoke only" or
+"stop after smoke".
 
 ## Trigger Rule 18
 
-18. **Paper appendix / low-readership changes default to `main`.** _Trigger: a branch's only changes are to paper appendix files (e.g., `paper_latex_and_notes/.../9*_appendix*.tex`), factual / numeric refreshes from a completed eval run (table numbers, abstract numbers consistent with appendix tables), small polishing edits, or other sections few reviewers will read closely._ Merge directly to `main` without asking for per-merge approval (use `git merge --ff` if fast-forward, otherwise a small merge commit, or fast-merged PR — whichever the repo's convention). **Why:** few people read the appendix, so the cost of waiting on explicit human approval exceeds the cost of a small revert; as long as the content is correct and high-quality, defaulting to `main` keeps the trunk fresh and avoids stale feature branches. **How to apply:** First run `git diff --stat origin/main...<branch>` and skim the actual diffs. If everything is appendix / numeric refresh / typo fix, merge to main. If the branch also touches substantive claims (abstract argument changes, intro framing, method definitions, new headline numbers in main eval) **beyond** consistency with new appendix numbers, hold and ask. The user's explicit "don't push to main" overrides this rule for that branch.
+**Land appendix, numeric refresh and small polish branches on `main`.**
+
+_Trigger: changes are limited to appendices (for example,
+`paper_latex_and_notes/.../9*_appendix*.tex`), factual or numeric refreshes from a
+completed evaluation (including abstract numbers consistent with appendix tables), small
+polish or sections few reviewers read closely._
+
+1. Run `git diff --stat origin/main...<branch>` and read the diffs.
+2. For changes within scope, merge without per-merge approval. Follow the repo's convention:
+   `git merge --ff` when possible, a small merge commit or an immediately merged pull request.
+3. Hold and ask if the diff changes substantive claims beyond consistency with new appendix
+   numbers. This includes the abstract argument, introduction framing, method definitions
+   or new headline evaluation numbers. Honor an explicit "don't push to main".
 
 ## Trigger Rule 19
 
-19. **One canonical project; remove temporary checkouts when their work is done.** _Trigger: creating a worktree, temporary clone, or any file or folder directly in `~`, `~/Documents` or `~/Desktop`; completing/canceling that task; or landing a feature branch._ A worktree is a separate working folder for a branch, not another main project. The worker owns its cleanup; the dispatcher takes over if the worker exits. Cleanup is part of completion, not a future task for Brando. Brando, 10-13-2026: leftover copies are confusing even when hidden or archived.
-    - **Keep temporary folders out of the project list.** Reuse a suitable owned checkout first. Use the app's managed worktree location or a designated hidden area such as `~/.worktrees/<project>/<task>`; on compute hosts use approved job storage. Do not create sibling `~/project-wt-*`, `~/project-task*` or recovery clones beside the canonical project. Record the canonical path, temporary path and cleanup owner in the existing task checkpoint. Distinct source, data and publishing repositories remain distinct projects; similar names alone do not establish duplication.
-    - **Check before removing.** Inspect registered worktrees, current processes/open working directories, scheduled consumers, and active owners. Check staged and unstaged changes, untracked **and ignored** files, all local refs/unpublished commits, and detached commits. A clean `git status` or a merged branch does not prove a folder contains nothing unique. Preserve active/shared work and locked worktrees; never stop another owner's process merely to clean up.
-    - **Preserve the work, not another whole project by default.** Verify the intended changes landed and needed results, checkpoints and private/ignored artifacts reached their canonical project or experiment location. Check transferred files against their originals. For unfinished or canceled work, preserve the smallest sufficient recovery package (needed Git history, staged/unstaged patches, untracked/ignored artifacts and restoration instructions), respecting secret/private-data rules. Verify it is recoverable before removing the checkout. If that cannot yet be established, record the exact remaining work, owner and cleanup condition; do not call cleanup complete. Never delete unique work based only on age.
-    - **Remove the owned temporary checkout before reporting completion.** Run `git worktree remove <path>` from a surviving checkout, without forcing past dirty/locked checks. For app-managed worktrees use the app's supported archive/remove operation, preserving needed ignored files first. Remove a standalone temporary clone only after every needed local ref and file is verified elsewhere. Prune only registrations confirmed stale, then verify the old folder is gone, remaining registrations resolve and the canonical project still works. Remove merged task branches locally and remotely with `git branch -d <name>` and `git push origin --delete <name>`, preserving shared, release/integration and active branches. If squash/rebase makes `-d` refuse, inspect `git log <branch> --not main` and verify the landed changes and recoverable history before any deliberate forced branch deletion; a refusal is not permission to discard work.
-    - **Keep `~` for Brando's own projects (Brando, 10-23-2026: "we need a rule to clean ~ so that doesn't happen anymore").** Never create new top-level entries in `~`, `~/Documents` or `~/Desktop`: no dated task folders (`<task>-MM-DD-YYYY`), smoke/test/audit/evidence folders, `*_worktrees` or `*_runs` folders, second clones such as `<project>-dt`, or loose logs, notes and tool configs. Put work where it belongs instead: repository work in its canonical project (experiment outputs under its `experiments/`); worktrees in `~/.worktrees/<project>/<task>`; scratch files in the client's session scratchpad or `~/.agent-tasks/<MM-DD-YYYY>-<task>/`, deleted at task end; durable non-repository results Brando must keep (evidence, screenshots, receipts) in the one folder `~/Documents/agent-reports/<MM-DD-YYYY>-<task>/`, plus the Google companion under [Rule 16](responses.md#trigger-rule-16). When a command-line tool drops a log or config into `~`, redirect it to `~/.config`, `~/.cache` or its dot folder, or remove the stray file. At task start run `python3 ~/agents-config/scripts/home_clutter_audit.py --snapshot <scratch>/home.json`; before reporting completion run it with `--diff` on that file and resolve every new entry, moving or removing it, or record it in the checkpoint with its reason, owner and removal condition. When you notice existing clutter, run the script without arguments; move finished agent-made items into the locations above or remove them after the checks in this rule, and list anything whose owner or uniqueness you cannot establish for Brando instead of deleting it. Never touch Brando's own folders.
-    - **Hiding is not removal.** Renaming a folder, setting Finder's hidden flag, moving a full clone into an archive, or leaving a compatibility symlink does not complete checkout cleanup. Use a temporary compatibility link only for a verified live consumer; record its owner and removal condition, update that consumer, then remove the link and retired checkout. Keep only the recovery evidence that is still needed, not an indefinite collection of full working copies. Report any retained checkout with its concrete reason and owner; do not advertise a tidy view as disk cleanup.
-    - **Sweep what stopped agents left behind (Brando, 10-28-2026: agents that run out of credits leave their repos behind).** An agent stopped by a credit, context or turn limit never reaches its cleanup step, so its checkpoint ([Rule 44](workers.md#trigger-rule-44)) names every worktree it owns and the continuation agent finishes and removes them. As the backstop, at the start and end of any task that creates a worktree, and whenever you notice leftover checkouts, run `python3 ~/agents-config/scripts/stale_checkout_sweep.py --conservative --json` first, then follow the [cleanup workflow](../workflows/checkout-cleanup.md) to reconcile and remove eligible paths. It scans `~/.worktrees`, `~/.codex/worktrees`, `~/.cursor/worktrees` and worktrees registered by repositories in `~`. Conservative removal requires an inactive, unlocked checkout untouched for 24 hours, no local/ignored files or hidden index changes, a HEAD landed on the remote default branch, and preserved recovery history. App-managed worktrees stay with their owning app. Every KEEP lists a reason: reconcile its owner and dependencies, land authorized work or preserve a verified recovery package, then remove it. Never force past a KEEP based on age alone.
-    - **Periodic backstop (11-12-2026).** Use the [daily checkout-cleanup workflow](../workflows/checkout-cleanup.md) for scheduled cleanup. The schedule supplements worker-owned cleanup; it does not replace it. Use `--conservative` for unattended work, inspect active owners and scheduled consumers, then apply only explicit `--only` paths with a successful fetch. Keep unresolved work with its reason; do not force removal, delete task branches, or treat a symlink alias as a second clone. Repair contradictory path examples at their source. The recurring job lives in the Codex app and must be verified as active; documentation alone is not a schedule.
-    - **Never pass `--new-project` to `agy` CLI (Brando, 11-29-2026).** Every `agy -p` call already starts a fresh isolated conversation under `default-cli-project` (`CLI Project`) without creating a project file. Passing `--new-project` writes a permanent, non-deduplicated UUID JSON into `~/.gemini/config/projects/` that shows up in the Antigravity Desktop GUI sidebar with `"No conversations yet"` because the GUI hides `CORTEX_TRAJECTORY_SOURCE_CLI` trajectories. Keep `--new-project` out of eval scripts and QA prompts; backstop via `python3 ~/agents-config/scripts/prune_agy_ghost_projects.py --apply` (installed weekly Sunday 04:00 AM LaunchAgent `com.brando.agy-project-prune`, `install_agy_project_prune.sh`).
+**Keep one canonical project and remove finished temporary checkouts.**
 
+_Trigger: creating a worktree, temporary clone or file/folder directly in `~`,
+`~/Documents` or `~/Desktop`, completing or canceling that task, or landing a feature branch._
+
+**Choose the checkout and owner.** Reuse a suitable owned checkout first. For a worktree,
+use the app's managed location or `~/.worktrees/<project>/<task>`. On compute hosts, use
+approved job storage. Keep temporary clones out of the project list and off sibling paths
+such as `~/project-wt-*` or `~/project-task*`. Record the canonical path, temporary path
+and cleanup owner in the task checkpoint. Keep distinct source, data and publishing repos
+separate. The worker owns cleanup before completion. The dispatcher takes over if it exits.
+
+**Inspect before removal.** Check registered worktrees, processes and their working
+directories, scheduled consumers and active owners. Inspect staged and unstaged changes,
+untracked and ignored files, all local refs and unpublished commits, including detached
+commits. A clean `git status` or merged branch still needs these checks. Preserve active
+or shared work and locked worktrees. Never stop another owner's process to clean up or
+delete unique work based on age.
+
+**Verify preservation.** Confirm the intended changes landed and needed results, checkpoints,
+private and ignored artifacts reached the canonical project or experiment. Check transfers
+against the originals. For canceled or unfinished work, retain the smallest sufficient
+recovery package: needed Git history, patches for staged and unstaged changes, untracked
+and ignored artifacts, and restoration instructions. Apply the secret and private-data rules.
+Verify recovery before removing the checkout. If unresolved, record and report the exact
+remaining work, reason, owner and cleanup condition.
+
+**Remove the owned checkout before reporting completion.**
+
+- From a surviving checkout run `git worktree remove <path>`. Respect dirty and locked
+  checks. Use the owning app's supported archive or removal operation for its worktrees
+  after preserving needed ignored files. Remove standalone temporary clones only after
+  verifying all needed refs and files elsewhere.
+- Prune only confirmed stale registrations. Verify the old folder is gone, remaining
+  registrations resolve and the canonical project works.
+- Remove merged task branches with `git branch -d <name>` and
+  `git push origin --delete <name>`. Preserve active, shared, release and integration
+  branches. If squash or rebase makes `-d` refuse, inspect `git log <branch> --not main`
+  and verify the landing and recoverable history before any deliberate forced deletion.
+- Remove the actual retired copy. Renames, Finder hiding, full-copy archives and symlinks
+  leave cleanup incomplete. Use a temporary compatibility link only for a verified live
+  consumer. Record its owner and removal condition, update the consumer, then remove
+  the link and checkout. Keep only the recovery evidence still needed.
+
+**Keep new entries out of `~`, `~/Documents` and `~/Desktop`.** This includes dated
+task folders (`<task>-MM-DD-YYYY`), smoke/test/audit/evidence folders, `*_worktrees` or
+`*_runs`, copies such as `<project>-dt`, loose logs, notes and configs. Use these locations:
+
+- Repository work in its canonical project, with experiments under `experiments/`.
+- Worktrees under `~/.worktrees/<project>/<task>` or the app's managed location.
+- Scratch files in the session scratchpad or `~/.agent-tasks/<MM-DD-YYYY>-<task>/`.
+  Remove them at task end.
+- Durable non-repository evidence, screenshots and receipts for Brando in
+  `~/Documents/agent-reports/<MM-DD-YYYY>-<task>/` with the Google companion.
+  [Rule 16](responses.md#trigger-rule-16)
+- Tool logs and configs in `~/.config`, `~/.cache` or the tool's dot folder. Redirect or
+  remove stray files a tool drops into `~`.
+
+At task start, run
+`python3 ~/agents-config/scripts/home_clutter_audit.py --snapshot <scratch>/home.json`.
+Before reporting completion, run it with `--diff` on that file. Move or remove each new
+entry, or record its reason, owner and removal condition in the checkpoint. For existing
+clutter, run the script without arguments. Apply the same checks before moving or removing
+finished agent-made items. List items with unclear ownership or uniqueness for Brando.
+Leave Brando's own folders alone.
+
+**Sweep for abandoned checkouts.** Start and end any task that creates a worktree, and
+investigate any leftover checkouts, with
+`python3 ~/agents-config/scripts/stale_checkout_sweep.py --conservative --json`.
+Reconcile each result under the [cleanup workflow](../workflows/checkout-cleanup.md).
+The sweep covers `~/.worktrees`, `~/.codex/worktrees`, `~/.cursor/worktrees` and
+worktrees registered by repos in `~`. Conservative removal requires an inactive, unlocked
+checkout untouched for 24 hours, no local or ignored files or hidden index changes, a HEAD
+landed on the remote default branch, and preserved recovery history. Leave app-managed
+worktrees to their apps. For each KEEP, reconcile owners and dependencies, then land
+authorized work or verify a recovery package before removing it. Never override KEEP based
+on age. If a limit stops the owner, list its worktrees in the checkpoint and have the
+continuation agent finish and remove them. [Rule 44](workers.md#trigger-rule-44)
+
+**Run the daily backstop as well as task cleanup.** Follow the
+[daily checkout-cleanup workflow](../workflows/checkout-cleanup.md). Verify the recurring
+job is active in the Codex app. For unattended runs, use `--conservative`, check active
+owners and scheduled consumers, then apply only explicit `--only` paths after a successful
+fetch. Keep unresolved work with its reason. Never force removal, delete task branches in
+this backstop or count a symlink alias as a second clone. Fix contradictory path examples
+at their source.
+
+**Keep `--new-project` out of `agy` commands.** Each `agy -p` starts an isolated
+conversation under `default-cli-project` (`CLI Project`). The extra flag writes permanent,
+non-deduplicated UUID JSON in `~/.gemini/config/projects/` and leaves "No conversations yet"
+entries in Antigravity Desktop because the GUI hides `CORTEX_TRAJECTORY_SOURCE_CLI`
+trajectories. Omit the flag in evaluation scripts and QA prompts. Backstop with
+`python3 ~/agents-config/scripts/prune_agy_ghost_projects.py --apply`, installed by
+`install_agy_project_prune.sh` as the Sunday 04:00 AM LaunchAgent
+`com.brando.agy-project-prune`.
 
 ## Trigger Rule 81
 
-81. **Finished work lands on `origin/main` immediately, in every Brando repository, for every agent and host.** _Trigger: verified work in any of Brando's repositories is ready (deterministic checks passed and, only when Brando requested it, QA returned PASS/FIXED with no critical issues)._ Publish it to `origin/main` right away: push directly to `main` after `git fetch` and a fast-forward check (Hard Rule 2), or, where a branch/PR is useful as a record, open the PR and merge it at once following Trigger Rule 46's verified landing steps (in research repos, [Trigger Rule 39](research.md#trigger-rule-39) overrides the branch/PR option: prefer numbered experiment folders straight on `main` over branches or GitHub issues). Never leave finished work parked on a feature branch or an unmerged PR, and never ask whether to merge. Local `main` tracks `origin/main` (the user's own GitHub repository); a read-only mirror such as `vals/main` is never the upstream of local `main`. Remove temporary branches and worktrees afterwards (Trigger Rule 19). Exceptions are only the binding limits: Brando's explicit "don't push to main" for that work, protected-branch or merge-queue requirements (use them, never bypass them), failed verification or a requested QA FAIL, other owners' work, and Trigger Rule 43's two-family acceptance for benchmark references. Never force-update `main`.
-    **Why:** Brando, 09-08-2026 ("I always want the PRs to be pushed and then immediately merged smartly with main branch") and 10-27-2026 ("everything to main for this project"; "general rule"). Rule 46 stated this only for remote workers and Rule 18 only for appendix changes, so local agents treated the general intent as unwritten.
+**Land finished work on `origin/main` immediately.**
+
+_Trigger: work in any Brando repository, by any agent or host, passes deterministic checks
+and any requested QA returns PASS or FIXED with no critical issues._
+
+1. Push directly to `main` after `git fetch` and a fast-forward check (Hard Rule 2).
+   Where a pull request is useful as a record, open and merge it at once under Trigger
+   Rule 46. In research repos, use numbered experiment folders straight on `main` in
+   place of branches, pull requests or GitHub issues. [Trigger Rule 39](research.md#trigger-rule-39)
+2. Track the user's `origin/main` from local `main`. Never set a read-only mirror such
+   as `vals/main` as its upstream or force-update `main`.
+3. Land without asking whether to merge or parking finished work on a branch or open pull
+   request. Remove temporary branches and worktrees under Trigger Rule 19.
+
+Honor an explicit "don't push to main", protected branches and merge queues, failed
+verification or requested QA FAIL, other owners' work, and Rule 43's two-family
+acceptance for benchmark references. Never bypass those requirements.
 
 ## Guideline Rule 14
 
-14. **Just do it.** Follow direct instructions immediately. Do not draft when told to send. Do not ask for confirmation unless the action is truly destructive (e.g., force-push to main, deleting production data).
+**Follow direct instructions immediately.** Send when told to send. Ask for
+confirmation only for a truly destructive action, such as force-pushing to `main` or
+deleting production data.
 
 ## Guideline Rule 15
 
-15. **Prefer references over full context loading.** Cite file paths as text (e.g., `~/agents-config/machine/mac.md`); load the file only when the task needs it. A "reference" here is a written path to a doc — not a symlink or memory address.
+**Reference docs by path and load them on demand.** Cite paths as text, such as
+`~/agents-config/machine/mac.md`. A reference here is a written path to a document.
 
 ## Guideline Rule 16
 
-16. **Keep `agents-config` self-consistent.** When modifying this repo, ensure INDEX_RULES.md, README.md, and listed doc paths remain accurate. Mirror shared behavior reminders in both `AGENTS.md` (Codex) and `CLAUDE.md` (Claude), with the full rule here or in its linked workflow. When configuring a host, verify the actual global instruction files are nonempty and resolve to the intended content; preserve existing local instructions when repairing links. Report the host, expanded paths and whether the running agent reloaded them—a successful pull alone does not establish that it did.
+**Keep agents-config and installed instructions consistent.** Keep `INDEX_RULES.md`,
+`README.md` and listed paths accurate. Mirror shared behavior reminders in Codex's
+`AGENTS.md` and Claude's `CLAUDE.md`. Keep the full rule here or in its linked workflow.
+On host setup, verify global files are nonempty and resolve to intended content.
+Preserve local instructions when repairing links. Report the host, expanded paths and
+whether the running agent actually reloaded them.
 
 ## Guideline Rule 18
 
-18. **Always use `ls -la` (not `ls`) when listing directories for keys, tokens, configs, or credentials.** Hidden (dot-prefixed) files are common for sensitive data — plain `ls` omits them. This applies to any directory likely to hold secrets (e.g., `~/keys/`, `~/.ssh/`, `~/.config/`).
+**Use `ls -la` in credential and config directories.** Include hidden files when
+listing keys, tokens, configs or credentials in places such as `~/keys/`, `~/.ssh/`
+and `~/.config/`.
 
 ## Guideline Rule 21
 
-21. **Check `~/keys/` for credentials.** Before asking the user for credentials, always check `~/keys/` first (`ls -la ~/keys/`). Common non-LLM files: `master_hf_token.txt` (HuggingFace), `brandos_wandb_key.txt` (W&B), `.brando90_github_token.txt` (GitHub), `push-pypi-all.txt` (PyPI), `gmail_app_password.txt` (Gmail SMTP). Load them transiently into the authorized tool or environment without printing secret values. Model-provider keys (`anthropic_*`, `openai_*`, `gemini_*`, `aristotle_*`, Mistral and others) are included; use them under Hard Rule 9's secret, owner-scope and budget limits. **Credential lookup is local and remote by default (Brando, 10-23-2026):** when identifying or finding an authorized credential, check the relevant local and configured cluster stores, not just the current Mac. Resolve shared-store symlinks and scan each distinct store once; use an existing authorized SSH connection or private runner. Compare credentials on the host and return only matching paths, masked identifiers and scan coverage, never full values. Report inaccessible hosts as unverified, not absent. A filename or provider nickname is not proof of actual sponsor/project ownership; verify against account metadata when available.
+**Check credential stores before asking Brando.** Start with `ls -la ~/keys/` and
+check the relevant local and configured cluster stores. Resolve shared-store symlinks and
+scan each distinct store once over an authorized SSH connection or private runner.
+
+- Common non-model files include `master_hf_token.txt` (HuggingFace),
+  `brandos_wandb_key.txt` (W&B), `.brando90_github_token.txt` (GitHub),
+  `push-pypi-all.txt` (PyPI) and `gmail_app_password.txt` (Gmail SMTP).
+- Check provider files such as `anthropic_*`, `openai_*`, `gemini_*`, `aristotle_*` and
+  Mistral keys. Use Hard Rule 9's secret, owner-scope and budget limits.
+- Compare credentials on the host. Return only matching paths, masked identifiers and
+  scan coverage. Report inaccessible hosts as unverified. Verify sponsor and project
+  ownership from account metadata when available.
+- Load secrets transiently into the authorized tool or environment. Never print values.
 
 ## Guideline Rule 22
 
-22. **No hardcoded Node/nvm versions in `.bashrc` PATH prepends.** `nvm.sh` (sourced in `.bashrc`) already puts the active node's bin first in PATH. A hardcoded line like `export PATH=".../.nvm/versions/node/v24.14.0/bin:$PATH"` will silently shadow a newer node after `nvm install`, causing `npm install -g <tool>` to update one install while the shell runs another — the "please update" loop bug. See [`machine/snap.md`](../machine/snap.md) § "npm globals — update loop gotcha" for the diagnose/fix recipe.
+**Let nvm select Node in `.bashrc`.** Source `nvm.sh` to put the active Node bin
+first. Remove hardcoded version prepends such as
+`export PATH=".../.nvm/versions/node/v24.14.0/bin:$PATH"` so
+`npm install -g <tool>` updates the binary the shell runs after `nvm install`.
+See the "npm globals — update loop gotcha" section. [SNAP guide](../machine/snap.md)
 
 ## Guideline Rule 23
 
-23. **Email: use a signed-in Brando account and default BCC to science only.** When told to send, use the client's mail connector, otherwise `uutils.emailing.send_email_smtp()` from `~/ultimate-utils/` with `smtp_pass_file="~/keys/gmail_app_password.txt"`. Do not hold an authorized email for a preferred sender; “send” means send, not draft. Follow [`personal/email-signature.md`](../personal/email-signature.md) and Trigger Rule 26: default BCC is only `brando.science@gmail.com`; add other Brando inboxes only when he asks (11-13-2026). Preserve primary addressees and collaborator copies. Use visible CC only when requested under Trigger Rule 26. Use the greeting and closing block in [`skills/on-behalf-messages/SKILL.md`](../skills/on-behalf-messages/SKILL.md). Rule 70 notifications to him omit that close. Rule 70 is not an exception to recipient coverage. Contacts: [`personal/contacts.md`](../personal/contacts.md).
+**Send authorized email from a signed-in Brando account.** Use the client's mail
+connector, or `uutils.emailing.send_email_smtp()` from `~/ultimate-utils/` with
+`smtp_pass_file="~/keys/gmail_app_password.txt"`. Send when asked without waiting for
+a preferred sender.
+
+Follow Trigger Rule 26, including on Rule 70 run notices. Default BCC to
+`brando.science@gmail.com` only. Add other Brando inboxes or visible CC only on request.
+Preserve primary addressees and collaborator copies. For external mail,
+use the [on-behalf messaging skill](../skills/on-behalf-messages/SKILL.md).
+[Email signature](../personal/email-signature.md) · [Contacts](../personal/contacts.md)
 
 ## Guideline Rule 24
 
-24. **Paper PDFs: see Trigger Rule 35.** Recompiling the PDF after a semantic `.tex` edit and keeping the compiled PDF committed is now a mandatory Trigger Rule, not a guideline.
+**Recompile and commit paper PDFs after a semantic `.tex` edit.** Follow mandatory
+Trigger Rule 35.

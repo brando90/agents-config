@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Regression checks for instruction routing failures that silently drop policy."""
 from pathlib import Path
+import json
+import os
+import re
+import subprocess
 import tempfile
 import unittest
 import _path  # noqa: F401  (puts scripts/ on sys.path)
@@ -96,6 +100,80 @@ class InstructionDocsTests(unittest.TestCase):
         errors = self.errors()
         self.assertIn('Index label 46 points to trigger rule 51', errors)
         self.assertIn('Index label 51 points to trigger rule 46', errors)
+
+    def test_empty_rule_and_fenced_out_route_do_not_pass(self):
+        rule = self.root / 'rules/contract.md'
+        rule.write_text(rule.read_text().replace('Required action.', '', 1))
+        index = self.root / 'INDEX_RULES.md'
+        first, rest = index.read_text().split('\n', 1)
+        index.write_text(f'```md\n{first}\n```\n{rest}')
+        errors = self.errors()
+        self.assertIn('contract.md: empty hard rule 1', errors)
+        self.assertIn('Index does not route to rules/contract.md#hard-rule-1', errors)
+
+    def test_active_guides_checked_but_private_files_excluded(self):
+        for folder in ('workflows', 'machine', 'machine/private', 'config/pi/private-skills',
+                       'config/antigravity/plugins', 'plugins/app/rules'):
+            path = self.root / folder / 'guide.md'
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('[missing](other.md)')
+        self.assertCountEqual(self.errors(), [
+            f'{folder}/guide.md: missing link other.md'
+            for folder in ('workflows', 'machine', 'config/antigravity/plugins', 'plugins/app/rules')
+        ])
+
+    def test_startup_files_keep_critical_decisions_visible(self):
+        for name in ('AGENTS.md', 'CLAUDE.md', 'INDEX_RULES.md'):
+            text = checker.prose((checker.ROOT / name).read_text()).lower()
+            for phrase in ('never fabricate', 'always proceed without asking',
+                           'agent sync (human-readable)', 'git -c ~/agents-config pull --ff-only'):
+                # Entries carry the executable refresh command in a fenced block.
+                if phrase.startswith('git ') and name != 'INDEX_RULES.md':
+                    self.assertIn('git -C "$HOME/agents-config" pull --ff-only',
+                                  (checker.ROOT / name).read_text())
+                else:
+                    self.assertIn(phrase, text, f'{name} lost {phrase}')
+        index = checker.prose((checker.ROOT / 'INDEX_RULES.md').read_text())
+        for tag in ('[light-qa]', '[qa]', '[mid-qa]', '[mega-qa]'):
+            self.assertIn(tag, index)
+
+    def test_current_rules_have_scannable_leads_and_short_prose_lines(self):
+        for path in sorted((checker.ROOT / 'rules').glob('*.md')):
+            text = checker.prose(path.read_text())
+            for section in re.split(r'^## ', text, flags=re.M)[1:]:
+                title, _, body = section.partition('\n')
+                if re.fullmatch(r'(Hard|Trigger|Guideline) Rule \d+', title):
+                    self.assertRegex(body.strip(), r'(?s)^\*\*\S.+?\*\*', f'{path.name}: {title}')
+            for line in text.splitlines():
+                # Preserve tables, long destinations and the exact dispatch authorization.
+                if line.lstrip().startswith(('|', '`SNAP PRE-APPROVAL ')):
+                    continue
+                visible = re.sub(r'https?://[^\s)]+', 'URL', line)
+                self.assertLessEqual(len(visible), 200, f'{path.name}: {line[:50]}')
+
+    def test_startup_hooks_route_with_or_without_an_index(self):
+        home = self.root / 'home'
+        clone = home / 'agents-config'
+        clone.mkdir(parents=True)
+        for present in (False, True):
+            if present:
+                (clone / 'INDEX_RULES.md').write_text('Fixture index body.')
+            for client in ('agy', 'claude'):
+                hook = checker.ROOT / 'scripts' / f'{client}-session-start-agents-config.sh'
+                raw = subprocess.check_output(['bash', str(hook)], input='', text=True,
+                                              env=dict(os.environ, HOME=str(home)))
+                msg = (json.loads(raw)['injectSteps'][0]['systemMessage']['systemMessage']
+                       if client == 'agy' else raw)
+                self.assertIn('INDEX_RULES.md', msg)
+                if not present:
+                    self.assertIn('clone', msg.lower())
+                    continue
+                for rule in ('Hard Rule 4', 'Hard Rule 10', 'Trigger Rule 27', 'Trigger Rule 41',
+                             'Trigger Rule 54', 'Trigger Rule 79', 'Guideline Rule 17'):
+                    self.assertIn(rule, msg)
+                if client == 'agy':
+                    self.assertIn('Hard Rule 11', msg)
+                    self.assertIn('Fixture index body.', msg)
 
     def test_missing_index_reports_a_check_failure(self):
         (self.root / 'INDEX_RULES.md').unlink()

@@ -10,33 +10,28 @@ By [Brando Miranda](https://brando90.github.io/brandomiranda/). [Contributions w
 
 ## The Three-Layer Architecture
 
-1. **Entry points:** [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) mirror critical reminders and direct the agent to refresh and read the index.
-2. **Routing:** [INDEX_RULES.md](INDEX_RULES.md) summarizes everyday rules and routes numbered policies to detailed [topic rules](rules/).
-3. **Task references:** [CATALOG.md](CATALOG.md) locates machine, workflow, and writing guides. Read relevant details before acting.
+1. Start with [AGENTS.md](AGENTS.md) or [CLAUDE.md](CLAUDE.md). Refresh the shared checkout.
+2. Read [INDEX_RULES.md](INDEX_RULES.md), all Hard Rule details and every matching
+   [rule](rules/) before acting. Follow links explicitly.
+3. Use [CATALOG.md](CATALOG.md) for task-specific references. When editing any
+   instructions, follow the [writing guide](docs/instruction-audit/README.md#write-agent-instructions).
 
-Follow Markdown links explicitly; they are not imports. Keep detailed rules in one canonical file.
-
-[Rule 16](rules/responses.md#trigger-rule-16) keeps substantial research knowledge in both its reproducible Markdown record and the relevant Google Doc or Slides deck. Reuse the destination humans already read, preserve its audience, and verify the update. [Daily research slides](workflows/daily-research-slides.md) keeps Vals and Sanmi updates separate, with 2–3 dated slides per audience per day.
-
-[Result notifications (Rule 14)](rules/services.md#trigger-rule-14) apply to every agent and project: when new verified experiment, evaluation or analysis results are ready, ping Brando and email him, including `brandojazz@gmail.com` and `brando.science@gmail.com`. Verify delivery, keep one notification owner and avoid duplicate completion emails.
+For research, [sync findings](rules/responses.md#trigger-rule-16), keep
+[daily decks](workflows/daily-research-slides.md) separate and
+[notify Brando once](rules/services.md#trigger-rule-14).
 
 ## agent-sync (`brando90/agent-sync`)
 
-**Why two repos (`agents-config` vs `agent-sync`):** If privacy were not an issue, everything in `brando90/agent-sync` would live directly in `brando90/agents-config`. Because `brando90/agents-config` is **public** (for portable rules, skills, workflows and dotfiles), live operational state across projects (priorities, in-flight status on private benchmarks like `vb-priv` and unpublished papers, task logs, and cross-agent requests) lives in the **private** repository `brando90/agent-sync`. It is fine to name and link `brando90/agent-sync` here because GitHub keeps the repository itself private.
+| What | Where |
+|---|---|
+| Reusable instructions, skills and dotfiles | This public repository |
+| Priorities, project state, requests and the task log | Private [agent-sync](https://github.com/brando90/agent-sync) under [Rule 71](rules/services.md#trigger-rule-71) |
+| Source files, compiled papers and project `SYNC.md` | The project repository |
+| Human-readable copies | [Agent Sync on Drive](https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6) under [Rule 95](rules/services.md#trigger-rule-95) |
 
-Shared state for all of Brando's coding agents (`coding/`: Claude Code, Codex, Pi, Antigravity, and other CLI/desktop agents) and assistants (`assistants/`: `ub9sc`, Dot, Grokbot, chat apps) lives in the private repository `brando90/agent-sync` ([workflow](workflows/agent-sync.md), [Rule 71](rules/services.md#trigger-rule-71)):
-
-- At task start: read `PRIORITIES.md`, your side's `STATE.md` (`coding/STATE.md` or `assistants/STATE.md`) and the last 20 lines of your side's `log.md`; open a request file in your side's `requests/` (`<to-agent>-<date>-<slug>.md`) only if it is addressed to you. A request from one side to the other goes in the other side's `requests/`.
-- At task end: add one line to your side's `log.md` (`date | agent | what | link`), and update your side's `STATE.md` only if the state changed (coding agents also update `chats/BRIEF.md` for read-only chat apps when `PRIORITIES.md` or `STATE.md` changes).
-- Push straight to `main`, no branches. Pull before writing. Never poll the repo on a schedule. Never write keys, passwords or private notes anywhere. Keep each `STATE.md` and `chats/BRIEF.md` under one page; move old things to `archive/`.
-
-Human-readable files Brando reads (screenshots, plots, advisor or reviewer feedback, slides, PDFs, notes) go in the Google Drive folder [Agent Sync (human-readable)](https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6), one subfolder per project or repo ([Rule 95](rules/services.md#trigger-rule-95)). `brando90/agent-sync` stores the Drive link in the log line. The file stays out of that repo. Per-project `SYNC.md` is a third system: a fact file inside a project repo ([workflow](workflows/agent-sync.md)).
-
-Paste-in for assistants outside git (Dot, Grokbot, chat apps):
-
-```text
-Shared state for all my agents lives in the private GitHub repo brando90/agent-sync. At the start of a task, read PRIORITIES.md and assistants/STATE.md and the last 20 lines of assistants/log.md. At the end, add one line to assistants/log.md: date | agent | what | link. Open a file in assistants/requests/ only if its name starts with your name. Never poll it, and never put keys or private notes in it. Human-readable files for Brando (screenshots, plots, advisor feedback, slides, PDFs, notes) go in the Google Drive folder Agent Sync (human-readable) at https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6, in a subfolder per project, named YYYY-MM-DD_<source>_<what>.<ext>; the log link is that Drive link, and the file stays out of this repo.
-```
+Log the Drive link in the private repository. Keep unpublished work out of
+this public one. See the [shared state workflow](workflows/agent-sync.md)
+for setup, verification and copy-ready instructions for other assistants.
 
 ## Dotfiles and shared app shortcuts
 
@@ -77,15 +72,7 @@ Preserve existing profile instructions and add routing to `~/agents-config/INDEX
 
 ## Directory Structure
 
-Pi-agent-style layout: a small core, skills each in their own folder, and machine, personal and project material kept apart.
-
-- **Core (loaded first):** `AGENTS.md`, `CLAUDE.md`, `INDEX_RULES.md`, `CATALOG.md`; `rules/` holds the detailed shared policy (preserve established rule identifiers).
-- **Skills:** `skills/` (loadable skill folders with `SKILL.md`; the index [skills/README.md](skills/README.md) lists them all; `config/pi/skills` is a link to this folder for the Pi installer).
-- **Machines:** `machine/` (hosts, clusters, setup guides) and `config/` (Pi runtime, accounts and sync).
-- **Guides:** `workflows/` and `writing/` (focused guides loaded when relevant).
-- **Personal:** `personal/` (contacts and email signature).
-- **Tools:** `scripts/`, `tests/`, and `dotfiles/` (shared app shortcuts, safe installer and preserved legacy dotfiles; keep credentials outside Git).
-- **Records:** `experiments/` (active experiments), `archive/` (dated or superseded material: reports, reviews, QA reports, `machine-proofs/`, retired experiments, non-agent files; historical evidence), `docs/` (human setup reference, audit, background) and `docs/todo/` (open to-do notes).
+Use the index at startup and open the relevant guide when the task calls for it.
 
 ### File map
 

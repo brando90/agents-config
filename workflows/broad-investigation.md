@@ -30,9 +30,20 @@ Never include credentials, private endpoint addresses, account identifiers or un
 
 **A failed attempt should change the next diagnostic step.** Distinguish syntax, installation, configuration selection, authentication, permissions, network access, service availability and an unsupported feature. Use another relevant source or authorized route when the first one fails; do not repeat identical attempts without a reason they could succeed.
 
-**Prefer connectors and the agent's own browser before using Brando's computer (10-02-2026).** First use working purpose-built connectors or the Codex/ChatGPT desktop app's in-app browser, kept in the background. Existing reliable, non-interactive command-line routes are also appropriate because they do not interrupt his work. Verify the intended service account and workspace in the selected route. If a connector is unavailable, fails, uses the wrong account, or lacks the required operation, try the agent-owned browser before the personal browser or native desktop apps. Do not repeat a known failed route just to satisfy the ordering.
+**Choose the least disruptive working route.**
 
-**Completion remains the goal.** When these routes cannot complete the authorized task, continue through the least disruptive available computer-use fallback. Briefly state the concrete reason for the fallback and keep any desktop interaction minimal; prefer background window actions and avoid stealing focus, moving the pointer or altering the clipboard while Brando is working when the tools support that. Preserve active user input and do not compete with him for a window. A preference for connectors is not a reason to abandon work, bounce mechanical steps to Brando, or wait for redundant permission. Respect explicit deferrals, stronger task-specific restrictions and required tool confirmations; ask only for a genuinely human-only step or missing authority. Verify the requested result. Browser access and connector authorization are separate facts; neither establishes the other.
+1. Start with a purpose-built connector, reliable non-interactive command or
+   the agent’s background browser. Verify the account and workspace. Check
+   browser and connector access separately.
+2. If the connector fails, lacks the operation or uses the wrong account,
+   try the agent’s browser before a personal browser or desktop app. Skip
+   known failures.
+3. If needed, give the reason and continue through the least disruptive
+   authorized fallback. Prefer background actions. Preserve active input,
+   focus, pointer and clipboard. Do not compete for a window.
+4. Respect deferrals, task restrictions and required tool confirmations.
+   Ask only for missing authority or a human-only step. Finish the authorized
+   work and verify the result.
 
 Apply reversible fixes already authorized by the task, preserve the prior state where needed and rerun the check that demonstrates the user's requested outcome. State consequential assumptions while continuing useful independent work. Ask only for information or authority that cannot be recovered from the authorized context and genuinely gates the remaining action.
 

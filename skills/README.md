@@ -23,16 +23,16 @@ predictions with human ratings.
 
 ## Write a skill
 
-Use [Pedro Cattori’s skill guide](https://github.com/pcattori/skills/blob/main/skill-write/SKILL.md)
+Read the [shared writing guide](../docs/instruction-audit/README.md#write-agent-instructions),
+[Pedro Cattori’s skill guide](https://github.com/pcattori/skills/blob/main/skills/skill-write/SKILL.md)
 and the [Stanford defense example](phd-defense-stanford/SKILL.md).
-Match the folder and frontmatter name. Describe when to load the skill
-in the words someone would use to ask for it. Give the reader one task
-heading, short instructions and relative links to supporting material.
-Keep procedures in `references/` and examples close to the step they explain.
-The original writing and workflow URLs show the same short skill text.
-When updating a skill, update its paired guide and adjust relative links.
-Run `python3 scripts/check_instruction_docs.py` from the repository root
-to check links and section anchors, including those in references.
+
+1. Match the folder and frontmatter name. Describe the distinct requests that
+   load the skill in the user’s words.
+2. Give `SKILL.md` one task heading. State the required steps and their checks
+   there. Link specialized procedures and examples in `references/` where needed.
+3. Update any paired writing or workflow guide with the same text. Rebase its
+   relative links. Run `python3 scripts/check_instruction_docs.py` from the root.
 
 ## Skills
 
@@ -52,7 +52,7 @@ to check links and section anchors, including those in references.
 | [`ml-research-practice`](ml-research-practice/SKILL.md) | Predict metric values, trace one example and explain unexpected results. |
 | [`ml-research-writing`](ml-research-writing/SKILL.md) | Match manuscript claims to evidence and apply the research writing conventions. |
 | [`ml-training-recipe`](ml-training-recipe/SKILL.md) | Check the data, loss, scoring and training loop before tuning. Includes a no-update test for pretrained models. See Rule 98. |
-| [`on-behalf-messages`](on-behalf-messages/SKILL.md) | Greeting, close, and Stanford signature for every email or message drafted or sent on Brando's behalf. One message per recipient per ask; discard older drafts. Loaded by Guideline 20. |
+| [`on-behalf-messages`](on-behalf-messages/SKILL.md) | Draft, revise or send a message as Brando. |
 | [`paper-title-writing`](paper-title-writing/SKILL.md) | Falsifiable, single-clause, direct-active Machine Learning (ML) and Artificial Intelligence (AI) paper titles (`7–11` words, no-colon default, shock-vs.-nitpick calibration, caveated scope check, and progressive-disclosure case study). |
 | [`phd-defense-slides`](phd-defense-slides/SKILL.md) | Doctoral-defense-style research talks: four-part narrative, Stanford template, three-slide batches, source and visual verification, Google Slides and synchronized repository artifacts. |
 | [`phd-defense-stanford`](phd-defense-stanford/SKILL.md) | Stanford computer science doctoral defenses across papers. Includes a recurring contribution map, two restricted references and [slides 5 and 6 on evidence versus inference](phd-defense-stanford/references/evidence-vs-inference.md). |

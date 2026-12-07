@@ -21,7 +21,14 @@ fi
 
 if [ -f "${INDEX_FILE}" ]; then
   cat <<'EOF'
-MANDATORY SESSION-START CHECK (~/agents-config): Before answering the first user message (even a short question), read ~/agents-config/INDEX_RULES.md and follow every Hard Rule (Hard Rule 4: closing **TLDR-end:** [proj: task] + Trigger Rule 41 graded [p N/10] next steps; Hard Rule 10: expand every acronym/symbol on first use; Trigger Rule 27: plain direct first sentence, never TLDR-start; Trigger Rule 54: full experiment folder name + full paper title; Trigger Rule 79: spell-check, surname Miranda; Guideline Rule 17: anchored paths) and load any triggered detail rules before acting.
+MANDATORY SESSION-START CHECK (~/agents-config)
+Before the first reply, even to a short question, read ~/agents-config/INDEX_RULES.md.
+Follow all Hard Rules. Read their details and matching triggers before acting.
+Trigger Rule 27: Lead with the answer. Never open TLDR-start.
+Hard Rule 10: Expand acronyms and symbols on first use. Guideline Rule 17: Anchor paths.
+Trigger Rule 54: Give full experiment folder names and paper titles.
+Trigger Rule 79: Check spelling (Miranda). Trigger Rule 41: Grade next steps [p N/10].
+Hard Rule 4: Close with **TLDR-end:** [proj: task].
 EOF
 else
   echo "MANDATORY SESSION-START CHECK (~/agents-config): ~/agents-config/INDEX_RULES.md is missing; clone https://github.com/brando90/agents-config.git to ~/agents-config and read INDEX_RULES.md before answering."

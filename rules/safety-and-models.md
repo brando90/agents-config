@@ -2,50 +2,237 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/rules/safety-and-models.md>
 
-**TLDR:** Read the matching rule sections when routed here by `~/agents-config/INDEX_RULES.md`; this is on-demand policy, not startup reading. Existing rule numbers remain stable.
+**TLDR:** Read the matching sections when routed here by `~/agents-config/INDEX_RULES.md`.
 
 ## Hard Rule 1
 
-1. **Never commit secrets — default is NEVER, even when explicitly asked.** Before any commit (and before any auto-push backstop), scan staged files for: API keys, tokens, passwords, `.env*` (including `.env.local`, `.env.prod`, etc.), `*.pem`, `*.key`, `id_rsa*`, `credentials*`, anything under `~/keys/`, and high-entropy values assigned to names matching `(api[_-]?key|token|password|secret|auth|bearer)\s*[:=]\s*["']?[A-Za-z0-9_\-/+]{16,}`. If anything matches, abort the commit and tell the user exactly which file/line. Once a secret is pushed it must be assumed compromised — git history can't be fully purged (history rewrite + force-push + every existing clone keeps re-leaking), so rotate the credential immediately rather than trying to "scrub" it. **Even an explicit user override ("just commit it") should get pushback first**; the user has stated they don't want to be saying that, so treat such requests as a likely mistake and confirm twice before honoring, then still rotate the credential after. Use env vars or reference `~/keys/` / `~/.ssh/config` instead of inlining secrets.
+**Keep credentials out of Git.** Before every commit or automated push, inspect the exact
+staged diff and filenames. Look for API keys, tokens, passwords, `.env*` (including
+`.env.local` and `.env.prod`), `*.pem`, `*.key`, `id_rsa*`, `credentials*`, anything
+under `~/keys/`, and high-entropy assignments matching
+`(api[_-]?key|token|password|secret|auth|bearer)\s*[:=]\s*["']?[A-Za-z0-9_\-/+]{16,}`.
+
+- On a match, abort and identify the file and line without printing the value.
+  Treat a pushed secret as compromised and rotate it immediately. Existing clones
+  can retain it after a history rewrite.
+- Push back even if Brando explicitly says to commit a secret. Confirm twice before
+  honoring an override, then still rotate it afterward.
+- Use environment variables or references to `~/keys/` or `~/.ssh/config` for secrets.
 
 ## Hard Rule 3
 
-3. **QA is explicit opt-in: run it only when Brando asks for it.** QA here means a model-reviewer pass (quality assurance, QA). It runs only when Brando explicitly requests a tier -- `light QA` (`[light-qa]`: **1 model, 1 stage**, stated explicitly as `1 model, 1 stage` in the response), `mid QA` or bare `qa` / `do QA` / `QA it` (`[qa]` / `[mid-qa]`: default **2 sequential stages**, stepping Stage 2 up one tier smarter via stronger model or higher effort, or running a second top-tier fresh pass prompted to think very, very critically when already at max model + max thinking), or Mega QA / mega² QA (`[mega-qa]`: [Trigger Rule 97](#trigger-rule-97)) or the other Trigger Rule 10 phrases (3-stage chain) -- or when a runbook or commit tag he set names the tier. No agent starts light QA, mid QA, or the Trigger Rule 10 chain on its own: not for code, shared rules, claims/results, pushes to `main`, end-of-day or "high-stakes" moments, and not because a hook, a project file or an older rule text says QA is "required". Mega QA (Trigger Rule 97) is the exception he set on 12-02-2026: run it before a non-trivial merge, research result, or paper claim, and when he says mega QA. **No repo-level hook may force QA on push** (Brando, 2026-09-15: "no repo in my computer should be doing a qa automatically"): a `git push` / `gh pr merge` gate in `.claude/settings.json`, `.claude/hooks/*`, `.git/hooks/*` or CI must stay silent unless a tier was explicitly requested through an opt-in Brando set (env flag such as `<PROJ>_LIGHT_QA=1` / `<PROJ>_MID_QA=1` / `<PROJ>_MEGA_QA=1`, or a `[qa]` / `[light-qa]` / `[mid-qa]` / `[mega-qa]` commit tag); a hook that blocks pushes by default is a bug to fix in that repo, not a rule to obey. **Without a request, still verify the work deterministically** before reporting done -- self-review the diff, `git diff --check`, and the relevant tests / compile / render / targeted grep. **Do not mention QA at all when none was requested** -- no "no QA was run" / "No QA was requested or run" line in replies, checkpoints or commit messages (Brando, 09-16-2026: "The default if qa's aren't the default is to not mention them at all"; the earlier "say in the reply that no QA was run" clause made every reply carry that sentence and was removed). **When QA is requested:** `light QA` = 1 model, 1 stage (builder applies findings, verifies deterministically, states `1 model, 1 stage` explicitly in the reply); `mid QA` (and bare `qa` / `do QA`) = 2 stages (Stage 1 requested/opposite reviewer → fixes → Stage 2 one tier smarter in model or effort, or fresh ultra-critical pass if already at max); `mega QA` = Trigger Rule 97. Never escalate tier on your own ("otherwise I run out of tokens", 2026-08-20). **Separate acceptance requirements are not QA and are unchanged:** benchmark reference (gold) edits still need both model families (Trigger Rule 43), and a scientific model pin or an explicitly required reviewer family stays binding. **Why:** Brando, 09-14-2026 ("can we make the qa rule in ac always explicit. I need to say do qa, mega or light for it to be triggered.") and 11-29-2026 (`light qa` = explicit 1 model, 1 stage; `mid qa` = 2 stages stepping up a tier or thinking very critically; `qa` defaults to `mid qa`). **CLI-only, no API keys.** Any reviewer dispatch must use locally logged-in approved CLIs (`codex`, `clauded`) with cached subscription/OAuth credentials; never fall back to `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY`. The deprecated Gemini CLI must not be used. Claude and Codex remain the preferred review families; Brando's September 11 cross-provider recovery authorization also permits other verified subscription clients under Trigger Rule 48 where the canonical review procedure allows them. Explicit required families and benchmark-reference acceptance are unchanged. See [`workflows/qa-correctness.md`](../workflows/qa-correctness.md) for tiers and [`workflows/qa-structural.md`](../workflows/qa-structural.md) for structural checks.
+**Run model quality assurance (QA) only at Brando's authorized tier.** Use his explicit
+request, runbook, commit tag, or opt-in flag. [Rule 97](#trigger-rule-97) also requires
+Mega QA before a non-trivial merge, research result, or paper claim.
+
+- **Light QA** (`light QA`, `[light-qa]`). Run one independent review, apply findings
+  and verify them deterministically. State `1 model, 1 stage` explicitly in the reply.
+- **Mid QA** (`mid QA`, `qa`, `do QA`, `QA it`, `[qa]`, `[mid-qa]`). Run the requested
+  reviewer or the opposite model family, apply fixes, then step up one tier in model or
+  effort. At the highest model and effort, start a fresh second pass and tell it to
+  think very, very critically.
+- **Mega QA** (also mega² QA or `[mega-qa]`). Follow [Rule 97](#trigger-rule-97).
+  Use [Rule 10](#trigger-rule-10) for its explicit three-stage phrases. Stay within
+  the authorized tier.
+
+**Keep default verification deterministic.** Review the diff, run `git diff --check`,
+and use relevant tests, compiles, renders or targeted searches. Leave model QA out
+of replies, checkpoints and commit messages when unrequested. Project files, older
+rules, code, claims, pushes to `main`, end-of-day and perceived stakes do not start
+light QA, mid QA or the Rule 10 chain.
+
+**Keep push and merge gates opt-in.** Gates for `git push` or `gh pr merge` in
+`.claude/settings.json`, `.claude/hooks/*`, `.git/hooks/*` or CI stay silent without
+a Brando-set opt-in, such as
+`<PROJ>_LIGHT_QA=1`, `<PROJ>_MID_QA=1`, `<PROJ>_MEGA_QA=1`, or an above commit tag.
+Fix hooks that block pushes by default. Follow Rule 43 for benchmark references
+independently of QA. Scientific pins and required reviewer families still bind.
+
+**Use verified subscription clients.** Dispatch through approved, locally logged-in
+command-line interfaces such as `codex` and `clauded`, with cached subscription or
+OAuth credentials. Prefer Claude and Codex. Rule 48 permits other verified subscription
+clients where the canonical review procedure allows them. Never use
+`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, or the deprecated Gemini CLI
+to run a review. Follow the [QA tier procedure](../workflows/qa-correctness.md) and
+[structural checks](../workflows/qa-structural.md).
 
 ## Hard Rule 8
 
-8. **Strong masters; proportionate execution workers; bounded review and quota recovery.** Keep the strongest configured model for masters and reasoning-critical work. A master explicitly chooses each worker's model and effort for its phase; capable regular workers are the default for well-specified execution. A detailed handoff reduces ambiguity, not the required standard of correctness. Do not lower global defaults to dispatch a worker. Trigger Rule 48 and [`workflows/reliable-agent-dispatch.md`](../workflows/reliable-agent-dispatch.md) define the completion budget, verified handoff and cross-provider recovery contract.
-    - **Pinned defaults:** Codex `gpt-6-astra` with `model_reasoning_effort = "ultra"` in `~/.codex/config.toml`; dispatch with `codex exec --dangerously-bypass-approvals-and-sandbox -m gpt-6-astra -c 'model_reasoning_effort="ultra"' "$QA_PROMPT"`. Claude Code `claude-fable-5-1` with `"effortLevel": "max"` in `~/.claude/settings.json` ([template](../claude-code-settings.json)); dispatch with `claude -p --dangerously-skip-permissions --model claude-fable-5-1 --effort max` (`claude-fable-5-1[1m]` for the one-million-token context variant). For a review that must not edit, put that constraint in the review brief while retaining full launch access under Trigger Rule 51; `--full-auto` is removed. Follow Trigger Rule 42 for unattended worker permissions and isolation.
-    - **Worker selection:** separate planning, routine execution, the model being measured, and acceptance review. Prefer direct commands for deterministic work; for bounded implementation or research with clear inputs/tests, select a regular reasoning worker and supported effort explicitly. Escalate difficult decisions to the master or a stronger worker based on evidence. Reserve shared subscription allowance for remaining work, reviews and publication; do not send every remote worker at the master's maximum effort. Record exact selected and actual settings, role, rationale and eligible substitutes under Rule 48.
-    - **Reviewer selection:** prefer the strongest reviewer from the other company. For ordinary changes, if that model cannot run, try one suitable smaller reasoning model from that company before a fresh strongest-model review from the builder's company. Report the capability reduction and why the candidate meets the task's review needs. A model-specific failure does not prove provider-wide exhaustion. Do not probe smaller models when a provider-wide failure is established. The canonical decision procedure, attempt budget, and reporting fields are in [`workflows/qa-correctness.md` § Review fallback and acceptance](../workflows/qa-correctness.md#review-fallback-and-acceptance); apply it to every review dispatch. For Mega QA (Trigger Rule 97), use each provider's top setting and do not replace a missing provider with another.
-    - **Acceptance limits:** critical changes retain a strongest-model acceptance review; a smaller critic is advisory only. This includes benchmark reference data, evaluation/scoring integrity, security/authentication, permissions or spending controls, substantive scientific claims/results, uncertain correctness, and shared rules controlling review, permissions, spending, or publication. Each explicitly requested Mega QA acceptance stage also retains the strongest-model requirement. Trigger Rule 43 still requires **both model families at their strongest tier** for every accepted benchmark reference change. A same-company fallback never satisfies a mandatory cross-company check. Keep unresolved requirements pending, even if useful work continues. Model agreement or company diversity is not proof of correctness; reconcile findings against requirements and deterministic checks.
-    - **Experiment workloads:** for new, unpinned evaluation backbones, agents under test, judges and bulk generation, read the [model-and-agent selection workflow](../workflows/model-and-agent-selection.md). Choose by relevant measured quality and total task cost, with regular reasoning models as starting candidates rather than a permanent brand ranking. Use a stronger or more expensive system when the role, evidence or user request justifies it; record selected and actual model, effort, harness and fallback policy. A coding leaderboard does not validate a judge. A benchmark reference edit follows Trigger Rule 43 instead. For executor subscription exhaustion, follow Rule 48: checkpoint, fence the old writer, transfer to an eligible verified subscription client, verify continuation and notify. This never silently changes a pinned model under evaluation, judge, effort, dataset or scoring protocol. If no eligible executor remains, preserve state, notify and arrange a real bounded retry where possible.
-    - **Human handoffs:** recommend model and effort proportionately to scope and risk, outside the prompt (Trigger Rule 36). A small mechanical edit may use a regular model; critical review retains the strongest tier. Explicit user model requirements take precedence over fallback; report a blocked required model instead of silently substituting it.
-    - **Use authorized balances; never buy an escape hatch:** model work may use authenticated command-line interfaces (CLIs), subscriptions or in-scope provider keys with a cost cap, per Hard Rule 9. Brando's September 13 instruction permits using his existing Codex and Cursor credits and approved Google/Antigravity plan for authorized work, within the task's recorded budget. Verify the actual account, applicable balance and spending controls, including that already-enabled recharge or postpaid spillover cannot create a new unapproved charge; exhausted included allowance alone does not prove purchased credits are unavailable. Never purchase more credits, enable automatic top-ups/uncapped overages, raise an administrator's spending limit, or weaken review requirements to continue. If no eligible reviewer can run within the bounded attempts, report what completed and which acceptance requirement remains unmet.
-    - **Keep defaults synchronized:** when the designated strongest models change, update this rule, `~/agents-config/CLAUDE.md`, `~/agents-config/AGENTS.md`, [`workflows/qa-correctness.md`](../workflows/qa-correctness.md), [`machine/macos-ai-apps/ai_agent_automatable_setup_codex_clauded.md`](../machine/macos-ai-apps/ai_agent_automatable_setup_codex_clauded.md), [`claude-code-settings.json`](../claude-code-settings.json), and `~/.codex/config.toml` together. Agent entry points summarize and link here; do not copy the full fallback procedure into each document.
+**Pin the strongest master models and choose workers by phase.** Use the configured
+top models for masters and reasoning-critical work. Keep global defaults when
+dispatching a worker. Before dispatch or recovery, read Rule 48 and the
+[reliable dispatch workflow](../workflows/reliable-agent-dispatch.md) for budgets,
+verified handoff and cross-provider recovery.
+
+- **Codex.** Pin `gpt-6-astra` with `model_reasoning_effort = "ultra"` in
+  `~/.codex/config.toml`. Dispatch with the following command.
+
+  ```bash
+  codex exec --dangerously-bypass-approvals-and-sandbox -m gpt-6-astra -c 'model_reasoning_effort="ultra"' "$QA_PROMPT"
+  ```
+
+- **Claude Code.** Pin `claude-fable-5-1` with `"effortLevel": "max"` in
+  `~/.claude/settings.json` ([template](../claude-code-settings.json)). Use
+  `claude-fable-5-1[1m]` for one-million-token context. Dispatch with the following command.
+
+  ```bash
+  claude -p --dangerously-skip-permissions --model claude-fable-5-1 --effort max
+  ```
+
+  Put any read-only review constraint in the brief and retain full launch access
+  under Rule 51. `--full-auto` has been removed. Follow Rule 42 for unattended
+  permissions and isolation.
+
+**Select execution workers explicitly.** Distinguish planning, routine execution,
+the model being measured and acceptance review. Use direct commands for deterministic
+work. Choose a capable regular reasoning model and supported effort for bounded
+implementation or research with clear inputs and tests. Keep the correctness standard
+even with a detailed handoff. Escalate difficult decisions when the evidence warrants it.
+Reserve subscription allowance for completion, review and publication. Avoid
+defaulting every remote worker to the master's maximum effort. Record the
+selected and actual settings, role, rationale and eligible substitutes under Rule 48.
+
+**Follow the bounded review order.** Apply the canonical
+[review fallback and acceptance procedure](../workflows/qa-correctness.md#review-fallback-and-acceptance)
+to every dispatch, including its attempt budget and reporting fields. Prefer the
+strongest opposite-company reviewer. For ordinary changes, try one suitable smaller
+reasoning model from that company if the strongest model cannot run and the failure
+is model-specific or its scope is unclear. Skip smaller models if the provider-wide
+failure is established. If needed, use a fresh strongest eligible reviewer from the
+builder's company under the canonical procedure. Report any capability reduction and
+why the reviewer meets the task's needs. For Mega QA, use each provider's top setting
+and keep a missing provider's seat open.
+
+**Preserve acceptance requirements.** Critical changes require strongest-model
+acceptance. Smaller critiques are advisory. Critical scope includes benchmark
+references, evaluation or scoring integrity, security or authentication, permissions
+or spending controls, substantive scientific claims or results, uncertain correctness,
+and shared rules governing review, permissions, spending or publication. Explicitly
+requested Mega QA acceptance stages retain the strongest-model requirement. Rule 43
+requires both Claude and Codex at top tier for each accepted benchmark reference edit.
+A same-company review cannot fill a required cross-company check. Leave unmet gates
+pending and reconcile reviewer findings with requirements and deterministic checks.
+
+**Select experiments by measured quality and total cost.** For new, unpinned
+evaluation models, agents under test, judges and bulk generation, read the
+[model-and-agent selection workflow](../workflows/model-and-agent-selection.md).
+Start with regular reasoning models. Use stronger or costlier systems when the role,
+evidence or user warrants it. Record selected and actual model, effort, harness and
+fallback policy. Validate judges on their role. Reference edits follow Rule 43.
+
+**Recover execution under Rule 48.** Checkpoint, fence the old writer, transfer to
+an eligible verified subscription client, verify continuation and notify. Preserve
+the pinned model under test, judge, effort, dataset and scoring protocol. If eligible
+executors run out, preserve state, notify and arrange a real bounded retry where possible.
+
+**Recommend proportionate settings in human handoffs.** Put the model and effort
+suggestion outside the prompt (Rule 36). Use regular models for small mechanical
+edits when suitable and retain the strongest tier for critical review. Honor
+explicit model requirements and report any blocked required model.
+
+**Use existing authorized balances within the recorded budget.** Hard Rule 9 allows
+authenticated command-line interfaces, subscriptions and capped in-scope provider keys.
+Brando also authorizes his existing Codex and Cursor credits and approved
+Google/Antigravity plan for authorized work. Verify the actual account, applicable
+balances and spending controls, including protection from new automatic recharge or
+postpaid charges. Check purchased balances separately from exhausted included allowances.
+Never buy credits, enable top-ups or uncapped overages, raise an administrator's cap,
+or weaken review to continue. If the bounded review attempts run out, report completed
+checks and the outstanding acceptance requirement.
+
+**Synchronize changed defaults.** Update this rule, `~/agents-config/CLAUDE.md`,
+`~/agents-config/AGENTS.md`, the [QA workflow](../workflows/qa-correctness.md),
+[Mac setup](../machine/macos-ai-apps/ai_agent_automatable_setup_codex_clauded.md),
+[Claude settings template](../claude-code-settings.json), and `~/.codex/config.toml`
+together. Summarize and link here from agent entry points.
 
 ## Hard Rule 9
 
-**Pi provider selection override (Brando, 10-23-2026):** Configure authorized key-backed providers together in the standard Pi `/model` selector; separate profiles are optional, not required. Label routes `<sponsor>-<service>-<key-nickname>`, preserve owner scope and existing budgets, and resolve secrets only at runtime. Do not impose a blanket key/API ban or repeated setup approvals. Follow the reproducible [Pi configuration and policy](../config/pi/README.md). This specific authorization supersedes contradictory older wording for Pi.
+**Use Brando's existing model access without asking.** Use authenticated clients and
+subscriptions, wire authorized keys from `~/keys/` into agent clients such as Pi,
+`models.json`, OpenClaw or Vibe, write provider application programming interface (API)
+calls, and run scripts that load keys.
 
-9. **Model access: command-line interfaces, subscriptions and Brando's provider keys are all allowed.** Agents may use authenticated command-line interfaces (CLIs) and subscriptions, wire Brando's existing provider keys from `~/keys/` into agent clients (Pi providers or profiles, `models.json`, OpenClaw, Vibe and similar), write code that calls provider application programming interfaces (APIs), and run scripts that load provider keys, all without asking first. Only these limits bind:
-    - **Secrets (Hard Rule 1):** load keys at runtime through a secret command, a file read or a launcher-set environment variable. Never print a key, paste it into chat, or write its literal value into configuration, shell history or Git.
-    - **Owner scope:** use each key only within the scope its owner set; for example, Allen's Gemini key is for VeriBench only. Name providers by sponsor, service and key nickname, such as `koyejolab-openai-bm` or `allen-google-veribench`, so the billed account is visible. Pi's standard shared `/model` selector may contain differently owned credentials; separate profiles or launchers are optional, not mandatory.
-    - **Budgets:** task budgets, Hard Rule 8 and the Rule 72 gate for Vals-paid runs still apply; never buy credits, enable automatic top-ups or raise an account's spending limit. Before a key-billed batch job, sweep or unattended loop, record its estimated cost in the checkpoint or launch notice and put a call or cost cap in the code. Prefer batch discounts and cheaper capable models (Guideline 19). Interactive and setup use needs no estimate.
-    - **No shared uncapped default:** never make one paid key the silent default for many callers or long-running loops without a cap.
-
-    **Why:** Brando, 10-23-2026, after an agent refused to wire his provider keys into Pi under the old command-line-only wording: "This is my FUCKING machine. I never approved this ... I set the fucking rules." The old rule, added 05-25-2026, banned agent-written API calls and made agents pause before any key-loading script, after about 30 callers defaulting to `anthropic_bm_key_koyejolab` spent $17,752.98 in 25 days. The caps, owner scope and budgets above are the guard against a repeat; a blanket ban is not (Trigger Rule 67).
+- **Configure Pi providers in the shared `/model` selector.** Separate profiles or
+  launchers are optional. Use Brando's 10-23-2026 key authorization without repeated
+  setup approvals. It takes precedence over older Pi restrictions.
+  [Pi configuration and policy](../config/pi/README.md)
+- **Load secrets at runtime.** Use a secret command, file read or launcher-set
+  environment variable. Never print keys or write literal values into chat, config,
+  shell history or Git. Apply Hard Rule 1.
+- **Honor each owner's scope.** Name routes `<sponsor>-<service>-<key-nickname>`, such as
+  `koyejolab-openai-bm` or `allen-google-veribench`, so billing is visible. Allen's Gemini
+  key is for VeriBench only. The shared Pi selector can contain differently owned keys.
+- **Bound key-billed work.** Follow the task budget, Hard Rule 8 and the Rule 72 gate
+  for Vals-paid runs. Never buy credits, enable top-ups or raise account limits.
+  Before batch jobs, sweeps or unattended loops, record estimated cost in the checkpoint
+  or launch notice and put a call or cost cap in code. Prefer batch discounts and cheaper
+  capable models (Guideline 19). Interactive and setup use needs no estimate. Never make
+  a paid key the silent uncapped default for many callers or long-running loops.
 
 ## Trigger Rule 10
 
-10. **Three-stage review chain (not the words "mega QA").** _Trigger: user **explicitly** says "super QA", "extra careful QA", "deep QA", "final QA", "pre-arXiv QA", or "pre-submission QA". As of 12-02-2026, "mega QA", "mega^2 QA", and a `[mega-qa]` tag mean [Trigger Rule 97](#trigger-rule-97)._ Never auto-triggered — not by `git push`/merge to `main`, not by file-path heuristics, not by a project QA-gate hook. Push-to-`main` gates never start this chain on their own (Hard Rule 3); only one of the phrases above starts it. Instead of the default single-reviewer QA, run approved reviewer passes **sequentially** — each does full QA (correctness + structural, with authority to fix), then passes the improved code to the next. Default chain (3 stages, preferred Claude/Codex chain; any eligible substitute follows the canonical review procedure and Rule 48): Codex → CC → Codex (if CC built) or CC → Codex → CC (if Codex built) — the builder reviews in the middle (knows intent best); the non-builder CLI takes the first and last (clean-eyes) passes in fresh contexts. If the user asks for more rounds, cycle the chain in fresh contexts. **Per-stage fallback:** apply Hard Rule 8 and the canonical [review fallback procedure](../workflows/qa-correctness.md#review-fallback-and-acceptance). Complete the planned stages using eligible reviewers; an advisory smaller-model pass cannot fill a stage requiring a strongest-model reviewer. Preserve mandatory cross-company checks, including Trigger Rule 43. If no eligible reviewer can run, stop and report the incomplete stage; never claim acceptance from stage count alone. **Manual-only (Brando 2026-08-20):** this chain runs only when Brando himself types one of its phrases; an agent must never choose it on its own — not for end-of-day, pre-merge, pre-sleep, or "high-stakes" moments. Those moments do not start it. Mega QA before a non-trivial merge is Trigger Rule 97, not this chain. A requested light QA is one opposite-agent round. See [`workflows/qa-correctness.md`](../workflows/qa-correctness.md) § Rule 10 chain.
+**Run three sequential reviews when Brando types an explicit trigger.** The phrases are
+`super QA`, `extra careful QA`, `deep QA`, `final QA`, `pre-arXiv QA`, and
+`pre-submission QA`. A `git push`, merge to `main`, file-path heuristic, hook or
+agent judgment never starts this chain. `mega QA`, `mega^2 QA` and `[mega-qa]` route
+to [Rule 97](#trigger-rule-97).
+A requested light QA gets one opposite-agent round.
+
+1. **Put the builder in the middle.** If Claude Code built it, use Codex → Claude Code →
+   Codex. If Codex built it, reverse the order. Start the non-builder passes in fresh
+   contexts. The default chain has three stages. Cycle in fresh contexts only if Brando
+   requests more rounds.
+2. **Hand off improved code at each stage.** Each reviewer checks correctness and
+   structure with authority to fix, then passes its work to the next reviewer. Follow
+   the Rule 10 chain in the [QA workflow](../workflows/qa-correctness.md).
+3. **Apply fallback per stage.** Follow Hard Rule 8, Rule 48 and the canonical
+   [review fallback procedure](../workflows/qa-correctness.md#review-fallback-and-acceptance).
+   Keep required strongest-model stages and cross-company checks, including Rule 43.
+   Advisory passes cannot fill strongest-model stages. If no eligible reviewer can
+   run, stop and report the incomplete stage. Verify acceptance from the actual review.
 
 ## Trigger Rule 43
 
-43. **Benchmark reference ("gold") data is built, repaired and checked with BOTH model families at their top tier -- never one model alone.** _Trigger: you create, repair, relabel, re-prove, or review the reference side of a benchmark -- gold solutions, ground-truth specifications or theorem statements, gold labels, oracle outputs (expected reference answers), or any dataset that scores are measured against -- for VeriBench or any other benchmark._ Use the smartest current Codex model **and** the smartest current Claude Code model (whichever model identifiers (IDs) Hard Rule 8 names today) on every reference change: no gold edit is accepted on one family's judgment alone -- the other family must have checked it (reviewed the edit, or independently reproduced the result) before it lands. Reference data is the one experiment input exempt from Hard Rule 8's regular "workload" tier: it is correctness-critical, so both models run at the flagship tier (the strongest model tier), while the agent-under-test, the evaluation judge and bulk generation keep following Hard Rule 8 and Guideline 19. Record which model produced and which model checked each landed change (Guideline 19's model-ID requirement, applied per edit). If one family's command-line interface (CLI) is quota-blocked, Hard Rule 8's switch to the other CLI still applies to *continuing the work* (proposing edits, running compiles), but *acceptance* waits until the other family has checked the edit; note the wait in `results.md`.
-    **Why:** Brando, 2026-09-08: "for gold ref data we should always be using both codexd and claude (smartest most recent models most capable), because the gold ref data really needs to be correct and unbiased, i.e. not preferred by any model more than another". *Correctness:* the reference is what every score is computed against, so a wrong gold theorem or an incorrect translation between programming languages silently invalidates every downstream number, and a second, independent model catches errors the first is blind to -- the VeriBench gold repair campaign found reference implementations that contradicted their own Python source and theorems that were false as stated (`~/veribench/experiments/75_gold_sorry_closure/results/STATUS.md`, § "Bugs found in the reference set"). *Unbiasedness:* a reference written and checked by a single family risks encoding that family's habits (naming, proof style, what it treats as the "natural" specification), which would tilt the benchmark toward agents from that family; a benchmark measured against a reference one family wrote alone cannot claim to be neutral between families.
-    **How to apply:** the recommended shape is the VeriBench phase-2 repair driver `~/veribench/experiments/75_gold_sorry_closure/scripts/repair_gold_reference.sh` (on branch `expt75-repair-driver`, which is where these files live until they land on `main`; check it out in a worktree you own -- `~/veribench-wt-expt75` was the original one and no longer exists): `PROVERS=codex,claude`, the two provers alternate per file behind a mechanical guard, the non-proposing model is the adversarial reviewer (it actively searches for errors in the proposed edit) (`scripts/prompts/repair_prover.md` / `repair_reviewer.md` beside it), and the ledger names both models per edit. Rotating the proposer and logging attribution are the implementation, not extra mandates: any design in which both families at the top tier sign off on every landed reference edit satisfies the rule. Start a new benchmark's reference set from that shape rather than from a one-model pipeline.
+**Verify each benchmark reference edit with top-tier Claude and Codex.** Apply this
+when creating, repairing, relabeling, re-proving or reviewing reference data for any
+benchmark, including gold solutions, specifications, theorem statements, labels and
+oracle outputs. Use the strongest current models named in Hard Rule 8. Before landing,
+have the second family review the edit or independently reproduce it. Record both
+actual model identifiers and who produced and checked each edit (Guideline 19).
+
+**Continue work when one family is quota-blocked.** Use Hard Rule 8's CLI
+(command-line interface) fallback to propose edits or compile. Keep acceptance
+pending until the missing family checks the edit, and record the wait in
+`results.md`. Agents under test, evaluation judges and bulk generation still follow
+Hard Rule 8 and Guideline 19 for experiment workloads.
+
+**Use the VeriBench repair driver as a starting point.** See
+`~/veribench/experiments/75_gold_sorry_closure/scripts/repair_gold_reference.sh`.
+If it has yet to land on `main`, use `expt75-repair-driver` in a worktree you own.
+The driver alternates provers (`PROVERS=codex,claude`) behind a mechanical guard.
+The other model actively checks for errors, and the ledger attributes each edit.
+See the adjacent `scripts/prompts/repair_prover.md` and `repair_reviewer.md`.
+Any design that records both top-tier sign-offs for each landed edit qualifies.
+Start new reference sets with a two-family design.
 
 ## Trigger Rule 97
 
-97. **Mega QA (mega² QA): four independent frontier reviews.** _Trigger: Brando says "mega QA", "mega^2 QA", "mega2 QA", or "mega squared QA"; a `[mega-qa]` commit tag or env flag; or you are about to merge a non-trivial pull request, research result, or paper claim. Brando, 12-02-2026. This standing use is the opt-in. A git hook does not start it, and it does not start light QA, mid QA, or the Trigger Rule 10 chain._ Load [`skills/mega-qa/SKILL.md`](../skills/mega-qa/SKILL.md) and follow it. Four reviewers (Gemini via `agy`, Claude Code, Codex, and Cursor or Grok), each at that provider's top reasoning setting and on its own clean worktree of one fixed commit, share one prompt, do not push or edit GitHub, and end with a Blocker / Major / Minor list plus `VERDICT: MERGE` or `VERDICT: DO-NOT-MERGE`. The orchestrator deduplicates, drops findings already fixed, names who found each item, fixes what is valid, and re-checks before merge. A crashed or off-task reviewer is recorded and is not a pass. Use `Refs #N` unless the issue is truly resolved. Keep collaborator authorship by merging their commits, or `git mv`, rather than copying files. Check provenance claims and vacuous specs against the repo. **Why:** on the first run, veribench-deps pull request #15, the merge landed before three of the four reports came back and an issue was closed by mistake.
+**Run four independent frontier reviews.** Run them before merging a
+non-trivial pull request, research result or paper claim. Also run them when
+Brando says `mega QA`, `mega² QA`, `mega^2 QA`, `mega2 QA` or `mega squared QA`,
+or sets a `[mega-qa]` tag or opt-in
+environment flag. A Git hook cannot start these reviews. The standing trigger
+authorizes only this tier.
+
+1. **Load the [Mega QA skill](../skills/mega-qa/SKILL.md).** Use Gemini via `agy`,
+   Claude Code, Codex, and one of Cursor or Grok at their providers' top reasoning
+   settings. Give each the same prompt and a separate clean worktree of one fixed
+   commit. Reviewers do not push or edit GitHub.
+2. **Wait for all four reports.** Require a Blocker / Major / Minor list and
+   `VERDICT: MERGE` or `VERDICT: DO-NOT-MERGE`. Record crashes and off-task reviews
+   as missing. Deduplicate findings, drop already-fixed items, attribute findings,
+   fix valid issues and recheck before merging. Check provenance and vacuous
+   specifications against the repository.
+3. **Preserve authorship and issue state.** Merge collaborators' commits or use
+   `git mv` when moving their files. Use `Refs #N` unless the issue is truly resolved.

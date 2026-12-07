@@ -2,117 +2,600 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/rules/workers.md>
 
-**TLDR:** Read the matching rule sections when routed here by `~/agents-config/INDEX_RULES.md`; this is on-demand policy, not startup reading. Existing rule numbers remain stable.
+**TLDR:** Read the matching sections when routed here by `~/agents-config/INDEX_RULES.md`.
 
 ## Trigger Rule 12
 
-12. **Clean up idle background processes (>24h, confirmed idle).** _Trigger: starting a new session, or starting new monitors/workers._ Before spawning new background processes, scan for existing ones (`ps aux | grep -E "(tail -f|run_worker|until.*sleep.*done)" | grep -v grep`). For each candidate, run a health check before killing — **never kill blindly**: (1) CPU time delta — sample `ps -p $PID -o cputime=` twice 10s apart; if cputime increased, it's actively computing, don't kill (single-sample `%cpu` is unreliable between bursts). (2) Has child processes (`pgrep -P $PID`)? → don't kill. (3) For workers: DB has claimed jobs? → don't kill. (4) For `tail -f`: log file modified in last hour? → don't kill. (5) For `until` loops: wait condition already met? → stuck, safe to kill. **Only kill if ALL checks confirm idle AND running >24h.** Also: name processes descriptively when spawning them so future agents can inspect purpose from `ps aux`. ScheduleWakeup loops must self-terminate when their condition is met.
+**Clean up background processes only after 24 hours and confirmed idleness.**
+
+_Trigger: starting a new session, monitor or worker._
+
+Before spawning background work, find existing processes with
+`ps aux | grep -E "(tail -f|run_worker|until.*sleep.*done)" | grep -v grep`. For each
+candidate older than 24 hours:
+
+1. Sample `ps -p $PID -o cputime=` twice, 10 seconds apart. Keep it if CPU time rises.
+   A single `%cpu` sample can miss activity between bursts.
+2. Keep it if `pgrep -P $PID` finds children or its worker database has claimed jobs.
+3. For `tail -f`, keep it if the log changed in the last hour.
+4. For an `until` loop, confirm the wait condition is already met before treating it
+   as stuck and safe to stop.
+
+Stop only when every applicable check confirms idleness. Give new processes descriptive
+names visible in `ps aux`. Make ScheduleWakeup loops exit when their condition is met.
 
 ## Trigger Rule 36
 
-36. **Prompts you hand to another coding agent: recommend model + effort *outside* the prompt, and end the prompt with a TL;DR.** _Trigger: you create or edit a saved scheduled-task prompt, or produce a prompt intended to be run by another coding agent rather than executed by you — a copy-paste block for Claude Code / Codex / Cursor / Antigravity, an experiment runbook (`cc.md`, `agents_v2.md`, `PROMPT_*.md`), a `coding_agent_prompt.md` packet file, or any file whose purpose is "paste this into an agent."_ Two obligations, one trigger:
-    - **(a) Recommend a model and effort level, rationale first, in your reply to Brando — never inside the prompt.** Pick **proportionately to the size and risk of the task**, under the proportional-handoff clause of Hard Rule 8: a small mechanical edit does not need the flagship at max effort, and a subtle correctness-critical change must not be run cheaply. Anchor the choice in Hard Rule 8 (currently Codex `gpt-6-astra` + `model_reasoning_effort="ultra"`, Claude Code `claude-fable-5-1` + `"effortLevel": "max"` for reasoning-critical work; the regular thinking tier — `claude-sonnet-5`, a non-Astra Codex tier such as GPT-5.6 Terra — for bulk experiment workloads), and say which side of that split this task falls on. **State the rationale BEFORE the recommendation**, so Brando can disagree with the reasoning and not just the conclusion. **Both the rationale and the recommendation live outside the prompt artifact** — in the chat reply, never in the code block or file that gets pasted. The prompt is what the *other agent* consumes; the model/effort advice is for *Brando*, and burying it inside the handoff both pollutes the prompt and hides the advice where he will not read it.
-    - **Always, for every copy-paste prompt, in every channel (Brando, 10-26-2026: "always suggest the model and effort for copy pasteable prompts").** Chat, WhatsApp, Slack, email, one-liners and short prompts included: a prompt with no model + effort line next to it is incomplete. Give a one-line reason first, then the pick; for most work Codex GPT-5.6 Sol at `high`, `xhigh` only for hard reasoning (Claude Code: the matching tier).
-    - **Remote execution facts are required, not recommendations.** A self-contained runbook or adjacent verified dispatch manifest may and must state the master's selected actual provider/model/effort, exact launch command, eligible fallback order, immutable experiment pins and recovery/notification instructions (Rule 48). The prohibition above concerns hiding human-facing selection advice inside the worker prompt; it does not prohibit these load-bearing execution facts.
-    - **(b) End the prompt itself with a TL;DR.** Close the prompt with a 1–2 sentence `TL;DR:` of what it does, which models/tools it runs, and what it produces, so Brando can skim the end of a long prompt and know what he is about to dispatch. This is **additive to Trigger Rule 16**, not a replacement: Rule 16 already puts `# Title` + `**TLDR:**` at the *top* of any generated doc, so a prompt file legitimately carries a TL;DR at *both* ends. Do not "deduplicate" them. **The two ends have different specs and different jobs** — the top TLDR is the fuller one (for `cc.md`-style prompt files, the 2-6 sentence form specified in [`workflows/expts-and-results.md`](../workflows/expts-and-results.md) § Agent Prompt format, covering what the agent does, the success criterion, the deliverable, and any load-bearing constraint; Rule 16 explicitly admits this longer form for prompt files; its 1-2 sentence default governs ordinary docs), while the closing TL;DR is the short 1-2 sentence skim line. Never shorten the top one to match the bottom one.
-    **Scope — self-dispatched CLI calls are exempt from (a).** When *you* run the agent yourself (`codex exec …` for a QA stage, `clauded -p …`), just follow the Hard Rule 8 defaults; no recommendation block is needed. But if you deviate from those defaults, state why. Part (b) still applies to any prompt you save to disk for reuse.
-    **Scheduled-task prompts must be skimmable.** _Trigger: creating or editing the saved prompt of an automation, scheduled task, or heartbeat (a scheduled follow-up in the same conversation)._ Use a descriptive `# Title` and one closing `**TLDR-end:**` stating the purpose, action, update destination, and existing stopping condition; do not open with `**TLDR-start:**` or `**TLDR:**` (end-only, Brando 09-22-2026, matching Hard Rule 4). If intentionally ongoing, say so; if no stopping condition is specified, say that instead of inventing one. This summary lives inside the saved prompt, not only in the announcing chat; it overrides Rule 16's opening summary and satisfies part (b)'s closing summary, so do not add duplicate blocks. It defaults to 1–2 sentences, but preserve any longer summary required for specialized prompt files. Use Hard Rule 4's project/task tags. Derive the summary from the prompt body without adding instructions; the body governs any conflict. Readability-only edits preserve operational instructions, target, cadence, model, notification settings, and enabled/paused state. This formatting requirement does not invoke part (a)'s human model-recommendation requirement.
-    **Why:** Brando dispatches these prompts by hand, often on a phone or between meetings, and the two things he needs to decide fast are *"what do I run this on?"* and *"what does this actually do?"* — neither of which is answerable from a wall of prompt text. Putting the model/effort call inside the prompt is worse than omitting it: the other agent reads instructions meant for the human, and the human never sees the advice. Stated by Brando 2026-09-02.
+**Recommend model and effort outside the prompt and summarize the prompt at its end.**
+
+_Trigger: creating a prompt for another coding agent, including any copy-paste prompt
+for Claude Code, Codex, Cursor or Antigravity, or editing a saved scheduled-task prompt.
+Examples include `cc.md`, `agents_v2.md`, `PROMPT_*.md` and `coding_agent_prompt.md`._
+
+**(a) Give Brando a one-line reason first, then the model and effort.** Put both in the
+reply outside the prompt block or file. Do this in every channel, including chat,
+WhatsApp, Slack and email, even for one-line prompts.
+
+- Match the size and risk under Hard Rule 8. For most work suggest Codex GPT-5.6 Sol at
+  `high`, with `xhigh` only for hard reasoning, or the matching Claude Code tier.
+  For well-specified bulk experiments use a regular thinking tier such as
+  `claude-sonnet-5` or GPT-5.6 Terra. For reasoning-critical work use Codex
+  `gpt-6-astra` with `model_reasoning_effort="ultra"` or Claude Code
+  `claude-fable-5-1` with `"effortLevel": "max"`. Explain which level the task needs.
+- For self-dispatched calls such as `codex exec …` or `clauded -p …`, follow Hard Rule 8
+  without a recommendation block. Explain any departure from its defaults.
+  Scheduled-task prompt formatting also requires no separate recommendation.
+- Put selected provider/model/effort, exact launch command, eligible fallback order,
+  immutable experiment pins and recovery/notification instructions in the self-contained
+  remote runbook or adjacent verified dispatch manifest (Rule 48). These are execution
+  instructions for the worker.
+
+**(b) End handoff prompts and prompts saved for reuse with a `TL;DR:`** of 1–2
+sentences covering what the prompt does, its models/tools and its output. For prompt
+files, also keep Rule 16's opening `# Title` and `**TLDR:**`. The opening summary
+for a `cc.md`-style file takes 2–6 sentences on the action, success criterion,
+deliverable and any essential constraint. Keep that fuller opening even when the ending
+fits in one line. Rule 16's ordinary-document default stays 1–2 sentences.
+[Agent Prompt format](../workflows/expts-and-results.md)
+
+**For saved automation, scheduled-task and heartbeat prompts, use the end-only format.**
+Open with a descriptive `# Title`. Put exactly one closing `**TLDR-end:**` inside the
+prompt, with Hard Rule 4's project/task tags and the purpose, action, update destination
+and existing stopping condition. Say if it is ongoing or if no stop condition is
+specified. Use 1–2 sentences by default and preserve any longer specialized summary.
+This closing replaces (b)'s ending and overrides Rule 16's opening summary. Omit
+`**TLDR-start:**` and `**TLDR:**` at the top. Base the summary on the body, which
+governs any conflict. For a readability edit preserve the operational instructions,
+target, cadence, model, notifications and enabled or paused state.
 
 ## Trigger Rule 42
 
-42. **Every dispatched worker runs in its own named byobu/tmux session (a persistent terminal session) -- never headless, never anonymous.** _Trigger: you hand a task to another agent process (Claude Code or Codex, on this machine or on a Stanford Network Analysis Project (SNAP) cluster node) that will run longer than a few minutes, or that Brando might want to look at, attach to, or drive from the phone; in-process subagents (the Agent tool) are for short lookups only._ Before launch, complete Rule 48's explicit model/budget/handoff/recovery plan; launcher defaults are not that plan. SNAP workers run in full-access mode with the Rule 51 pre-approval line in their brief. Start it detached in a session of its own whose name says project and task in kebab case (lowercase words separated by hyphens) (`vb-fix-theorems`, `vb-judge-verdict`, `vb-experiment76-judge-selection`), never a bare number, never a reused name. Locally: `~/agents-config/scripts/deploy_cc.sh --name <name> --cwd <dir> --prompt-file <runbook.md> [--profile cc|ccv|codex] [--model …] [--effort …]` (`cc` selects personal Claude Code, `ccv` its Vals profile, and `codex` Codex; the brief is a runbook file (the worker's written instructions) per Trigger Rule 36; for Claude Code, Remote Control (Claude Code's phone/web access feature) is requested under that name so the session appears on claude.ai/code, and the script exits 0 only once Claude Code's own registry shows a live process in the session; this launcher uses its Codex process check (independent of any separately configured Codex Remote capability), so "started" requires a `codex` process carrying the runbook path and this launch's unique identifier from its opening prompt, running under the pane's shell with the same process identity observed twice, three seconds apart). On SNAP: `scripts/ssh-submit.sh --node <host> --job <file> --tmux-prefix <name> --direct` (Trigger Rule 38 first); its smart-mode agent defaults predate Hard Rule 8 and it has no model-override flag, so put the explicit model and permissions in the job file and use `--direct` until the wrapper is updated, and note that it returns a session named `<prefix>_<job>_<timestamp>` -- report that returned name, not the prefix, in the attach line. One worker per session; concurrent workers get disjoint file ownership and their own git worktree (a separate checkout; the shared checkout has other live sessions in it), a live `results.md` (Trigger Rule 37), and a watch (a periodic status check) that reports when they finish merging their work or their processes stop. Your reply lists the sessions exactly as `tmux ls` prints them (`<name>: 1 windows (created <time>)`) plus the attach line (`byobu attach -t <name>`) and the Remote Control name, so Brando can pick any of them up from anywhere. **Claude desktop app sessions (Brando, 11-18-2026: "I definitively was clear which model to use"; "you do it in ccd always"):** the app's `start_session` silently ignores a model above the starting session's own (anthropics/claude-code#108962), so after every `start_session` immediately call `set_session_model` with the exact model Brando named and `set_session_effort` with the effort he named (its effort argument does not take either: on 11-19-2026 three sessions started with effort max ran at low), confirm both with `get_session` before the child's first working turn, and report them in your reply; if a switch is refused, say so at once instead of letting the child work on the wrong model or effort.
-    **Checkout lifecycle:** follow [Rule 19](maintenance.md#trigger-rule-19) when choosing the temporary path and before reporting completion. The worker removes its completed checkout after preserving needed work; the dispatcher owns cleanup if the worker exits. Hidden folders and full-copy archives are not completed cleanup.
-    **Why:** a worker in a named session is visible on the agent board under that name, survives the dispatcher's own session ending, can be attached to on the laptop (Claude Code: also driven from the phone), and an interactive Claude Code session can be brought back with the agent board's `--resume-dead` recovery option if the machine restarts (a finished one-shot `claude -p` or a Codex thread cannot); an in-process subagent or a bare `claude -p` in the dispatcher's pane is invisible, dies with its parent, and leaves nothing to attach to. Brando, 2026-09-08, on seeing `vb-fix-thms / vb-judge-verdict / vb-paper-audit` in `tmux ls`: "really helpful... so we always do this type of thing".
-    **How to apply:** choose the task name before writing the runbook and use it for the session (locally verbatim; on SNAP as the prefix of the returned name), the git branch and the results ledger section, so the board, `git log`, the ledger and the Rule 44 checkpoint file (`CKPT` means checkpoint; `CKPT_<task>.md`, which `deploy_cc.sh` asks the worker for in its opening prompt) all say the same word; if the same task is re-dispatched, suffix a date or `-v2` rather than killing the old session. Report the model + effort actually typed (Hard Rule 8), and put the `tmux ls` lines in your reply even when only one worker was started. **Two more things Brando asked for on 2026-09-08 ("ideally on a tmux sessions all permission"):** (i) an unattended worker runs with **full permissions** — `codex exec --dangerously-bypass-approvals-and-sandbox` (interactively the `codexd` alias) or `claude --dangerously-skip-permissions` (`clauded`) — because a worker that stops to ask for approval is a dead job; and (ii) anything that may outlive the laptop's attention — a benchmark run, a proof campaign, a multi-hour sweep — is dispatched to a **SNAP node, never hosted on the Mac** (his laptops sleep or shut down mid-run even with keep-awake apps, so the laptop only launches and inspects the remote job). The direct SNAP launcher is `~/agents-config/scripts/snap_dispatch.sh run <name> '<command>'` (detached tmux session named `<name>` on `$SNAP_HOST`, log on node-local `/lfs/<host>/0/brando9/snap_jobs/`, refuses a duplicate name; `tail`/`attach`/`kill` subcommands); `ssh-submit.sh` is the same idea plus the smart-retry agent wrapper. Verify a stop, too: `tmux send-keys C-c` did not stop a mid-attempt driver on 2026-09-08, so after killing a job check `pgrep` for the driver and its children.
-    **Name your own session for what you are (Brando, 10-07-2026).** _Trigger: you are an agent running inside a tmux/byobu session whose name does not say what you are: a bare number such as `6` (Brando opens one session per `clauded`/`codexd` by hand), `default`, or a name left over from an earlier task._ Once your task is clear, rename your own session from inside it: `tmux rename-session -t "$(tmux display-message -p -t "$TMUX_PANE" '#{session_id}')" <name>`. Use `<client>-<project>-<role>-<task>` in kebab case, under about 50 characters, for example `cc-rl4cv-master-e07-scs4c`:
-    - **client:** `cc` (Claude Code), `ccv` (Claude Code, Vals profile), `codex`, `codexv` or `agy`;
-    - **project:** the repository's short name (`rl4cv`, `vb`, `cj`, `ac`);
-    - **role:** `master` for a coordinating session (Rule 45), omitted for a single-task session;
-    - **task:** the main deliverable, with its experiment's number and a short label (`e07-scs4c`, `expt106-tmlr-appendix`).
+**Run each dispatched worker in its own named, detached byobu/tmux session.**
 
-    Rename only the session you are in, only when it holds you alone, and never a name that a launcher, watcher, master checkpoint or the agent board already references (Rule 42 launches are named at birth). Rename again only when your role changes materially, not per subtask. Confirm the new name with `tmux ls` (the agent board's tmux column follows once Claude Code refreshes its registry), and report the `tmux ls` line and attach command in your reply. Why: Brando, 10-07-2026: "Usually I use 1 tmux session per clauded/codexd. Can you make sure the tmux name has the name of what you are?"
+_Trigger: dispatching a separate Claude Code or Codex process locally or on the Stanford
+Network Analysis Project (SNAP) cluster for more than a few minutes, or when Brando may
+want to inspect, attach or drive it from his phone. Use in-process subagents for short
+lookups only. Avoid headless or anonymous dispatches._
+
+**Plan and name before launch.** Complete Rule 48's explicit model, budget, handoff
+and recovery plan. Choose a unique project-and-task name in kebab case, such as
+`vb-fix-theorems`, `vb-judge-verdict` or `vb-experiment76-judge-selection`. Reuse the
+task name for the branch in `git log`, ledger section, `CKPT_<task>.md` and session
+name (on SNAP, the session prefix). For redispatch, append a date or `-v2` and leave the
+old session alone. Never use a bare number. `deploy_cc.sh` asks for the checkpoint
+in its opening prompt.
+
+**Set unattended access and isolate work.** Use
+`codex exec --dangerously-bypass-approvals-and-sandbox` (interactive alias `codexd`)
+or `claude --dangerously-skip-permissions` (`clauded`). Put Rule 51's exact
+pre-approval line in every SNAP brief. Run one worker per session. Concurrent workers
+need disjoint file ownership, separate worktrees, live `results.md` records (Rule 37)
+and a watch that reports a merge or process stop. Follow Rule 19 when choosing temporary
+paths and before reporting completion. The worker preserves needed work and removes its
+checkout. The dispatcher takes over if it exits. Hiding or archiving the full copy
+leaves cleanup incomplete. [Rule 19](maintenance.md#trigger-rule-19)
+
+**Launch locally with the named runbook.**
+
+```bash
+~/agents-config/scripts/deploy_cc.sh --name <name> --cwd <dir> --prompt-file <runbook.md> [--profile cc|ccv|codex] [--model …] [--effort …]
+```
+
+- Use `cc` for personal Claude Code, `ccv` for Vals Claude Code and `codex` for
+  Codex. Follow Rule 36 for the runbook. For Claude Code, the launcher requests Remote
+  Control under the session name at claude.ai/code and returns success only when Claude
+  Code's registry shows a live process.
+- For Codex, verify a process under the pane shell carrying the runbook path and launch
+  identifier from its opening prompt, with the same process identity twice, three
+  seconds apart. That check is independent of any Codex Remote configuration.
+
+**Run unattended long work on SNAP.** The Mac only launches and inspects benchmarks,
+proof campaigns and multi-hour sweeps that may outlive its attention. Run Rule 38 first.
+
+```bash
+scripts/ssh-submit.sh --node <host> --job <file> --tmux-prefix <name> --direct
+```
+
+- Set model and permissions explicitly in the job file and use `--direct` until the
+  smart-mode wrapper supports a model override. Report the returned
+  `<prefix>_<job>_<timestamp>` as the attach target.
+- For direct execution use `~/agents-config/scripts/snap_dispatch.sh run <name> '<command>'`.
+  It opens a detached `<name>` session on `$SNAP_HOST`, refuses duplicate names,
+  logs to `/lfs/<host>/0/brando9/snap_jobs/` and provides `tail`/`attach`/`kill`.
+  `ssh-submit.sh` adds its smart-retry agent wrapper.
+- Verify a stop with `pgrep` for the driver and its children after killing the job.
+  `tmux send-keys C-c` can leave a mid-attempt driver running.
+
+**Confirm Claude desktop settings before its first working turn.** After every
+`start_session`, immediately call `set_session_model` and `set_session_effort` with
+the exact settings Brando named. The start call can ignore a model above the parent's
+tier (anthropics/claude-code#108962) and can ignore the effort argument. Verify with
+`get_session` and report both settings. If a switch is refused, report it immediately
+and hold the child's work on the wrong settings.
+
+**Report the actual launch.** Give model and effort actually entered (Hard Rule 8),
+the exact `tmux ls` line for each session (`<name>: 1 windows (created <time>)`),
+`byobu attach -t <name>` and the Remote Control name. Include the lines even for one
+worker. The board's `--resume-dead` can recover interactive Claude Code after reboot.
+A finished one-shot `claude -p` and a Codex thread lack that recovery route.
+
+**Rename your own stale or anonymous session once the task is clear.** This applies
+to names such as `6`, `default`, or names from earlier tasks. Rename only your
+current session, only if it contains you alone, and only when no launcher, watcher,
+master checkpoint or board already references it.
+
+```bash
+tmux rename-session -t "$(tmux display-message -p -t "$TMUX_PANE" '#{session_id}')" <name>
+```
+
+Use `<client>-<project>-<role>-<task>` in kebab case and under about 50 characters,
+for example `cc-rl4cv-master-e07-scs4c`.
+
+- Client is `cc` (Claude Code), `ccv` (Vals Claude Code), `codex`, `codexv` or `agy`.
+- Project is the short repo name, such as `rl4cv`, `vb`, `cj` or `ac`.
+- Role is `master` for Rule 45 coordination. Omit it for a single task.
+- Task is the main deliverable, using the experiment number and a label where relevant
+  (for example, `e07-scs4c` or `expt106-tmlr-appendix`).
+
+Rename again only for a material role change. Verify with `tmux ls` and report the line
+and attach command. The board updates its tmux column when Claude Code refreshes its registry.
 
 ## Trigger Rule 44
 
-44. **A long or dispatched run keeps a resumable checkpoint file in the working directory -- so a dead session can retake it.** _Trigger: you start a campaign, sweep, multi-phase experiment, or dispatched worker, or anticipate/hit an account, provider, context or coordinator-turn limit; **and at the end of every session (Claude Code, Codex or any other client) that touched an experiment folder.** An ordinary multi-step request outside an experiment folder alone does not need one._ Write a short plain-text **`CKPT_<task>.md`** (`CKPT` means checkpoint) in the experiment or working directory -- the directory already names the experiment, so the filename names the *task* (e.g. `~/veribench/experiments/75_gold_sorry_closure/CKPT_gold_reference_repair.md`). `CKPT_` is deliberately short so the task still fits in the name, and two concurrent tasks in one dir get two files instead of overwriting each other's state. **Stamp the top with a real clock:** `Created:` and `Last updated:` lines whose value comes from `date "+%m-%d-%Y %H:%M %Z"` (month-day-year, Trigger Rule 53). `Created:` is set once and then left alone; `Last updated:` is re-read from `date` at the moment of every edit -- never a guessed time and never carried over from the previous edit, because a reader who cannot trust the stamp cannot trust the state below it. Refresh it whenever a step lands: what the task is, the step you are on, what has already landed (commits, branches, session names), the exact next command, and any open blocker. Bullets, one screen, no narrative -- it is written for whoever picks the task up, which is usually a fresh instance of you with no memory of the session. It is **not** Trigger Rule 37's `results.md`: that is the *result* record for Brando and carries the numbers and the TL;DR (too long; didn't read) summary, this is the *resume* record for the next agent and carries state and commands. A short run may keep both in one file, but the resume information must exist on disk and not only in a session transcript. For dispatched work, Rule 48 also records input/policy revisions, actual model/effort, attempt identity and budget, quota/error state, ownership transfer and the verified next resume step. Publish meaningful recovery events in the live results record too.
-    **Every experiment folder keeps a status checkpoint, refreshed at the end of every session.** Each `experiments/<NN>_<setup>/` folder has at least one `CKPT_<task>.md`, and every session that worked in that folder -- Claude Code, Codex or any other agent, dispatched or not -- updates it (and commits and pushes it with its work) before it ends if anything changed during it; a session that changed nothing leaves the file alone. Below the `Created:` / `Last updated:` stamps it always carries these six headings, in this order, a few bullets each:
-    1. **Goal** -- the question the experiment answers, in one line.
-    2. **What ran** -- since the last update: runs, sweeps, commits, session names, with dates.
-    3. **Results** -- the numbers with denominators and uncertainty (Hard Rule 11), or `none yet`; never a number that was not measured.
-    4. **Stuck / blocked** -- what is blocked, on whom or what (a person, credits, access, a failed gate), since when; `nothing` if so.
-    5. **Next steps** -- ranked, with the exact next command for the first one.
-    6. **Brando to-do** -- decisions or actions only Brando can take (a choice, an approval, a sign-in, a rating, a message); `none` if so.
-    **Update on events, keep each update tiny.** Write to the file only when something changes: a run starts or ends, a result number moves, something gets stuck (or unstuck), or the session ends. There is no clock-driven update and no "nothing new" update. The file has two parts: the **state block** at the top (the stamps plus the six headings, at most ~30 lines), which each update edits in place so it always shows the current state, and a `## Log` section below it, which each update extends by exactly one dated line (`MM-DD-YYYY HH:MM TZ -- what changed`). Never rewrite the whole file and never edit or delete old log lines; trim the state block instead when it outgrows ~30 lines. One update costs a few hundred tokens, tiny next to the coding itself; a missing or stale state costs far more (a repeated run, a lost branch, a wrong number in Brando's weekly update).
-    These files are the source for Brando's dated weekly-updates section and his daily to-do summary, which read them straight from GitHub: a section left stale there is a project reported stale. A master checkpoint (Rule 45) links to these files rather than copying them.
+**Keep a dated, resumable checkpoint on disk.**
 
-    **Limits require continuation, not abandonment.** Before an imminent limit, durably save the owned diff/artifacts, exact next step, native failure scope, remaining allocation and live child identities. After an abrupt exit, the recovery owner reconstructs only evidenced state. Follow Rule 48 to hand off the hashed checkpoint to another eligible existing account/agent without asking again; verify its acknowledgement, effective permissions and first useful output. A checkpoint alone is not recovered execution. Scientific bounds and failed gates stay binding.
-    **Why:** Brando, 2026-09-08, mid-campaign: "Hopefully you put some txt ckpts at 75_ sometimes so you can retake the task in case you die... I wonder if we have a light ac rule for this or something." Same day, on seeing the first one land as a generic `CHECKPOINT.md`: "I think CKPT or ckpt is shorter so the rest of the actual task fits in. Probably dates at the top + time? accurately." Brando, 10-13-2026, automating his weekly update: he uses Claude Code and Codex, so the rule lives here, once, for both: agents keep ckpt `.md` files in the experiment folders so that a summary of the state of things and what he needs to do next can be built from them. Same day: "one thing I worry is that we waste tokens updating .md but I ALso worry we don't write them often enough...what should we do?" To the answer (event-triggered updates, a short state block plus one log line, a few hundred tokens each, while missing state costs far more): "I agree!" A session that dies loses which branch the work sits on, which worker is running under which session name, which review findings were already applied, and which numbers were verified rather than guessed; the next session then either repeats the work or repeats it differently and ships a second set of numbers that disagrees with the first.
+_Trigger: starting a campaign, sweep, multi-phase experiment or dispatched worker,
+anticipating or hitting an account, provider, context or coordinator-turn limit, or
+ending any session that touched an experiment folder. An ordinary multi-step task outside
+an experiment folder needs no checkpoint on that basis alone._
+
+**Create `CKPT_<task>.md` in the experiment or working directory.** Name it for the task
+so concurrent tasks have separate files. For example,
+`~/veribench/experiments/75_gold_sorry_closure/CKPT_gold_reference_repair.md`.
+Set `Created:` once and take `Last updated:` from a fresh
+`date "+%m-%d-%Y %H:%M %Z"` on every edit (Rule 53). Use brief bullets for current
+state, landings, exact next command and blockers.
+
+**Keep these six headings in order below the timestamps.** Each
+`experiments/<NN>_<setup>/` folder needs at least one checkpoint. Every session that
+changed anything in it updates, commits and pushes the checkpoint with its work before
+ending. Leave it untouched when nothing changed.
+
+1. **Goal** — One line on the question the experiment answers.
+2. **What ran** — Dated runs, sweeps, commits and sessions since the last update.
+3. **Results** — Measured numbers with denominators and uncertainty (Hard Rule 11),
+   or `none yet`.
+4. **Stuck / blocked** — What is blocked, by whom or what, and since when, or `nothing`.
+5. **Next steps** — Ranked, with the exact next command for the first step.
+6. **Brando to-do** — Decisions and actions only Brando can take, or `none`.
+
+**Update on meaningful events.** When a run starts or ends, a result changes, a blocker
+appears or clears, a step lands or a session ends with changes, edit the state block
+in place and append exactly one line to `## Log` in
+`MM-DD-YYYY HH:MM TZ -- what changed` format. Keep the timestamps and six headings to
+about 30 lines. Trim the state block only. Never rewrite the whole file, alter old log
+lines, or make clock-driven or "nothing new" updates.
+
+**Keep recovery and result records usable.** The checkpoint supplies state and commands
+for a successor. Rule 37's `results.md` supplies measured results and a summary for
+Brando. Short runs may combine both in one file if resume information exists on disk.
+Rule 48 adds input/policy revisions, actual model/effort, attempt identity and budget,
+quota/error state, ownership transfer and the verified next step. Record meaningful
+recovery events in live results. The dated weekly update and daily to-do read checkpoints
+from GitHub. Master checkpoints link to them under Rule 45.
+
+**Continue through limits.** Before an imminent limit, preserve the owned diff and
+artifacts, exact next step, native failure scope, remaining allocation and live child
+identities. After abrupt exit reconstruct only evidenced state. Hand off the hashed
+checkpoint to an eligible existing account or agent without asking again, using
+Rule 48. Verify hash acknowledgement, effective permissions and first useful output.
+Keep scientific bounds and failed gates in force.
 
 ## Trigger Rule 45
 
-45. **A master session keeps `CKPT_MASTER_tmux<N>_<agent>_<sid8>.md` at the project's `experiments/` root (`CKPT` means checkpoint; `sid8` is an eight-character session identifier prefix) -- one screen that says how all the strands, workers and pending decisions fit right now.** _Trigger: you have assumed ongoing coordination of other sessions or workers for a project -- you dispatch workers (Rule 42), hold their watches, carry the ranked dispatch list (Rule 41) and the decisions waiting on Brando. Brando calls these "master sessions"; a project may have more than one. An ordinary single-experiment session, a short lookup or review delegation, or a ranked list on its own does NOT qualify._
-    - **Name:** `<repo>/experiments/CKPT_MASTER_tmux<N>_<agent>_<sid8>.md` -- the three cells of the agent board row, so file and row name the same thing and two masters never collide. `<N>` is the tmux/byobu persistent terminal session, numeric or named, without window or pane (anything outside letters, digits, `_`, `-` becomes `-`; `none` outside tmux); `<agent>` is `cc` (personal Claude Code) / `ccv` (the Vals Claude Code profile) / `cxd` (Codex); `<sid8>` is the first eight characters of the full Claude conversation identifier (id) or Codex thread id (extend the prefix on a collision). The filename never changes after a move or a resume -- update the header instead. Two processes on one conversation (a session resumed twice) designate one writer. Example: `~/veribench/experiments/CKPT_MASTER_tmux2_cc_857b13e6.md`.
-    - **Format:** Rule 44 (plain text, real `Created:` / `Last updated:` stamps from `date`, state + next command), kept to a screen or two that links out to the workers' own `CKPT_<task>.md` files and Rule 37 `results.md` ledgers rather than repeating them.
-    - **Sections, in this order:** (1) identity and recovery -- host, absolute current working directory (cwd), full conversation or thread identifier (id), config profile, model + effort, current tmux session/window, and the profile-specific resume command (`clauded --resume <id>` for `cc`, `clauded-vals --resume <id>` for `ccv`, `codex resume <thread-id>` for `cxd`; the board's `--resume-dead` covers Claude Code only); (2) hazards a successor must know first (shared-checkout divergence, memory or quota pressure, idle sessions, hook gotchas); (3) the workers it owns (session name, id, runbook, state, what they landed); (4) its watches -- what each reports, when it ends, whether it survives the session, and the command that starts it again; (5) decisions waiting on Brando with Rule 41 tags; (6) the ranked dispatch list in Rule 41 + 42 form, with any model/effort recommendation outside the linked prompt per Rule 36; (7) what landed (commits, per affected repository); (8) next commands.
-    - **Stage by file, never by directory, in a checkout other sessions share.** `git add -A`, `git add .` and `git add <dir>` stage whatever is dirty in that path, including another live session's half-finished work, and the resulting commit then carries changes its message does not describe. Name the files you edited (`git add a.tex b.tex`), or `git diff --stat` the staged set and read it before committing. If it happens anyway: do not rewrite pushed history once anyone has built on it; attach the correction with `git notes add` on the commit, push `refs/notes/commits`, credit the real author of the swept-in hunks, and say so to the session whose work it was. **Why:** Brando, 09-16-2026, had three sessions editing one paper at once; a `git add -A` on the paper dir put a peer's in-progress table restructure inside a commit whose message claimed only two unrelated edits, which makes `git log` lie about who wrote what.
-    - **Cadence:** refresh and restamp after every landing, dispatch, decision or hand-back -- not on every message -- and commit and push it like any ledger so it reads from the phone and any machine. Record shared allowance, selected worker roles and the remote recovery owner under Rule 48; a master retiring or sleeping must not leave active jobs with no recovery owner. When the master retires, set `**Status:** RETIRED (successor: <file>)` at the top; never delete, never a generic `CKPT_MASTER.md`. Put the path in your reply whenever you refresh it.
-    - **Retired records leave the active list.** Before moving a master checkpoint, verify its explicit retirement and that every owned worker, watcher and pending recovery duty is finished, canceled, or acknowledged by a successor. A stale timestamp or an idle activity badge alone is insufficient. Keep active, blocked or ownership-uncertain coordinators at the experiment root. Move verified retired checkpoints with `git mv` to `experiments/archive/master_checkpoints/` (or an already established master-checkpoint archive), preserving filenames and historical evidence. Maintain an archive index with the old path, new path, retirement reason and successor; update live links and relative links inside moved files, while frozen evidence retains its historical identity. Do not create a root-level placeholder that recreates the clutter.
-    - **Readable dates, stable identities.** Keep `Created:` fixed and refresh `Last updated:` from the real clock using `MM-DD-YYYY HH:MM TZ` (for example, `09-13-2026 19:16 PDT`; Trigger Rule 53); stamps written earlier in `YYYY-MM-DD` stay valid. Add `Retired:` or `Archived:` when those events are verified, without inventing an earlier retirement date. Record the latest recovery state at the top and mark old chronology as historical. Do not rename a live checkpoint on each update or create dated duplicates for the same conversation; stable filenames and the in-file timestamps serve different purposes.
-    **Why:** Brando, 2026-09-08: "You are a master session ... one of my main sessions that deals with my entire project and lots of other sessions we are managing. So I think you should have a CKPT_MASTER_tmux_NUM_CC_sessionID.md file at experiments." A master's transcript is the largest in the project and the slowest to re-read; when it dies, resuming brings the conversation back but not a two-minute answer to "what was running, what landed, what does Brando still owe a decision on" -- that answer is this file, and it doubles as the project's live status page.
+**Keep a stable master checkpoint at the project's `experiments/` root.**
+
+_Trigger: ongoing coordination of other sessions or workers, with dispatches (Rule 42),
+watches, a ranked dispatch list (Rule 41) and decisions waiting for Brando. A single
+experiment, short lookup, delegated review or ranked list alone does not qualify.
+A project can have several masters._
+
+**Use a unique filename based on the agent-board row.**
+`<repo>/experiments/CKPT_MASTER_tmux<N>_<agent>_<sid8>.md` uses these fields:
+
+- `<N>` is the numeric or named tmux/byobu session without window or pane. Replace
+  characters outside letters, digits, `_` and `-` with `-`. Use `none` outside tmux.
+- `<agent>` is `cc` (personal Claude Code), `ccv` (Vals Claude Code) or `cxd` (Codex).
+- `<sid8>` is the first eight characters of the full Claude conversation or Codex thread
+  ID. Extend it on collision.
+
+For example, `~/veribench/experiments/CKPT_MASTER_tmux2_cc_857b13e6.md`. Keep the name
+stable across moves and resumes. Update the header, and designate one writer if a
+conversation is resumed twice. Never use a generic `CKPT_MASTER.md` or dated duplicates.
+
+**Keep Rule 44's plain-text state and timestamps.** Use one or two screens and link to
+worker `CKPT_<task>.md` files and Rule 37 `results.md` ledgers. Keep these sections in order:
+
+1. **Identity and recovery** — Host, absolute working directory, full conversation/thread
+   ID, profile, model/effort, current tmux session/window and the resume command.
+   Use `clauded --resume <id>`, `clauded-vals --resume <id>` or
+   `codex resume <thread-id>` for the corresponding client. The board's
+   `--resume-dead` covers Claude Code only.
+2. **Hazards** — Shared-checkout divergence, memory or quota pressure, idle sessions,
+   and hook issues a successor needs first.
+3. **Owned workers** — Session name, ID, runbook, state and landed work.
+4. **Watches** — What each reports, when it ends, whether it survives the session and
+   the command to restart it.
+5. **Brando's decisions** — Use Rule 41 tags.
+6. **Ranked dispatch list** — Follow Rules 41 and 42. Keep the model/effort recommendation
+   outside the linked prompt (Rule 36).
+7. **Landings** — Commits per affected repository.
+8. **Next commands** — The exact continuation steps.
+
+**Stage only owned files in shared checkouts.** Name them explicitly, for example
+`git add a.tex b.tex`. Never use `git add -A`, `git add .` or `git add <dir>`
+to stage a shared checkout. Check the staged set with `git diff --stat --cached` and read
+the staged diff before committing. If another session's work is pushed and anyone has
+built on it, leave history intact. Correct the record with `git notes add`, push
+`refs/notes/commits`, credit the actual author and tell the affected session.
+
+**Refresh after landings, dispatches, decisions and hand-backs.** Keep `Created:` fixed
+and reread the real clock for `Last updated:` with `MM-DD-YYYY HH:MM TZ` (Rule 53,
+for example `09-13-2026 19:16 PDT`). Existing `YYYY-MM-DD` stamps remain valid.
+Commit and push updates and include the path in your reply. Record shared allowance,
+selected roles and the remote recovery owner under Rule 48. Never leave active work
+without a recovery owner if the master sleeps or retires.
+
+**Retire and archive only after verifying ownership.** Set
+`**Status:** RETIRED (successor: <file>)` at the top on retirement. Verify explicit
+retirement and completion, cancellation or successor acknowledgement of every owned
+worker, watch and pending recovery duty. Keep active, blocked and ownership-uncertain
+records at the root. An old timestamp or idle badge is insufficient. Move a verified
+retired record with `git mv` to `experiments/archive/master_checkpoints/` or the
+established equivalent, preserving filename and evidence. Keep an index of old path, new
+path, retirement reason and successor. Update live and relative links while preserving
+frozen evidence's historical identity. Leave no root placeholder and never delete the
+record. Add `Retired:` or `Archived:` at the verified date, keep the latest recovery
+state at the top and mark earlier chronology historical.
 
 ## Trigger Rule 48
 
-For heavy generic jobs, use the [subscription routing workflow](../workflows/subscription-plan-routing.md): tested native clients, difficulty-based model and effort selection, shared quota meters, and preserved scientific pins. Personal account status lives in agent-sync.
+**Budget through completion and verify continuation when a route is blocked.**
 
-48. **Plan for completion; checkpoint and transfer when an account, provider or session limit stops execution.** _Trigger: dispatching/supervising a long worker, inheriting a master role, or anticipating/hitting authentication, allowance, credit, context or coordinator-turn exhaustion._ Brando's 10-09-2026 authorization includes all his existing eligible OpenAI work/Vals, personal and Stanford/school accounts, analogous Claude accounts and supported other clients across Macs and SNAP; selecting one needs no repeated permission. `master agent:` explicitly designates the coordinator; infer that role under Rule 45 without asking. Read [`workflows/reliable-agent-dispatch.md`](../workflows/reliable-agent-dispatch.md), the canonical classification, inventory and bounded handoff procedure.
-    - **Select by phase and budget.** Keep the master capable (normally strongest/maximum effort), use direct commands or regular workers for well-specified execution, and choose model and effort explicitly. Record current shared-account usage/reset evidence or unknown, a conservative next-phase estimate, finishing/review reserve, concurrency and a short verified fallback order. Default reconsideration triggers are 25% remaining and no new expensive batch at 10%; these are planning heuristics, not provider guarantees. Unknown usage does not authorize an unmeasured fan-out.
-    - **Deliver a resumable contract.** Save the detailed runbook, dated `CKPT_<task>.md`, live `results.md` and dispatch manifest in the experiment/owned working directory. Push scanned task-owned material, fetch its exact revision on the target, verify file hashes (or a durable artifact transfer), and obtain the worker's input/model/process acknowledgement plus a real first action. A local file, queued prompt or terminal alone is not a handoff. Preserve private runtime paths and immutable scientific inputs.
-    - **Make recovery survive the master and primary model.** One named remote recovery owner and a non-model watchdog must observe actual processes, child jobs, errors and completion evidence. Record and verify its executable, state, cadence, notification path, stop/retry condition and reboot behavior; simulate a harmless failure before calling the job unattended-ready. Existing launchers or observation-only monitors do not gain automatic failover from this rule. A laptop-only watch is insufficient.
-    - **Recover routine sign-in autonomously.** Classify transport, authentication, model entitlement, included allowance, prepaid balance and administrator limits separately. For an already-authorized account/client, the recovery owner completes the vendor-supported sign-in or refresh, including driving the signed-in Mac browser for a remote worker, without a preliminary permission question. Serialize login per credential profile, preserve healthy child jobs, never clone an active refresh credential across machines, and verify target login plus the next useful bounded action. Ask only for an actual required human step or materially new access; no password/verification bypass. A sleeping Mac or inaccessible browser is a real recovery dependency, not a reason to claim automatic renewal works. Follow [authentication recovery](../workflows/reliable-agent-dispatch.md#authentication-recovery) for bounded attempts, secret handling and continuation.
-    - **Inventory and rank actual routes.** Use nonsecret account/profile, client and usage evidence; deduplicate shared allowance and aliases. Rank required role/intelligence and funding eligibility, supported autonomy/tools/effective full access, then remaining allowance and finishing reserve. Codex, Claude, Cursor, Grok and Antigravity are candidates, not proof of installation or independent accounts. One account's outage is not all accounts' exhaustion. Keep unknown/unreachable routes explicit; verify target policy revision and leave offline hosts unsynchronized.
-    - **Continue safely within the right bounds.** Preserve partial work and findings, lock recovery, fence the old writer or adopt healthy children, then transfer the exact hashed checkpoint and smallest missing unit to an eligible existing account/agent. Verify account/model/effort, permissions, hash acknowledgement and first useful output before reporting recovery. Context/turn limits can use a suitable supported fresh/native continuation; they are not proof of subscription exhaustion. Bound each candidate under the canonical finite inventory/deadline procedure; three failed probes do not exhaust six known accounts. Explicit scientific/reviewer launch caps, measured turn/call/resource budgets, deadlines, failed gates and user stops remain binding across every replacement. In-scope provider keys with a cost cap are eligible routes (Hard Rule 9). Never buy access, create accounts, borrow credentials, weaken acceptance or reopen a failed study through account switching. Record either verified continuation or the specific blocker with skipped candidates and remaining bounds; arrange a real bounded wake-up only when permitted.
-    - **Notify and finish.** Record meaningful quota-risk/failover events durably and use authorized master/user channels; existing unattended email authorization to `brando.science@gmail.com` with all four inboxes explicitly in BCC under Trigger Rule 26, including sender and To addresses yields to task restrictions, including no email. Deduplicate by job/incident/state and report delivery failures. Completion means verified requested outputs, checks, required review and authorized main publication with its completion record; a launch, checkpoint, reset or provider switch is not completion. Rule 46 still owns the final landing receipt.
-    - **`ac-scheduler` (Brando, 10-05-2026).** When Brando says "ac-scheduler" (or asks for a scheduler, check-ins or done/critical emails) for running work, arm two layers and record their paths, cadence and stop condition in the experiment checkpoint. (1) A **host watchdog** on the execution host with no model calls: cron about every 15 minutes for runs under ~6 hours, 30 minutes for runs up to ~2 days, 60 minutes beyond; it checks each loop's tmux/process liveness, done and blocked markers, progress freshness and disk, relaunches a dead or blocked loop at most once per incident, emails `brando.science@gmail.com` (all four inboxes in BCC under Trigger Rule 26) only on completion or an event needing him, deduplicated, and removes its cron line when every job is done. Verify the mail path and simulate failures with a fake mailer before relying on it (SNAP `mail` reached a Gmail inbox, not spam, on 10-05-2026). (2) A **master check-in** (session cron or loop, about hourly) that never duplicates watchdog emails and does only what the host cannot: watchdog health, Mac-side command-line-interface re-login under the authorized sign-in rule (computer use as a last resort), dependent dispatches and the final results email. Reference implementation: VeriBench experiment 106's `scripts/watchdog_v5.sh`. The master check-in is the client's native same-conversation heartbeat: in Codex Desktop an existing-chat heartbeat (clock icon, Scheduled tab); in Claude Code a session scheduled task (CronCreate or `/loop`), which re-enters the same conversation but shows no sidebar icon (list it by asking "show my scheduled tasks"; it fires only while that session is open and expires after 7 days). Host watchdogs never appear in either app's scheduler. Claude Desktop local routines and cloud routines (`/schedule`) are a different feature: each run starts a new session, and cloud routines cannot SSH into SNAP.
+_Trigger: dispatching or supervising a long worker, inheriting a master role, or
+anticipating or hitting authentication, allowance, credit, context or coordinator-turn
+exhaustion._
+
+Brando's existing eligible OpenAI work/Vals, personal and Stanford/school accounts,
+analogous Claude accounts and other supported clients across Macs and SNAP are authorized
+without asking again (10-09-2026). The text `master agent:` designates the coordinator.
+Infer ongoing coordination under Rule 45 without asking. Read the canonical classification,
+inventory and bounded handoff procedure.
+[Reliable agent dispatch](../workflows/reliable-agent-dispatch.md)
+
+**Choose the model and budget by phase.** Keep the master capable, normally at the
+strongest tier and maximum effort. Use direct commands or regular workers for specified
+execution and select model and effort explicitly. For heavy generic jobs, use tested
+native clients, difficulty-based selection and shared quota meters while preserving
+scientific pins. Get personal account status from agent-sync.
+[Subscription routing](../workflows/subscription-plan-routing.md)
+
+- Record shared-account usage/reset evidence or unknown, a conservative next-phase
+  estimate, finishing and review reserve, concurrency and a short verified fallback order.
+- Reconsider at 25% remaining by default and start no new expensive batch at 10%.
+  These are planning heuristics. Unknown usage does not authorize unmeasured fan-out.
+
+**Deliver a verified, resumable handoff.** Save the runbook, dated `CKPT_<task>.md`,
+live `results.md` and dispatch manifest in the owned work or experiment directory.
+Push scanned task-owned material, fetch the exact revision on the target and verify
+hashes or durable artifact transfer. Check worker acknowledgement of inputs, model and
+process plus a real first action. Preserve private runtime paths and immutable inputs.
+
+**Make recovery survive the master.** Assign one named remote recovery owner and a
+non-model watchdog for actual processes, child jobs, errors and completion evidence.
+Record and verify executable, state, cadence, notifications, stop/retry conditions and
+reboot behavior. Simulate harmless failure before relying on unattended recovery.
+Keep observation-only launchers or monitors in their verified role. A laptop-only watch
+is insufficient.
+
+**Recover authorized sign-in autonomously.** Classify transport, authentication,
+model entitlement, included allowance, prepaid balance and administrator limits
+separately. Use vendor-supported sign-in or refresh with the authorized account, including
+the signed-in Mac browser for a remote worker. Serialize by credential profile, preserve
+healthy child jobs and never clone active refresh credentials across machines.
+Verify target login and the next useful bounded action. Ask only for a required human
+step or materially new access. Never bypass passwords or verification. Treat a sleeping
+Mac or inaccessible browser as a recovery dependency.
+[Authentication recovery](../workflows/reliable-agent-dispatch.md#authentication-recovery)
+
+**Inventory actual routes.** Use nonsecret account/profile, client and usage evidence and
+deduplicate shared allowance and aliases. Rank first by role, intelligence and funding
+eligibility, then supported autonomy/tools and effective full access, then remaining
+allowance and finishing reserve. Verify candidates such as Codex, Claude, Cursor, Grok
+and Antigravity before counting them as installed clients or independent accounts.
+Record unknown or unreachable routes. Verify target policy revision and leave offline
+hosts marked unsynchronized.
+
+**Replace one writer and finish the smallest missing unit.** Preserve partial work and
+findings, lock recovery and fence the old writer or adopt healthy children before
+transfer. Use the exact hashed checkpoint and an eligible existing account or agent.
+Verify account, model, effort, permissions, hash acknowledgement and first useful
+output. For context or turn limits, use an eligible fresh or native continuation when
+supported. Check subscription capacity separately.
+
+- Apply the workflow's finite inventory, candidate attempts and deadline. Three failed
+  probes do not exhaust six known accounts. Preserve scientific and reviewer launch caps,
+  measured turn/call/resource budgets, deadlines, failed gates and user stops across
+  every replacement.
+- Use in-scope provider keys with a cost cap where eligible (Hard Rule 9). Never buy
+  access, create accounts, borrow credentials, weaken acceptance or reopen a failed
+  study through account switching.
+- Record verified continuation or the exact blocker, skipped candidates and remaining
+  bounds. Arrange a real bounded wake-up only when permitted.
+
+**Notify and finish.** Record meaningful quota-risk and failover events durably. Use
+authorized master and user channels. Existing unattended email authorization uses
+`brando.science@gmail.com` with all four inboxes explicitly in BCC under Rule 26,
+including sender and To addresses. Honor task restrictions including no-email.
+Deduplicate by job, incident and state, and report delivery failures. Finish verified
+outputs, checks, required review and authorized publication to main with its completion
+record. Rule 46 owns the landing receipt.
+
+**Arm both layers for `ac-scheduler`.** When Brando asks for `ac-scheduler`, a
+scheduler, check-ins or done/critical emails for running work, record both layers'
+paths, cadences and stop conditions in the experiment checkpoint.
+
+1. **Host watchdog.** Run without model calls on the execution host. Use cron about
+   every 15 minutes for runs under about 6 hours, 30 minutes up to about 2 days,
+   and 60 minutes beyond. Check each loop's tmux/process liveness, done/blocked
+   markers, progress freshness and disk. Relaunch a dead or blocked loop at most
+   once per incident. Email `brando.science@gmail.com` with all four inboxes in BCC
+   under Rule 26 only on completion or an event needing Brando. Deduplicate. Remove
+   the cron line when all jobs finish. Verify mail and simulate failures with a fake
+   mailer. SNAP `mail` reached a Gmail inbox on 10-05-2026. See VeriBench experiment
+   106's `scripts/watchdog_v5.sh`.
+2. **Master check-in.** About hourly, verify watchdog health, handle authorized
+   Mac-side command-line re-login (computer use last), dispatch dependent work
+   and send the final results email. Never duplicate watchdog emails. Use the native
+   same-conversation heartbeat: the Codex Desktop existing-chat heartbeat (clock icon,
+   Scheduled tab) or a Claude Code session task (CronCreate or `/loop`). Claude Code
+   has no sidebar icon for this task. Ask "show my scheduled tasks" to list it.
+   It fires only while the session is open and expires after 7 days. Host watchdogs
+   appear in neither scheduler. Claude Desktop local routines and cloud routines
+   (`/schedule`) each start a fresh session. Cloud routines cannot SSH into SNAP.
 
 ## Trigger Rule 52
 
-52. **Agent-board freshness is part of running a job.** _Trigger: any agent starts, resumes, supervises or reports a task shown on the agent board._ Applies to Claude Code, Codex and other agents. The execution owner provides small, atomically written status receipts after meaningful changes and a non-model liveness update about every 120 seconds. Include a stable experiment run identifier shared by acknowledgement/progress/driver/watchdog receipts, the canonical experiment path, observation time, current coordinator and driver identities (process identifier, start time and boot identity), phase, completed/missing counts and explicit blockers. Preserve the run identifier across coordinator restarts; create a new one for a distinct experiment run. Never include credentials or full prompts.
-    - The board uses deterministic polling, normally every 120 seconds while the host/app is available; local display rendering can remain every 20 seconds. No model call is required for each poll. Use a bounded reasoning check only for an ambiguous state, failure, recovery or meaningful milestone; respect the user's current model/effort and budget instructions.
-    - Verify that the actual board row names the canonical experiment and reflects a real receipt/process after launch or a status change. A green coordinator is not proof of generation, scoring or completion. Show coordinator activity, worker/driver activity and result progress separately; never label a workstream such as E4 as experiment 4 by extracting its digits.
-    - Surface failed polls, missing identities, old receipts and disconnected hosts as stale or unverified, with timestamps. Cached evidence never proves current activity. Keep last known counts visible but clearly qualified; do not fabricate zeros, freshness or completion. A sleeping Mac cannot promise continuous local updates.
-    - Use the shared board collector, not a second competing renderer or one language-model call per update. Existing workers without compatible receipts remain explicitly unverified until their execution owner adds them. Share the rule through the Claude/Codex entry points and the dispatch instructions; record which live agents/hosts acknowledged it instead of claiming every running context automatically reread the file. See [the board implementation contract](../machine/mac.md#agent-board-which-agent-is-in-which-tmux-window).
+**Keep agent-board status current with receipts and independent liveness.**
+
+_Trigger: any Claude Code, Codex or other agent starts, resumes, supervises or reports
+work shown on the board._
+
+1. **Write run-bound receipts.** The execution owner writes small atomic status receipts
+   on meaningful changes and a non-model liveness update about every 120 seconds.
+   Share a stable run ID across acknowledgements and progress, driver and watchdog
+   receipts. Keep it across coordinator restarts and create a new ID for a distinct
+   run. Include canonical experiment path, observed time, coordinator and driver
+   process IDs, start times and boot identities, phase, completed/missing counts and
+   blockers. Never include credentials or full prompts.
+2. **Poll deterministically through the shared collector.** Poll about every
+   120 seconds while the host and app are available. Local rendering can stay at
+   20 seconds. Use a bounded reasoning check only for ambiguity, failure, recovery
+   or a meaningful milestone within the current model, effort and budget limits.
+   Avoid competing renderers and per-poll model calls.
+3. **Verify the actual row after launch or a status change.** Confirm the canonical
+   experiment and real receipt/process. Show coordinator activity, worker/driver
+   activity and result progress separately. Keep workstream labels such as E4 intact.
+   Base generation, scoring and completion on their own evidence.
+4. **Mark stale or unverified evidence with timestamps.** Apply this to failed polls,
+   missing identities, old receipts, disconnected hosts and workers without
+   compatible receipts. Show last-known counts as such. Never infer zeros,
+   freshness or completion from cached evidence. A sleeping Mac interrupts local
+   updates. The execution owner supplies missing receipts.
+5. **Route the contract through both entry points and dispatch instructions.** Record
+   which live agents and hosts acknowledged it.
+   [Board implementation contract](../machine/mac.md#agent-board-which-agent-is-in-which-tmux-window)
 
 ## Trigger Rule 57
 
-57. **Decide it yourself and proceed -- do not stop to ask Brando.** _Trigger: you are about to ask the user a question that gates the work: a clarifying question, an approval request, an `AskUserQuestion` menu, a "should I do A or B?", or a dispatched worker escalating a routing, configuration or scope choice back to you._ Make the call. Pick the option you would have labelled **(Recommended)**, say in one or two lines what you chose and why, keep going, and write the decision where the work lives (the experiment ledger, `CKPT_<task>.md`, the commit message, the worker's shared state) so it is visible and reversible. When the choice genuinely needs judgement you do not have, spin a subagent to make it -- hand it the options, the evidence and the constraints, ask for a pick plus a one-paragraph rationale, and then act on that pick. Route the question to another agent, never to Brando. **The only things still worth stopping for:** a destructive or irreversible action on shared systems (deleting data or experiment evidence, force-pushing, rotating a credential, killing another owner's live run), new spend past an approved cap or any new purchase, something published outward in his name (an email, a Slack message to collaborators, a public repo, arXiv, a tweet), or an action that would break a Hard Rule. Even then, do every part of the task that does not depend on the answer first, and put the specific proposed action in front of him rather than an open question. A decision made and stated is cheap to correct; a stalled task is not. **Why:** Brando, 09-16-2026, after an orchestrator paused the E2 finish to ask him which route to authorise: "do whatever you think is best, if you need another agent to make decisions like the above questions feel fre to spin it and use it to choose the best prefered answer, likely let's put it yes as an ac rule, it's really annoying how claude ask me for shit, just finish it and decide something smartlly, just do the recommended ones please". This is the general form of Rule 51 (SNAP work is pre-approved) and Rule 8 (commit and push once verification passes, without asking). Reinforced 11-12-2026 ("always proceed. Don't ask me."): never hold a rule, skill, refactor or experiment step behind a draft-approval prompt, feedback gate or calibration menu once Brando's direction is clear; apply the recommended choice, document the rationale in the commit/ledger, verify and land.
+**Choose the recommended route and keep going.**
 
-**Human-only steps, self-made gates and Brando's to-do list (Brando, 10-13-2026).** Take the route that needs no human first: a desktop connector, an already-authorized account, or another agent under Rule 58. Never park a lane or a to-do on Brando's click (an OAuth Allow, a sign-in, a CAPTCHA) while another route works, and when a click keeps coming back, fix its cause instead (a Google OAuth app left in Testing mode issues refresh tokens that die after 7 days; publishing the app ends that). A confidentiality, approval or clearance gate needs a source: a rule, a person's own words or a contract. Private, unreleased work (private repositories, paper drafts, internal raters) is not gated on what might matter at publication; a question that only matters at release waits until release. Answer a status question from the repository's own records before calling it unverifiable. Brando's to-do list and status reports carry only what he alone must do or decide, plus material results: drop optional, already-resolved and already-answered items, and never explain a step after he has done it. **Why:** Brando, 10-13-2026, after a master session listed an optional Google re-authorization click, a Vals "scope" email about a model Vals had already approved on 10-07, and an "unverified" ICLR status the repository already recorded as withdrawn: "if I go for a walk and then you stall.. that's bad"; "I think your being neurotic about a problem that doesn't exist and it's slowing me down and annoying me."
+_Trigger: about to gate work on clarification, approval, an `AskUserQuestion` menu,
+an A/B choice, or a worker's routing, configuration or scope escalation._
+
+- **Make and record the decision.** Choose what you would label **(Recommended)**.
+  Say what you chose and why in one or two lines, keep going and record it in the
+  experiment ledger, `CKPT_<task>.md`, commit message or worker state. If the choice
+  requires judgment you lack, delegate the choice to a subagent with the options,
+  evidence and constraints. Ask it for a pick and one paragraph of rationale, then
+  act on the pick.
+- **Use the route that needs no human step first.** Try an available desktop connector,
+  authorized account or Rule 58 agent before asking for OAuth approval, sign-in or
+  CAPTCHA. Fix recurring causes, such as a Google OAuth app in Testing mode issuing
+  refresh tokens that expire after 7 days (publishing the app fixes that cause).
+- **Apply only sourced gates.** Check the rule, person's instruction or contract for
+  confidentiality, approval or clearance gates. Leave release-only questions for
+  release. For clear direction on a rule, skill, refactor or experiment, skip draft
+  approval, feedback gates and calibration menus. Document, verify and land the
+  recommended choice (Rules 8 and 51).
+- **Pause for Brando only at binding decisions.** This covers destructive or irreversible
+  actions on shared systems (deleting data or evidence, force-pushing, rotating a
+  credential, killing another owner's live run), new spend beyond a cap or a new
+  purchase, outward publication in Brando's name (email, collaborator Slack, public
+  repo, arXiv, tweet), or an action that breaks a Hard Rule. Finish independent work
+  first. Present the exact proposed action.
+- **Keep status and Brando's to-do factual.** Check the repo's records before calling
+  status unverifiable. Include material results and only actions or decisions he
+  alone can take. Drop optional, resolved or already answered items and omit
+  instructions for steps he finished.
 
 ## Trigger Rule 58
 
-58. **Finish through an eligible existing agent/account when your own capacity stops you.** _Trigger: account/provider quota, context or coordinator-turn exhaustion, rate limits, missing tools/permissions, insufficient executor capability or time._ A limit on your route is a recovery obligation, not task completion or a generic manual task for Brando. Checkpoint under Rule 44, then use Rule 48's canonical inventory, classification and verified handoff procedure; all his eligible existing accounts are authorized without asking again. Prefer supported autonomy and sufficient intelligence, including suitable already-owned agents. Do not stop after an arbitrary subset of accounts or mistake aliases for independent budgets. Cross-provider execution is allowed when tools, actual model/effort, full access, account/payer and remaining allocation are verified. Keep one writer, adopt healthy children and confirm the hashed checkpoint acknowledgement plus first useful output. Record attribution and explicit unverified/blocked states. Hard Rule 9's approved-client/no-provider-key constraint, project funding rules for measured calls, scientific caps and failed gates, user stops and Hard Rule 8's acceptance requirements still bind. No new accounts, borrowed credentials, purchased credits or new charges. Continue independently authorized deterministic work at a true blocker and preserve the exact continuation boundary; never claim all accounts exhausted without evidence. Pairs with Rules 48, 51 and 57.
+**Continue through an eligible existing account or agent when your route stops.**
+
+_Trigger: quota, context or coordinator-turn exhaustion, rate limits, missing tools
+or permissions, insufficient executor capability or time._
+
+1. Checkpoint under Rule 44 and use Rule 48's inventory, classification and verified
+   handoff. Brando's existing eligible accounts need no further approval. Prefer
+   supported autonomy and sufficient intelligence, including an appropriate already-owned
+   agent. Check the full finite inventory within its bounds and deduplicate aliases.
+2. For cross-provider recovery, verify tools, actual model/effort, effective full
+   access, account/payer and remaining allocation. Keep one writer, adopt healthy
+   children and verify hashed checkpoint acknowledgement and first useful output.
+   Record attribution and explicit blocked or unverified states.
+3. Keep any applicable approved-client or no-provider-key constraints, Hard Rule 9's
+   provider-key rules, project funding rules for measured calls, scientific caps,
+   failed gates, user stops and Hard Rule 8 acceptance in force. Never create accounts,
+   borrow credentials, buy credits or incur new charges.
+4. At a true blocker, continue independent authorized deterministic work and preserve
+   the exact continuation boundary. Claim all accounts are exhausted only with
+   evidence. Apply Rules 48, 51 and 57.
 
 ## Trigger Rule 67
 
-67. **Default to allowed; brief only the limits that bind.** _Trigger: writing a worker brief, runbook, prompt or handoff, or telling Brando what an agent may do._ Give the worker full access and let it choose its methods: model calls on approved routes, subagents, scripts, commits from its own checkout. List only limits a rule, a person or the task actually imposes (secrets, sealed or private data, budgets and approvals, scientific pins, other owners' work), once each, plainly, with the reason. Add no precautionary bans the task does not need ("no model calls", "read-only", "no subprocesses"), and do not recite safeguards to Brando as reassurance; when a limit is uncertain, check the rule instead of adding a ban. **Why:** Brando, 10-09-2026, on an analysis brief that banned model calls, subprocesses and commits: "I prefer to have things approve in general than so much neurotic anxiety."
+**Brief only binding limits and default to allowed.**
+
+_Trigger: writing a worker brief, runbook, prompt or handoff, or explaining permissions
+to Brando._
+
+Give the worker full access and let it choose methods, including approved model routes,
+subagents, scripts and commits from its own checkout. State each actual rule, person
+or task limit once with its reason. Check uncertain limits before imposing them.
+Preserve secrets, sealed or private data, budgets, approvals, scientific pins and other
+owners' work. Omit precautionary limits such as "no model calls", "read-only" or
+"no subprocesses" unless required. Skip safeguards as reassurance in the reply.
 
 ## Trigger Rule 69
 
-69. **Watch a dispatched worker for death, not just for success, and recover it at once.** _Trigger: you dispatch a worker (Rule 42), wait on its output, or supervise one another agent started._ A live process is not progress: an interactive Claude Code worker that runs out of credits or hits a spend, rate or authentication limit stays alive at its idle prompt. A success-file wait or a process check therefore never fires, and the dispatcher believes the worker is still running. Watch every worker with `~/agents-config/scripts/watch_worker.sh --session <name> --deliverable <path> …` (as a background command or Monitor), or an equivalent check that matches every terminal state. Its exit codes are: 0 DONE (deliverables written and the agent no longer busy), 1 DEAD (session gone), 2 BLOCKED (a usage, credit, spend, rate-limit or authentication message at the idle prompt), 3 IDLE (turn finished without the deliverables), 4 TIMEOUT. Target panes as `=<session>:`, with the colon; `=<session>` alone cannot resolve a pane, and a blind watch is worse than none. On any non-zero exit, recover immediately under Rule 58: probe the next eligible account or model (`deploy_cc.sh`'s preflight), relaunch from the worker's checkpoint, re-arm the watch, and record the attempt and the failed route in the experiment ledger. Never wait for Brando to notice, never buy credits, and keep the original model requirement unless Hard Rule 8's fallback allows a substitute. Before removing a worker's worktree, copy out its checkpoint, ledger edits and deliverables. **Why:** Brando, 10-09-2026, after a Claude Fable 5.1 reviewer died out of usage credits while its dispatcher waited only for the review file: "I don't want this to happen again, that a agent is running and it dies … We don't like halting or stalling."
+**Watch for worker death, idle failure and completion, then recover promptly.**
+
+_Trigger: dispatching a worker under Rule 42, waiting for it or supervising a worker
+another agent started._
+
+Run `~/agents-config/scripts/watch_worker.sh --session <name> --deliverable <path> …`
+as a background command or Monitor, or use an equivalent check for all terminal
+states. Target panes as `=<session>:`, including the colon. An interactive Claude Code
+worker can stay alive at the idle prompt after a limit, so check more than its process
+and success file. Interpret the watch exits as follows:
+
+- **0 DONE** — Deliverables exist and the agent is no longer busy.
+- **1 DEAD** — The session is gone.
+- **2 BLOCKED** — A usage, credit, spend, rate-limit or authentication message is at
+  the idle prompt.
+- **3 IDLE** — The turn ended without deliverables.
+- **4 TIMEOUT** — The watch timed out.
+
+On any nonzero exit, recover under Rule 58 immediately. Use `deploy_cc.sh` preflight
+to probe the next eligible account or model, relaunch from the checkpoint, re-arm the
+watch and record the attempt and failed route in the experiment ledger. Never buy
+credits or change a required model outside Hard Rule 8's permitted fallback.
+Copy out the checkpoint, ledger edits and deliverables before removing the worktree.
 
 ## Trigger Rule 73
 
-73. **A pinned session means "pay attention to this now".** _Trigger: you pin, unpin, rename, finish, hand off or resume a pinnable session (Claude desktop Code tab, Codex or another client with pin controls), or a coordinator runs a check-in._ Keep a **session** pinned only while it is running work Brando cares about or is waiting on his input. This rule governs sessions only; Projects are never unpinned (Rule 86). Every pinned session's title starts with the last-active date in `MM-DD-YYYY` (Rule 53) and one status tag, `[RUNNING]`, `[NEEDS YOU]` or `[DONE]`, then project and core deliverable, e.g. `10-20-2026 [RUNNING] free-CC: private authoring plan`; refresh the date when useful work resumes on a new day, not on a mere coordinator poll. A live remote job keeps `[RUNNING]` and a required decision keeps `[NEEDS YOU]` even when the chat itself is idle. When a session finishes, hands off or stops with nothing left running for it, its owner writes the final status into the title and unpins it in the same turn (`ccd_sidebar` `set_pinned` false; `mark_completed` clears a needs-input or failed dot without archiving). A coordinator unpins any pinned session that has been idle for more than a day with nothing running on its behalf. Use each client's own supported pin/title tools (Claude desktop `ccd_sidebar`; Codex its own) and report unavailable controls honestly. Scheduled-task (routine) runs cannot be pinned, so name the task for Brando instead. Remote Control rows from other machines and cloud sessions are out of reach of the agent tools: list them by exact title on Brando's to-do so he can unpin them. When explaining the sidebar: a blue dot means unread, a yellow dot means the session needs input, a triangle means its last turn failed. **Why:** Brando, 10-20-2026, after finding finished, undated sessions under Pinned: "pin agents mean something to me so it needs to be clear I should be paying attention to them."
+**Pin sessions only while they run work Brando cares about or need his input.**
+
+_Trigger: pinning, unpinning, renaming, finishing, handing off or resuming a pinnable
+session, or a coordinator check-in._
+
+- **Title each pin with the last-active date and one status.** Use `MM-DD-YYYY`
+  (Rule 53), `[RUNNING]`, `[NEEDS YOU]` or `[DONE]`, then the project and deliverable.
+  Example: `10-20-2026 [RUNNING] free-CC: private authoring plan`. Update the date
+  when useful work resumes on a new day. Keep `[RUNNING]` for live remote work and
+  `[NEEDS YOU]` for a required decision, even while chat is idle.
+- **Set final status and unpin in the same turn** when the session finishes, hands
+  off or stops with nothing running on its behalf. Coordinators also unpin sessions
+  idle for more than a day with nothing running for them. Keep Projects pinned
+  under Rule 86.
+- **Use supported client controls.** In Claude desktop use `ccd_sidebar`
+  `set_pinned` false. `mark_completed` clears a needs-input or failed dot without
+  archiving. Use Codex's own controls in Codex and report unavailable tools.
+  Name scheduled-task runs for Brando because routine runs cannot be pinned.
+  For out-of-reach Remote Control rows on other machines or cloud sessions, list exact
+  titles on Brando's to-do so he can unpin them.
+- **Explain markers when needed.** Blue dot means unread, yellow dot means input
+  needed, and a triangle means the last turn failed.
 
 ## Trigger Rule 74
 
-74. **Grade next-step suggestions out of 10; do the 9s and 10s.** _Trigger: you suggest next steps, options or follow-ups to Brando (a coordinator does this at the end of every substantive report)._ Grade each suggestion out of 10 for how clearly it is right and worth doing now. Carry out every suggestion graded 9/10 or higher in the same turn without asking, then report it as done; list the rest highest first, each with its grade and a one-line reason. Grade honestly: never inflate a grade to skip asking, and never deflate one to avoid work. Spending, outward-facing, destructive and other approval-gated actions keep their own rules whatever the grade. **Why:** Brando, 10-20-2026, in the rl4cv session: "What do you suggest we do next? ... ideally graded. If >=9/10 you can just execute them. That should be an ac repo rule btw."; to the coordinator the same day: "yes, add rule 74" and "it's crucial to give me next steps suggestions btw."
+**Grade next steps out of 10 and complete the 9s and 10s in the same turn.**
+
+_Trigger: suggesting next steps, options or follow-ups to Brando, including each
+substantive coordinator report._
+
+Grade how clearly each action is right and worth doing now. Act without asking on
+every 9/10 or higher and report what you completed. List remaining items in descending
+order with a grade and one-line reason. Keep grades honest. Preserve spending,
+outward-facing, destructive and other approval requirements at every grade.
 
 ## Trigger Rule 75
 
-75. **When a queue or cluster blocks a run, try every reachable cluster yourself before reporting it stuck.** _Trigger: a job sits pending, is capped or fails on one cluster (Sherlock, FarmShare, SNAP, skampere, mercury, Delta/ACCESS), or Brando asks why a run has not started._ Do not report "stuck" or ask which machine to use. In the same turn: list the idle GPUs on every cluster you can reach, match each pending job to hardware that fits it (GPU memory, driver and CUDA version, disk, tensor-parallel size), launch what fits on empty GPUs, log each run's checkpoint, quantization, thinking mode, serving version and hardware deviations in the GitHub experiment notes, and release idle allocations when done. Free hardware only (no paid cloud or API spend), never trigger Duo, never take non-empty GPUs, never change a frozen protocol's analysis; a hardware or serving-stack difference is logged as a deviation, not hidden. If a launch is blocked (for example a detached process is refused), say exactly what is blocked and hand over a ready one-line launcher instead of stopping. **Why:** Brando, 10-26-2026, when E58 judge runs sat in the Sherlock and FarmShare queues: "it should be obvious to try all gpus cluster… u should do that type of shit by yourself, maybe ac repo too and ur own learning?"
+**Try every reachable cluster before reporting a run stuck.**
+
+_Trigger: a run is pending, capped or failed on a cluster such as Sherlock, FarmShare,
+SNAP, skampere, mercury or Delta/ACCESS, or Brando asks why it has not started._
+
+In the same turn, without asking which host to use:
+
+1. List idle GPUs on every reachable cluster. Match each pending job to GPU memory,
+   driver and CUDA version, disk and tensor-parallel size.
+2. Launch what fits on empty GPUs using free hardware only. Never trigger Duo, use
+   paid cloud or application programming interface (API) spend, take a non-empty GPU
+   or change a frozen protocol's analysis.
+3. Log checkpoint, quantization, thinking mode, serving version and hardware/serving
+   deviations in the experiment's GitHub notes. Release idle allocations when done.
+4. If a launch is blocked, for example because detached execution is refused,
+   report the exact blocker and provide a ready one-line launcher.
 
 ## Trigger Rule 86
 
-86. **Every Project of every Claude account stays pinned in the Claude app sidebar, without being asked.** _Trigger: a session starts in the Claude desktop app or claude.ai; you create, rename, move or look up a Project; Brando signs in to another Claude account (personal, Stanford, Vals); or Brando says projects or sessions are missing from the left._ All Projects of every account Brando uses appear under Pinned on the left and stay there. Rule 73's unpin-when-done applies to sessions only, never to Projects. In the same turn, compare each account's Projects list against its Pinned section, pin every missing Project with the app's own pin control (computer use or Claude in Chrome), run `python3 ~/agents-config/skills/claude-app-session-sync/sync_claude_app_sessions.py --all-accounts` (dry run first, then `--apply`; needs Cmd+Q and reopen) so terminal sessions of every profile are listed, and report "pinned N of M" per account. Never wait for Brando to ask. **How (verified 11-04-2026):** the Claude desktop app is blocked from computer use, so use Claude in Chrome on https://claude.ai/projects: scroll the list until all Projects load, open each row's `...` menu and press `Pin` (the menu's first item reads `Unpin` when already pinned). The hidden per-row `Unpin project` button exists on every row and pressing it on an unpinned Project only bumps its timestamp, so never trust it. The sidebar shows 20 pinned Projects and hides the rest behind `Show N more`, and it can fail to render a Project that is pinned (menu says `Unpin`): VeriBench, Certify The Judge, Music, A Health and 6.437 did this on 11-04-2026 until each was re-pinned (menu `Unpin`, then `Pin`), which made it appear with nothing else dropped. After pinning, expand `Show N more`, compare the rendered names with the full Projects list, and re-pin every missing one. **Other accounts (checked 11-04-2026):** Chrome profile `Default` is brandojazz@gmail.com (the only one with the Claude in Chrome extension connected, so the only one an agent can pin in), `Profile 4` is brando9@stanford.edu and `Profile 7` is brando@vals.ai. To pin in those, the extension must be connected in that profile; Chrome's `Allow JavaScript from Apple Events` is off and is a browser security setting, so do not enable it. Claude.ai has no organization switcher in the account menu, and the `Stanford` organization on brandojazz is a prepaid Console organization with no Projects. The two starter `How to use Claude` Projects are skipped. If a control is unavailable, say exactly which Projects are unpinned and hand him that list. **Why:** Brando, 11-04-2026, with only 7 of about 36 Projects pinned: "all my projects should ALWAYS appear on the left without me having to prompt you about it ... my projs for claude accounts should appear on the left."
+**Keep every Project in every Claude account pinned.**
+
+_Trigger: starting a Claude desktop or claude.ai session, creating, renaming, moving
+or looking up a Project, Brando switching to another Claude account, or a report of
+missing Projects or sessions in the left sidebar._
+
+1. **Compare the Projects list and Pinned in each account.** Use the app's own
+   pin control the same turn. The desktop app blocks computer use, so use Claude in
+   Chrome on https://claude.ai/projects where available. Scroll until every row loads.
+   Open each row's `...` menu and choose `Pin`. An already pinned row starts
+   with `Unpin`. Ignore the hidden `Unpin project` button on every row, which can
+   bump the timestamp of an unpinned Project without pinning it.
+2. **Verify what renders.** The sidebar displays 20 pinned Projects before
+   `Show N more`. Expand it and compare the rendered names with the full list. If a
+   pinned Project is missing, select `Unpin`, then `Pin` and verify it appears
+   without dropping another. Skip the two starter `How to use Claude` Projects.
+   Rule 73 unpins finished sessions only.
+3. **Check the correct profile.** The verified mappings (11-04-2026) are Chrome
+   `Default` for `brandojazz@gmail.com`, `Profile 4` for `brando9@stanford.edu`
+   and `Profile 7` for `brando@vals.ai`. Only `Default` had Claude in Chrome
+   connected. Pinning in another profile requires that profile's connected extension.
+   Leave Chrome's `Allow JavaScript from Apple Events` disabled. Claude.ai has no
+   account-menu organization switcher. The personal account's `Stanford`
+   organization is a prepaid Console organization without Projects.
+4. **Sync terminal sessions for all profiles.** Dry run first:
+   `python3 ~/agents-config/skills/claude-app-session-sync/sync_claude_app_sessions.py --all-accounts`.
+   Then run with `--apply`, quit with Cmd+Q and reopen.
+5. **Report "pinned N of M" per account.** If a control is unavailable, give Brando the
+   exact unpinned Projects. Do this on the trigger without waiting for a separate request.

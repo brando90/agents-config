@@ -2,7 +2,42 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/docs/instruction-audit/README.md>
 
-**TLDR:** Startup reading is a short portable entry point plus a compact contract/router. Detailed rules remain mandatory when triggered, with stable rule numbers; large task-specific guides and historical evidence stay on demand.
+**TLDR:** Keep the action and its exceptions together. Verify the routes and
+client entry points before publishing.
+
+## Write agent instructions
+
+As of 12-07-2026
+
+Use this format for anything an agent follows, including shared rules, skills,
+workflow steps, machine guides and instructions printed by hooks or installers.
+See Pedro Cattori’s guides to [skills](https://github.com/pcattori/skills/blob/64d930e04731ab60babade61f7d69e1bbeb7a07f/skills/skill-write/SKILL.md)
+and [readable Markdown](https://github.com/pcattori/skills/blob/64d930e04731ab60babade61f7d69e1bbeb7a07f/skills/write-for-humans/SKILL.md).
+
+1. **Name the task.** Say when the instruction applies in words the user would use.
+   For a numbered rule, keep the stable heading and start its body with the action.
+2. **Put required steps first.** Use short orders in execution order. Keep approvals,
+   exact commands, limits, exceptions and stop conditions beside the decision.
+   End with the observable check that proves the work succeeded.
+3. **Link to one owner.** Keep the procedure where it runs. Link optional examples,
+   rationale and troubleshooting at the relevant step. Say exactly when to read
+   a required reference. Avoid another summary of the same policy in a hook.
+4. **Check the change.** Compare the old and new decisions on an ordinary request,
+   an exception and a failure. Verify the route, linked headings and any text a
+   script extracts. Preserve historical evidence and verbatim prompts.
+
+For example, [Rule 95](../../rules/services.md#trigger-rule-95) owns the Drive
+copy procedure. A paper edit still updates the PDF in the project repository.
+The private agent log gets the Drive link. A question about the draft neither
+creates a new copy nor changes who can read it.
+
+Open each numbered rule with a **bold action**. Wrap ordinary rule text near
+80–100 characters. Tests flag lines over 200, excluding tables, fenced blocks,
+long destinations and the exact SNAP authorization. Never wrap a required literal
+just to satisfy a line check.
+
+Use the [checks and budgets](#maintenance-budgets-and-checks) below.
+The following migration figures describe the earlier audit.
 
 ## Scope and measurements
 
@@ -74,20 +109,33 @@ These are repository-chosen growth guardrails, not vendor guarantees:
 
 | File | Bytes at most | Whitespace words at most | Lines at most |
 |---|---:|---:|---:|
-| Each entry point | 8,200 | 1,060 | 200 |
-| Index | 29,500 | 3,650 | 250 |
+| Each entry point | 6,300 | 760 | 140 |
+| Index | 22,000 | 2,750 | 240 |
 
-Never eagerly import the index or detail collection into an entry; read them as ordinary task files. The index is past Antigravity's 24,000-byte per-file cap, so that client reads it as an explicit task file rather than an imported always-on rule. Put a new universal constraint in the compact contract; place task-specific detail in one canonical rule/workflow and add a precise trigger. Do not grow the entry points by copying each new procedure into both. Remove superseded wording, retain stable IDs, and update the matching source and summary together. A needed exception to a local size target should be justified with measured size and loading impact rather than compressing away a safety or scientific requirement.
+Read the index explicitly. Never import all the detail pages into a startup file.
+Add the trigger to the index and keep the procedure in one place. If a safeguard
+requires more space, document the size change and its effect on loading.
+These budgets apply to maintained entry points. Leave historical measurements intact.
 
 ```bash
 python3 scripts/check_instruction_docs.py
 python3 scripts/tests/test_instruction_docs.py
-python3 docs/instruction-audit/verify_migration.py  # this migration only
-bash -n scripts/install_codex_su_node.sh scripts/setup_claude_vals_snap.sh scripts/refresh-agents-config.sh machine/snap_setup.sh
+for f in scripts/{agy-session-start-agents-config,claude-session-start-agents-config,install_codex_su_node,setup_claude_vals_snap,refresh-agents-config}.sh machine/snap_setup.sh; do
+  bash -n "$f" || exit 1
+done
 git diff --check
 ```
 
-The checker verifies shared entry parity, byte/word/line budgets, every numbered rule route, and relative file/fragment destinations in the new instruction layer. Nine regression cases cover a valid tree, hidden single-line growth, entry drift, missing/duplicate rule IDs, a missing route, broken destinations fenced examples, swapped numbered routes and a missing index. No model calls run inside these checks.
+The checker compares the shared entries, enforces size budgets, checks rule
+coverage and routes, verifies paired skill guides, and resolves relative links
+and heading anchors. Run the migration script only against the original
+migration revision. It compares historical text byte for byte. It already fails
+at Hard Rule 3 on `9726b66`. Preserve the historical record.
+
+For a rewrite, compare each rule with its old text and index row. Account for
+changes to commands, quoted triggers, links, addresses, quantities, exceptions
+and stop conditions. Keep the SNAP pre-approval on one line. Exercise both the
+normal and missing-index paths of each changed hook.
 
 ## Runtime verification and requested review
 

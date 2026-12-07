@@ -44,7 +44,16 @@ The five SNAP automatic-sync profiles are healthy at hub revision 6. This Mac's 
 
 `auto_sync.py` synchronizes the ordinary Pi profile every 60 seconds using native macOS LaunchAgent / Linux per-user cron jobs. The private hub is an owner-only directory on the existing shared cluster filesystem. Cluster clients use that directory directly; the Mac uses its existing authenticated Secure Shell (SSH) route to skampere1. Cluster synchronization can continue while the Mac sleeps; the Mac catches up after waking and reconnecting. Failed connections back off to at most one attempt every 30 minutes. No model calls or Codex scheduled-agent runs are used.
 
-**What happens after an edit:** changes through an existing Codex/Claude skill symlink, or directly under `config/pi/skills` (a link to the repository's `skills/` folder) / `private-skills`, are detected and propagated. The same applies to `extensions`, `prompts` and `themes` beneath `config/pi`, portable keys in the ordinary Pi `settings.json`, and changes to `runtime.json`'s portable settings. Package declarations propagate; installed mutable npm references are normalized to their installed version. Missing pinned packages are installed. Authentication, `models.json`, sessions, machine identifiers, shell/proxy paths, vendor skills and dependency caches are excluded. New personal skills belong in the canonical skill directories; unrelated new copies elsewhere are not silently adopted. Arbitrary local package source directories are not copied by this service; distribute their source through Git or a package manager.
+**After an edit**, check what the service propagates.
+
+- **Included.** Changes through existing Claude or Codex skill links, canonical
+  `config/pi/skills` and `private-skills`, extensions, prompts, themes and portable
+  settings from ordinary Pi `settings.json` and `runtime.json`. Package declarations
+  sync. Mutable npm references resolve to installed versions and missing pins install.
+- **Excluded.** Authentication, `models.json`, sessions, machine identifiers,
+  shell and proxy paths, vendor skills and dependency caches. Put new personal
+  skills in the canonical directories. Distribute local package sources through
+  Git or a package manager.
 
 **Conflict behavior:** the hub compares each item with that client's last accepted version. Non-overlapping edits merge; two differing edits to the same file or top-level setting stop that client with a `conflict` status. Nothing is silently chosen by timestamp. File deletions propagate and replaced/deleted files have private backups. A settings edit racing with apply is preserved and retried. The service uses Pi's settings lock and a separate per-profile lock. Offline edits remain local until connectivity returns.
 
@@ -109,7 +118,16 @@ A normal `python3 ~/agents-config/config/pi/install.py` now applies both runtime
 - **Packages:** use `npm:@scope/name@1.2.3`, `git:github.com/owner/repo@<full-40-character-commit>`, or `${CONFIG_DIR}/your-local-package`. npm ranges and moving Git branches are rejected. Missing or wrong versions are installed using the selected `pi` executable, in an empty working directory, under the selected profile. Git packages with local edits are preserved and reported instead of overwritten. Local package dependencies remain your responsibility, as in Pi itself.
 - **External extensions:** Herdr's `herdr-agent-state.ts` remains owned by Herdr. Its presence is reported when found; it is not copied, version-checked or installed here. Other auto-discovered extension entries are reported as local-only drift until moved into the shared setup or explicitly listed in `externalExtensions`.
 
-The shared manifest adds the read-only `/config-sync` command, enables skill commands, and declares the [Claude subscription account provider package](claude-accounts/README.md). The main installer prepares that package's pinned dependency and local account launchers before applying runtime settings; each host needs its own authorized Claude logins. Use `/model` to select `personal-claude-code`, `vals-claude-code`, or `stanford-claude-code`. Read the package's acceptance table: Vals/Stanford worked in live checks; personal needs reauthentication after a revoked-token response. Checks validate declared resource paths, tracked source content and npm versions/Git commits; they do not prove model access, arbitrary npm file integrity, running-session reload, or project-level `.pi` overrides. Shared instructions still load through the existing agents-config entry points.
+The shared manifest enables skill commands and the read-only `/config-sync`.
+The installer prepares the [Claude provider](claude-accounts/README.md), its pinned
+dependency and local launchers before applying settings.
+
+- Sign in on each host. Use `/model` to select `personal-claude-code`,
+  `vals-claude-code` or `stanford-claude-code`. Check the package’s acceptance table.
+  Vals and Stanford passed the recorded checks. Personal needed reauthentication.
+- Verify declared paths, tracked source and npm versions or Git commits. Check
+  model access, package contents, session reload and project `.pi` overrides
+  separately. Shared instructions still use the agents-config entry points.
 
 ### Intentional machine/profile differences
 

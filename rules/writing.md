@@ -2,104 +2,336 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/rules/writing.md>
 
-**TLDR:** Read the matching rule sections when routed here by `~/agents-config/INDEX_RULES.md`; this is on-demand policy, not startup reading. Existing rule numbers remain stable.
+**TLDR:** Read the matching sections when routed here by `~/agents-config/INDEX_RULES.md`.
 
 ## Trigger Rule 13
 
-13. **Load ML writing guide for top-venue paper work.** _Trigger: any NeurIPS / ICML / ICLR-style paper work, including editing `.tex`, adding claims/numbers/tables, deciding which artifacts to cite or keep, or answering proof/result-validity questions._ Before acting, read [`writing/ml_research/ml_research_writing.md`](../writing/ml_research/ml_research_writing.md) and apply its Scientific Rigor and Sentence-Level Prose Discipline. For any sentence that ships in the paper, run the 4-check (read-aloud / claim-count / citation-count / word-count) while drafting, not during QA. Keep `.tex` prose **one sentence per line** (newline after every full sentence, no mid-sentence wraps; § LaTeX Source Layout; check with `python3 ~/agents-config/scripts/latex_sentence_lines.py --check FILE.tex`). Name data splits **train / validation (val) / test**, never "dev set" or "development panel" (§ Data-Split Names). Keep papers **one file per section** (`main.tex` = preamble + `\input` list; `00_abstract.tex` … `990_appendix_*.tex`) so parallel agents edit different files. **Reviewing, refereeing or giving feedback on a paper:** load [`skills/review-paper/SKILL.md`](../skills/review-paper/SKILL.md) (Brando's reviewing recipe, 10-20-2026) instead of the drafting guide. When starting or reframing a paper, pick and name its template using [`writing/ml_research/paper-archetypes.md`](../writing/ml_research/paper-archetypes.md) (Neel Guha's eight archetypes). Also load [`skills/scientific-terminology/SKILL.md`](../skills/scientific-terminology/SKILL.md) (Trigger Rule 85): one term per concept, reused exactly.
+**Load the research-writing guide before top-venue paper work.** Apply to
+NeurIPS, ICML or ICLR-style work, including LaTeX edits, claims, numbers,
+tables, artifact and citation choices, and proof or result validity.
+Follow the Scientific Rigor and Sentence-Level Prose Discipline sections
+of the [machine learning writing guide](../writing/ml_research/ml_research_writing.md).
+
+- **Check sentences while drafting.** Read aloud and check claim count,
+  citation count and word count for every sentence that will ship.
+- **Keep LaTeX prose one sentence per line.** Break after each full
+  sentence and never mid-sentence (LaTeX Source Layout). Check with
+  `python3 ~/agents-config/scripts/latex_sentence_lines.py --check FILE.tex`.
+- **Use train, validation (val) and test** (Data-Split Names). Avoid
+  “dev set” and “development panel”. Keep sections in separate files, from
+  `00_abstract.tex` through `990_appendix_*.tex`. Put the preamble and
+  `\input` list in `main.tex` so parallel editors can work in separate files.
+- **Pick and name the template** when starting or reframing the paper.
+  [Neel Guha's eight paper archetypes](../writing/ml_research/paper-archetypes.md)
+- **Load the terminology skill too.** Define one term per concept and
+  reuse it exactly (Rule 85).
+  [Scientific terminology skill](../skills/scientific-terminology/SKILL.md)
+
+**For reviewing, refereeing or giving paper feedback, follow the review
+recipe.** It replaces the drafting guide for that task.
+[Paper review skill](../skills/review-paper/SKILL.md)
 
 ## Trigger Rule 21
 
-21. **Load `write-intro.md` when drafting or revising a paper introduction.** _Trigger: the user asks for help writing, drafting, or revising the **Introduction section** of a research paper (e.g., "write the intro," "draft section 1," "revise the introduction"); especially when they pass an abstract path and a paper draft path._ Read [`writing/ml_research/write-intro.md`](../writing/ml_research/write-intro.md) into your context before acting. This file specifies the CS197 six-move architecture, voice, citation discipline, and compile workflow specific to introduction sections. Compose with Trigger Rule 13 (`ml_research_writing.md`) when both apply — `write-intro.md` is the section-specific scaffold; `ml_research_writing.md` is the broader writing guide.
+**Load the introduction guide before drafting or revising a paper's
+introduction.** Follow its Stanford CS197 six-move structure, voice,
+citation discipline and compile workflow. Apply the general writing guide
+under Rule 13 when both apply.
+[Introduction guide](../writing/ml_research/write-intro.md)
 
 ## Trigger Rule 22
 
-22. **Load `write-abstract.md` when drafting or revising a paper abstract.** _Trigger: the user asks for help writing, drafting, or revising the **abstract** of a research paper (e.g., "write the abstract," "draft the abstract," "revise the abstract"); especially when they pass a title and rough ideas / free-form notes about the paper._ Read [`writing/ml_research/write-abstract.md`](../writing/ml_research/write-abstract.md) into your context before acting. This file specifies the CS197 six-move scaffold compressed to ~150 words, the Sanmi / Brando quality-bar lessons (failure-mode-first opening, named metric, memorable terminology, concrete numbers, vision-not-self-congratulation closing), and the alternate-openings deliverable. When editing a `.tex` abstract, add or preserve `% CS197 move ...` comments immediately above the relevant sentences so Brando can see what each part of the abstract is doing in source. Compose with Trigger Rule 13 (`ml_research_writing.md`) when both apply.
+**Load the abstract guide before drafting or revising a paper abstract.**
+Follow its six-move CS197 structure at about 150 words and provide alternate
+openings. Lead with the failure mode, name the metric, use memorable terms
+and concrete numbers, and end with the research vision. In LaTeX, add or
+retain `% CS197 move ...` comments just above the corresponding sentences.
+Apply Rule 13 when it also applies.
+[Abstract guide](../writing/ml_research/write-abstract.md)
 
 ## Trigger Rule 25
 
-25. **Load Brando blog writing docs when drafting or revising personal blog posts.** _Trigger: the user asks to write, draft, revise, polish, make "badass," or publish a personal blog post for Brando's site; gives a rough idea dump intended to become a blog post; references `~/brandomiranda/`, the scalable oversight post, the agents-config blog post, or Brando's recent blog style._ Read [`writing/blog/rules.md`](../writing/blog/rules.md), [`writing/blog/blog_writing.md`](../writing/blog/blog_writing.md), and [`writing/blog/write-blog-post.md`](../writing/blog/write-blog-post.md) into context before acting. If `~/brandomiranda/` is local, also skim the recent anchor posts named in `rules.md`. Use the personal-blog voice: direct first-person stance, one central question, technical rigor, memorable compression, honest uncertainty, and clean Jekyll mechanics. Compose with Trigger Rules 23-24 for reader-facing prose and terminology translation. If the target is a SAIL / lab research blog post rather than Brando's personal site, this trigger does not apply; load [`workflows/blog-posts.md`](../workflows/blog-posts.md) instead. If the task is explicitly a personal adaptation of a SAIL-style post, load both and keep the target format explicit.
+**Load the personal-blog guides for Brando's site.** Apply to drafting,
+revising, polishing or publishing posts, including rough ideas intended for
+the site and requests referencing `~/brandomiranda/`, his scalable oversight
+post, agents-config post or recent blog style. Read
+[blog rules](../writing/blog/rules.md), [blog voice](../writing/blog/blog_writing.md)
+and the [post guide](../writing/blog/write-blog-post.md) before acting.
+If the site is local, skim the recent anchor posts named in the blog rules.
+
+**Write in direct first person around one central question.** Keep the
+technical reasoning rigorous, short and memorable. State uncertainty
+honestly, follow the Jekyll mechanics and apply Rules 23–24. For a Stanford
+AI Lab (SAIL) or other lab research blog, use its workflow. For a requested
+personal adaptation of a SAIL-style post, read both routes and state which
+format you are writing in.
+[Lab blog workflow](../workflows/blog-posts.md)
 
 ## Trigger Rule 29
 
-29. **Q go screenshot questions become numbered repo packets.** _Trigger: the user sends screenshots and includes the exact phrase `Q go`._ Save the images under root-level `questions/<NN>_<slug>/assets/`, transcribe the handwritten question, create the standard packet files (`README.md`, `transcription.md`, `pre_prompt.md`, `PROTOCOL.md`, `coding_agent_prompt.md`, `issue.md`), open a GitHub issue from `issue.md`, run only the review tier explicitly requested under Hard Rule 3, commit only relevant files, push to `main`, and verify `origin/main`. Follow [`workflows/question-screenshot-ingest.md`](../workflows/question-screenshot-ingest.md).
+**Turn screenshots into a numbered question packet on exact `Q go`.**
+When screenshots come with that phrase, follow the
+[screenshot intake workflow](../workflows/question-screenshot-ingest.md).
+
+1. Save the images to root-level `questions/<NN>_<slug>/assets/` and
+   transcribe the handwritten question.
+2. Create `README.md`, `transcription.md`, `pre_prompt.md`, `PROTOCOL.md`,
+   `coding_agent_prompt.md` and `issue.md`. Open the GitHub issue from
+   `issue.md`.
+3. Use only the review tier explicitly requested under Hard Rule 3.
+   Commit only relevant files, push to `main` and verify `origin/main`.
 
 ## Trigger Rule 30
 
-30. **Load `write-poster.md` when creating a conference poster.** _Trigger: the user asks to make, draft, or revise a **poster** for a paper, conference, or workshop (e.g., "make my NeurIPS poster," "poster for the VeriBench paper"); especially when they pass a paper as an arXiv/OpenReview link, repo path, or PDF and say "poster"._ Read [`writing/ml_research/write-poster.md`](../writing/ml_research/write-poster.md) into your context before acting. It specifies the Stanford beamerposter workflow (RylanSchaeffer/Stanford-LaTeX-Poster-Template, gemini theme, XeLaTeX), Rylan Schaeffer's design rules (exhausted-walker audience model; motivation / clear intuitive results / takeaway carried by figures; "make it so stupidly obvious"), the paper-ingestion order (arXiv source tarball → repo `.tex` → PDF scraping), the six-move → poster-block content mapping with a ≤800-word budget, template mechanics (size/columns/banner color/QR codes), and the mandatory compile + render-and-look visual QA loop. Compose with Trigger Rule 13 (`ml_research_writing.md`) for voice and Trigger Rules 23–24 for jargon boundaries — posters are maximally reader-facing.
+**Load the poster guide before creating or revising a conference,
+workshop or paper poster.** Use the Stanford Beamer poster template
+(`RylanSchaeffer/Stanford-LaTeX-Poster-Template`), Gemini theme and XeLaTeX.
+Ingest the paper from the arXiv source tarball first, then repo `.tex`,
+then PDF scraping. Map the six moves to poster blocks within 800 words.
+Design for an exhausted passerby, with figures carrying the motivation,
+intuitive results and takeaway. Follow the size, column, banner and QR
+settings. Compile, render and inspect the poster. Apply Rule 13 for
+voice and Rules 23–24 for language.
+[Poster guide](../writing/ml_research/write-poster.md)
 
 ## Trigger Rule 31
 
-31. **Load `sail-blog-writing` / `write-sail-blog-post.md` for SAIL / lab blog posts about a paper.** _Trigger: the user asks for a SAIL blog post, a lab-blog explainer of a paper, or a blurb for a SAIL conference roundup ("SAIL at ICML/NeurIPS/CVPR <year>" compilations and their Google forms)._ Read [`skills/sail-blog-writing/SKILL.md`](../skills/sail-blog-writing/SKILL.md) and [`writing/ml_research/write-sail-blog-post.md`](../writing/ml_research/write-sail-blog-post.md) into your context before acting. They specify the paper-ingestion order, the deliverables (full SAIL-format explainer draft, optional teaser variant, roundup blurb, and editor pitch), and the co-author review flow (never publish directly; submit PRs to `StanfordVL/sail-blog` on the `source` branch). The SAIL format spec lives in [`workflows/blog-posts.md`](../workflows/blog-posts.md); Brando's personal site uses `writing/blog/` per Trigger Rule 25. Compose with Trigger Rules 23–24 (jargon), Trigger Rule 85 (`scientific-terminology`), and antipattern #15 in `ml_research_writing.md` (no AI-tell phrasing).
+**Load the lab-blog guides before writing a SAIL post or roundup.** Use
+them for lab explainers of papers and “SAIL at ICML/NeurIPS/CVPR <year>”
+conference roundups, including their Google Forms. Read the
+[SAIL blog skill](../skills/sail-blog-writing/SKILL.md) and
+[SAIL post guide](../writing/ml_research/write-sail-blog-post.md).
+
+**Follow the source and review order.** Use the guides' paper-ingestion
+order and prepare the applicable deliverables (full SAIL-format explainer,
+optional teaser, roundup blurb and editor pitch). Get coauthor sign-off
+and submit pull requests to `StanfordVL/sail-blog` on the `source` branch.
+Never publish directly. Use Rules 23–24 and 85, plus
+`ml_research_writing.md` antipattern #15 on AI-tell phrasing. For Brando's
+personal site use `writing/blog/` and Rule 25.
+[SAIL format spec](../workflows/blog-posts.md)
 
 ## Trigger Rule 32
 
-32. **Load `write-tweet-thread.md` for X/Twitter announcement threads about a paper.** _Trigger: the user asks for a tweet thread, X thread, or tweprint announcing a paper or release._ Read [`writing/ml_research/write-tweet-thread.md`](../writing/ml_research/write-tweet-thread.md) before acting: CoDaPO-style 6–9 tweet structure, ≤280 chars per tweet programmatically verified, numbers-only-from-paper with hedges preserved, author handles omitted by default, anonymity/private-repo warnings, delivery = repo file + PR + one review email per paper. Format/voice reference: [`workflows/tweprints.md`](../workflows/tweprints.md). Usually launches together with Trigger Rule 33's LinkedIn post — offer both. For a full launch bundle (project page, thread, blog, links), also load [`workflows/research-launch-stack.md`](../workflows/research-launch-stack.md).
+**Load the thread guide before announcing a paper or release on X.**
+Use the CoDaPO-style 6–9 post structure and programmatically verify
+at most 280 characters per post. Use only numbers from the paper and
+preserve hedges. Omit author handles by default and follow the anonymity
+and private-repo instructions. Deliver a repo file, pull request and one
+review email per paper. Offer the accompanying LinkedIn post (Rule 33).
+For a full launch bundle with a project page, thread, blog and links, also
+read the launch workflow.
+[Thread guide](../writing/ml_research/write-tweet-thread.md) ·
+[Format and voice](../workflows/tweprints.md) ·
+[Launch workflow](../workflows/research-launch-stack.md)
 
 ## Trigger Rule 33
 
-33. **Load `write-linkedin-post.md` for LinkedIn announcements about a paper.** _Trigger: the user asks for a LinkedIn post announcing a paper or release._ Read [`writing/ml_research/write-linkedin-post.md`](../writing/ml_research/write-linkedin-post.md) before acting: CoDaPO-style structure (excitement + title + venue → institutional collaboration credit → problem → diagnosis → ➡️ method components → exact-number results bullets → links + hashtags), ~350–500 words, author-naming policy deferred to the user for large author lists, anonymity/private-repo warnings, delivery = repo file + PR + one review email per paper (bundled with the X thread when both ship).
+**Load the LinkedIn guide before announcing a paper or release there.**
+Write about 350–500 words in the CoDaPO format. Open with excitement,
+title and venue, then credit the institutional collaboration. Present
+the problem, diagnosis, ➡️ method components, exact-number result bullets,
+links and hashtags in that order. For large author lists defer to the user
+on who to name. Follow anonymity and private-repo instructions. Deliver a
+repo file, pull request and one review email per paper, bundled with the X
+thread when both ship.
+[LinkedIn guide](../writing/ml_research/write-linkedin-post.md)
 
 ## Trigger Rule 35
 
-35. **Every active paper dir keeps a freshly compiled PDF committed — recompile on every semantic `.tex` edit.** _Trigger: you make a **semantic** change to a paper's LaTeX sources (`.tex` / `.bib`, e.g. under `paper_latex_and_notes/` — the bucket was named `paper_latex/` before the 2026-09-12 rename in Rule 49) — a new or reworded paragraph, a figure/table/macro/citation added or changed, a section moved, anything that alters the rendered output. Not per-keystroke: cosmetic churn (a typo mid-sentence, whitespace) does not need its own build — recompile once the edit is semantically complete._ Rules:
-    - **Committed PDF at the paper-dir root.** Every *active* paper directory ships a current compiled PDF next to its sources (e.g. `paper_latex_and_notes/ICLR_2027_VeriBench/00_main_iclr_2027.pdf`), tracked in git and readable from GitHub without a local toolchain. In a multi-venue repo **each active venue dir gets its own PDF** — one dir having a PDF does not cover the others.
-    - **Same commit.** Any commit that changes `.tex` / `.bib` must include the rebuilt PDF in that **same commit**. A source commit with a stale or missing PDF fails this rule.
-    - **Non-blocking.** Background the build and keep working; never foreground-wait on a compile. After a substantive edit, check the status/log (`_build/STATUS`, `_build/compile.log`) and fix any `FAILED` before reporting done. Also confirm the log is clean of `^!` errors and undefined refs/citations — exit 0 alone is not proof.
-    - **Toolchain.** Prefer `tectonic` (self-contained, resolves the bibliography in one pass); fall back to `latexmk -pdf -interaction=nonstopmode -f -outdir=_build <main>.tex` when tectonic is absent. **Machines differ — always probe before trusting a documented command:** run `command -v tectonic || command -v latexmk` first. Brando's personal mac has TeX Live at `/usr/local/texlive/2024/bin/universal-darwin` (latexmk, **no** tectonic), so a tectonic-only script silently no-ops there; the Vals MacBook Air is the **opposite** — `tectonic` under the user's homebrew prefix and **no** TeX Live, where the documented `latexmk` line exits `127`, which reads like a LaTeX error but is a missing binary. **Also:** a repo's auto-compile hook is typically `PostToolUse` on the **Edit/Write tools only**, so editing a `.tex` through Bash (`sed`, a `python3` heredoc, a shell redirect) does not fire it and produces no PDF, silently — compile by hand whenever you edit LaTeX via Bash. Aux artifacts go to a gitignored `_build/` so only the tracked PDF changes.
-    - **Writer-independent refresh on the Macs (Brando, 09-16-2026: "I want to read the most recent version always").** The PostToolUse hook fires only for a Claude session's Edit/Write tools; a Cursor save, a shell edit (`sed`, a Python script), a Codex edit, or a `git pull` does not trigger it. So each Mac also runs `scripts/paper_watch.py` as a launchd user agent (`bash ~/agents-config/scripts/install_paper_watch.sh ~/veribench [more repos]`; label `com.brando.paper-watch`, restarts on login and crash), which polls every `paper_latex*/<VENUE>/` every 2 s and, on any change to a `.tex`/`.bib`/style/figure file, feeds the change to that repo's compile hook (or runs `latexmk` itself when a repo has none), so every `00_main_*.pdf` next to the sources is current whoever changed the sources. Log: `~/Library/Logs/paper_watch.log`; status: `launchctl print gui/$(id -u)/com.brando.paper-watch`. Open the PDF in Cursor's viewer and it reloads on each refresh. Committing still requires the PDF to be current (same-commit rule above); the watcher makes that the default rather than a chore.
-    - **Auto-compile hooks must be venue-agnostic.** A project PostToolUse hook (e.g. veribench's `.claude/hooks/compile_paper_on_edit.sh`) satisfies this rule only if it matches **any** `paper_latex_and_notes/<VENUE_DIR>/` — a hook hardcoded to one venue is a bug: new venue dirs then compile for nobody. When a hook covers the edit, just verify the PDF/status refreshed.
-    - **Migrating a repo to this pattern:** add the `.gitignore` entry for `_build/` (and a `!<main>.pdf` negation if PDFs are ignored), and record the paper dir + main file in the project's `CLAUDE.md`.
-    - **Dual venue + arXiv builds:** when a paper uses [Trigger Rule 89](#trigger-rule-89)'s toggleable supplementary switch, `make` rebuilds and commits **both** the venue PDF (`00_main_<venue>.pdf`, without supplementary) and the arXiv PDF (`00_main_arxiv.pdf`, with supplementary) together.
+**Commit a current PDF with paper-source edits.** Build when the semantic
+edit is complete, including changes to paragraphs, figures, tables, macros,
+citations and section placement in `.tex` or `.bib`. Cosmetic changes
+need no per-edit build. Track the PDF at each active venue's paper-directory
+root (e.g., `paper_latex_and_notes/ICLR_2027_VeriBench/00_main_iclr_2027.pdf`),
+readable on GitHub next to the sources. Include the current rebuilt PDF in
+the same commit as any `.tex` or `.bib` changes.
 
-    **Why:** on 2026-08-19 the new `paper_latex/ICLR_2027_VeriBench/` dir had **no PDF at all** — the repo hook matched only `paper_latex/NeurIPS_2026_VeriBench/` and called `tectonic`, which isn't installed on Brando's personal mac, so every ICLR edit compiled nothing and Brando had to ask for the PDF by hand. He wants the live Overleaf workflow: the PDF refreshes itself after each meaningful edit, and the repo always ships a readable, current PDF.
+1. **Probe the toolchain** with `command -v tectonic || command -v latexmk`.
+   Prefer `tectonic`, which resolves the bibliography in one pass. Fall back to
+   `latexmk -pdf -interaction=nonstopmode -f -outdir=_build <main>.tex`.
+   Brando's personal Mac has TeX Live at
+   `/usr/local/texlive/2024/bin/universal-darwin` with latexmk and no tectonic.
+   The Vals MacBook Air has Homebrew tectonic and no TeX Live. Exit 127
+   indicates a missing command. Put auxiliary files in gitignored `_build/`.
+2. **Start the build in the background and keep working.** After a substantive
+   edit, read `_build/STATUS` and `_build/compile.log`. Fix `FAILED`,
+   `^!` errors and undefined references or citations before reporting done.
+   Verify the PDF and status refreshed when a hook handles the edit.
+   Claude's PostToolUse hook generally sees only Edit/Write. Compile by hand
+   after a Bash edit, such as `sed`, Python or a redirect.
+3. **Keep hooks venue-agnostic.** A project hook such as VeriBench's
+   `.claude/hooks/compile_paper_on_edit.sh` must match every
+   `paper_latex_and_notes/<VENUE_DIR>/`. When adopting the pattern,
+   ignore `_build/`, add `!<main>.pdf` if PDFs are ignored, and record
+   the paper folder and main file in the project's `CLAUDE.md`. Put the
+   ignore and negation entries in `.gitignore`.
+
+**Keep Mac PDFs current for every editor.** Cursor, shell and Codex edits
+and `git pull` do not fire the Claude hook. Each Mac runs
+`scripts/paper_watch.py` as a launchd user agent. Install it with
+`bash ~/agents-config/scripts/install_paper_watch.sh ~/veribench [more repos]`.
+The `com.brando.paper-watch` service restarts at login or on crash and
+polls `paper_latex*/<VENUE>/` every 2 s. When a `.tex`, `.bib`, style or figure
+file changes, it runs the repo's compile hook or uses `latexmk` if absent,
+refreshing the tracked `00_main_*.pdf`. Check
+`~/Library/Logs/paper_watch.log` and
+`launchctl print gui/$(id -u)/com.brando.paper-watch`. Open the PDF in the
+Cursor viewer for automatic reload. Still verify freshness at commit time.
+
+**Build both PDFs when supplementary material is toggleable.** Use `make`
+and commit the venue PDF (`00_main_<venue>.pdf`, without supplementary)
+and arXiv PDF (`00_main_arxiv.pdf`, with supplementary) together.
+[Supplementary switch and build](#trigger-rule-89)
 
 ## Trigger Rule 40
 
-40. **Every committed slide deck ships a synced PDF (and, for `.pptx`, a text dump) beside it.** _Trigger: you add, edit, or commit a `.pptx` / `.key` / `.ppt` / `.odp` slide deck in any repo — including a deck downloaded from Google Slides or Keynote and dropped into an experiment folder._ Binary decks are invisible inside Cursor / VS Code: the editor cannot render them, `grep` cannot read them, and `git diff` shows only "Binary files differ". So each committed deck carries generated siblings, regenerated from the deck and committed **in the same commit as the deck**:
-    - **`<deck>.pptx.pdf`** — the rendered slides, for every deck format. Cursor opens these inline via the `tomoki1207.pdf` extension, so this is how a deck is actually *looked at* in the editor.
-    - **`<deck>.pptx.md`** — a slide-by-slide text outline (titles, nested bullets, tables, speaker notes, image counts). **`.pptx` only:** `.key` is a proprietary format and `.ppt` / `.odp` are different containers, so those get the PDF and full freshness tracking but no text sibling. Keynote directory packages must first be exported as single-file `.key` decks; both checks reject package directories rather than silently omitting them. The text dump is what makes a deck greppable and gives it a **readable line-level `git diff`** instead of a binary blob.
+**Commit slide decks with fresh, verified siblings.** Apply when adding,
+editing or committing `.pptx`, `.key`, `.ppt` or `.odp`, including exports
+from Google Slides or Keynote. Edit the source deck, regenerate its
+derivatives and commit them together. Text-authored decks (e.g., Marp)
+have a separate authoring workflow.
 
-    **PowerPoint backups of live presentations.** When Brando explicitly requests a PowerPoint-only backup, set `"backup_only": true` on that deck’s entry in `.slide-sync.json`. Record the live link and verified revision in the project. The sync tool tracks the exported PowerPoint’s hash and checks that its PDF and Markdown companions are absent. This applies to `defense/defense_slides.pptx` in the thesis repository as of 12-03-2026.
+- **Use the full source filename.** Every format gets a rendered PDF
+  (e.g., `<deck>.pptx.pdf`, such as `Thesis Plan.pptx.pdf`). Cursor opens
+  it with `tomoki1207.pdf`. PowerPoint `.pptx` also gets `<deck>.pptx.md`
+  with slide titles, nested bullets, tables, speaker notes and image counts
+  for searchable text and readable diffs. Export Keynote directory packages
+  as single-file `.key` first. Both checks reject package directories.
+  Keep extensions lowercase and preserve spaces, punctuation and the
+  original extension in derivative names. A rule such as `!**/*.pptx.pdf`
+  can override a blanket `*.pdf` ignore when the parent directory is visible.
+- **Record source and derivative hashes.** The repo-root `.slide-sync.json`
+  stores the SHA-256 of the deck and every required derivative. Use hashes
+  for freshness, with no reliance on mtimes or a Markdown header hash
+  alone. Write a derivative's manifest entry only after successfully
+  producing it, so a failed render keeps the check failing. Both checks
+  cover the full derivative set. Reject `--check --md-only` and
+  `--check --pdf-only`.
+- **Use the sync tool.** Run `python3 ~/agents-config/scripts/sync_slide_decks.py`
+  without arguments to sync every deck under the current Git repo root.
+  `--check` verifies the working tree, `--check-staged` verifies the index
+  for pre-commit, `--md-only` skips rendering when no converter is
+  installed, and `--force` regenerates all. Use Python 3.8+ standard
+  library, with no pip install.
+- **Check staged files with NUL-delimited Git paths.** The pre-commit
+  check uses Python with `-z` and `--diff-filter=ACMRTDU`, including
+  renames, type changes and unresolved merges. Fail on Git inspection
+  errors. Avoid filtering quoted names from `git diff --cached --name-only`.
+- **Render with a scratch profile.** Use LibreOffice
+  (`soffice --headless --convert-to pdf` with scratch
+  `-env:UserInstallation`). Stage output to a temporary file and move
+  it into place. Install with `brew install --cask libreoffice` on macOS
+  or the distro package on Linux. The macOS Keynote/AppleScript fallback
+  requires granting the calling terminal Automation permission
+  interactively in System Settings → Privacy & Security → Automation.
+  Without it the fallback can return `-600 Application isn't running`.
+- **Install the hook in new repos.** Run `sync_slide_decks.py --install-hook`.
+  It finds the effective directory with `git rev-parse --git-path hooks`
+  (including `core.hooksPath` and linked worktrees) and installs a standalone
+  `slide-deck-sync-check`. If pre-commit already exists, add the line it
+  prints where it can run, before any early exit. Add the needed
+  `.gitignore` negations and commit `.slide-sync.json`.
 
-    **Command:** `python3 ~/agents-config/scripts/sync_slide_decks.py` — with no arguments it syncs every deck under the current git repo root; `--check` verifies the working tree; `--check-staged` verifies **git's index** and is what the pre-commit hook runs; `--md-only` skips rendering when no converter is installed; `--force` regenerates everything. Python 3.8+ standard library only, so it runs on any machine with `python3` (no `pip install`, which matters under PEP 668).
-
-    **Naming is `<full source filename> + .pdf` / `+ .md`**, keeping the deck's own extension in the middle — `Thesis Plan.pptx` → `Thesis Plan.pptx.pdf`. That survives filenames with spaces, parentheses, em-dashes and trailing spaces (Brando's decks have all four), makes the derivation unambiguous in both directions, and lets a repo un-ignore every derived deck PDF with one `.gitignore` line (`!**/*.pptx.pdf`) even under a blanket `*.pdf` ignore. **Keep deck extensions lowercase** — a case-sensitive repo would still ignore `.PPTX.pdf`; and a negation cannot reopen an ignored *parent directory*.
-
-    **Freshness lives in a `.slide-sync.json` manifest at the repo root, which records the sha256 of the deck AND of each derivative — never mtimes, and never only a hash in the `.md` header.** Git does not preserve mtimes, so after a fresh clone every derivative looks newer than its source and an mtime check silently passes on stale files. A header hash in the `.md` is no better on its own: a `.pdf` cannot carry a provenance header and the non-`.pptx` formats have no `.md` at all, so `--md-only` (or a render that fails *after* the text was written) would leave a fresh hash sitting next to a stale PDF and the gate would call it in sync. **A manifest entry is written only after that derivative is successfully produced**, so a failed render leaves the gate red rather than green, and hashing each derivative also catches a truncated, hand-edited or replaced file. For the same reason `--check` always verifies the **full** derivative set: `--check --md-only` / `--check --pdf-only` are rejected rather than silently checking half of it.
-
-    **The pre-commit gate validates the index, not the working tree, and reads filenames NUL-delimited.** A working-tree check passes while the commit itself carries only the deck — derivatives left unstaged — or carries a deck that differs from the one the derivatives were built from. And `git diff --cached --name-only` **quotes** any non-ASCII path: a deck named `… — Clear Metric Notation.pptx` arrives as `"… \342\200\224 … .pptx"`, whose trailing quote defeats a shell `grep '\.pptx$'`, so a filename-filtering hook silently never runs on exactly the decks Brando has. Renames matter too: `git mv` reports status `R`, which an `ACM`-only diff filter ignores. Hence `--check-staged` does the path handling in Python with `-z` and `--diff-filter=ACMRTDU` (including type changes and unresolved merges); Git inspection errors fail the check.
-
-    **Renderer:** LibreOffice headless (`soffice --headless --convert-to pdf`, run against a scratch `-env:UserInstallation` profile so it never fights a running GUI instance, output staged to a temp file and moved into place) is the portable path — `brew install --cask libreoffice` on macOS, the distro package on Linux. The script's macOS Keynote/AppleScript fallback needs Automation permission granted interactively to the calling terminal (**System Settings → Privacy & Security → Automation**); without it AppleScript fails with `-600 Application isn't running`, which reads like a crash but is a permissions denial. **A deck is never edited through its derivatives** — edit the deck, re-run the syncer. Authoring a deck *as* text is a different workflow (Marp / `md` → `pptx`) and is not what this rule covers.
-
-    **Setup in a new repo:** run `sync_slide_decks.py --install-hook`. It resolves the effective hooks directory via `git rev-parse --git-path hooks`, so `core.hooksPath` and linked worktrees (where `.git` is a *file*) work; it installs the logic as a standalone `slide-deck-sync-check` and, if a `pre-commit` hook already exists, **prints the one line to add rather than appending** — appending after an existing `exit 0` reports success while leaving the check unreachable. Add the `.gitignore` negations if the repo ignores `*.pdf`, and commit `.slide-sync.json`.
-
-    **Why:** asked for by Brando 2026-09-08 — `experiments/23_thesis_plan_for_sanmi_and_azalia/(Final shown to Sanmi SK) - Thesis Plan Sept 4 2026 .pptx` was committed as a deck nobody could open, read, or review from the editor where the rest of the thesis lives, while `experiments/21_qual_exam_2026_slides/` had a *hand-exported* PDF and text dump that nothing kept in sync — the drift this rule removes. He asked for an editable view and accepted "the deck stays the source of truth, plus a PDF that is **always in sync, never behind**"; the manifest and the index-based hook exist because the first implementation of this rule shipped three separate ways to report "in sync" over stale output, all caught by Codex QA before the rule was trusted.
+**Use the PowerPoint-only backup exception only on request.** Set
+`"backup_only": true` for that deck in `.slide-sync.json`, and record the
+live link and verified revision in the project. The tool tracks the export
+hash and checks that PDF and Markdown companions are absent. Applies to
+`defense/defense_slides.pptx` in the thesis repo as of 12-03-2026.
 
 ## Trigger Rule 60
 
-60. **Load `technical-explainer-style.md` for explainers and teaching docs.** _Trigger: the deliverable's job is to make the reader understand something rather than to ship in a venue — explaining a concept, algorithm or derivation; notation references and translation tables between conventions; walkthroughs of a paper's method (including Brando's own); onboarding or internal teaching notes; or any request phrased as "explain in detail", "I don't know what X is", or "make the jump from A to B"._ Read [`writing/explanations/technical-explainer-style.md`](../writing/explanations/technical-explainer-style.md) into your context before acting. It specifies the two load-bearing mechanics (every section opens with a bolded claim-sentence, so the bold sentences alone carry the argument; equations self-annotate via `\underbrace{...}_{\text{plain English}}`), the prose rules (1–3 sentence paragraphs, second person, gloss every symbol on first use, announce notation collisions and why, pair each formula with a verifiable numeric micro-example, bolded question for the obvious objection, `TL;DR` at the bottom only), the equation rules (`\boxed{}` for definitions and results at roughly one per section, never intermediate algebra; display math on its own line; sandwich every equation with a sentence before and after; `\begin{aligned}` for derivation chains), the antipattern table, and a copy-paste prompt block for dispatching explainers to other agents. **Mutually exclusive with Trigger Rule 13:** `\boxed{}`, `\underbrace{}`, second person and TL;DR blocks read as lecture notes to a top-venue reviewer, so a doc in this style must be rewritten — not lightly edited — on the way into `.tex`. If a task turns out to be paper prose, drop this style entirely and load [`writing/ml_research/ml_research_writing.md`](../writing/ml_research/ml_research_writing.md) instead. Composes with Hard Rule 10 (expand acronyms/jargon on first use), Trigger Rule 16 (file-level `# Title` + `**Doc link:**` + `**TLDR:**` header, which is a summary and does not replace the bottom `TL;DR` compression), and Trigger Rules 23–24 (jargon stays out of reader-facing prose — an explainer is reader-facing even when the reader is Brando).
+**Load the technical explainer guide before teaching a concept.** Apply
+to concepts, algorithms, derivations, notation or convention references,
+method walkthroughs (including Brando's), onboarding, internal teaching
+and requests to explain a gap or explain in detail.
+[Technical explainer guide](../writing/explanations/technical-explainer-style.md)
+
+- **Open each section with a bold claim sentence.** Make the bold
+  sentences carry the argument. Use 1–3 sentence paragraphs, second person,
+  first-use symbol glosses and explicit notation collisions with reasons.
+  Pair each formula with a verifiable numeric example. Put the obvious
+  objection in a bold question and `TL;DR` at the bottom only.
+- **Make equations readable.** Use `\underbrace{...}_{\text{plain English}}`
+  to annotate, `\boxed{}` for definitions and results (about one per
+  section, no intermediate algebra), standalone display math with a
+  sentence before and after each equation, and `\begin{aligned}` for
+  derivation chains.
+- **Use the guide's antipattern table and dispatch prompt.** Apply
+  Hard Rule 10 and Rules 16 and 23–24 even when the reader is Brando.
+  The file header and bottom `TL;DR` both apply.
+
+**Use the paper style for venue prose.** Rule 13 and this style are
+mutually exclusive. Rewrite the explainer before putting it into the
+paper and drop the teaching devices entirely.
+[Machine learning writing guide](../writing/ml_research/ml_research_writing.md)
 
 ## Trigger Rule 85
 
-85. **Load `scientific-terminology` for any ML research writing.** _Trigger: you write, edit, review or summarize ML research text: papers, appendices, tech reports, research Docs, result updates, posters, slides, or an AI draft someone gives you._ Before acting, read [`skills/scientific-terminology/SKILL.md`](../skills/scientific-terminology/SKILL.md): one term per concept, defined once and reused exactly, no synonym variation for style, flag places where two words name one thing, and change a renamed term everywhere. **Why:** Brando, 10-31-2026: "This is not an English class. This is scientific communication." Credit: cc sonnet 5.5.
+**Load the terminology skill for all machine learning research writing.**
+Before writing, editing, reviewing or summarizing papers, appendices,
+reports, research Docs, results, posters, slides or supplied AI drafts,
+define one term per concept and reuse it exactly. Flag competing names
+and propagate a rename everywhere. Avoid synonyms for style.
+[Scientific terminology skill](../skills/scientific-terminology/SKILL.md)
 
 ## Trigger Rule 89
 
-89. **Cap paper appendices at roughly 1.5x the main-body length, put the rest in a toggleable Supplementary `.tex` section after `\appendix`, and build both venue (no-supp) and arXiv (with-supp) PDFs.** _Trigger: adding, expanding, reorganizing or compiling appendices or supplementary material in any research paper (`paper_latex_and_notes/<VENUE_DIR>/`), or preparing a venue versus arXiv submission._
-    - **Appendix page budget (~1.5x main body):** For a paper whose main body is $B$ pages (excluding references; e.g., $B=4$ for a workshop position paper implies $\approx 6$ appendix pages; $B=8\text{--}9$ for a main-conference paper implies $\approx 12\text{--}14$ appendix pages), keep `\appendix` within roughly $1.5\,B$ pages containing only the core derivations, proofs, and primary ablations that reviewers benefit from directly.
-    - **Overflow to a Supplementary `.tex` section after `\appendix`:** Move remaining exhaustive per-model/per-task tables, prompt transcripts, failure ledgers, and secondary sweeps into a separate `.tex` file (for example `10-supplementary.tex` or `995_supplementary.tex`) placed **after** `\appendix` behind a switch (`\newif\ifsupplementary\ifdefined\withsupplementary\supplementarytrue\else\supplementaryfalse\fi`). Never reference supplementary-only `\label{...}` tags from the main body or core appendices (refer to `"the supplementary material"` in prose instead), so compiling without supplementary leaves zero undefined `??` references.
-    - **Dual tracked PDFs from one source:** The main `.tex` file (`00_main_<venue>.tex` or `main.tex`) compiles with `\supplementaryfalse` into the clean **venue submission PDF** (`00_main_<venue>.pdf`, body + references + ~1.5x appendix only). A thin 3-line wrapper (`00_main_arxiv.tex` setting `\def\withsupplementary{1}\input{00_main_<venue>}`) compiles the **arXiv PDF** (`00_main_arxiv.pdf`, including the supplementary section after the appendix). Update `Makefile` so `make` builds both PDFs cleanly, and follow [Trigger Rule 35](#trigger-rule-35) to commit both rebuilt PDFs with any semantic `.tex`/`.bib` edit.
-    **Why:** Brando, 11-17-2026: "have the appendicies be roughly 1.5 the size of the original paper and the rest goes to a supplementary .tex .section after the appendix. I would submit to AAAI only the none supplementary one, but the supp to arxiv when I do submit. this should be an ac rule for all repos."
+**Cap core appendices and build two PDFs from one source.** Apply when
+adding, expanding, organizing or compiling a research paper's appendix or
+supplementary material (e.g., `paper_latex_and_notes/<VENUE_DIR>/`), or
+preparing venue and arXiv versions.
+
+1. **Keep the core appendix within about 1.5× the main body.** Exclude
+   references from the body count. A four-page body allows about six
+   appendix pages, and an eight- to nine-page body allows about 12–14.
+   Keep core derivations, proofs and primary ablations here.
+2. **Put overflow after `\appendix`, behind a switch.** Move exhaustive
+   per-model and per-task tables, transcripts, failure ledgers and secondary
+   sweeps to a separate file such as `10-supplementary.tex` or
+   `995_supplementary.tex`. Use
+   `\newif\ifsupplementary\ifdefined\withsupplementary\supplementarytrue\else\supplementaryfalse\fi`.
+   In the main body and core appendices, refer to “the supplementary
+   material” in prose and avoid supplementary-only `\label{...}` references.
+   Check that the no-supplementary build has zero undefined `??` references.
+3. **Track the venue and arXiv PDFs.** Compile `00_main_<venue>.tex` or
+   `main.tex` with `\supplementaryfalse` into `00_main_<venue>.pdf` with
+   body, references and core appendix. Use a thin three-line
+   `00_main_arxiv.tex` wrapper setting
+   `\def\withsupplementary{1}\input{00_main_<venue>}` to build
+   `00_main_arxiv.pdf` with the supplementary section. Update `Makefile`
+   so `make` builds both cleanly, and commit both refreshed PDFs with
+   any semantic `.tex` or `.bib` edit.
+   [Same-commit build rule](#trigger-rule-35)
 
 ## Trigger Rule 91
 
-91. **Maths, derivations, equations or proofs for Brando go out as a LaTeX-typeset PDF with the detailed derivation, saved in GitHub and Drive.** _Trigger: your work includes maths, a derivation, equations, a proof, a loss or metric formula, or a "why does this work" explanation that needs symbols, for Brando or any of his projects._ Never send plain-text or Unicode maths in chat, email or a Doc (he cannot read it). Deliver all of:
-    - **(1) A LaTeX-typeset PDF** with the detailed derivation: every symbol defined where it first appears, every step shown, boxed final formulas, a table per loss or metric term when a loss or metric has several. Put at the top, in plain words and in equations, **what the result does and does not show**, including the limits of a metric or loss: which moments or features it can learn (for example only first moments or linear features), and under which assumptions. A claim that one loss or method is better than another (even with limited data) is tested with an experiment or marked untested; never asserted.
-    - **(2) The `.tex`, `.md` and `.pdf` in the project's GitHub experiment folder on main** (no branch, no PR; [Rule 88](research.md#trigger-rule-88) naming), the `.md` with GitHub-rendered math checked on GitHub.
-    - **(3) The same PDF, `.tex` and `.md` in his Google Drive**, shared as anyone-with-the-link with comment access; if comment access is not possible, anyone-with-the-link view.
-    - **(4) Equations in any Google Doc are typeset** (real Docs equations or images rendered from the LaTeX), never plain-text or raw LaTeX.
-    - **(5) Render the PDF pages and read them before you send** (`pdftoppm`, then look at each page): nothing cut off, every symbol defined. Open the Drive link yourself before sending it.
-    - **Date:** the date in the title and top of the body ([Rule 90](responses.md#trigger-rule-90)); an As-of line on each update.
-    - **Reply:** send the PDF link first, then the Doc and GitHub links as each is ready. See [`writing/ml_research/write-derivation-pdf.md`](../writing/ml_research/write-derivation-pdf.md).
-    **Why:** Brando, 11-21-2026: "we should create an ac rule for pdfs maths. I always want to receive something like this, ideally with a detailed derivation." Also: "in its corresponding github and my gdrive", "gdrive with at least comments allowed for sharing I mean ... anyone ... can comment ... or view if comment is too much work", and on the Corr vs CE derivation: "is the corr derivation shows its limited or not? like only learns linear features or first moments or limited moments or something? that should be super explicit". Credit: ub9sc.
+**Deliver maths to Brando as a LaTeX-typeset PDF.** Apply to derivations,
+equations, proofs, loss or metric formulas and explanations needing symbols,
+including work for his projects. Keep plain-text and Unicode maths out of
+chat, email and Docs.
+[Derivation PDF guide](../writing/ml_research/write-derivation-pdf.md)
+
+1. **Write the full derivation.** At the top, state in words and equations
+   what the result establishes and where its conclusions stop. Include
+   applicable assumptions and which moments or features a metric or loss
+   can learn (e.g., first moments or linear features only). Define every
+   symbol at first use, show every step, box the final formulas and include
+   a table per term for a multi-term loss or metric. Test any superiority
+   claim experimentally, including claims with limited data, or mark it
+   untested.
+2. **Put the `.tex`, `.md` and `.pdf` in the GitHub experiment folder
+   on main.** Use no branch or pull request. Check that GitHub renders the
+   math in the Markdown.
+   [Experiment folder naming](research.md#trigger-rule-88)
+3. **Put the same three files in Google Drive.** Share with anyone with
+   the link as Commenter. Fall back to Viewer if comment access is
+   unavailable. In Google Docs use actual equations or rendered LaTeX
+   images. Keep raw LaTeX and plain-text equations out.
+4. **Date and verify.** Put the date in the title and at the top of the
+   body, with an As-of line for each update. Render using `pdftoppm` and
+   inspect each page for cutoffs and undefined symbols. Open the Drive
+   link before sending it.
+   [Dates and updates](responses.md#trigger-rule-90)
+5. **Send the PDF link first.** Follow with the Doc and GitHub links as
+   each becomes ready.

@@ -2,93 +2,67 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/CATALOG.md>
 
-**TLDR:** Optional machine, workflow and writing references. Read only the documents needed for the task; mandatory trigger routing is in `~/agents-config/INDEX_RULES.md`.
+**TLDR:** Match your task to a guide. Read [mandatory rules](INDEX_RULES.md) first.
 
 ## Machine Configs
 
-Load the one matching your current environment. Machine docs contain only behavioral constraints and gotchas — not discoverable specs. Run bash commands (`uname -m`, `nvidia-smi`, etc.) to inspect hardware at runtime.
+Choose the host you are using. Inspect current hardware with `uname -m` or `nvidia-smi`.
 
-- [`machine/ampere1.md`](machine/ampere1.md) — SNAP ampere1 node (8x A100-80GB)
-- [`machine/mercury1.md`](machine/mercury1.md) — SNAP mercury1 node (10x A4000-16GB)
-- [`machine/mercury2.md`](machine/mercury2.md) — SNAP mercury2 node (10x RTX A4000-16GB)
-- [`plugins/eight-sleep/README.md`](plugins/eight-sleep/README.md) — Eight Sleep hosted MCP connector for Antigravity (`agy`), Claude Code, Codex, Cursor, Grok Bot, ChatGPT: address, read scopes, 12 tools, per-client steps, and verification script (11-23-2026)
-- [`machine/toggl.md`](machine/toggl.md) — Toggl Track through Pipedream MCP (shared by all agents; coordination note)
-- [`machine/skampere1.md`](machine/skampere1.md) — SNAP skampere1 node
-- [`machine/skampere2.md`](machine/skampere2.md) — SNAP skampere2 node
-- [`machine/snap.md`](machine/snap.md) — Stanford SNAP cluster
-- [`machine/snap-nodes.md`](machine/snap-nodes.md) — SNAP nodes Brando can access (verified 10-22-2026): per-node status, which need Slurm, Slurm options
-- [`machine/snap-init.md`](machine/snap-init.md) — first-time setup & verification prompt for a new SNAP node
-- [`machine/pi-local-agent.md`](machine/pi-local-agent.md) — Pi coding agent on a local vLLM-served open-weight model (Qwen3-Coder-30B-A3B) on SNAP nodes, tested 10-22-2026; no credits
-- [`machine/sherlock.md`](machine/sherlock.md) — Stanford Sherlock HPC (SRCC Slurm cluster): Duo + ControlMaster login, partitions, storage purge rules, dispatcher, Sherlock vs SNAP vs FarmShare; [reusable agent access](machine/sherlock-agent-access.md); `scripts/sherlock_preflight.sh`
-- [`machine/farmshare.md`](machine/farmshare.md) — Stanford FarmShare (free; coursework + unsponsored research): 4x L40S per user, `-p gpu --qos=gpu --gres=gpu:N`, limits, fair use, model sizes
-- [`machine/marlowe.md`](machine/marlowe.md) — Stanford Marlowe cluster
-- [`machine/agent-clis.md`](machine/agent-clis.md) — shared Cursor Agent / Grok Build / Antigravity CLI install, PATH, and login playbook for both Macs and SNAP (`scripts/install_agent_clis.sh`)
-- [`machine/mac.md`](machine/mac.md) — local macOS dev machine (incl. Vibe/Leanstral install; § Agent board — the per-machine dashboard of every Claude/Codex/SNAP agent session and its tmux window, installed via `scripts/agent_board_install.sh`)
-- [`archive/machine-proofs/mac-pi-herdr-10-22-2026.md`](archive/machine-proofs/mac-pi-herdr-10-22-2026.md) — Mac local Pi/Ollama fallback, Pi-on-SNAP parity, Herdr machine profiles and verification (10-22-2026); [loadable skill](skills/pi-local-herdr/SKILL.md).
-- [`machine/mac-never-sleep-lid.md`](machine/mac-never-sleep-lid.md) — reusable prompt/workflow for configuring a Mac to stay awake when the lid closes; load via `machine/mac.md` when Brando asks for never-sleep lid behavior.
-- [`machine/macos-chrome-zombie-leak.md`](machine/macos-chrome-zombie-leak.md) — Cursor-terminal stall / hot Mac from a wedged Google Chrome zombie leak; diagnose + SIGKILL parent + tripwire. **Loaded by Trigger Rule 59.**
-- [`machine/macos-ai-apps/ai_agent_automatable_setup_codex_clauded.md`](machine/macos-ai-apps/ai_agent_automatable_setup_codex_clauded.md) — reusable shell-automatable trusted-agent setup for Codex, Claude Code, Cursor, ChatGPT, and Manus on macOS
-- [`machine/macos-ai-apps/manual_macos_permissions_checklist_ai_apps.md`](machine/macos-ai-apps/manual_macos_permissions_checklist_ai_apps.md) — reusable manual macOS Privacy & Security checklist for local AI apps
+| Task | Read |
+|---|---|
+| Set up a Mac | [Mac defaults and agent board](machine/mac.md) · [Trusted apps](machine/macos-ai-apps/ai_agent_automatable_setup_codex_clauded.md) · [Manual permissions](machine/macos-ai-apps/manual_macos_permissions_checklist_ai_apps.md) |
+| Diagnose a hot Mac or prevent sleep | [Chrome processes](machine/macos-chrome-zombie-leak.md) · [Closed lid](machine/mac-never-sleep-lid.md) |
+| Use agent clients | [Install and sign in](machine/agent-clis.md) · [Mac setup record](archive/machine-proofs/mac-pi-herdr-10-22-2026.md) · [Pi and Herdr](skills/pi-local-herdr/SKILL.md) |
+| Use connected services | [Eight Sleep](plugins/eight-sleep/README.md) · [Toggl Track](machine/toggl.md) |
+| Connect to the Stanford Network Analysis Project (SNAP) | [Access and recovery](machine/snap.md) · [Nodes](machine/snap-nodes.md) · [First setup](machine/snap-init.md) |
+| Choose a SNAP host | [ampere1](machine/ampere1.md) · [mercury1](machine/mercury1.md) · [mercury2](machine/mercury2.md) · [skampere1](machine/skampere1.md) · [skampere2](machine/skampere2.md) |
+| Run a local open-weight model on SNAP | [Pi setup](machine/pi-local-agent.md) |
+| Use another Stanford cluster | [Sherlock](machine/sherlock.md) · [Sherlock agent access](machine/sherlock-agent-access.md) · [FarmShare](machine/farmshare.md) · [Marlowe](machine/marlowe.md) |
 
 ## Workflows
 
-- [`workflows/model-and-agent-selection.md`](workflows/model-and-agent-selection.md) — capability, total cost, judge validity and subset uncertainty for new model-calling experiments; loaded by Hard Rule 8 and Guideline 19.
+| Task | Read |
+|---|---|
+| Investigate a failed operation | [Diagnosis and recovery](workflows/broad-investigation.md) · [Desktop and cloud connectors](workflows/codex-connector-tandem.md) · [Reuse a working host](workflows/verified-host-bootstrap.md) |
+| Configure accounts | [Separate client profiles](workflows/multi-account-agent-clis.md) · [Subscription choice](workflows/subscription-plan-routing.md) · [Valkyrie](workflows/valkyrie.md) |
+| Share state and recover sessions | [Agent sync and Drive](workflows/agent-sync.md) · [Claude profiles](skills/claude-app-session-sync/SKILL.md) · [Cross-machine proposal](workflows/cross-machine-projects.md) |
+| Set up a repository | [Project instructions](workflows/repo-init.md) · [Fork and upstream](skills/fork-sync/SKILL.md) · [Research layout](workflows/research-repo-layout.md) |
+| Isolate parallel work | [Worktrees](workflows/git-worktrees.md) · [Cleanup](workflows/checkout-cleanup.md) |
+| Dispatch agents | [Budget, handoff and recovery](workflows/reliable-agent-dispatch.md) · [Local and remote launchers](workflows/remote-job-dispatch.md) · [Legacy wrapper](workflows/smart-job-agent-prompt.md) · [Required SNAP paths](rules/hosts.md#snap-required-symlinks-every-node) |
+| Check changes | [Review tiers and acceptance](workflows/qa-correctness.md) · [Rule 97](rules/safety-and-models.md#trigger-rule-97) · [Mega QA](skills/mega-qa/SKILL.md) · [Structural checks](workflows/qa-structural.md) |
+| Start or continue research | [Experiment and result requirements](workflows/expts-and-results.md) · [Folder dates](skills/experiment-dates/SKILL.md) · [Model and judge selection](workflows/model-and-agent-selection.md) |
+| Design an evaluation | [Research practice](skills/ml-research-practice/SKILL.md) · [Original guide](workflows/ml-research-practice.md) · [Source material](workflows/assets/) · [VeriBench sets](workflows/vb-sets.md) |
+| Train a model or assess a judge | [Training recipe](skills/ml-training-recipe/SKILL.md) · [Training guide](workflows/ml-training-recipe.md) · [Judge recipe](skills/llm-judge-recipe/SKILL.md) · [Judge guide](workflows/llm-judge-recipe.md) |
+| Report a result | [Statistics and uncertainty](workflows/statistics-reporting.md) · [Separate daily decks](skills/daily-research-slides/SKILL.md) · [Slide guide](workflows/daily-research-slides.md) |
+| Capture “Q go” screenshots | [Question packet](skills/question-screenshot-ingest/SKILL.md) · [Original guide](workflows/question-screenshot-ingest.md) |
+| Launch a paper or dataset | [Launch workflow](workflows/research-launch-stack.md) · [Launch skill](skills/research-launch-stack/SKILL.md) |
+| Find music | [Jazz play-alongs](archive/non-agent/jazz-playalongs/README.md) |
 
-- [`daily-research-slides`](skills/daily-research-slides/SKILL.md) · [original path](workflows/daily-research-slides.md) — Separate Vals/Nikil and Sanmi research updates, with 2–3 dated slides per day and a weekday 5:30 p.m. Pacific refresh. **Loaded by Trigger Rule 16.**
-
-- [`workflows/cross-machine-projects.md`](workflows/cross-machine-projects.md) — proposed shared project identity and task catalog across agent tools, accounts, and computers; extends the private agent board with separate coordination controls. Design only, not a new execution policy.
-- [`workflows/broad-investigation.md`](workflows/broad-investigation.md) — cross-agent investigation, official-source research, recovery and evidence before declaring blockers (Trigger Rule 62).
-- [`workflows/codex-connector-tandem.md`](workflows/codex-connector-tandem.md) — verify connectors in the actual desktop, ChatGPT Work or cloud coding runtime; use authorized private data bridges when native tools are absent.
-- [`workflows/verified-host-bootstrap.md`](workflows/verified-host-bootstrap.md) — reuse a verified host, maintain private configuration provenance and replicas, and verify native destination setup (Trigger Rule 62).
-- [`workflows/valkyrie.md`](workflows/valkyrie.md) — public Vals documentation, command/model-routing diagnosis and the boundary between public procedures and private host configuration.
-- [`archive/non-agent/jazz-playalongs/README.md`](archive/non-agent/jazz-playalongs/README.md) — Brando's jazz play-along audio (Aebersold, Hal Leonard, Snidero): Google Drive is the source of truth; checklist to sync new songs to both Macs, the Pixel and Spotify local files, plus verification scripts. Mirrored to a Google Doc (see its SYNC NOTE).
-- [`ml-research-practice`](skills/ml-research-practice/SKILL.md) · [original path](workflows/ml-research-practice.md) — expect-then-verify ML research skill (Rylan Schaeffer's CS229 lessons as checks): measurement contract with literal-compliance predictions, instruction–metric consistency, end-to-end trace, controls, look at the data, anti-gaming. Transcript and slide index in [`workflows/assets/`](workflows/assets/). **Loaded by Trigger Rule 76.**
-- [`llm-judge-recipe`](skills/llm-judge-recipe/SKILL.md) · [original path](workflows/llm-judge-recipe.md) — Karpathy's recipe applied to LLM judges: byte-level input audit, label-reproduction test, controls and baselines, test once, level and order agreement, re-validation on new populations. **Loaded by Trigger Rule 77.**
-- [`ml-training-recipe`](skills/ml-training-recipe/SKILL.md) · [original path](workflows/ml-training-recipe.md) — Karpathy's recipe as checks for training and fine-tuning: data and leakage, a trusted skeleton, one-batch overfit, a no-update baseline, hand-checked scoring, then regularization and a wide learning-rate and epoch search. **Loaded by Trigger Rule 98.**
-- [`workflows/qa-correctness.md`](workflows/qa-correctness.md) — QA tiers: deterministic checks (always), light/mid QA and the Rule 10 chain on request, Mega QA ([Trigger Rule 97](rules/safety-and-models.md#trigger-rule-97), [`skills/mega-qa/SKILL.md`](skills/mega-qa/SKILL.md))
-- [`workflows/qa-structural.md`](workflows/qa-structural.md) — structural QA reference: anti-degradation checks and metrics
-- [`workflows/git-worktrees.md`](workflows/git-worktrees.md) — worktree isolation for parallel agents
-- [`workflows/agent-sync.md`](workflows/agent-sync.md) — `brando90/agent-sync` state, the Drive folder for human-readable artifacts (Trigger Rule 95), and the separate per-project `SYNC.md` fact file, conflict check (`scripts/agent_sync.py`) and `[PUSH]` inbox pings (Trigger Rule 71)
-- [`workflows/expts-and-results.md`](workflows/expts-and-results.md) — experiment structure and Markdown-first results reporting; external dashboards only on explicit request; folder lifecycle dates (`_start_<DDMonYYYY>` / `_end_<DDMonYYYY>`) in [`skills/experiment-dates/SKILL.md`](skills/experiment-dates/SKILL.md) (Trigger Rule 88)
-- [`workflows/statistics-reporting.md`](workflows/statistics-reporting.md) — what statistics to report and why: Hard Rule 11's cheap minimum for every project, the judge-human agreement checklist (free vs costly rows, ICC notation, honest data reuse), paper/experiment consistency, a worked VeriBench example
-- [`workflows/vb-sets.md`](workflows/vb-sets.md) — the only names for VeriBench task sets (VeriBench 896 in six splits, no Core split; IndustrySet 282, VB256, TinyVeriBench-256, Tiny96, VB-Infinity, VB private) with sizes, manifest locations and rules of use; "Small" is not a set. **Linked from Guideline 25.**
-- [`question-screenshot-ingest`](skills/question-screenshot-ingest/SKILL.md) · [original path](workflows/question-screenshot-ingest.md) — `Q go` screenshot-to-question workflow: save images, transcribe, create `questions/<NN>_<slug>/`, open issue, verify the packet, push `main`
-- [`workflows/tweprints.md`](workflows/tweprints.md) — tweet thread format for research announcements
-- [`workflows/research-launch-stack.md`](workflows/research-launch-stack.md) — Kesh-style paper launch bundle: project page, tweprint, blog draft, saved links, asset manifest; [loadable skill](skills/research-launch-stack/SKILL.md). Pairs with Trigger Rules 32/33.
-- [`workflows/blog-posts.md`](workflows/blog-posts.md) — SAIL-style research lab blog post format; use `writing/blog/` instead for Brando's personal site
-- [`workflows/repo-init.md`](workflows/repo-init.md) — migrating a project to the agents-config pattern
-- [`skills/fork-sync/SKILL.md`](skills/fork-sync/SKILL.md) — onboarding and syncing Brando's working forks with read-only `upstream` (`no_push`), pre-prompt experiment non-interference checks, `README.md` top-section order, and mirrored `AGENTS.md`/`CLAUDE.md` + `.cursor/rules/*.mdc` templates
-- [`workflows/research-repo-layout.md`](workflows/research-repo-layout.md) — four-bucket research repo root (`experiments/`, `paper_latex_and_notes/`, `src/`, optional data bucket), the "where does X go?" decision procedure, and the staged migration procedure for reorganizing a repo with live branches (Trigger Rule 49).
-- [`workflows/multi-account-agent-clis.md`](workflows/multi-account-agent-clis.md) — running one CLI under several accounts: `CLAUDE_CONFIG_DIR` / `CODEX_HOME` profile dirs, the `clauded-vals` / `clauded-su` / `codexd-vals` / `codexd-su` wrapper pattern, per-account model entitlements, and the mac→SNAP push scripts (`push_claude_su_snap.sh`, `push_codex_su_snap.sh`, `push_codex_vals_snap.sh`) with their credential guardrails
-- [`workflows/subscription-plan-routing.md`](workflows/subscription-plan-routing.md) — tested native subscription routing for heavy generic jobs, difficulty and effort selection, shared quota pools and pinned research models (Trigger Rule 48).
-- [`workflows/reliable-agent-dispatch.md`](workflows/reliable-agent-dispatch.md) — master/worker selection, shared usage budgets, verified handoff, remote watchdog, bounded provider recovery and notifications (Trigger Rule 48).
-- [`workflows/remote-job-dispatch.md`](workflows/remote-job-dispatch.md) — three ways to run a job on another SNAP node, plus the local path `scripts/deploy_cc.sh` (a Claude Code worker in its own byobu/tmux session on this machine, Remote Control on, so you can attach or phone-drive it): (1) **SSH fire-and-forget** (`scripts/ssh-submit.sh`) for live sessions, (2) **DFS watcher daemon** for headless/batch (code: `~/ultimate-utils/py_src/uutils/job_scheduler_uu/`), (3) **phone dispatch** via git-inbox poller (`scripts/git-inbox-poller.sh`) for claude.ai web/mobile and cloud sandboxes. The legacy smart-mode wrapper ([`workflows/smart-job-agent-prompt.md`](workflows/smart-job-agent-prompt.md)) is not a reliable agent recovery controller; use direct jobs with Rule 48's verified execution/recovery contract. **Prerequisite:** `~/dfs` → `/dfs/scratch0/<user>` symlink on every node (see [SNAP Required Symlinks](rules/hosts.md#snap-required-symlinks-every-node)). **Checking jobs:** when asked "is my job running" / "check jobs," always inspect BOTH the watcher queue AND detached tmux/nohup/GPU processes on source node and peers — see `workflows/remote-job-dispatch.md`.
-- [`workflows/smart-job-agent-prompt.md`](workflows/smart-job-agent-prompt.md) — single source of truth for the smart-mode agent-wrapper prompt used by all three remote-dispatch paths. Edit here first, then propagate.
+**Before dispatch**, verify `~/dfs` on every SNAP node and follow Rule 48.
+Use direct jobs for remote work. For local sessions use `scripts/deploy_cc.sh`.
+For job status, inspect both the watcher queue and detached processes on the
+source and peer nodes, including tmux, nohup and graphics processor jobs.
+When changing smart mode, edit the [legacy prompt](workflows/smart-job-agent-prompt.md) first and propagate it.
 
 ## Writing
 
-- [`ml-research-writing`](skills/ml-research-writing/SKILL.md) · [original path](writing/ml_research/ml_research_writing.md) — ML research paper writing guide (persona, abstract structure, LaTeX rules). **Loaded by Trigger Rule 13** when editing `.tex` files.
-- [`writing/ml_research/paper-archetypes.md`](writing/ml_research/paper-archetypes.md) — Neel Guha's eight ML paper templates (data artifact, horse race, new paradigm, resurrected baseline, unification, problem solving, discovery, countervailing wisdom); pick and name the template early. Optional companion to Trigger Rule 13.
-- [`skills/paper-title-writing/SKILL.md`](skills/paper-title-writing/SKILL.md) — on-demand Machine Learning (ML) and Artificial Intelligence (AI) paper title skill: single-clause no-colon default (`7–11` words), strict direct-active voice, shock-vs.-nitpick calibration against caveats, and progressive-disclosure case study ([`references/examples.md`](skills/paper-title-writing/references/examples.md)). Pairs with [`skills/scientific-terminology/SKILL.md`](skills/scientific-terminology/SKILL.md) and [`skills/write-abstract/SKILL.md`](skills/write-abstract/SKILL.md).
-- [`write-intro`](skills/write-intro/SKILL.md) · [original path](writing/ml_research/write-intro.md) — CS197 six-move introduction skill: paper-agnostic, takes an abstract path and draft path, auto-detects edit-in-place vs context-only mode. **Loaded by Trigger Rule 21** when drafting / revising a paper's Introduction section.
-- [`write-abstract`](skills/write-abstract/SKILL.md) · [original path](writing/ml_research/write-abstract.md) — CS197 six-move abstract skill: paper-agnostic, takes a title and free-form rough ideas, optionally a draft path for context. Produces a ~150-word first draft plus 2–3 alternate openings. **Loaded by Trigger Rule 22** when drafting / revising a paper abstract.
-- [`write-poster`](skills/write-poster/SKILL.md) · [original path](writing/ml_research/write-poster.md) — conference-poster skill: paper-agnostic, takes a paper (arXiv/OpenReview link, repo path, or PDF) plus a venue, and produces a compiled Stanford beamerposter PDF (RylanSchaeffer/Stanford-LaTeX-Poster-Template, XeLaTeX) with a render-and-look visual QA pass. **Loaded by Trigger Rule 30** when making a conference poster.
-- [`skills/phd-defense-slides/SKILL.md`](skills/phd-defense-slides/SKILL.md) — Doctoral-defense-style paper and conference talks: four-part narrative, Stanford template, three-slide batches, source and visual verification, and synchronized Google/repository delivery. Daily audience updates use [`daily-research-slides`](skills/daily-research-slides/SKILL.md) · [original path](workflows/daily-research-slides.md).
-- [`skills/phd-defense-stanford/SKILL.md`](skills/phd-defense-stanford/SKILL.md) — Stanford computer science doctoral defenses across multiple papers. Includes two restricted references and [Brando’s four-click examples of evidence versus inference](skills/phd-defense-stanford/references/evidence-vs-inference.md).
-- [`skills/backup-summary-slides/SKILL.md`](skills/backup-summary-slides/SKILL.md) — Five-slide backup or standalone executive summary: takeaways, three backing results, and related work versus novelty, built in 3+2 batches while preserving the live deck. Shares [defense-slide style, verification, and delivery](skills/phd-defense-slides/SKILL.md); daily audience updates use [`daily-research-slides`](skills/daily-research-slides/SKILL.md) · [original path](workflows/daily-research-slides.md).
-- [`write-derivation-pdf`](skills/write-derivation-pdf/SKILL.md) · [original path](writing/ml_research/write-derivation-pdf.md) — maths and derivation deliverable: LaTeX PDF with detailed derivation, stated limits of the metric or loss, `.tex`/`.md`/`.pdf` in GitHub and Drive, typeset Doc equations (Trigger Rule 91).
-- [`skills/review-paper/SKILL.md`](skills/review-paper/SKILL.md) — paper-reviewing skill in Brando's words: does it matter and is it good evidence, the one experiment that would change your mind, major vs minor issues, kind but direct, score + confidence + what would raise it, ~2-3 h timebox. Load when reviewing, refereeing or giving feedback on an ML paper (routed from Trigger Rule 13).
-- [`skills/scientific-terminology/SKILL.md`](skills/scientific-terminology/SKILL.md) — ML research writing skill: one term per concept, define once, reuse exactly, no stylistic synonyms, change a renamed term everywhere (Brando 10-31-2026); loaded by Trigger Rule 85.
-- [`skills/assistant/SKILL.md`](skills/assistant/SKILL.md) — how Brando works: label what ran (Lean-checked or reading, DT or no DT, harness and model), suggest model + effort + harness, short results-first replies, no branches, logs for every job (Brando 11-06-2026); loaded by Trigger Rule 87; reviewed every Monday.
-- [`skills/claude-app-session-sync/SKILL.md`](skills/claude-app-session-sync/SKILL.md) — keeps every Claude profile found on the machine (any `~/.claude*`, `CLAUDE_CONFIG_DIR`; no hardcoded names) on the same agents-config (CLAUDE.md import, skills, hooks) and adds their terminal sessions to the Claude desktop app list; dry run first, backup, then Cmd+Q the app (Brando 11-02-2026).
-- [`skills/sail-blog-writing/SKILL.md`](skills/sail-blog-writing/SKILL.md) — loadable Stanford AI Lab (SAIL) blog skill: pitch email, Google Doc-ready text, Jekyll Markdown draft (`source` branch, Bigfoot footnotes, `{% figure %}` embeds), short teaser & roundup blurb, and co-author review flow ([format & examples](skills/sail-blog-writing/references/sail-format-and-examples.md)). **Loaded by Trigger Rule 31.**
-- [`writing/ml_research/write-sail-blog-post.md`](writing/ml_research/write-sail-blog-post.md) — SAIL blog procedure doc: paper (link/path/PDF) → SAIL-format explainer draft + conference-roundup blurb, delivered for co-author sign-off. **Loaded by Trigger Rule 31** for SAIL / lab blog posts; format spec in [`workflows/blog-posts.md`](workflows/blog-posts.md).
-- [`write-tweet-thread`](skills/write-tweet-thread/SKILL.md) · [original path](writing/ml_research/write-tweet-thread.md) — X/Twitter tweprint skill: paper → 6–9-tweet CoDaPO-style thread draft, ≤280 chars/tweet programmatically checked, PR + per-paper review email. **Loaded by Trigger Rule 32**; voice reference [`workflows/tweprints.md`](workflows/tweprints.md).
-- [`write-linkedin-post`](skills/write-linkedin-post/SKILL.md) · [original path](writing/ml_research/write-linkedin-post.md) — LinkedIn announcement skill: paper → CoDaPO-style post draft (~350–500 words, institutional credit, exact-number results), PR + per-paper review email. **Loaded by Trigger Rule 33**.
-- [`writing/blog/rules.md`](writing/blog/rules.md) — compact non-negotiable checklist for Brando-style personal blog posts. **Loaded by Trigger Rule 25** when drafting / revising personal blog posts.
-- [`writing/blog/blog_writing.md`](writing/blog/blog_writing.md) — full Brando personal blog voice and structure guide based on recent posts in `~/brandomiranda/`. **Loaded by Trigger Rule 25**.
-- [`write-blog-post`](skills/write-blog-post/SKILL.md) · [original path](writing/blog/write-blog-post.md) — reusable skill for converting rough idea dumps into polished personal blog drafts or edit-in-place revisions. **Loaded by Trigger Rule 25**.
-- [`technical-explainer-style`](skills/technical-explainer-style/SKILL.md) · [original path](writing/explanations/technical-explainer-style.md) — Teach a method, explain notation or prepare onboarding notes. **Loaded by Trigger Rule 60**.
-- [`interactive-html-explainer`](skills/interactive-html-explainer/SKILL.md) · [original path](writing/explanations/interactive-html-explainer.md) — optional skill for single-file interactive HTML teaching artifacts that combine Mermaid diagrams, KaTeX equations, and D3 visualizations.
+| Task | Read |
+|---|---|
+| Write for Brando | [Evidence, voice and handoffs](skills/assistant/SKILL.md) |
+| Plan a paper | [Research writing](skills/ml-research-writing/SKILL.md) · [Original guide](writing/ml_research/ml_research_writing.md) · [Eight paper structures](writing/ml_research/paper-archetypes.md) |
+| Name a contribution | [Paper titles](skills/paper-title-writing/SKILL.md) · [Examples](skills/paper-title-writing/references/examples.md) · [Terminology](skills/scientific-terminology/SKILL.md) · [Abstract](skills/write-abstract/SKILL.md) |
+| Draft the opening | [Abstract](skills/write-abstract/SKILL.md) · [Abstract guide](writing/ml_research/write-abstract.md) · [Introduction](skills/write-intro/SKILL.md) · [Introduction guide](writing/ml_research/write-intro.md) |
+| Review a paper or its terms | [Paper review](skills/review-paper/SKILL.md) · [Scientific terminology](skills/scientific-terminology/SKILL.md) |
+| Prepare a talk | [Defense and conference talks](skills/phd-defense-slides/SKILL.md) · [Daily updates](skills/daily-research-slides/SKILL.md) · [Daily slide guide](workflows/daily-research-slides.md) |
+| Plan a Stanford defense | [Stanford defense](skills/phd-defense-stanford/SKILL.md) · [Evidence and inference](skills/phd-defense-stanford/references/evidence-vs-inference.md) |
+| Prepare five backup slides | [Backup and summary slides](skills/backup-summary-slides/SKILL.md) · [Talk style](skills/phd-defense-slides/SKILL.md) · [Daily decks](skills/daily-research-slides/SKILL.md) · [Daily workflow](workflows/daily-research-slides.md) |
+| Design a poster | [Conference posters](skills/write-poster/SKILL.md) · [Original guide](writing/ml_research/write-poster.md) |
+| Show a derivation | [Typeset proof or derivation](skills/write-derivation-pdf/SKILL.md) · [Delivery guide](writing/ml_research/write-derivation-pdf.md) |
+| Teach a method | [Explanation style](skills/technical-explainer-style/SKILL.md) · [Original guide](writing/explanations/technical-explainer-style.md) · [Interactive lesson](skills/interactive-html-explainer/SKILL.md) · [HTML guide](writing/explanations/interactive-html-explainer.md) |
+| Draft a Stanford AI Lab post | [Lab blog](skills/sail-blog-writing/SKILL.md) · [Examples](skills/sail-blog-writing/references/sail-format-and-examples.md) · [Original guide](writing/ml_research/write-sail-blog-post.md) · [Lab format](workflows/blog-posts.md) |
+| Write a personal post | [Checklist](writing/blog/rules.md) · [Voice](writing/blog/blog_writing.md) · [Personal blog](skills/write-blog-post/SKILL.md) · [Original guide](writing/blog/write-blog-post.md) |
+| Announce a paper | [Thread on X](skills/write-tweet-thread/SKILL.md) · [Thread guide](writing/ml_research/write-tweet-thread.md) · [Format](workflows/tweprints.md) · [LinkedIn](skills/write-linkedin-post/SKILL.md) · [Post guide](writing/ml_research/write-linkedin-post.md) |
 
-**Event and Project File Organization (Brando, 10-01-2026).** Keep all artifacts (scripts, images, generated PDFs, READMEs, promo material) for a given event or project together in a single canonical folder (e.g., `events/<event-name>/`). Do not split outputs by file type into separate `output/pdf/` or `output/images/` directories. Colocation reduces confusion.
+Keep each project or event’s scripts, images, documents and publicity together
+in its canonical folder, such as `events/<event-name>/`. Avoid separate top-level
+folders by file type.

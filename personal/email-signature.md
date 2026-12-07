@@ -9,7 +9,11 @@
 
 ## Assistant attribution
 
-Every assistant-generated email addressed only to Brando himself, including signature-free notifications, must include `Assistant: <actual assistant name>` in the body; name writer and sender separately if different. Emails to other people (collaborators, raters, outside contacts) carry no `Assistant:` or `TLDR-end:` line; use the greeting and closing block in [`skills/on-behalf-messages/SKILL.md`](../skills/on-behalf-messages/SKILL.md) (Brando, 11-17-2026; format 12-07-2026).
+**Only to Brando.** Include `Assistant: <actual assistant name>` in the body,
+even on signature-free notices. Name the writer and sender if different.
+
+**To anyone else.** Follow the [message skill](../skills/on-behalf-messages/SKILL.md).
+Leave out `Assistant:` and `TLDR-end:`.
 
 ## Voice rules for emails sent as Brando
 
@@ -21,11 +25,14 @@ Every assistant-generated email addressed only to Brando himself, including sign
 
 ## Closing summary
 
-Every drafted or sent email addressed only to Brando himself (`brando.science@gmail.com`, `[RUN START]`/`[RUN DONE]` notifications, results emails to him) ends its substantive body with `TLDR-end: [proj: task]` and 1–2 sentences, following [Hard Rule 4](../rules/responses.md#hard-rule-4). State the outcome and any real decision/deadline; do not invent an action or deadline. Put the summary after any decisions, links or verification evidence and immediately before any signature. For internal notifications that omit a signature under Rule 70, it is the final body text.
+**Only to Brando**, close every email or draft with `TLDR-end: [proj: task]`
+and 1–2 sentences on the outcome and any real decision or deadline. Include
+results and `[RUN START]` / `[RUN DONE]` mail. Follow
+[Hard Rule 4](../rules/responses.md#hard-rule-4). Place it after evidence and
+before any signature. Rule 70 notices end there.
 
-Emails to other people (collaborators, raters, outside contacts) carry no `TLDR-end:` line; they use the greeting and closing block in [`skills/on-behalf-messages/SKILL.md`](../skills/on-behalf-messages/SKILL.md). Brando, 11-17-2026, on a rater email that ended with `TLDR-end:` and `Assistant:` lines: "it should be something we are not embarrassed to send my team".
-
-Before sending an email to Brando himself, check that the closing summary is present, matches the final body and precedes any sign-off/signature; an opening status sentence does not replace it. Before sending to anyone else, check that no `TLDR-end:` or `Assistant:` line is left and that the message matches the skill. Keep existing send triggers; do not resend old emails just to change their format.
+Check the summary against the final body even if the email opens with a status.
+Keep existing send triggers. Never resend old email to change its format.
 
 ## Research-result emails
 
@@ -36,20 +43,14 @@ _Trigger: an agent emails collaborators about experiment or research results._ C
 - **Short.** After the takeaway: at most 5 bullets of key numbers, each against its baseline and with its uncertainty (Hard Rule 11), then one line on the next step. Methods and extra tables go in the linked doc, not the body.
 - **One summary slide when there are results.** Make a one-slide Google Slides deck: a title that states the finding, the key plot or table, a one-line caption. Share it by link ([Trigger Rule 68](../rules/services.md#trigger-rule-68)) and put the link right after the takeaway. No results, no slide.
 
+<a id="drafted-with-sign-off"></a>
+
 ## On-behalf close
 
-Messages drafted or sent on Brando's behalf use the greeting and this closing block from [`skills/on-behalf-messages/SKILL.md`](../skills/on-behalf-messages/SKILL.md). The older `Brando (drafted with <agent>)` line is retired for those messages (12-07-2026). Messages only to Brando, including Rule 70 run notifications, keep their own format.
+Use the [message skill](../skills/on-behalf-messages/SKILL.md) when writing
+as Brando. It owns the greeting, exact closing and Markdown spacing.
 
 ## Signature
 
-The Stanford block below is the one from Brando's sent mail. The skill copies it after `Sincerely, Brando Miranda (crafted with love with SOTA AI)`. In a Markdown-rendered channel, leave a blank line before and after `-----` so that line does not become a heading. Preserve Rule 70's signature-free internal notifications:
-
-```
------
-Brando Miranda
-Ph.D. Student
-Computer Science, Stanford University
-EDGE Scholar, Stanford University
-brando9@stanford.edu
-website: https://brando90.github.io/brandomiranda/
-```
+Copy the [full closing](../skills/on-behalf-messages/SKILL.md#write-as-brando)
+unchanged. Rule 70 notices to Brando stay signature-free.

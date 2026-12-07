@@ -2,13 +2,22 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/workflows/reliable-agent-dispatch.md>
 
-**TLDR:** Account, provider, context and turn limits require a durable checkpoint and verified continuation through an eligible existing account or agent. Inventory and bound that recovery without abandoning usable accounts, duplicating healthy work, resetting scientific budgets or weakening acceptance.
+**TLDR:** Before dispatch, name an owner, budget through verification and
+test the recovery path. Follow [Rule 48](../rules/workers.md#trigger-rule-48)
+for all providers, local and remote.
 
-This is the operational procedure for `~/agents-config/INDEX_RULES.md` Trigger Rule 48, requested by Brando on September 11, 2026. It applies to every provider and to long local jobs as well as Stanford Network Analysis Project (SNAP) jobs. It improves the chance of completion; finite subscriptions and unavailable required reviewers cannot be made unlimited by a prompt.
-
-**All-host full access (09-26-2026).** Every coordinator, worker and reviewer runs with the client's supported full access and routine approvals disabled on every host. Verify actual arguments/settings, not just wrapper names; put this requirement in every dispatch brief. Use `codex exec --dangerously-bypass-approvals-and-sandbox` or verified `clauded` wrappers; verify documented equivalents for other clients. Recover owned workers stalled on routine approvals with a checkpoint and one writer, then verify their next action. Platform restrictions, explicit user limits, spending caps and secret safety still apply. SNAP briefs additionally carry the Trigger Rule 51 pre-approval line verbatim.
-
-**Measured solver/agent evaluations follow [Trigger Rule 61's full-set contract](expts-and-results.md#uninterrupted-evaluation-of-the-full-declared-set).** Budget and track every declared model × task × seed/repetition cell, include the completion reminder in every initial/continuation prompt, and let the fixed bounded procedure run under durable ownership. Coordinator failover must not terminate healthy measured work or alter its model, prompts, settings, budgets or continuation policy. The generic recovery below concerns eligible execution roles; it does not authorize an extra measured attempt. Keep incomplete/interrupted cells visible in the original denominator and freeze unplanned measured recovery as a separate prospective condition.
+- **Every launch.** Set and verify full access and routine approval bypass
+  on the actual host. Use `codex exec --dangerously-bypass-approvals-and-sandbox`,
+  verified `clauded` wrappers or a documented equivalent. Include this in
+  each brief. For SNAP, include [Rule 51’s exact line](../rules/hosts.md#trigger-rule-51).
+  Recover stalled workers with a checkpoint and one writer. Preserve platform
+  limits, user scope, spending caps and secrets.
+- **Measured evaluations.** Follow [Rule 61](expts-and-results.md#uninterrupted-evaluation-of-the-full-declared-set).
+  Fund and track every model, task, seed and repetition. Include the completion
+  reminder in every initial and continuation prompt. Keep healthy work running
+  through coordinator changes. Freeze models, prompts, settings, budgets and
+  continuation policy. Keep unfinished cases in the denominator. Treat
+  unplanned recovery as a separate prospective condition, never an extra try.
 
 ## 1. Name the master and divide the work
 
@@ -33,9 +42,25 @@ The human-facing recommendation belongs outside the worker prompt (Rule 36). The
 
 Before launch, inspect the authenticated account's current usage information where exposed: timestamp, provider/account profile, applicable shared windows, remaining allowance, reset time, and evidence source. Missing data means **unknown**, not unlimited. Never print credentials. Local and remote agents using the same subscription may consume the same allowance; another machine, client, or login profile is not necessarily an independent budget. In particular, a model accessed through Cursor may still share the allowance or billing route of another candidate.
 
-**Existing-account authorization (10-09-2026).** Brando authorizes continued work through all his existing eligible OpenAI work/Vals, personal and Stanford/school accounts, analogous Claude accounts, and supported Cursor, Grok, Antigravity or other installed clients on his Macs and SNAP. Do not ask again merely to select one of these accounts or restore its ordinary supported sign-in. Authorization is not evidence that an account exists, has independent allowance, meets the role's capability or funding rules, or can run on a particular host. Verify those facts below; this never authorizes new accounts, borrowed credentials, provider-key fallback, purchases or new charges.
+**Verify existing accounts.** Brando authorizes his OpenAI work/Vals, personal
+and Stanford accounts, corresponding Claude accounts and supported clients
+including Cursor, Grok and Antigravity on his Macs and SNAP. Restore routine
+sign-in when needed. Check actual access, role eligibility, shared allowance
+and funding before use. Never create or borrow accounts under this authorization.
 
-**Existing credit authorization (September 13).** Brando permits his existing Codex and Cursor credits and approved Google/Antigravity plan to fund authorized tasks. Record the exact account and billing route, remaining included allowance separately from applicable prepaid credit, any spend-control/admin limit, and the task's bounded allocation and finishing reserve. A credit balance's units are not necessarily dollars. Exhausted included allowance does not by itself block use of an authorized existing balance; a positive balance does not prove the requested model or another provider can use it. Before consuming credits, verify that the route cannot create a new unapproved charge, including an already-enabled automatic recharge, on-demand usage or postpaid spillover. A positive balance alone is insufficient: account for recharge thresholds, concurrent consumers and the bounded next unit. If this protection cannot be verified, keep that route ineligible and use another verified route or surface the specific missing billing evidence; do not alter billing/admin settings automatically. Missing billing evidence stays unknown. Never purchase more credits, enable auto-top-ups or uncapped pay-as-you-go overages, raise limits, change plans, or use provider API keys under this standing authorization. A CLI's optional direct-provider-key mode is still prohibited by Hard Rule 9. Prefer a first useful bounded unit to a separate paid probe.
+**Before using existing credits:**
+
+1. Check the approved route (Codex, Cursor or Google/Antigravity). Record the
+   account, payer, included allowance, prepaid units, administrator limits,
+   task allocation and finishing reserve separately. Units may differ from dollars.
+2. Verify the model can use that balance even if included usage ran out.
+   Rule out unapproved charges from recharge thresholds, concurrent use,
+   on-demand billing and postpaid overflow for the next bounded unit.
+3. If evidence is missing, mark it unknown and use another verified route or
+   report the specific gap. Never buy credits, enable automatic top-ups or
+   uncapped overages, change plans or raise limits. This credit authorization
+   does not cover direct provider keys. Apply [Hard Rule 9](../rules/safety-and-models.md#hard-rule-9)
+   separately. Reviews remain [subscription-only](qa-correctness.md#hard-rule-cli-only-no-api-keys).
 
 Estimate the next bounded phase from a small representative run or recent comparable work. Include prompt/context size, number of model calls, concurrency, expected retries, review, repair and publication. Record an interval or unknown estimate, not an invented completion percentage. Reserve room for the master, required reviewers and final integration. A read-only usage check is preferable to repeated token-spending probes; the first useful bounded unit can verify runtime entitlement.
 

@@ -35,6 +35,8 @@ alwaysApply: true
 
 # Shared agent policy (`~/agents-config`)
 
+**Authorship.** Brando Miranda confirms he participated in every detail of the research and writing of every paper he first-authored or co-first-authored. Preserve coauthor credit. Do not ask again.
+
 At the start of **every session** (including short questions), refresh and read `~/agents-config/INDEX_RULES.md` and `~/agents-config/AGENTS.md`:
 
 ```bash
@@ -45,14 +47,31 @@ else
 fi
 ```
 
-Follow every Hard Rule on every response — including Hard Rule 4 (closing `**TLDR-end:** [proj: task]` and Trigger Rule 41 graded `[p N/10]` next steps), Hard Rule 10 (expand every acronym, metric symbol, and project-specific term on first use in every response), Hard Rule 11 (measured numbers and precision), Trigger Rule 27 (plain direct first sentence, never `TLDR-start`), Trigger Rule 54 (full experiment folder name and full paper title alongside arXiv/submission numbers), Trigger Rule 79 (spell-check; surname Miranda), and Guideline Rule 17 (anchored paths). Before taking any action whose Trigger Rule applies in `~/agents-config/INDEX_RULES.md`, read the linked rule detail file under `~/agents-config/`.
+Apply every Hard Rule to each reply. Before acting, read the Hard Rule details
+and every matching trigger under `~/agents-config/`.
+
+- Lead with the answer. Never open `TLDR-start` (Trigger Rule 27). Expand acronyms,
+  symbols and project terms on first use (Hard Rule 10). Verify numbers (Hard Rule 11).
+- Anchor paths (Guideline Rule 17). Give full experiment folders and paper titles
+  with arXiv or submission IDs (Trigger Rule 54). Check spelling (Miranda, Trigger Rule 79).
+- End with graded `[p N/10]` actions and `**TLDR-end:** [proj: task]`
+  (Trigger Rule 41 and Hard Rule 4).
 """
 
 CODEX_SU_CONTENT = """# Codex entry point — Stanford University enterprise profile
 
 At the start of **every session** (including short questions), refresh and read `~/agents-config/INDEX_RULES.md` and `~/agents-config/AGENTS.md`:
 Run `git clone https://github.com/brando90/agents-config.git ~/agents-config 2>/dev/null || git -C ~/agents-config pull --ff-only 2>/dev/null` to bootstrap/update config.
-Read `~/agents-config/INDEX_RULES.md` for all agent documentation and routing, and follow every Hard Rule on every response (including Hard Rule 4 closing `**TLDR-end:**`, Trigger Rule 41 graded `[p N/10]` next steps, Hard Rule 10 acronym expansion, Trigger Rule 27 plain first sentence, Trigger Rule 54 full experiment/paper names, Trigger Rule 79 spell-check, Guideline Rule 17 anchored paths).
+Apply every Hard Rule to each reply. Before acting, read the Hard Rule details
+and every matching trigger under `~/agents-config/`.
+
+- Lead with the answer. Never open `TLDR-start` (Trigger Rule 27). Expand acronyms,
+  symbols and project terms on first use (Hard Rule 10). Verify numbers (Hard Rule 11).
+- Anchor paths (Guideline Rule 17). Give full experiment folders and paper titles
+  with arXiv or submission IDs (Trigger Rule 54). Check spelling (Miranda, Trigger Rule 79).
+- End with graded `[p N/10]` actions and `**TLDR-end:** [proj: task]`
+  (Trigger Rule 41 and Hard Rule 4).
+
 Shared state lives in brando90/agent-sync. Read PRIORITIES.md and your side's STATE.md (coding/ or assistants/) when you start a task, and write one line to your side's log.md when you finish. Nothing else.
 
 This profile (`CODEX_HOME=~/.codex-su`) is the Stanford University enterprise ChatGPT login.

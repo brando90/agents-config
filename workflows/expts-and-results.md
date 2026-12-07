@@ -2,17 +2,17 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/workflows/expts-and-results.md>
 
-**TLDR:** The canonical experiment-folder convention for this account:
-`experiments/<NN>_<descriptive_setup>_start_<DDMonYYYY>/` (plus `_end_<DDMonYYYY>` when done, [Rule 88](../rules/research.md#trigger-rule-88)) with mandatory `README.md`, versioned
-sub-experiments, experiment-folder Markdown reports, optional explicitly requested
-Weights & Biases (W&B) reporting, GPU rules, and narrowly
-scoped completion notifications for user-triggered big/mega QA or explicitly
-tracked tasks only. Includes the canonical templates
-for the agent prompt (`cc.md` — must open with `**TLDR:**`) and
-`PROTOCOL.md` (must open with `## Scientific question (locked)`).
-Read end-to-end before starting, opening, or reviewing any experiment dir.
+**TLDR:** Read this guide in full before starting, opening or reviewing an
+experiment. Use one dated folder for its code, evidence and reports.
 
----
+- Name active folders `experiments/<NN>_<descriptive_setup>_start_<DDMonYYYY>/`.
+  Add an end date when [archiving](../rules/research.md#trigger-rule-88).
+- Start `cc.md` with `**TLDR:**` and `PROTOCOL.md` with `## Scientific question (locked)`.
+- Keep the README, versioned sub-experiments and Markdown reports together.
+  Use Weights & Biases (W&B) reports only when requested.
+- Follow the allocation and notification sections below. Apply current
+  [result](../rules/services.md#trigger-rule-14) and [run](../rules/services.md#trigger-rule-70)
+  rules even when older examples cover narrower cases.
 
 ## Requirements Checklist (quick reference)
 
@@ -309,8 +309,15 @@ Report measured numerical results alongside verdicts under [Hard Rule 11](../IND
 - **Results live inside the version dir:** `expt_v1/results/`, `expt_v2/results/`, etc. This keeps each iteration self-contained and reproducible.
 - **Readable results reports:** Name the canonical reader-facing report `RESULTS_<concise_topic>.md`, for example `RESULTS_judge_validation.md` or `RESULTS_theorem_coverage.md`. The topic uses concise descriptive lowercase words separated by underscores. Keep it inside the canonical experiment or relevant phase folder; link it from the experiment README and live `results.md`. Include the document link and summary required by Trigger Rule 16, measured results and their source artifacts. Keep the report current with the latest verified evidence and clearly distinguish historical snapshots from final results.
 - **Timestamped archival summaries:** For distinct immutable run snapshots, use `RESULTS_<concise_topic>_<MM-DD-YYYY__HH-MM-SS>.md` in the version results directory. Never overwrite these snapshots. The canonical readable report above stays undated; the mandatory live `results.md` ledger remains unchanged. Preserve existing frozen filenames and raw data formats. When renaming an existing report, coordinate any active writer, update live links and generators, and preserve immutable provenance paths instead of rewriting historical manifests.
-- **Stable `results.md` at experiment root (mandatory):** every experiment dir keeps a `results.md` at its root — a stable filename Brando can always open to see the latest outcome without hunting through version dirs. Format (end-only, Brando 09-22-2026; overrides Rule 16's opening summary): `# Title`, headline numbers/verdict, links to the canonical `RESULTS_<concise_topic>.md` report and authoritative timestamped `expt_vN/results/RESULTS_<concise_topic>_<ts>.md` files, then a closing `**TLDR-end:**` with Hard Rule 4's `[proj: task]` tag. **Overwrite/update it on every run** (unlike timestamped summaries) — it is a pointer/rollup, not the archival record.
-- **`results.md` is a LIVE document, not an end-of-run deliverable (mandatory):** create it the moment the run starts, with a `**Status:** RUNNING (started <ts>)` line, and **update it whenever a meaningful result lands** — a phase completing, a gate producing counts, a table of tiers, a score — not only when everything finishes. Each update carries a `**Last updated:** <ts>` line and, for a long run, a phase table with one row per phase (`DONE` / `IN PROGRESS` / `PENDING`) plus the numbers obtained so far. **Commit and push each meaningful update**, because an experiment whose only progress record lives on a cluster node (a `PROGRESS.md` under `/dfs/...`) is invisible to the person who asked for it: they cannot answer "what is the state of this?" without an ssh session. A long run that has produced real numbers and shows nothing in the repo is a reporting failure, however good the eventual report is.
+- **Keep one live `results.md` at the experiment root.** Update it on every run.
+  Start with `# Title` and `**Status:** RUNNING (started <ts>)`. Give headline
+  numbers and the verdict. Link the canonical `RESULTS_<concise_topic>.md` and
+  immutable `expt_vN/results/RESULTS_<concise_topic>_<ts>.md` snapshots. Close
+  with `**TLDR-end:** [proj: task]` instead of Rule 16’s opening summary.
+- **Commit and push each meaningful update.** Add `**Last updated:** <ts>` when
+  a phase ends or a gate count, tier table or score arrives. For long runs,
+  show each phase as `DONE`, `IN PROGRESS` or `PENDING` with results so far.
+  A cluster-only progress file leaves Brando unable to check the run.
 - **Temporary results:** Unverified intermediates go in `results/temporary_results/` within the version dir. Never promoted; kept for audit trail.
 - **Verification before commit:** Always run the verification checklist (in the active version's agent prompt) and QA review before committing results to the repo.
 - **Top-level rollups (optional):** Use `results_summary/` and `expt_results/` at the experiment root only for cross-version summaries or shared aggregates. New experiment runs should keep per-run outputs in `expt_vN/results/`.
@@ -350,7 +357,7 @@ The local report must include:
 - **TL;DR** — 1-3 sentence summary of results at the top
 - **Config table** — all hyperparameters
 - **Results table** — final metrics
-- **Plots, when useful** — save locally and reference relative paths (e.g., `![Loss](plots/loss_<timestamp>.png)`)
+- **Plots, when useful** — save locally and reference relative paths (e.g., `plots/loss_<timestamp>.png`)
   - **Every axis label names its metric, data split and direction** (for example "Held-out test RPS excess over the true distribution (lower is better)"), never only the panel title or caption; a difference axis also states its order ("A minus B").
   - **Gridlines on by default for data plots with numeric axes.** In matplotlib: `ax.grid(True, which="major", alpha=0.4)`, plus faint minor lines on log axes, `ax.grid(True, which="minor", ls=":", alpha=0.2)`. Skip them for diagrams and for bar charts that already print their values. **Why:** Brando, 11-13-2026: "I usually prefer .grid(true) for my plots ie to eye ball more easily the actual 'values' on my plots"; a before/after comparison on log-scaled learning curves confirmed values were easier to read.
 - **Artifact links** — local results and evidence; an existing external report URL may be included as an optional historical link. No W&B field, credential check, or publication step is required.
@@ -536,7 +543,7 @@ Optional existing external report: <URL, only if relevant; omit this line otherw
 
 TLDR-end: [<project>: <task>] <Verified outcome in 1–2 sentences; include a real decision/deadline only if applicable.>
 
-<on-behalf close from ~/agents-config/skills/on-behalf-messages/SKILL.md only when this email goes out on Brando's behalf; a notice only to him stops at the TLDR-end line>
+<For Brando-only notices, stop here. For other recipients, omit the internal summary and use ~/agents-config/skills/on-behalf-messages/SKILL.md.>
 ```
 
 ### Rules
@@ -548,7 +555,7 @@ TLDR-end: [<project>: <task>] <Verified outcome in 1–2 sentences; include a re
 5. **Exact model IDs** in the Config section — never "Claude" or "GPT", always the full ID.
 6. **Link the experiment-folder Markdown report.** It is sufficient under `== LINKS ==`. Include an existing external report URL when relevant, but do not create or update W&B artifacts without an explicit user request, and do not delay an otherwise authorized completion notification for them.
 7. **Include file paths** to the full results and experiment plan so Brando can jump straight to the details.
-8. **End the body with `TLDR-end: [proj: task]`** under Hard Rule 4, then append the sign-off and signature from `~/agents-config/personal/email-signature.md`. Verify the summary matches the final body.
+8. **Check the recipient.** Brando-only notices end with the verified `TLDR-end: [proj: task]` summary (Hard Rule 4). For other recipients, follow the [on-behalf messaging skill](../skills/on-behalf-messages/SKILL.md).
 9. **If an explicitly tracked task failed entirely**, still send the email. Subject: `[QA] <name> — FAILED (<reason>)`. Include the error details and what you think went wrong. Link the partial Markdown report; an existing external report URL may be included as optional historical evidence.
 
 ---
@@ -603,7 +610,7 @@ Links:
 
 TLDR-end: [<project>: <task>] <Verified outcome in 1–2 sentences; include a real decision/deadline only if applicable.>
 
-<on-behalf close from ~/agents-config/skills/on-behalf-messages/SKILL.md only when this email goes out on Brando's behalf; a notice only to him stops at the TLDR-end line>
+<For Brando-only notices, stop here. For other recipients, omit the internal summary and use ~/agents-config/skills/on-behalf-messages/SKILL.md.>
 ```
 
 ### Rules (explicitly tracked-task emails)
@@ -613,7 +620,7 @@ TLDR-end: [<project>: <task>] <Verified outcome in 1–2 sentences; include a re
 3. **Subject line** must be scannable from a phone lock screen — task in 5-8 words, outcome tag (DONE / PARTIAL / BLOCKED).
 4. **List every touched file** under WHAT CHANGED with a one-liner. No walls of prose.
 5. **Include commit SHAs and push status** so Brando can pull/verify from any machine.
-6. **End the body with `TLDR-end: [proj: task]`** under Hard Rule 4, then append the sign-off and signature from `~/agents-config/personal/email-signature.md`. Verify the summary matches the final body.
+6. **Check the recipient.** Brando-only notices end with the verified `TLDR-end: [proj: task]` summary (Hard Rule 4). For other recipients, follow the [on-behalf messaging skill](../skills/on-behalf-messages/SKILL.md).
 7. **If the task is BLOCKED or PARTIAL**, still send the email. Subject: `[Task] <desc> — BLOCKED (<reason>)` or `— PARTIAL`. Explain what's done, what's not, what's needed to unblock.
 
 ---

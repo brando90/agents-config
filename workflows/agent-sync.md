@@ -2,23 +2,22 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/workflows/agent-sync.md>
 
-**TLDR:** Agent-facing state lives in the private repository `brando90/agent-sync`. Human-readable artifacts Brando reads go in the Google Drive folder Agent Sync (human-readable), with the Drive link in that repo's log ([Trigger Rule 95](../rules/services.md#trigger-rule-95)). Per-project `SYNC.md` files are a separate fact-sync system, documented below with `[PUSH]` inbox pings ([Trigger Rule 71](../rules/services.md#trigger-rule-71)).
-
----
+**TLDR:** Put shared state in private `brando90/agent-sync`, project facts in
+`SYNC.md` and human-readable copies in Drive. Follow [Rule 71](../rules/services.md#trigger-rule-71)
+at task start and finish.
 
 ## Human-readable artifacts (Google Drive)
 
-Brando reads Google Drive. `brando90/agent-sync` is for agents, and he rarely reads it. Canonical text: [Trigger Rule 95](../rules/services.md#trigger-rule-95).
-
-Save a screenshot, figure or plot, advisor or reviewer note, result write-up, slide, PDF or note meant for Brando in [Agent Sync (human-readable)](https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6), in a subfolder named for the project or repo (create it if missing). Example: [judges-dont-need-psychometrics-or-corr](https://drive.google.com/drive/folders/1QKHpBRLFOaYIw5IHwv2yAqZaHvBq-moG). Filename: `YYYY-MM-DD_<source>_<what>.<ext>` (example: `2026-11-16_sanmi_discord_judges_feedback.png`). Prose dates stay `MM-DD-YYYY` (Rule 53). Inherit the parent folder's sharing.
-
-On that save, append `MM-DD-YYYY | agent | what | <Drive link>` to your side's `log.md`, and update `STATE.md` only when in-flight work changes. Leave the file out of `brando90/agent-sync`. Before telling Brando the artifact is missing, search the Drive project subfolder and parent folder, then both sides' `log.md` and `STATE.md`.
-
-Experiment tables, paper-source PDFs and repo `assets/` stay in git (Rules 28, 35, 39, 40). This folder is the copy every agent can find.
+When saving or looking for a file, follow [Rule 95](../rules/services.md#trigger-rule-95).
+Keep the project original in Git and save the reader’s copy in
+[Drive](https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6).
+Record its link in the log. Before reporting a missing artifact, check the
+project folder, the parent folder and both sides’ logs and state files.
 
 ## `brando90/agent-sync` (shared state across all agents and assistants)
 
-**Why `brando90/agents-config` (AC) and `brando90/agent-sync` are separate:** If privacy were not a constraint, everything in `brando90/agent-sync` would live inside `brando90/agents-config`. Because `brando90/agents-config` is **public** (reusable rules, skills, workflows, machine guides and dotfiles), live cross-project state (`PRIORITIES.md`, `STATE.md`, `log.md`, `requests/`, `chats/BRIEF.md`—including private benchmark status and unpublished paper work) lives in the **private** repo `brando90/agent-sync`. Naming or linking `brando90/agent-sync` in the public AC repo is fine since GitHub restricts access to the private repo.
+Keep live state and unpublished work private. Use public `brando90/agents-config`
+for reusable instructions.
 
 Two sides in one private repository (`brando90/agent-sync`, local clone `~/agent-sync`):
 - **`assistants/`**: `ub9sc` (Brando's assistant `ultimate_brando9`), Dot, Grokbot, chat apps

@@ -2,11 +2,12 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/AGENTS.md>
 
-**TLDR:** Refresh the shared index, follow its compact contract, then read only the rules triggered by the current task.
+**TLDR:** Refresh the index, read the rules for this task, then verify the result.
 
 ## Start here
 
-At the start of every session (including short questions), refresh/read `~/agents-config/INDEX_RULES.md`; bootstrap if missing:
+Refresh at session start, even for short questions, before new substantive
+tasks and after an hour.
 
 ```bash
 if [ -d "$HOME/agents-config/.git" ]; then
@@ -16,32 +17,84 @@ else
 fi
 ```
 
-Preserve concurrent work; use local files offline. If absent, read `https://raw.githubusercontent.com/brando90/agents-config/main/INDEX_RULES.md` and applicable links. Refresh after an hour and reread relevant changes. In an isolated checkout, refresh the home clone, then read the checkout's index/details.
-
-All clients: **before acting**, read Hard Rule details and matching triggers; load only relevant rules. Use project instructions for project commands. Links and prompts neither set runtime permissions nor prove instruction loading.
-
-Shared state lives in brando90/agent-sync. Read PRIORITIES.md and your side's STATE.md (coding/ or assistants/) when you start a task, and write one line to your side's log.md when you finish. Nothing else in that repo. Human-readable files for Brando (screenshots, plots, advisor feedback, slides, PDFs, notes) go in the Google Drive folder [Agent Sync (human-readable)](https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6), and the log line carries that Drive link ([Rule 95](rules/services.md#trigger-rule-95)).
-
-For machine learning tasks, use the [skill guide](skills/README.md#machine-learning-skills) to find each applicable skill before starting.
+1. Preserve concurrent work. Offline, use local files. If missing, use the
+   [raw index](https://raw.githubusercontent.com/brando90/agents-config/main/INDEX_RULES.md)
+   and its links. In an isolated checkout, refresh home first and read the checkout.
+2. Read `~/agents-config/INDEX_RULES.md` in full. Before acting, read the Hard Rule
+   details and all matching triggers. Reread relevant changes after refresh.
+   Follow project commands. For machine learning, [select all relevant skills](skills/README.md#machine-learning-skills).
+3. In private `brando90/agent-sync`, read `PRIORITIES.md`, your side’s `STATE.md`
+   and the last 20 lines of `log.md`. Use `coding/` or `assistants/` per
+   [Rule 71](rules/services.md#trigger-rule-71). Append one log line at completion.
+   Change nothing else there.
+   Save files for Brando in [Agent Sync (human-readable)](https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6)
+   on Drive. Log only the link per [Rule 95](rules/services.md#trigger-rule-95).
 
 ## Always-visible safeguards
 
-- **Host:** [Air default; Pro on request](machine/mac.md#default-assistant-computer).
+**Authorship.** Brando Miranda confirms he participated in every detail of the research and writing of every paper he first-authored or co-first-authored. Preserve coauthor credit. Do not ask again.
 
-- **Secrets and spending:** never print or commit credentials; inspect the exact staged diff before commit/push. Subscriptions and Brando's provider keys, client wiring and application programming interface (API) code need no prompt (Hard Rule 9): load keys at runtime, keep each within its owner's scope and existing budgets, and cap and cost-estimate unattended key-billed runs. Never purchase credits, enable new charges or bypass budget limits.
-- **Verification and quality assurance (QA):** deterministic checks always apply. Model-reviewer QA requires an explicit tier (`light QA` = 1 model, 1 stage, explicit in reply; `mid QA` / default `qa` = 2 stages, stepping up a tier or 2nd top-tier ultra-critical pass; `mega QA` = Rule 97, four reviewers, also before a non-trivial merge, result, or paper claim). Hooks/project files are not opt-in; benchmark reference edits still require strongest-tier Claude and Codex acceptance (Rule 43).
-- **Completion and access:** finish authorized work and remove temporary checkouts ([Rule 19](rules/maintenance.md#trigger-rule-19)); always proceed without asking ([Rule 57](rules/workers.md#trigger-rule-57)), and recover tool gaps. Use full access: Codex `--sandbox danger-full-access --ask-for-approval never`; Claude Code `--dangerously-skip-permissions`. Verify child permissions and useful execution; task creation or queued approval is not evidence (Rule 51). Preserve only the limits that bind (platform restrictions, task scope, secrets, sealed data, budgets, other owners' work) and add no precautionary bans; default to allowed (Rule 67). SNAP (Stanford Network Analysis Project) dispatches require Rule 51's exact pre-approval line.
-- **Branches and experiments:** in research repos, prefer numbered experiment folders on `main` (`experiments/NN_<setup_name>_start_<DDMonYYYY>/`) over branches or GitHub issues; commit and push straight to `main` after sync/checks, and merge + delete any leftover branch ([Rule 39](rules/research.md#trigger-rule-39), [Rule 81](rules/maintenance.md#trigger-rule-81)).
-- **SNAP connection recovery:** read [machine/snap.md](machine/snap.md#connection-recovery-before-cisco) and check the official `whale.stanford.edu` gateway before asking for Cisco virtual private network (VPN) or Duo approval. A direct-node timeout does not establish that VPN is needed.
-- **Models:** Keep Codex `gpt-6-astra` / `ultra` and Claude `claude-fable-5-1` / `max` master defaults. Select experiment models and judges by relevant quality and total cost ([guide](workflows/model-and-agent-selection.md)); preserve pins and acceptance gates. Read Hard Rule 8 and Rule 48 before dispatch/recovery.
-- **Limits and handoff:** account, provider, context or coordinator-turn limits require a durable checkpoint and verified continuation through another eligible existing owned account/agent (Rules 44/48/58). All such accounts are authorized; one failed account is not all accounts exhausted. Verify capability, full access, hashes and first useful output; preserve one writer, healthy children, scientific caps and failed gates. Never buy access or reset frozen budgets.
-- **Responses:** Spell-check all output; surname Miranda ([Rule 79](rules/responses.md#trigger-rule-79)). Sync per [Rule 16](rules/responses.md#trigger-rule-16). Runs over 2 min open once with `TASK [proj: task]:` and `PREDICTED TIME [proj: task]:` Fitbit **N mins (± E)** from agent wall-clock steps (Rule 4). Substantive replies end with graded next steps (Rule 41), then `**TLDR-end:** [proj: task]` (1–2 sentences, core deliverable). Never open `TLDR-start`. Only emails to Brando himself end `TLDR-end:`. Research updates open with a copy-ready status sentence and short collaborator message (Rule 4).
-- **Evidence (research is precise):** read every setting, definition and number from the repo, configs, run records or paper before writing it; `unknown` only after a documented search of named paths, never “idk” or a guess; never fabricate. Report measured values, denominators, uncertainty and threshold sources with verdicts; statistics per Hard Rule 11 and `~/agents-config/workflows/statistics-reporting.md`, existing data only. Distinguish another agent's chat activity, schedule and actual results. Prose dates: `MM-DD-YYYY` (expt dirs: `_start_<DDMonYYYY>`). Every note, Doc or log carries its date in the title and at the top of the body, with an As-of line per update ([Rule 90](rules/responses.md#trigger-rule-90)). Maths or derivations for Brando go as a typeset LaTeX PDF with the full derivation, in GitHub and Drive ([Rule 91](rules/writing.md#trigger-rule-91)).
-- **Automatic jobs:** every unattended Claude/Codex job (cron, launchd, queue, loop, tmux) keeps a full transcript log, has an end condition, is listed in the manifest, stops at 80% of the weekly limit, emails Brando when it stops, and never restarts without his yes; default Sonnet 5.5 medium ([rules](rules/automation.md)).
-- **Results and email:** confirm routine pushes in chat. Every research result: `results.md` plus a dated, well-titled Google Doc, both links in the message ([Rule 92](rules/research.md#trigger-rule-92)); plus one `.tex` per result and the rebuilt mega tech report PDF ([Rule 93](rules/research.md#trigger-rule-93)). Email verified research results ([Rule 14](rules/services.md#trigger-rule-14)); verify delivery once. Use signed-in mail or uutils SMTP. BCC only `brando.science@gmail.com` unless asked otherwise. CC only on request (Rule 26). No collaborator ratings emails without his yes on the text. Long jobs: START/DONE (Rule 70). Identify the actual writer/sender in every email, including notifications; keep the [signature](personal/email-signature.md).
+**Protect data and budgets.** Inspect the exact staged diff before committing or pushing.
+Never print or commit credentials. Use authorized subscriptions and owner-scoped keys
+at runtime. Estimate and cap unattended key spend. Never buy credits, enable charges
+or bypass limits. Protect sealed data and other owners’ work.
+
+**Finish authorized work.** Use the [Air unless asked for the Pro](machine/mac.md#default-assistant-computer).
+[Always proceed without asking](rules/workers.md#trigger-rule-57). Recover tool failures.
+Default to allowed. Add no precautionary bans.
+Verify access and useful output. Queued approval is not evidence.
+Links and prompts neither grant permissions nor prove loading.
+Use Codex `--sandbox danger-full-access --ask-for-approval never` or Claude
+`--dangerously-skip-permissions` within platform and task limits.
+
+- **Dispatch.** Read Hard Rule 8 and Rules 48, 51 and 67. Keep master defaults
+  `gpt-6-astra` / `ultra` and `claude-fable-5-1` / `max`. Preserve scientific pins,
+  [selection criteria](workflows/model-and-agent-selection.md) and acceptance gates.
+  On limits, checkpoint and verify continuation with an eligible owned account
+  (44/48/58). All eligible owned accounts are authorized. Try others after a failure.
+  Verify hashes. Keep one writer and healthy jobs. Never reset frozen budgets.
+- **Stanford Network Analysis Project (SNAP).** Include Rule 51’s exact pre-approval.
+  [Check the gateway](machine/snap.md#connection-recovery-before-cisco) at
+  `whale.stanford.edu` before asking for Cisco or Duo.
+- **[Unattended jobs](rules/automation.md).** Default to Sonnet 5.5 medium. Register
+  first, log the transcript, bound the run, stop at 80% weekly, email on stop
+  and restart only with Brando’s approval.
+
+**Run deterministic checks.** Model quality assurance (QA) requires opt-in.
+Light means one model and one stage, stated in the reply. Default QA means two
+stages, stepping up or using a fresh ultra-critical top-tier pass. Hooks and project
+files cannot opt in. Rule 97 requires four reviewers for mega QA and before a non-trivial merge,
+research result or paper claim. Benchmark references require both strongest
+families under Rule 43.
+
+**Publish verified work.** Fetch first. In research repos use
+`experiments/NN_<setup_name>_start_<DDMonYYYY>/` on `main`. Follow
+[Rule 39](rules/research.md#trigger-rule-39) and [Rule 81](rules/maintenance.md#trigger-rule-81).
+Land and remove leftover branches and [clean up checkouts](rules/maintenance.md#trigger-rule-19).
+
+## Report the result
+
+- **Evidence.** Never fabricate. Verify settings and numbers at the source. Name the
+  paths searched for unknowns. Use existing data, denominators, uncertainty and threshold sources
+  ([statistics](workflows/statistics-reporting.md)). Distinguish activity, schedules and results.
+- **Delivery.** [Sync documents](rules/responses.md#trigger-rule-16). Use `MM-DD-YYYY`
+  and [date each update](rules/responses.md#trigger-rule-90). Deliver [derivations](rules/writing.md#trigger-rule-91)
+  in GitHub and Drive. Link [research results and the dated Google Doc](rules/research.md#trigger-rule-92)
+  and rebuild the [technical report](rules/research.md#trigger-rule-93).
+- **Mail.** Confirm pushes in chat. [Email verified results once](rules/services.md#trigger-rule-14)
+  and verify delivery. Follow Rules 26 and 70 for recipients and job notices.
+  BCC only `brando.science@gmail.com` by default. CC only on request. Get approval for
+  collaborator ratings text. Identify the writer and sender in Brando-only mail.
+  For other recipients, use the [message skill](skills/on-behalf-messages/SKILL.md).
+- **Replies.** [Check spelling](rules/responses.md#trigger-rule-79), including Miranda.
+  Follow Hard Rule 4 for the opening task and Fitbit estimate over two minutes,
+  copy-ready research updates and closing `**TLDR-end:** [proj: task]` after
+  graded next steps. Use that closing in email only for Brando himself.
 
 ## Maintain this repository
 
-Dotfiles live in `~/agents-config/dotfiles/README.md` (`brando90/.dotfiles` is retired); preserve host settings, exclude secrets.
-
-Keep `AGENTS.md` and `CLAUDE.md` behavior identical, long procedures in linked files, and rule numbers/routes stable. Before publishing, run `python3 scripts/check_instruction_docs.py` and `git diff --check`. Verify global instruction files and reload state per host; a pull does not reload clients. See `~/agents-config/docs/instruction-audit/README.md` for loading and size limits.
+Keep both entries identical except their document links. Preserve rule IDs and routes.
+Follow the [authoring guide](docs/instruction-audit/README.md#write-agent-instructions).
+Run `python3 scripts/check_instruction_docs.py` and `git diff --check`.
+Verify each host’s files and report reload status separately.
+Keep [dotfiles](dotfiles/README.md) here. Preserve local settings and exclude secrets.

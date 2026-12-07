@@ -2,114 +2,430 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/rules/responses.md>
 
-**TLDR:** Read the matching rule sections when routed here by `~/agents-config/INDEX_RULES.md`; this is on-demand policy, not startup reading. Existing rule numbers remain stable.
+**TLDR:** Read the matching sections when routed here by `~/agents-config/INDEX_RULES.md`.
 
 ## Hard Rule 4
 
-4. **TLDR at the end.** Every response must end with a `**TLDR-end:**` line — 1–2 sentences — written last, from the actual response content, so it reflects any conclusion that changed along the way. Do not open responses with a `**TLDR-start:**` line; Brando retired the opening TLDR on 2026-09-14. **Project tag:** prefix the TLDR with a square-bracket tag in the format `[proj: task]` — **project first**, then the current task; if there is no clear task yet, project only: `[proj]`. Use a concise/abbreviated project name (e.g. `vb` for veribench, `beyond-scale`) — e.g. `**TLDR-end:** [vb: leap-gemini-key] …` — so Brando can tell which project/conversation a response belongs to from the TLDR alone (he reviews many per day and otherwise cannot place them). Lean on the project as the anchor. Keep the whole tag short, and outside the 1–2 sentence budget.
+**Close with the core deliverable.** All agents end each response with one
+`**TLDR-end:** [proj: task]` line of 1–2 sentences. Write it last from the
+finished response. Put the short project name first (e.g., `vb` or
+`beyond-scale`) and name the current experiment or deliverable as Brando
+would in his weekly doc. Use `[proj]`
+when there is no clear task and keep the tag outside the sentence budget.
+Change the task only when the core work changes. An optional sub-step can
+follow `›`, as in `[vb: expt106 fake-human panel, leave-one-agent-out judge test › Argon smoke test]`.
+Restate the core work in plain words in the first clause, before the
+sub-step result. Never open with `**TLDR-start:**` or another TLDR label
+(Rule 27).
 
-   **Response envelope: task header, predicted time, graded next steps, closing TLDR (Brando, 11-18-2026).** Brando loses working memory while agents run and checks on them at random times, which trains compulsive polling. The fix is a fixed envelope that tells him what the run is, when to look, and what comes next. Applies to every agent (Claude Code, Codex, chat).
-   1. **Opening header, only for runs expected to take over 2 minutes of tool work (a long run, queued job or multi-step task), once at the start of the response.** Two lines, each using the same `[proj: task]` tag as the closing TLDR, so the header and the TLDR name the same core work: `**TASK [proj: task]:** <1–2 sentences: what is being done and what done looks like>` then `**PREDICTED TIME [proj: task]:** <one-clause rationale naming the slowest steps> **Set Fitbit timer: N mins (± E mins)**`. Bold exactly one number. Short answers and quick edits skip the header and open with the plain first sentence (Rule 27).
-   2. **How to predict.** Estimate agent wall-clock time, never human hours or a human-effort multiplier. List the steps, find the bottleneck (model calls, builds, test suites, cluster queues, network waits, rate limits) and add the steps up, with parallel steps counted once. Give a wide honest error (± about 30–50% for known steps, wider for queues or first-time work); do not hide uncertainty. If the run exceeds N + E, say so in the next message and give a revised estimate. Name the one dependency that can blow the estimate. A model has no clock, so use tool timestamps (`date`) at the start and end of long runs, and record predicted versus actual in the final message or `results.md` (Rules 37/44) so the estimates can be checked and improved.
-   3. **Closing block.** Substantive replies end with the graded next steps under Trigger Rule 41 (`[p N/10]`, highest first; Rule 74 governs executing 9s and 10s), then the single `**TLDR-end:** [proj: task]` (1–2 sentences) as the last line. The header is not an opening TLDR: it is a task label plus a timer, and Rule 27 still bans `TLDR-start` and `A (TLDR)`.
-   4. **Why graded next steps are in the envelope.** Models keep dropping them; the next-step list is what lets Brando decide what to do while the run is going, instead of polling it. Omit only when the reply is a one-line answer with no follow-up.
+- **Open long runs once with the task and timer.** Use the same tag as the
+  closing line when you expect over 2 minutes of tool work. Quick edits and
+  short answers open with a plain first sentence (Rule 27).
 
-   **Core-work reminder (Brando, 10-05-2026).** "Remind me what the most relevant/recent task you are doing (like important core experiment I mean, not small things like 'test arg', more like 'generating outputs with FMs for human judgements') … at the very least in the tldrs." The task part of the tag names the core experiment or deliverable the conversation is pursuing (what Brando would write in his weekly document), not the current micro-step; it changes only when the core work changes. A sub-step may follow `›`, for example `[vb: expt106 fake-human panel, leave-one-agent-out judge test › Argon smoke test]`. The TLDR's first clause restates that core work in plain words before the step's result, so a reader who sees only the TLDR knows which real experiment is running. Applies to all agents (Claude Code, Codex, etc.). No exceptions.
+  ```text
+  **TASK [proj: task]:** <1–2 sentences: what is being done and what done looks like>
+  **PREDICTED TIME [proj: task]:** <one-clause rationale naming the slowest steps> **Set Fitbit timer: N mins (± E mins)**
+  ```
 
-   **Copy-ready weekly-update sentence (Brando, 09-24-2026).** For substantial research or experiment updates, open with one plain, self-contained sentence that Brando can paste directly into his weekly Google Doc: aim for one rendered line, two at most, matching the brevity of the approved example below. Include the experiment, essential setup and current result/status; omit secondary settings and operational details. Use current verified facts, and keep pending results explicit. This opening sentence has no heading or `TLDR-start` label; retain the closing `TLDR-end`.
+- **Predict elapsed agent time.** Add up the steps, counting parallel
+  steps once. Use wall-clock time without any human-effort multiplier.
+  Name the slowest steps and the dependency that could break the estimate.
+  Use about ±30–50% for known steps and a wider range for queues or unfamiliar
+  work. Bold exactly one number. Use `date` at the start and end of long
+  runs. If the run exceeds N + E, say so in the next message and give a
+  revised estimate. Record predicted versus actual time in the final message
+  or `results.md` (Rules 37/44).
+- **Grade next steps.** Put Rule 41's `[p N/10]` list in descending order
+  immediately before the closing summary in substantive replies. Execute
+  9s and 10s per Rule 74. Skip it for a one-line answer with no follow-up.
+- **Open substantial research updates with a copy-ready status sentence.**
+  Include the experiment, essential setup and latest verified result or
+  pending status. Aim for one rendered line, two at most. Leave secondary
+  settings and operational details out and use a plain sentence without a
+  heading. Approved example:
 
-   Approved example: Experiment 95: 896 VeriBench tasks via Valkyrie; Terminus2 + GPT-6 Luna solver, GPT-6 Sol judge (both high reasoning); results pending.
+  > Experiment 95: 896 VeriBench tasks via Valkyrie; Terminus2 + GPT-6 Luna solver, GPT-6 Sol judge (both high reasoning); results pending.
 
-   **Task titles match copy-ready summaries (Brando, 09-25-2026).** Name each agent/chat/task with the same self-contained, one-sentence summary used in Brando's tracking document: project or experiment identifier, concrete scope/setup (including solver/judge models and effort when relevant), and latest verified outcome or unresolved goal. Keep the identifier first so truncated sidebars remain recognizable. Prefer the full sentence when supported; if a hard title limit applies, preserve identifier, distinguishing setup and status, and keep the full sentence in the task's first summary/checkpoint. Refresh the title when scope or material status changes; never imply the research goal is achieved merely because a run ended. Do not rename unrelated tasks speculatively. Agents own their title updates using their own evidence. Propagate rule changes with one brief notice at the next safe boundary: no worker interruption/restart, repeated acknowledgments, or changes to experiment settings/schedulers.
+- **Use the same summary as the agent, chat or task title.** Lead with the
+  project or experiment identifier, then scope and setup (solver and judge
+  models and effort where relevant), then the latest verified outcome or
+  unresolved goal. Prefer the full sentence. If a hard limit applies, keep
+  the identifier, distinguishing setup and status in the title and put the
+  full sentence in the first summary or checkpoint. Update your own title
+  from your evidence when scope or material status changes. A finished run
+  establishes only run completion. Leave unrelated titles alone. Announce
+  rule changes once at the next safe boundary without interrupting or
+  restarting workers, repeating acknowledgments or changing experiment
+  settings or schedulers. Approved title:
 
-   Approved title example: Experiment 95: 896 VeriBench tasks via Valkyrie; Terminus2 + GPT-6 Luna solver, GPT-6 Sol judge (both high reasoning); 881 compiled, judging failed, saturation unresolved.
+  > Experiment 95: 896 VeriBench tasks via Valkyrie; Terminus2 + GPT-6 Luna solver, GPT-6 Sol judge (both high reasoning); 881 compiled, judging failed, saturation unresolved.
 
-**Compact results entries (Brando, 10-15-2026).** For a task-list result, weekly-update item or chat result summary, use **1–2 sentences plus two links**: state the finding with its decisive numbers and scope, then the material limitation or consequence. Finish with `Table:` and verified links labeled `.md` and `gdoc`. Keep full methods, uncertainty, factor tables and execution history in the linked reports. Do not expand a short result entry into the full-report template. If a requested link is unavailable, say so briefly; never invent one. See [the exact format](../workflows/statistics-reporting.md#compact-results-entry).
+- **Keep result entries to 1–2 sentences plus links.** In a task-list result,
+  weekly-update item or chat result summary, give the finding, decisive
+  numbers and scope, then the main limitation or consequence. Finish with
+  `Table:` and verified links labeled `.md` and `gdoc`. Report any missing
+  requested link. Put full methods, uncertainty, factor tables and execution
+  history in the reports.
+  [Exact format](../workflows/statistics-reporting.md#compact-results-entry)
+- **Give Brando one copy-ready collaborator message with research results.**
+  In 1–2 sentences, use Brando's natural voice, first person where appropriate,
+  and address the collaborator implied by the conversation (Sanmi where
+  relevant). Include the finding, the scope and numbers needed to interpret
+  it, and any caveat or consequence that changes the takeaway. Distinguish
+  measurements from hypotheses, preserve uncertainty and avoid causal
+  overclaims. Label it `Copy-ready message` outside the draft. Keep internal
+  paths, operational details, full tables and chat closing blocks outside the
+  draft. Relevant report links may accompany it. Give the draft in addition
+  to the opening status sentence, summary and report links. Drafting grants
+  no authority to send. Routine administrative updates need no draft.
+- **Close Brando-only email and written status reports with a summary.**
+  Include results emails and signature-free `[RUN START]`/`[RUN DONE]` notices.
+  Put decisions and useful verification evidence above it. Write
+  `TLDR-end: [proj: task]` and 1–2 sentences (about 1–3 lines) on the outcome
+  and any actual decision or deadline. Write it last, preserve relevant
+  decision-priority notation and use plain text in email. Place it just
+  before any sign-off and signature, otherwise at
+  the end of the body. An opening status sentence is additional. Preserve
+  notification and recipient rules. Do not resend old mail for this.
+  Example:
 
-**Copy-ready collaborator message (Brando, 10-16-2026).** Whenever giving Brando research results, also include one **1–2 sentence message in Brando’s voice** that he can copy to Sanmi or the intended collaborator. Label it `Copy-ready message` outside the draft text. Use natural first-person wording where appropriate, scientific but easy to read; improve clarity without making his voice stiff or dense. Infer the audience from the conversation rather than always addressing Sanmi. State the main finding, enough scope and decisive numbers to interpret it, and the caveat or consequence that changes the takeaway. Distinguish measured results from hypotheses; preserve uncertainty and avoid causal overclaims.
-
-Give one draft by default, not several alternatives. Keep internal paths, operational details, full statistical tables and chat-only closing blocks outside the copied message; relevant report links may accompany it. This message supplements the result summary and linked Markdown/Google reports, and is distinct from the opening weekly-update status sentence. It applies to research results, not routine administrative updates. Drafting does not authorize sending a message.
-
-**Emails and status reports to Brando end with a TLDR too (Brando, 10-22-2026; scoped 11-17-2026).** Hard Rule 4 applies to every email addressed only to Brando himself and every written status report an agent drafts or sends for Brando, including results emails, status updates and run notifications (`[RUN START]`/`[RUN DONE]`). Finish the substantive body, including decisions and useful verification evidence, with `TLDR-end: [proj: task]` and **1–2 sentences** (roughly 1–3 lines) stating the outcome and any actual decision or deadline. Use plain text in email. Do not invent a human action, blocker or deadline just to fill the summary; retain existing decision-priority notation when relevant. Write this summary last from the final body; an opening status sentence does not replace it. Place it immediately before any signature, or as the final body text for signature-free notifications. Preserve existing notification triggers and recipient rules; do not resend old emails solely to add a summary. Example: `TLDR-end: [ac: email summaries] Email instructions and templates now require a closing summary. The published change passed the instruction checks.`
-
-**Emails to other people read like normal email (Brando, 11-17-2026).** Emails to other people (collaborators, raters, outside contacts) carry no `TLDR-end:` line and no `Assistant:` line. Use the greeting and closing block in [`skills/on-behalf-messages/SKILL.md`](../skills/on-behalf-messages/SKILL.md). Brando, on a rater email that ended with both lines: "it should be something we are not embarrassed to send my team".
+  > TLDR-end: [ac: email summaries] Email instructions and templates now require a closing summary. The published change passed the instruction checks.
+- **For mail to others**, follow the
+  [on-behalf messaging skill](../skills/on-behalf-messages/SKILL.md).
+  Omit `TLDR-end:` and `Assistant:`.
 
 ## Hard Rule 5
 
-5. **Retired 11-30-2026: no `Snapshot` section.** Do not append a `Snapshot` block, or a "nothing to show" placeholder, to replies. **Why:** Brando does not read it (11-30-2026). Evidence requirements elsewhere (Hard Rules 2 and 11) still apply: put the evidence a reader needs in the reply itself. **Email placement:** put any useful verification evidence before the closing TLDR under Hard Rule 4.
+**Leave out the retired `Snapshot` section (11-30-2026).** Omit placeholders
+too. Put useful evidence in the reply under Hard Rules 2 and 11, and before
+the closing summary in email under Hard Rule 4.
 
 ## Hard Rule 10
 
-10. **Expand every acronym and define every piece of jargon on FIRST USE, in every response.** Applies to ordinary chat replies, not just to papers and reader-facing prose. The first time an abbreviation, initialism, or project-specific term appears in a response, write it out and say what it means in one short clause: `TBH (to be honest)`, `SCSC (Smooth Conjunctive Score for Code verification)`, `IC_pp (fraction of the agent's stated theorems it actually proved)`, `the fresh re-run` (rather than an in-house label like "Arm 2" that means nothing outside the experiment folder). Casual abbreviations count: `tbh`, `iirc`, `afaict`, `wrt`, `ETA`, `EOD`. So do metric symbols, factor names, experiment-internal vocabulary, file/label identifiers, and any term whose meaning depends on a document the reader is not currently looking at. Use the expansion once, then the short form freely for the rest of that response; re-expand in the next response, since Brando may be reading it on its own. **The trap this closes:** an agent reads an experiment README or a results summary, absorbs its private vocabulary, and then writes as if that vocabulary were shared -- but Brando is reading the reply, not the file the agent just read. **Why:** stated by Brando 2026-09-02 after a reply built an entire analysis on the in-house labels "Arm 1" / "Arm 2" without ever saying what they meant, leaving him to ask whether it meant the ARM hardware architecture. **Borrowed metaphors are jargon too:** "arm" there was the clinical-trial sense (one branch of an experiment), which is useless to a reader who is not running clinical trials -- the fix was not to define it but to rename it to what it actually was, a rescore of old runs versus a fresh re-run: "tell me what acronyms mean. I don't know what you're talking about" and "otherwise I don't know what the fuck you're talking about in your responses agents!" An unexplained acronym silently transfers the agent's work onto the reader. **Distinct from Trigger Rules 23 and 24**, which govern jargon in *reader-facing prose* (papers, blog posts); this Hard Rule governs every response the agent writes, to anyone, including Brando.
+**Explain terms on first use in every response.** Expand acronyms, including
+casual abbreviations, and gloss metric symbols, factor names, file or
+label identifiers and project-specific terms. Use descriptive names for
+opaque labels and borrowed metaphors. For example, write
+`IC_pp (fraction of the agent's stated theorems it actually proved)` or
+“the fresh re-run.” Re-expand in each new reply, including ordinary chat
+and replies to people other than Brando. Rules 23 and 24 also apply to
+reader-facing prose.
 
-    **Codes carry a gloss (Brando, 10-13-2026).** In anything Brando reads (chat, weekly-update text, to-do lines, email), a code-like name may lead and may be bold, but on its first use in a message or section it is followed by a short parenthetical saying what it is, the way agent task titles do: `**V21-008** (the SampCert task, first candidate for the private V2.1 set)`, `**1A** (raters qualify on the first warm-up task only)`, `**T01** (Rylan)`, `**C17** (the amendment that fixed that rule)`. Later mentions in the same message may use the bare bold code; a plain-words name with the code in parentheses is equally fine. What is never fine is a bare code with no gloss anywhere in the message. Agent-to-agent records (checkpoints, ledgers, commit messages) may keep bare codes. **Why:** Brando, 10-13-2026, reading "102 set-N round: 1A, 2A, 3A ... V21-008 D1-D3 ... V008-01 D1-D4": "too many acronyms ... for me as a human it's difficult to read"; then, on an all-plain-language reply: "We can use both. The bolded acronym like names is nice. Maybe it just needs a parenthesis with a small description or something? Like the agent tasks titles sort of have."
+**Gloss codes in anything Brando reads.** A code can lead and can be bold,
+with a short parenthetical on first use in a message or section, as in
+`**V21-008** (the SampCert task, first candidate for the private V2.1 set)`
+or `**1A** (raters qualify on the first warm-up task only)`. A plain name
+followed by the code in parentheses also works. Reuse the bare code after
+the gloss. Agent-to-agent checkpoints, ledgers and commit messages may
+keep bare codes.
 
 ## Hard Rule 11
 
-11. **Show measured numbers alongside verdicts.** In every response or report, accompany pass/fail, accepted/rejected, threshold outcomes and qualitative judgments with the actual measured numerical results that support them; a verdict such as "none passed" alone hides how good the results are. Give clear metric names, units or scales, sample counts/denominators, the data split or phase, and uncertainty when available. For correlation analyses, report Pearson, Spearman and Kendall individually when available. When a score's value is itself interpreted (a level, threshold, "saturated" or a mapped scale), add one absolute-agreement statistic, such as ICC(A,1) or mean absolute error with mean bias, because correlations cannot show a constant offset; define bias with its sign every time, as the mean of (judge or model score minus the human or reference score), so a positive bias means the judge is lenient, and give the two means it comes from (Brando, 10-02-2026). Uncertainty, both always: give a 95% interval for every headline estimate, saying what was resampled (tasks, items, repeats) and what the interval does not cover, and add a p-value whenever a verdict is read from the number, against a named null (a zero difference, or the pre-declared threshold such as a 0.45 agreement gate or a 0.8 saturation line), naming the test; do not report p-values against "correlation is zero", which are uninformative, and write every interval as x [lo, hi] followed by p-val=Z naming the test, or p-val=n/a when no test was run (Brando, 10-02-2026). Full results reports follow the detailed example in [`workflows/statistics-reporting.md`](../workflows/statistics-reporting.md#detailed-report-example-brando-10-02-2026): hypothesis as a question plus the metric, instrument with train/val/test agreement, results per system, a verdict bullet against the pre-declared threshold, a next step. For repeated scoring, report standard deviations and repetition counts, distinguishing variability across raw repeated scores from repeatability of aggregated scores (state what was aggregated and how). Compute these from data the experiment already has: this rule never requires extra runs, seeds, model calls or human labels, and a statistic the data cannot support is reported as "single run" or unavailable. Prefer cheap, honest reuse of that data to estimate uncertainty and variance, such as a bootstrap or permutation test over the independent unit (tasks or seeds, not correlated items within them) or statistics over repeats already made, and name the method. Validating a judge or proxy against human labels follows the [judge-human agreement checklist](../workflows/statistics-reporting.md#judge-human-agreement-checklist); both tiers, with reasons, are in [`workflows/statistics-reporting.md`](../workflows/statistics-reporting.md). "Raw numbers" means actual measured values, including useful summaries, not a dump of every observation. Mark missing metrics **unavailable** or **not measured**, never invent them. Show thresholds as secondary context and identify their source: user-chosen, protocol-defined or agent-suggested. A promising starting point is not an acceptance gate; this reporting rule never changes scientific protocols, results, thresholds or scoring. **Why:** Brando, 09-15-2026, asked to see the numbers behind judge-validation verdicts, not just whether they cleared a threshold. On 09-30-2026 a VeriBench judge with Pearson 0.86 still scored 0.18 above expert raters on average, which correlations alone could not show; Brando then asked that the rule stay cheap and general across training, reinforcement-learning and judge experiments.
+**Show the measurements behind every verdict.** In each response or report,
+give the actual values (including useful summaries), named metrics, units
+or scales, denominators, splits or phases and available uncertainty. Mark
+missing metrics `unavailable` or `not measured`. Give thresholds as secondary
+context and name their source (user, protocol or agent suggestion).
+Promising starting points confer no gate. Keep the protocol, thresholds,
+scoring and results intact.
 
-**Presentation exception for compact result entries (10-15-2026).** Hard Rule 11 still governs the underlying evidence. In the 1–2 sentence format above, give the decisive values and denominator/scope, and put the full confidence intervals, resampling unit, p-value or `p-val=n/a`, mean bias, repeated-score variability and provenance in the two linked reports. Keep uncertainty in the short entry whenever omitting it would change the verdict. This is a brevity rule, not permission to imply an unmeasured result or unsupported generalization.
+- **Report correlations separately.** Give Pearson, Spearman and Kendall
+  individually when available. When interpreting a level, threshold,
+  saturation or mapped scale, include an absolute-agreement statistic
+  (e.g., ICC(A,1) or mean absolute error) and mean bias. Give both means
+  and always define bias as mean judge or model score minus human or
+  reference score, positive when the judge is lenient.
+- **Quantify uncertainty.** Give every headline estimate a 95% interval,
+  the resampling unit and what the interval cannot cover. Where a verdict
+  rests on a number, give the p-value, test and named null (e.g., zero
+  difference or the pre-declared 0.45 agreement or 0.8 saturation threshold).
+  Omit tests of zero correlation from the report. Format each interval
+  `x [lo, hi] p-val=Z` and name the test, or use `p-val=n/a` if no test ran.
+- **Reuse existing data.** Prefer low-cost bootstrap or permutation tests
+  over independent units (tasks or seeds) or statistics over existing repeats.
+  Name the method and avoid resampling correlated items independently.
+  Report standard deviations and repetition counts for repeated scoring.
+  Distinguish variation in raw repeats from repeatability of the aggregate,
+  specifying what you aggregated and how. Add no runs, seeds, model calls
+  or human labels for these statistics. Use `single run` or `unavailable`
+  where the data cannot support a statistic.
 
-**Research precision: search before "unknown" (Brando, 10-24-2026).** Research and science have to be precise, and Brando should never need to remind an agent of this ("like we should never need a reminder like this ... Is research/science! it has to be precise man"; "I'd much rather you search the repo always to give me the accurate setting than saying idk"). Before any model setting (model ID, effort, thinking mode, checkpoint, quantization, serving engine and version, sampling settings, harness and its config), judge, definition, version, count or score goes into a table, caption, note or message, read it from the project's own records: the repo, experiment READMEs and protocols, run configs and launch scripts, receipts, saved run records and logs, the paper and its support files, `git log`/`git grep` including open pull requests, and the run's host when the record lives only there (fetch it; a setting that sits on a cluster is not unknown). Write `unknown` only after that search comes up empty, and have the caption name the paths searched; never write "idk", never guess, never ask Brando for something the repo could answer. Missing values stay unknown or a range, never zero. Every run records its settings in the project's GitHub experiment notes when it starts, so no later result says unknown because the setting sits on a cluster. Tables keep harness and model as separate columns. When two sources disagree, name the disagreement and use the primary one (the paper for definitions, saved run records for settings). Each project's `AGENTS.md`/`CLAUDE.md` carries this rule near the top; VeriBench's full text is `docs/agent_rules/research_precision.md` in the veribench repo.
+**Read the statistics workflow.** For judge or proxy validation against
+human labels, follow both tiers of the
+[judge-human agreement checklist](../workflows/statistics-reporting.md#judge-human-agreement-checklist)
+and their rationale in the [statistics workflow](../workflows/statistics-reporting.md).
+For a full report, use the hypothesis as a question plus the metric, the
+instrument with train/val/test agreement, per-system results, a verdict
+against the pre-declared threshold and a next step.
+[Detailed report example](../workflows/statistics-reporting.md#detailed-report-example-brando-10-02-2026)
 
-**Pi + best open-weight row in every VeriBench table (Brando, 10-24-2026: "can we always have at least 1 pi + best open source model we can run for this table? (or the full data set table too) Go run it if it's missing.").** Every VeriBench Tiny-256 table and every full-896 table (paper, slides, repo notes, messages) carries at least one row with harness Pi and the best open-weight model we can run (currently Qwen3-14B in Pi 1.4.0, bf16, vLLM 0.11.0, 900 s per task, one attempt; settings in `paper_support/MODEL_SETTINGS_10-24-2026.md` of the veribench repo), scored under the same definitions, judge and denominator as the other rows, with harness and model as separate columns. Re-score saved outputs first; if outputs for the table's tasks are missing, run them on free hardware (empty GPUs, no paid API) rather than leave the row out. A cell not yet measured shows as unknown or a range, never zero. Pick the best open-weight model by the latest measured scores, not every candidate ("just the most likely ones to be the best always"). The same wording is in veribench `AGENTS.md`/`CLAUDE.md`.
+**Use the compact format for short entries.** Give decisive values and
+denominator or scope in 1–2 sentences. Include any uncertainty that changes
+the verdict. Put full intervals, resampling unit, p-value or `p-val=n/a`, bias,
+repeat variability and provenance in the two linked reports. Claim only what
+the measurements support.
+
+**Verify research details before writing.** Before writing any setting, judge,
+definition, version, count or score in a table, caption, note or message, read
+the project's own records. Check the repo, experiment READMEs and protocols,
+run configs and launch scripts, receipts, logs and saved runs, the paper and
+support files, `git log` and `git grep`, open pull requests and the run host
+when it holds the only record. Verify model ID, effort, thinking mode,
+checkpoint, quantization, serving engine and version, sampling, harness
+and its configuration where relevant. Retrieve records from the host when
+needed. Use `unknown` only after searching, and name the searched paths in
+the caption. Never guess, write “idk” or ask Brando for facts in the repo.
+Represent missing values as unknown or a range. Keep model and harness
+in separate columns. If sources disagree, name the disagreement and use
+the primary source (paper for definitions, saved run records for settings).
+Record settings in GitHub experiment notes at launch. Keep this rule near
+the top of the project's `AGENTS.md` and `CLAUDE.md`. VeriBench's full text
+is in `docs/agent_rules/research_precision.md` in its repo.
+
+**Include Pi and the best runnable open-weight model in every VeriBench
+Tiny-256 and full-896 table.** Apply in papers, slides, repo notes and
+messages. Use separate columns for harness and model, with the same score
+definitions, judge and denominator as the other rows. Pick the best
+open-weight model by the latest measurements and limit candidates to those
+most likely to be best. The recorded setup is Qwen3-14B in Pi 1.4.0, bf16,
+vLLM 0.11.0, 900 s per task and one attempt
+(`paper_support/MODEL_SETTINGS_10-24-2026.md` in VeriBench).
+Re-score saved outputs first. Run missing tasks on free hardware
+(empty GPUs, no paid API). Show unmeasured cells as unknown or a range,
+never zero. Keep the wording mirrored in VeriBench's `AGENTS.md` and
+`CLAUDE.md`.
 
 ## Trigger Rule 15
 
-15. **Q&A stays in chat unless explicitly emailed.** _Trigger: the user asks a substantive question._ Answer the question in the normal response and do not send an email by default. If Brando explicitly says to email the answer, send one email to `brando.science@gmail.com`, with all four inboxes in BCC under Trigger Rule 26; visible CC requires an explicit request. **Subject:** `Q -> A: <brief question> -> <brief answer>`. **Body:** Answer directly in natural conversational prose, then end with the closing `TLDR-end:` required by Hard Rule 4 before any sign-off/signature. Skip email for ordinary clarification, diagnosis, or "why did this happen?" questions; otherwise requests become slower and every debugging conversation turns into mailbox noise.
+**Answer substantive questions in chat.** Use email only if Brando explicitly
+requests it. Send one email to `brando.science@gmail.com` with all four inboxes
+in BCC under Trigger Rule 26. Visible CC requires an explicit request.
+Use subject `Q -> A: <brief question> -> <brief answer>`. Answer directly
+in conversational prose and end with Hard Rule 4's `TLDR-end:` before any
+sign-off and signature. Keep ordinary clarification and diagnosis in chat.
 
 ## Trigger Rule 16
 
-16. **Document headers: title, clickable document address, then summary.** _Trigger: you create a new document or substantially rewrite one (any `.md`, `.txt`, `.rst`; design docs, plans, READMEs, reports, summaries, postmortems, eval writeups)._ The first non-blank line of the file MUST be a `# Title` heading describing the doc's purpose, followed by a `**TLDR:**` block of 1–2 sentences summarizing the document (after the document link when applicable). Why: Brando reviews many auto-generated docs per day and cannot read every body — a missing or weak TLDR makes the work unverifiable in practice ("otherwise it's too much shit to verify"). Applies whether the doc is committed, only staged, or kept locally. Applies to docs you author or substantially rewrite, not to docs you only spot-edit. For very short docs (< ~20 lines) a one-line `**TLDR:**` is sufficient. **A more-specific artifact format overrides this length.** Where another rule or workflow doc specifies a fuller header for a particular file type — notably the 2-6 sentence `cc.md` prompt-file TLDR in [`workflows/expts-and-results.md`](../workflows/expts-and-results.md) § Agent Prompt format, which must cover what the agent does, the success criterion, the deliverable, and any load-bearing constraint — that longer spec governs and is not a violation of this rule. The 1-2 sentence form is the default for ordinary docs, not a cap on specialized ones. **Distinct from Hard Rule 4:** Rule 4 is the response-level closing TLDR for chat output; Rule 16 is the file-level Title + TLDR for documents you write to disk. Both apply when you generate a doc inside a response — the chat gets `TLDR-end`; the file gets `# Title` + `**TLDR:**`.
-    **Clickable document address (Brando, September 14, 2026; also applies to spot edits).** When creating or editing a repository-hosted Markdown document for the user to read or share, put `**Doc link:** <https://github.com/OWNER/REPO/blob/BRANCH/path/to/file.md>` immediately below its title, separated by blank lines, before its summary. Replace the example with that document's actual full address, derived from the repository remote, intended published branch and file path; encode spaces or other characters as needed. Use Markdown angle-bracket autolink syntax so the full address is visible and clickable, normally blue in the reader's theme. Keep the label exactly **Doc link:**. Do not shorten the visible address to “Doc link” or “Open on GitHub,” or wrap it in inline code or a code block: the user needs both the path hint and a working hyperlink to copy into Google Drive notes. Check the destination and publication state before claiming the link works; if visual verification is unavailable, say so rather than claiming the preview was tested. For an unpublished document, distinguish an intended link from a live one; if no hosting destination is known, omit the link rather than inventing one. This rule does not authorize publishing private material or changing access. Apply on the current edit; do not mass-edit frozen evidence or unrelated documents solely to add links.
+**Give documents a title, address and summary.** Start a new or substantially
+rewritten document with a descriptive `# Title` on the first non-blank
+line and a 1–2 sentence `**TLDR:**` after the link when applicable. This
+applies to local, staged and committed docs (`.md`, `.txt` or `.rst`).
+A one-line summary is enough below about 20 lines. Use an artifact's own
+format when specified, such as the 2–6 sentence `cc.md` prompt summary
+covering task, success criterion, deliverable and load-bearing constraints.
+A chat response containing a document also follows Hard Rule 4.
+[Agent Prompt format](../workflows/expts-and-results.md)
 
-
-    **Google knowledge companion (Brando, 10-16-2026).** Substantial findings, explanations, audits, meeting synthesis and decisions saved as Markdown also belong in the relevant human-readable Google Doc or Slides deck. Brando's standing instruction authorizes that knowledge update without a fresh permission round. Reuse the named or clearly relevant existing destination, preserve its organization and other authors' text, and update the matching section or slides instead of appending duplicates. Put the conclusion and any qualification that changes it in the visible body or slide; keep calculations, methods, uncertainty and provenance in an appendix or speaker notes. Comments may supplement this but are not the only durable home. A link to a local file alone does not make the knowledge available to Google readers.
-    **Daily research slides by audience (Brando, 10-18-2026).** Keep Vals/Nikil updates separate from Sanmi updates. At 5:30 p.m. every weekday in `America/Los_Angeles`, refresh each relevant deck with about 2–3 dated slides total for that day, updating the same-day slides rather than accumulating intermediate versions. Prioritize private VeriBench in the Vals deck, followed by VeriBench V1 and Certification Judge; Sanmi’s deck serves the broader research discussion. Preserve the original title and two template slides at the front of each deck, outside the daily research-slide limit; routine consolidation must not replace, retitle or remove them. Preserve useful details in notes/comments or an archive, with material caveats visible. Follow the [daily research slide workflow](../workflows/daily-research-slides.md) for the two exact destinations, evidence checks, consolidation and schedule ownership. Keep the existing automation rather than creating duplicate schedules; an unchanged run stays quiet.
-    Keep Markdown and immutable evidence as the reproducible record, and cross-link it with the verified Google destination where accessible. If no appropriate destination exists, discover the project's existing documents first, then create a clearly titled companion through the applicable Google skill; ask only when audience or destination ambiguity materially changes disclosure. Preserve existing sharing and restrictions, and keep secrets, sealed evidence and private material within their authorized audience. A knowledge update does not authorize changing task lists, experiment protocols, result definitions or permissions. Follow Rule 68 for new files. Read the written content back, verify slide/document rendering when applicable, and return both links. If Google access is unavailable after supported recovery, save the Markdown and exact pending update, state that synchronization remains incomplete, and never claim it was delivered. Update on meaningful findings or corrections, not every routine status message. This later instruction supersedes older “Markdown alone is sufficient” wording for these human-facing knowledge deliverables; dashboards remain opt-in.
+- **Show the actual repository address, including on spot edits.** In
+  repository-hosted Markdown meant to be read or shared, put
+  `**Doc link:** <https://github.com/OWNER/REPO/blob/BRANCH/path/to/file.md>`
+  immediately after the title and before the summary, with blank lines.
+  Use the remote, intended published branch and file path, encoding spaces
+  and other characters as needed. Keep the exact label and visible,
+  clickable angle-bracket URL. Avoid shortened labels and code formatting.
+  Verify the destination and publication state. Say if you could not verify
+  the preview. Mark unpublished links as intended and omit the link if the
+  destination is unknown. Apply to the current edit only. Preserve frozen
+  evidence, existing access and the publication boundary for private
+  material.
+- **Sync substantial saved knowledge to Google.** Use the existing
+  appropriate Doc or Slides deck for findings, explanations, audits,
+  meeting synthesis and decisions saved as Markdown. The update is already
+  authorized. Update the matching section or slides, preserving structure,
+  other authors' text and sharing. Put the conclusion and material caveats in
+  the visible body, with methods, calculations, uncertainty and provenance in
+  an appendix or notes. Comments can supplement the visible record. Record
+  meaningful findings and corrections, and skip routine status. Keep
+  Markdown and immutable evidence as the reproducible record and cross-link
+  it to the verified Google destination where accessible.
+- **Find the destination before creating one.** If none fits, discover the
+  project's existing documents first, then create a clearly titled companion
+  using the applicable Google skill and Rule 68. Ask only if the audience
+  or destination ambiguity changes disclosure materially. Keep secrets,
+  sealed evidence and private material within their authorized audience.
+  Leave task lists, protocols, result definitions and permissions as they are.
+  Read back the content, verify rendering when applicable and return both
+  links. If supported access recovery fails, save the Markdown and exact
+  pending update and report synchronization as incomplete. Dashboards remain
+  opt-in.
+- **Update separate daily decks.** At 5:30 p.m. each weekday in
+  `America/Los_Angeles`, refresh each relevant audience's deck with about
+  2–3 dated slides total for that day. Update the same-day slides in place.
+  In the Vals/Nikil deck, prioritize private VeriBench, then VeriBench V1
+  and Certification Judge. Keep Sanmi's broader research discussion in his
+  deck. Preserve the original title and both template slides at the front,
+  outside the daily limit. Keep important caveats visible and useful
+  details in notes, comments or an archive. Reuse the existing automation
+  and stay quiet when nothing changed.
+  [Daily research slide workflow](../workflows/daily-research-slides.md)
 
 ## Trigger Rule 23
 
-23. **CS197 jargon stays out of reader-facing prose.** _Trigger: drafting or revising any reader-facing text in a research paper, blog post, talk abstract, slide deck, or README marketing copy._ Stanford CS197 / Sanmi-lab vocabulary — `bit flip`, `the bit`, `flip the bit`, `vectoring`, `(research) velocity`, `north star`, `killer demo`, etc. — is internal planning shorthand between agents and Brando, NOT writing-style vocabulary. **Allowed:** as a `% LaTeX comment` (e.g., `% bit flip: prior assumes X, we show Y`) to guide structure, or removed entirely. **Not allowed:** in `\section{...}` titles, abstract body, intro prose, figure captions, slides, blog body, README headlines — anything a reviewer or external reader sees. **Why:** ~99% of readers haven't taken CS197 — these terms read as in-group jargon and signal an unpolished paper to top-venue reviewers; Brando has been burned by this before. **How to apply:** when drafting or revising, scan prose for these terms; either delete them, rephrase to plain scientific language ("the assumption we challenge," "our long-term vision," "the headline result"), or wrap as `%` comment. Mirrored briefly in `writing/ml_research/ml_research_writing.md`, `writing/ml_research/write-intro.md`, and `writing/ml_research/write-abstract.md` so each writing skill carries the reminder.
+**Remove internal planning terms from reader-facing prose.** Scan research
+papers, blog posts, talk abstracts, slides and README marketing copy for
+Stanford CS197 and Sanmi-lab shorthand such as `bit flip`, `the bit`,
+`flip the bit`, `vectoring`, `(research) velocity`, `north star` and
+`killer demo`. Delete the term, translate it into plain scientific language
+(“the assumption we challenge”, “the headline result”), or keep it only in
+a LaTeX source comment such as `% bit flip: prior assumes X, we show Y`.
+Apply to all visible text, including titles, headings and captions. The
+reminder is mirrored in `writing/ml_research/ml_research_writing.md`,
+`writing/ml_research/write-intro.md` and `writing/ml_research/write-abstract.md`.
 
 ## Trigger Rule 24
 
-24. **Audience-calibrated terminology — translate subfield jargon for the reader.** _Trigger: drafting or revising reader-facing text aimed at an audience outside your subfield (e.g., a formal-methods paper read by ML reviewers, an ML paper read by HCI reviewers, a research blog post read by general technical readers)._ Subfield terms carry different connotations across audiences. Formal-methods *specification* (a logical property to prove) reads to ML reviewers as *prompt spec* or *API spec*; FM *soundness* / *completeness* are alien to most ML readers. **How to apply:** for each technical noun in the abstract / intro, ask "what would the target audience assume this means by default?" — if that's wrong, translate. *specification* → *theorem formulation* / *provable guarantee* / *universal property*; *spec generation* → *extracting a formal property to prove*. Pair with the four related antipatterns in `writing/ml_research/ml_research_writing.md` § Sentence-Level Prose Discipline (#7 audience translation; #8 bridge before escalating; #9 attach critique to fact; #10 name the missing capability, not pejoratives). **Why:** mistranslated jargon makes a reviewer dismiss a paper they didn't understand — the work isn't bad, it's just unreadable to them.
+**Translate terminology for readers outside your subfield.** In each
+abstract or introduction, check what the target readers would assume each
+technical noun means. Where that differs, translate it. For example, a
+formal “specification” can be a “provable guarantee”, and “spec generation”
+can be “extracting a formal property to prove.” Pair with Sentence-Level
+Prose Discipline in `writing/ml_research/ml_research_writing.md`. Apply
+#7 (audience translation), #8 (bridge before escalating), #9 (attach critique
+to fact) and #10 (name the missing capability without pejoratives).
 
 ## Trigger Rule 27
 
-27. **Q&A leads with a direct one-line answer; chat replies carry no opening TLDR label.** **Chat responses (Brando, 11-02-2026):** never open a chat reply with `**A (TLDR):**`, `**TLDR-start:**` or any other TLDR label; it is the retired opening TLDR under another name ("the A (TLDR) should not exist at the beginning"). Answer directly in the plain first sentence, and keep the only TLDR at the end (`**TLDR-end:**`, Hard Rule 4). The `TASK`/`PREDICTED TIME` header that Hard Rule 4 requires for runs over 2 minutes is a task label plus timer, not a TLDR, and is allowed. The rest of this rule applies to written explainer docs only. _Trigger: answering a substantive question in a written explainer doc (`concepts.md`, FAQ, design-decision write-up)._ Format: first content line of the answer is `**A (TLDR):** <one sentence direct answer>`. Then `**Detail.**` (or equivalent) introduces the longer explanation. The TLDR line must (a) actually answer the question, (b) fit on one line, (c) avoid hedging, (d) avoid restating the question. **Why:** Brando reads many auto-generated Q&As per day and cannot scan a wall of text to extract the answer — a missing or weak direct-answer-first makes the explainer unverifiable in practice. **Distinct from Hard Rule 4 (response-level closing TLDR) and Trigger Rule 16 (file-level doc TLDR):** rule 4 is the chat-response TLDR, rule 16 is the file-header TLDR, rule 27 is the per-Q&A direct-answer-first format inside any explainer content. All three can fire at once on a single response that contains a Q&A inside a doc inside a chat reply. Anchored at [`archive/experiments/01_self_hosted_openclaw/concepts.md`](../archive/experiments/01_self_hosted_openclaw/concepts.md) which establishes the format.
+**Answer directly on the first line.** In chat, use a plain first sentence
+without `**A (TLDR):**`, `**TLDR-start:**` or any other opening summary label.
+Use the required `TASK` and `PREDICTED TIME` header for runs over two minutes
+and put the chat summary at the end (Hard Rule 4).
+
+**Format each substantive answer inside an explainer doc.** In a
+`concepts.md`, FAQ or design-decision write-up, start the answer with
+`**A (TLDR):** <one sentence direct answer>`, then `**Detail.**` or
+equivalent. Fit the direct answer on one line without hedging or restating
+the question. Rule 16's file header and Hard Rule 4's `**TLDR-end:**` line
+still apply when writing an explainer in a chat response.
+[Format example](../archive/experiments/01_self_hosted_openclaw/concepts.md)
 
 ## Trigger Rule 41
 
-41. **Score every proposed next task with a predicted priority `x/10`, and list tasks in that order.** _Trigger: you present Brando with one or more tasks, next steps, follow-ups, options, or open items -- a "next steps" list, a project inventory, a dispatch menu, a results hand-back with follow-ups, a quality assurance (QA) finding list you are not fixing yourself. Also the end of a substantive reply, even when the reply itself was not a menu._ Before writing the list, work out in your own reasoning (not in the reply) what each item is worth doing *next* and why: what breaks or slips if it is not done (a deadline, a blocked collaborator, a wrong number in a paper), what it unblocks, how cheap it is relative to that, and how sure you are. Then start every item with one `[p N/10]` tag (`p` means predicted priority; `N` is the score), follow it with a short clause giving the deciding reason, and order the list from highest to lowest score (ties: the cheaper one first). The score predicts how much the item matters next, not its effort or difficulty: **9-10** do it first, a hard deadline or a live wrong result depends on it; **6-8** this week; **3-5** worth doing, nothing depends on it yet; **1-2** close, archive, or drop. The tag and the reason live inside the item's one-sentence budget, not on top of it. If two items cannot be ranked, name the fact that would decide it instead of averaging; if a score hinges on a date or fact you could not verify (an unconfirmed deadline), say so next to the tag. A single follow-up still gets its tag. **Substantive replies end with this list:** three to six items, immediately before the closing TLDR. Skip it only for a one-line acknowledgement or when there is genuinely no next action. Do not invent work to fill the list. **A 9 or 10 is an instruction to do it, not a suggestion to wait.** Brando, 10-18-2026: if a next step scores 9 or 10, start it in that same turn without asking, including the top of the list when he says to do the top items. Model spend inside that item is allowed only when the run is already approved, it stays inside the standing pause cap and daily budget, and it does not buy credits, raise a limit, or open a new large unapproved job. If the 9 or 10 would exhaust the remaining budget, overlap another large paid run, or break a hard rule, do the non-spending part and name the limit. A 6–8 waits unless he asks for those items too.
-    **Why:** Brando reads these lists between meetings and on a phone. An unordered list of seven "important" strands makes him redo the triage the agent already had the context to do, while an ordered list with a stated reason can be corrected in one line ("no, 74 before 76") instead of re-derived. Stated by Brando 2026-09-08. On 10-18-2026, after two status replies that omitted the list: "I was hoping at the end of each or most responses there is a list on next steps with x/10 ratings on suggestions on what to do."
-    **How to apply:** combine with Trigger Rule 36's model + effort recommendation -- the priority tag goes first: `[p 8/10] experiment 76 judge selection, because the paper's headline metric depends on it -- Claude Code Fable 5.1 max`. Keep the scores honest across replies: the same item should not drift from 8 to 4 without a stated reason. This list is the closing block of the response envelope in Hard Rule 4 (before `TLDR-end`).
+**Grade and order every proposed next step.** Apply when presenting Brando
+with tasks, options, follow-ups, open items or quality assurance findings
+you are handing back, and when closing a substantive reply. Assess what
+slips, what the step unblocks, its relative cost and your confidence.
+Score what matters next and give the deciding reason in one sentence per
+item. Start each with `[p N/10]` (predicted priority), highest first, cheaper
+first on ties. A single follow-up gets a score too. If the order is unclear,
+name the fact that would decide it. Flag unverified facts or dates that
+affect scores next to the tag and explain any material score change
+across replies.
+
+- **9–10** Do first in this turn without asking, including when Brando
+  asks for the top items. Reserve for hard deadlines or live issues such
+  as a wrong result. Model spend is allowed only in an approved run within
+  the standing pause cap and daily budget. Never buy credits, raise a
+  limit or open an unapproved large job. If the step would exhaust the
+  budget, overlap another large paid run or break a hard rule, do its
+  non-spending part and name the limit.
+- **6–8** Do this week. Wait unless Brando asks for these items too.
+- **3–5** Worth doing, with no dependency yet.
+- **1–2** Close, archive or drop.
+
+**Close with three to six items before `TLDR-end`.** Omit the list only
+for a one-line acknowledgment or when no action remains. Never invent
+work to fill it. Put the priority tag before Rule 36's model and effort
+recommendation. Example:
+`[p 8/10] experiment 76 judge selection, because the paper's headline metric depends on it -- Claude Code Fable 5.1 max`.
 
 ## Trigger Rule 53
 
-53. **Dates humans read are month-day-year (`MM-DD-YYYY`), never year-first.** _Trigger: you choose a name that carries a date (a tmux/byobu session, a file, a directory, a branch) or write a date Brando will read (experiment and task `README.md` files, `results.md` ledgers, `CKPT_<task>.md` checkpoint stamps, results summaries, meeting notes, dispatch manifests)._ Write `MM-DD-YYYY`: `vb-e3-local-publication-09-14-2026` in kebab-case names, `fresh_four_agent_firsttask_09_13_2026.md` in snake_case names, `results_summary_09-14-2026__15-20-00.md`, and `09-14-2026 15:20 PDT` in text and in the Rule 44/45 `Created:` / `Last updated:` stamps (from `date "+%m-%d-%Y %H:%M %Z"`). Prefer no date at all in a name when nothing needs one -- tmux prints creation time, git records commit time, and Rule 44/45 checkpoint filenames stay undated. **Exceptions (machine formats and Rule 88 experiment folder suffixes):** experiment directories use `_start_<DDMonYYYY>` and `_end_<DDMonYYYY>` (e.g. `_start_12Nov2026_end_13Nov2026`) under [Trigger Rule 88](research.md#trigger-rule-88), while prose and files inside them keep `MM-DD-YYYY`; fields a tool parses keep that tool's format (Jekyll `_posts/YYYY-MM-DD-slug.md` and front-matter `date:`, ISO 8601 inside JSON/CSV/logs, W&B/API timestamps, `~/.codex/sessions/YYYY/MM/DD` paths). **Do not rewrite history:** existing filenames, session names, committed record paths and frozen evidence keep their original spelling; the rule applies to names and text written from now on, and a live record is converted only when it is edited anyway. **Why:** Brando, 09-14-2026, seeing `vb-e2-generation-review-20260913` in `tmux ls` and `fresh_four_agent_firsttask_20260913.md` in `experiments/`: "why is the year at the beginning, it should be at the end. I want month, day, year please" -- and the same for checkpoint file names and experiment README files. No rule had asked for year-first; agents copied the old year-first results-summary and checkpoint-stamp formats, which this rule supersedes.
+**Use month-day-year (`MM-DD-YYYY`) for human dates.** Apply to new dated
+session, file, directory or branch names and anything Brando reads, including
+`README.md`, `results.md`, `CKPT_<task>.md`, summaries, notes and manifests.
+Examples:
+`vb-e3-local-publication-09-14-2026`, `fresh_four_agent_firsttask_09_13_2026.md`
+and `results_summary_09-14-2026__15-20-00.md`. For prose and Rule 44/45
+`Created:` and `Last updated:` stamps, use `09-14-2026 15:20 PDT` from
+`date "+%m-%d-%Y %H:%M %Z"`. Leave names undated when a date adds nothing.
+Rule 44/45 checkpoint filenames stay undated.
+
+- **Preserve experiment and machine formats.** Use `_start_<DDMonYYYY>`
+  and `_end_<DDMonYYYY>` (e.g., `_start_12Nov2026_end_13Nov2026`) for
+  experiment directories. Keep month-day-year in their files and prose.
+  Preserve tool-parsed formats such as Jekyll `_posts/YYYY-MM-DD-slug.md`
+  and front matter `date:`, ISO 8601 in JSON/CSV/logs, W&B and API timestamps,
+  and `~/.codex/sessions/YYYY/MM/DD` paths.
+  [Experiment directory naming](research.md#trigger-rule-88)
+- **Keep historical spelling.** Preserve existing file and session names,
+  committed paths and frozen evidence. Convert a live record only when
+  editing it anyway.
 
 ## Trigger Rule 54
 
-54. **Refer to experiments by their complete folder name, never by a bare number or label.** _Trigger: you mention any experiment, workstream or task in a chat message, TLDR, checkpoint, results ledger, README, status table, commit message or email._ Write the full directory name exactly as it exists on disk -- `experiments/83_E3_vals_direct_api_theorem_coverage/`, `experiments/75_J1_validating_formal_spec_judge_train_val_test/`, `research_archive/experiments/<full name>/` for archived homes -- at least the first time in every section and in every table row, and always in a TLDR. Bare forms such as "E3", "expt 75", "J1" or "the 76 pilot" are never enough on their own: the number and the label are meaningful only to the agent that assigned them. A shortened form is allowed only in the same paragraph, immediately after the full name has appeared, and a descriptive phrase ("the full-benchmark run", "the judge-validation study") is better than a label. This extends Trigger Rule 39 (a folder name must say what the experiment IS) from how folders are named to how they are cited. **Papers and submissions follow the same rule (Brando, 10-26-2026: "always say the title? too?"):** whenever you name a paper, review or submission by number (a TMLR, ICLR or NeurIPS number such as "TMLR 10052", an arXiv id, a DMLR item), give its title in the same message, every message, not only the first time; a bare number means nothing to Brando between meetings. If you do not have the title, look it up or say you do not have it. **Why:** Brando, 09-15-2026, reading a status report that cited "75", "E3" and "J1": "if you only say like 75 or E3, I'm not gonna know what you're talking about. I prefer if you say the name of the folder, the complete name of the folder for the experiment so that I know what you're talking about. This should be an agents config rule."
+**Use the full experiment folder name.** When citing an experiment,
+workstream or task in chat, summaries, checkpoints, ledgers, READMEs, status
+tables, commits or email, use the exact directory path on first mention in
+every section, in every table row and in every TLDR. Examples:
+`experiments/83_E3_vals_direct_api_theorem_coverage/` and
+`research_archive/experiments/<full name>/`. A shorter reference is allowed
+only in the same paragraph immediately after the full one. Prefer a
+descriptive phrase like “the judge-validation study” over a bare label.
+Use the descriptive folder naming policy in Rule 39.
+
+**Pair each paper, review or submission number with its title.** Do so in
+every message that names one (e.g., TMLR 10052, an arXiv ID, or an ICLR,
+NeurIPS or DMLR submission). Look up a missing title or say you do not have it.
 
 ## Trigger Rule 79
 
-79. **Spell-check everything before it goes out; a typo in Brando's name or in anything sent in his name is a defect.** _Trigger: you are about to send, post, save or hand over anything a person will read: a chat or WhatsApp message, an email, a Slack or Discord post, a slide, a Doc, Sheet or deck, a README, a commit message, a pull-request body, a paper or blog draft, a form answer._ Reread the final text once, word by word, before sending, and run a spelling check on it when you can (`aspell list`, `codespell` or your editor's checker over the exact text, or, for text you cannot pipe to a checker such as a form field, a second read-through). Fix every misspelling, doubled word, missing or swapped letter, wrong homophone and broken name. **Names are checked against a source, not memory:** Brando's surname is **Miranda** (never "Mirando", "Mirada", "Mirand" or "Miranada"; first name **Brando**, never "Brandon"); spell the name of every other person, lab, venue, model and tool from its source (a contact card, the sender's own signature or an earlier thread, `personal/contacts.md`, the official site), and never "correct" a technical term, identifier, filename, model ID or quoted string to a dictionary word. **Exceptions:** exact quotations, identifiers, code and command text keep their original spelling; add a `[sic]` only when quoting someone else's typo matters. **Existing mail:** when asked to check typos in what someone sent Brando, report them as a short list of `quote -> fix` and change nothing in the original. **Why:** Brando, 10-26-2026, "No fucking typos in my name, or any typo in this email" and "No misspellings"; then, by voice, "It should be an AC rule" -- the habit lived only in one assistant's memory, not in the shared rules every agent loads.
+**Spell-check everything a person will read.** Before sending, posting,
+saving or handing it over, reread the final text word by word. Check the
+exact text with `aspell list`, `codespell` or your editor when available.
+If the text cannot go through a checker, reread it a second time. Fix spelling,
+doubled words, missing and swapped letters, homophones and names.
+
+**Verify names from a source.** Spell Brando Miranda exactly. Check other
+people, labs, venues, models and tools against a contact card, signature,
+earlier thread, `personal/contacts.md` or the official site. Preserve
+technical terms, exact quotes, identifiers, filenames, model IDs, code
+and commands. Use `[sic]` only if another person's typo matters to the quote.
+When checking mail someone already sent Brando, report a short
+`quote -> fix` list and keep the original intact.
 
 ## Trigger Rule 87
 
-87. **Load `assistant` for any assistant or agent work in Brando's name.** _Trigger: you report experiment or research results, hand off a prompt or task, send or draft email/chat in his name, or change a repo for him._ Before acting, read [`skills/assistant/SKILL.md`](../skills/assistant/SKILL.md): label what ran (Lean-checked or reading, DT or no DT, harness and model), suggest model + effort + harness with every hand-off, non-vacuous proofs, no fishy axioms, task preferred over data point, one short table per solver, logs for every job, short results-first replies ending in TLDR-end, no branches. **Why:** Brando, 11-06-2026: "As a skill. Call it assistant skill. You can check if it's out of data [sic] every week on mondays." Credit: ub9sc.
+**Load `assistant` before working in Brando's name.** Read it before
+reporting research, handing off a task or prompt, drafting or sending mail
+or chat for him, or changing a repo for him. Report whether proofs were
+Lean-checked or read, whether differential testing ran, and which harness
+and model ran. Require non-vacuous proofs and avoid questionable axioms.
+Suggest model, effort and harness with each handoff. Prefer “task” to “data
+point”, use one short table per solver, log each job and lead with results
+before a closing TLDR. Use no branches.
+[Assistant skill](../skills/assistant/SKILL.md)
 
 ## Trigger Rule 90
 
-90. **Every note, Doc or log you make carries its date: in the title or filename and at the top of the body.** _Trigger: you create a note, Google Doc, Sheet, deck, log, memo, status page or any saved write-up for Brando (Markdown, Google or other), or update one._ Put the date (`MM-DD-YYYY`, [Trigger Rule 53](#trigger-rule-53)) in the title or filename (`AI accounts that save tokens (11-21-2026)`) **and** on the first lines of the body (`Date: 11-21-2026`). When you update it later, add an `As of MM-DD-YYYY HH:MM TZ` line to each updated part and keep the earlier dated parts, so a reader can tell which facts are current. Check Drive or the repo for an existing note on the same matter first and update that one with a new dated part; never make a duplicate. Chat messages need no date. A file a tool parses keeps that tool's format (Rule 53 exceptions). **Why:** Brando, 11-21-2026: "put it in a google doc with a date, let's always date things (ac repo rule, about making notes)".
+**Date every saved note, Doc or log.** Apply when creating or updating
+notes, Google Docs, Sheets, decks, logs, memos, status pages and other
+saved write-ups for Brando. Check the repo or Drive for an existing note
+first and add a dated part to it. Use `MM-DD-YYYY` in the title or filename
+(e.g., `AI accounts that save tokens (11-21-2026)`) and in the first body
+lines (e.g., `Date: 11-21-2026`). On updates, add
+`As of MM-DD-YYYY HH:MM TZ` to each changed part and keep earlier dated
+parts. Chat needs no date. Preserve tool-parsed formats.
+[Date formats and exceptions](#trigger-rule-53)
 
 ## Guideline Rule 17
 
-17. **Use explicit anchored paths in prose doc references and commands.** Write `~/agents-config/INDEX_RULES.md` or `~/veribench/docs/agent-docs/INDEX.md`, never bare relative references like `docs/agent-docs/`. The user works across many repos and machines, so unanchored paths are ambiguous without context.
+**Anchor paths in prose and commands.** Use `~/agents-config/INDEX_RULES.md`
+or `~/veribench/docs/agent-docs/INDEX.md` so the repository is clear. Avoid
+bare paths like `docs/agent-docs/`.
 
 ## Guideline Rule 20
 
-20. **Every message sent as Brando is in Brando's voice: email, Slack, Discord, X/DMs, GitHub or doc comments, texts.** When sending any message on Brando's behalf, write in first person as Brando, concise, friendly, direct, in his register (casual in chat, plain in email), with no third-person narration about Brando from his own account and no chatbot tells; before sending, re-read it as him and rewrite anything he would not say. Drafts he will paste himself (weekly updates, Trigger Rule 64; tweet threads, Rule 32) follow the same rule. For email also apply the routing rule from Trigger Rule 26. Before drafting or sending any message on his behalf, read [`skills/on-behalf-messages/SKILL.md`](../skills/on-behalf-messages/SKILL.md) and use its greeting and closing block. The voice rules in [`personal/email-signature.md`](../personal/email-signature.md) apply to every channel. Messages only to Brando, including Rule 70 notifications, keep their own format. **Why:** Brando, 10-02-2026: "for slack, discord, email msgs etc you should always use my voice"; the guideline previously named email only.
+**Write in Brando's voice in every channel.** Before drafting or sending,
+load the [on-behalf messaging skill](../skills/on-behalf-messages/SKILL.md).
+In email, chat, texts, social
+messages and GitHub or document comments, use his first-person, concise,
+friendly register (casual in chat, plain in mail). Reread as Brando before
+sending and remove third-person narration about him and chatbot phrasing.
+Apply to paste-ready drafts too, including weekly updates (Rule 64) and
+tweet threads (Rule 32). For email use Rule 26 routing and the signature.
+The signature's voice guidance applies across channels.
+[Email signature](../personal/email-signature.md)
+
+**Send once per recipient per request.** Edit the draft in place or supersede
+all older drafts before sending so only the latest can go out. Check the sent
+folder or channel before retrying.

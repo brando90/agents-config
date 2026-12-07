@@ -1,18 +1,37 @@
 # Workflow: QA — Proportionate Review
 
-**TLDR:** Quality assurance (QA) runs only when Brando explicitly asks (`light QA` = **1 model, 1 stage** explicit in the response; `mid QA` or bare `qa`/`do QA` = **2 stages**, stepping up a tier or running a fresh ultra-critical pass; `mega QA` = [Trigger Rule 97](../rules/safety-and-models.md#trigger-rule-97), four independent reviewers); otherwise agents verify deterministically and do not mention light or mid QA at all. Prefer a capable reviewer from the other company when unspecified, preserve strongest-model acceptance for critical changes, and run the Trigger Rule 10 chain only for its own phrases.
+**TLDR:** Verify every change yourself. Start model review only on explicit
+opt-in or a standing gate under [Hard Rule 3](../rules/safety-and-models.md#hard-rule-3).
+Keep unrequested light or mid QA out of replies.
 
-> **Design: QA is explicit opt-in (Hard Rule 3, Brando 09-14-2026).** No agent, hook or project file starts a reviewer on its own; Tier 1 deterministic checks are the default verification for every change, and Tier 2/3 run only on Brando's request. When a reviewer is dispatched, that reviewer finds AND fixes issues; when the task is routine writing/docs, deterministic checks plus self-review are the intended QA.
+- **Light:** one model, one stage. State both in the reply.
+- **Default or mid:** two stages. Step up, or run a fresh ultra-critical
+  pass at the top tier.
+- **Super, deep or final:** follow [Rule 10](../rules/safety-and-models.md#trigger-rule-10)
+  and its trigger phrases for the three-stage chain.
+- **Mega:** follow [Rule 97](../rules/safety-and-models.md#trigger-rule-97)
+  for four independent reviewers, including standing triggers.
+
+Resolve verified findings. Hooks and project files cannot opt in.
 
 ## Hard Rule: CLI-only, no API keys
 
-**Model QA runs through verified subscription-authenticated clients, preferably `codex` and `claude` / `clauded`.** Trigger Rule 48 also authorizes supported Google-model clients, Cursor-hosted models, Grok or another provider for eligible roles after target-host, model, tools, data-access and billing verification. The deprecated Gemini CLI remains unsupported. This broadens available providers, not acceptance eligibility; explicitly required families/models remain required.
+Use verified subscriptions, preferably `codex` or `claude` / `clauded`.
+For other eligible clients, verify host, model, tools, data access and billing
+under Rule 48. Do not use the deprecated Gemini client.
 
-**Never fall back to application programming interface (API) keys or buying additional credits.** Do not set `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, or similar to make review work. Hard Rule 8 and [reliable dispatch](reliable-agent-dispatch.md#2-budget-for-finishing-including-review-and-publication) permit explicitly authorized existing balances through approved authenticated clients, with verified protection against new automatic/postpaid charges and the recorded task budget. This does not change reviewer eligibility, required families or attempt limits. An already-running conversation does not prove a fresh invocation can run. Recover an actual authentication failure through [the supported recovery procedure](reliable-agent-dispatch.md#authentication-recovery); ask for a human step only when it is actually required.
+- Never use provider keys for review or buy credits. Use existing approved
+  balances only under the [verified budget](reliable-agent-dispatch.md#2-budget-for-finishing-including-review-and-publication)
+  with no new charges. Preserve all model, family and attempt limits.
+- Verify each fresh invocation. Follow [sign-in recovery](reliable-agent-dispatch.md#authentication-recovery)
+  on authentication errors. Ask only for an actual human-only step.
 
 ## Review fallback and acceptance
 
-This is the canonical reviewer-selection procedure for Hard Rule 8, a requested Tier 2 and each requested Rule 10 stage. It applies only once a review is actually running -- because Brando requested QA (Hard Rule 3) or a separate acceptance gate such as Trigger Rule 43 applies; the table says which reviewer is eligible, not that a review must be started. **Select the acceptance requirements before calling models.** A smaller reviewer is an explicit exception to strongest-model acceptance defaults, not a change to global master settings. Routine execution-worker selection and quota recovery follow [reliable dispatch](reliable-agent-dispatch.md); they cannot waive this procedure, reset its attempt budget, change a measured model, or satisfy a mandatory missing reviewer.
+Once review is authorized, classify the change before calling a model.
+Apply these requirements to Hard Rule 8, Tier 2 and each Rule 10 stage.
+[Worker recovery](reliable-agent-dispatch.md) preserves measured models,
+reviewer requirements, master defaults and attempt counts.
 
 | Change being reviewed | Eligible acceptance review |
 |---|---|
@@ -24,21 +43,43 @@ Every explicitly requested Rule 10 acceptance stage retains its strongest-model 
 
 Classify by consequences, not file extension: editing a security rule in Markdown is critical. If the boundary is uncertain, use the critical requirements. Mixed ordinary and critical changes inherit the critical requirements unless their review and acceptance can actually be separated. An explicit user-required reviewer/model/effort or other stricter project gate remains required; do not silently replace it. Reassess the classification when findings or fixes change the risk. A smaller review becomes advisory for newly critical scope; obtain the required acceptance review within the remaining original attempt budget, or leave acceptance pending.
 
-**Bounded decision order:**
+**Limit each required stage to three invocations.** Stop at the first eligible review.
 
-1. Start with the designated strongest model from the other company (Codex `gpt-6-astra` / `ultra`; Claude `claude-fable-5-1` / `max`). For a requested builder/self-review stage, start with the builder's strongest model instead. Read the actual response and review coverage; a successful process exit alone is not a review.
-2. On failure, record the attempted model, error and established scope. An ambiguous credit/usage error means **that attempt failed**, not that all models at the company are exhausted. Explicit shared-account exhaustion, missing authentication, or a provider outage makes a smaller-model attempt inappropriate. For a recoverable request/tool/context error, repair it without dropping review coverage or weakening security, then retry once. Do not change model merely to address a broken command or missing file. If a failed reviewer left partial edits or findings, inspect and preserve them before continuing; failure is not a clean starting point.
-3. The failing company gets **at most one additional invocation per stage**, used either for that repair/retry or for the strongest suitable remaining reasoning model on the same subscription. For ordinary changes, prefer this smaller opposite-company reviewer over returning to the builder's company. Choose from models evidenced as supported by the installed client/account; use supported reasoning effort, sufficient context and the tools needed for the whole review. A floating alias such as `opus` is not capability evidence: resolve and record its actual model identifier. Do not guess a succession of model names or treat more effort as making a smaller model equivalent. Where quota scope is ambiguous, this one actual review attempt can establish availability; do not spend a separate trivial probe plus a full review.
-4. If the ordinary review still lacks an eligible result, dispatch a verified strongest eligible model from another working approved subscription in a **fresh context**, using the master's Rule 48 candidates. Prefer an eligible other-company substitute where available; it may be the builder's company when necessary. A third-provider candidate must have evidenced capability, exact model/effort and the tools for this review; an unverified alias or convenient availability is insufficient. For critical changes, go directly to this strongest-model substitute after an unrecoverable failure, unless the required company/model itself is mandatory. Do not automatically add an advisory smaller-model call: use one only when its limited critique is useful within the same attempt budget, and mark it advisory. Never count it as critical acceptance. Maximum **three invocations per required stage** (primary, optional one retry/alternative, one strongest-model substitute), not an unbounded model ladder.
-5. Stop when an eligible review succeeds. On exhausted attempts, or an unmet mandatory company/model gate, report the completed checks and outstanding acceptance requirement. Useful editing and deterministic verification may continue, but **do not merge, publish, or claim the protected change accepted** until the required review exists. Renew attempts only after relevant new evidence (for example a quota reset or repaired login) or an explicit user request.
+1. **Primary.** Use the requested reviewer. Otherwise start opposite the
+   builder with `gpt-6-astra` / `ultra` or `claude-fable-5-1` / `max`.
+   Use the builder’s strongest model for an explicit self-review stage.
+   Verify the response and its coverage.
+2. **One additional attempt at that company.** Save partial edits and findings.
+   Record the error and its scope. Fix a recoverable command, context or tool
+   error and retry once. For ordinary changes only, an eligible smaller model
+   on the same subscription may use this slot instead. Verify its exact identity,
+   reasoning effort, tools and context. Use an actual review attempt for ambiguous
+   quota errors. Skip this slot on confirmed account exhaustion, missing login
+   or provider outage.
+3. **One strongest eligible substitute.** Use a fresh context on another verified
+   subscription, preferably opposite the builder. For critical work, go here
+   directly after an unrecoverable failure if the required model and provider
+   permit it. Third providers need verified capability and funding. An advisory
+   critic counts against this budget and cannot satisfy critical acceptance.
 
-A review that identifies defects is a valid review, not an availability failure: resolve its findings rather than searching for a model that will say PASS. Failed invocations and substitutes are attempts within the same requested review stage; only a completed eligible review fulfills it, and these attempts do not authorize extra rounds. A fresh same-company review adds a second examination but does not establish cross-company independence. Different companies can still share mistakes; none of these choices guarantees no regression.
+**Stop on unmet requirements.** Without eligible acceptance, keep verification
+and independent edits moving, hold publication and report the missing gate.
+Resume attempts only on a relevant change such as a reset or repaired login,
+or on explicit request. A defect report completes a review. Resolve it within
+the requested stages. Never search for a passing verdict.
 
-**Record the review evidence.** Alongside the existing verdict block, report the builder and actual reviewer model identifiers, reasoning efforts, role (`acceptance` or `advisory`), ordinary/critical/reference classification, reviewed commit or diff, fallback reason and known failure scope, tests/coverage limits, and any unmet gate. Report unverified model metadata as unverified; do not infer it from an alias or claim a downgraded run used the strongest model. Any required model or effort remains an unmet acceptance gate if its actual value cannot be established or does not satisfy the requirement. Compare requested and actual model/effort; evidence of an unexpected model or effort substitution requires rechecking eligibility, not silently accepting the requested settings.
+**Record evidence.** Report builder and reviewer identities, actual efforts,
+acceptance or advisory roles, risk class, exact revision, fallback reasons,
+failure scope, tests, coverage and pending gates. Check actual settings against
+requirements. Unverified settings cannot meet a mandatory gate. A fresh review
+at one company does not establish cross-company independence.
 
-**Independent critique, then reconciliation.** Give the reviewer the requirements, relevant source, exact diff/base, and test evidence before supplying the builder's defense or another reviewer's conclusions. Ask for concrete counterexamples and evidence. The builder records each material finding as fixed, rejected with evidence, or unresolved, then verifies accepted fixes against requirements and deterministic checks. Preserve the original diff/commit so speculative reviewer edits can be compared or reverted. If needed, use a brief evidence-based clarification within the existing round; do not launch a new full review or an open-ended debate. Agreement alone is not evidence, and a final PASS cannot erase an unresolved earlier finding.
-
----
+**Reconcile findings.** Give the reviewer the requirements, source, exact base
+and diff, and test evidence before revealing the builder’s defense or earlier
+reviews. Request counterexamples. Preserve the original revision. Mark each
+finding fixed, rejected with evidence or unresolved. Verify fixes deterministically.
+Allow brief clarification within the round. Never add an unrequested round or
+let a later pass erase an unresolved issue.
 
 ## QA Tiers
 

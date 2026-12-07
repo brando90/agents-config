@@ -29,7 +29,11 @@ This guide is loaded for ML papers aimed at top venues (NeurIPS, ICML, ICLR) and
 7. **No hype.** Drop "novel," "unprecedented," "revolutionary," "first of its kind," "for the first time," "fundamentally changes," and capability-ranking marketing shorthand like "frontier" / "sub-frontier" (see § Sentence-Level Prose Discipline #11). Let the result speak. Removing hype is anti-rejection insurance for top venues.
 8. **Be willing to argue against the paper.** If a number, framing, or claim looks fishy, mark it with `% TODO(internal-review): <concern>` in the LaTeX source and surface it to Brando before merging. The cheapest reviewer is an internal one.
 9. **Disclose negatives.** Failed configurations, ablations that hurt, models that didn't work — these belong in the appendix, not deleted. Top venues reward honesty about what doesn't work; reviewers punish the appearance of cherry-picking.
-10. **No stale echoes — propagate every results change across the whole paper.** A headline number, table value, metric definition, judge / model name, or artifact path is almost always echoed elsewhere: abstract, intro, captions, the appendix, the reproducibility / checklist appendix. When you change one, the copies go stale silently. Before finishing any results edit, `grep -rn` the old value (and every alias of it) across all `.tex` and reconcile every hit in the same change. A main-table update that leaves the appendix citing the old number, the old results path (e.g. an `experiments/NN_.../results/` directory), or the old judge name reads as careless to reviewers and breaks reproducibility. **Test:** could a reviewer find two different values for the same quantity, or a path / judge name that no longer matches the main table? If yes, you are not done.
+10. **Reconcile repeated results.** When a value, metric definition, judge,
+    model or artifact path changes, run `grep -rn` for the old text and every
+    alias across all `.tex` files. Reconcile every match in the same edit.
+    Check the abstract, introduction, tables, captions, appendices and
+    reproducibility checklists against the source and each other.
 11. **Paper and experiment records agree.** The experiment's committed receipts and Markdown report are the source of truth. Each paper number cites its source in a `% Provenance:` comment, and a change on either side updates the other in the same change. Report statistics as [`workflows/statistics-reporting.md`](../../../workflows/statistics-reporting.md) asks, including absolute agreement whenever a judge's level is interpreted.
 
 **Why:** Top-venue / award-aiming papers are read closely by adversarial reviewers and re-read by future researchers for years. One unsourced number, one unverified proof, or one over-extrapolated claim can sink the paper — and it embarrasses Brando and the lab. **Cheap test:** every assertion you place in the paper, you should be willing to defend in a rebuttal. If you wouldn't, it doesn't belong.
@@ -44,7 +48,11 @@ A good heuristic for structuring an impactful contribution:
 >
 > Identify the assumption in prior work → flip it → that's your contribution. The bit flip is the atom of your paper's narrative.
 
-**Important — CS197 jargon boundary (≡ `INDEX_RULES.md` Trigger Rule 23):** "Bit flip" and the other CS197 / Sanmi-lab planning terms — `the bit`, `flip the bit`, `vectoring`, `(research) velocity`, `north star`, `killer demo` — are shorthand between you and Brando. Use them freely in `%` LaTeX comments to guide structure (e.g., `% bit flip: prior work assumes X, we show Y`), and they appear throughout this guide as planning vocabulary. But **never write any of them in reader-facing paper prose** — no `\section{...}` titles, no abstract body, no intro prose, no captions, no slides. The published text must read as normal professional scientific writing — present the problem, the gap, and your solution directly. ~99% of readers haven't taken CS197; these terms read as in-group jargon to everyone else and signal an unpolished paper to top-venue reviewers.
+**Keep planning language in source comments.** Follow [Rule 23](../../../rules/responses.md#trigger-rule-23).
+Use “bit flip”, “the bit”, “flip the bit”, “vectoring”, “research velocity”,
+“north star” and “killer demo” only in planning or `%` comments. In headings,
+abstracts, introductions, captions, slides and other published text, state the
+problem, the gap and the proposed solution directly.
 
 ---
 

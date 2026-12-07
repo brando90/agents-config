@@ -6,11 +6,20 @@ or the phone's Git inbox. Use direct mode and put any agent command, explicit
 model settings, and completion protocol inside the job; the legacy smart-mode
 wrappers have stale defaults and have not been repaired by this documentation.
 
-Before choosing a transport, complete [reliable agent dispatch](reliable-agent-dispatch.md) under Trigger Rule 48: explicit phase-appropriate models and effort, shared usage/finishing budget, verified remote runbook/checkpoint delivery, and a tested remote recovery/watch plan. The transports below launch commands; they do not supply cross-provider recovery on their own. A regular worker can execute a strong master's concrete plan, while acceptance and measured-model pins remain fixed.
+Before choosing a transport:
 
-For every measured solver/agent evaluation, also apply [the full-set uninterrupted evaluation contract](expts-and-results.md#uninterrupted-evaluation-of-the-full-declared-set). The dispatched job owns all declared cells, bounded initial/continuation prompts, cumulative accounting and final-artifact/check receipts. Verify scheduler/client/watchdog timeouts cover the planned work and finalization; neither a coordinator disconnect nor a successful smoke task may end the remaining evaluation. A transport launch or exit code is not a full-set completion receipt.
-
-From an external laptop network, use the [verified official SSH gateway route](../machine/snap.md#internet-only-laptop-dispatch-through-the-official-gateway) before treating direct-node timeouts as a cluster outage or requiring an interactive VPN login. Existing launchers inherit the scoped SSH configuration; authentication, host identity and Slurm allocation checks still apply.
+1. Follow [Rule 48’s dispatch procedure](reliable-agent-dispatch.md). Choose
+   model and effort by phase, budget shared usage through publication, verify
+   remote runbook and checkpoint delivery, and test remote recovery. Keep
+   reviewer and measured-model requirements fixed.
+2. For [measured evaluations](expts-and-results.md#uninterrupted-evaluation-of-the-full-declared-set),
+   assign all declared cases, bounded continuation prompts, cumulative accounting
+   and final checks to the job. Allow time for finalization in every scheduler,
+   client and watchdog. Continue after a smoke test or coordinator disconnect.
+   Verify the final artifacts even after a successful exit.
+3. Off campus, check the [official gateway](../machine/snap.md#internet-only-laptop-dispatch-through-the-official-gateway)
+   before diagnosing an outage or requesting a VPN login. Check authentication,
+   host identity and Slurm allocation. Launchers inherit the scoped SSH settings.
 
 The optional legacy wrapper is described in
 [`smart-job-agent-prompt.md`](smart-job-agent-prompt.md). Until its launchers
@@ -321,4 +330,23 @@ ls -lt ~/dfs/job_queue/watchers/
 
 ## Keep the editor checkout current
 
-The dispatcher owns one periodic local catch-up schedule under [Trigger Rule 46](../INDEX_RULES.md), normally every 30 minutes, plus an initial verified check. Record the actual schedule identifier, target checkout, last successful run and before/after commits in the master checkpoint. Remote workers still finish and publish independently while the laptop sleeps. Bound the total check duration, individual operations, lock acquisition and retries; prevent overlapping invocations before writing state. Apply ownership checks to reused isolated checkouts too. fetch and verify their main landings, pin the fetched main commit, then use `git merge --ff-only --no-autostash --no-overwrite-ignore <checked-commit>` in the user-designated editor checkout only when exclusive write ownership is held for the entire check/update/verification window (coordinate active owners; a lock works only if all writers respect it), it is on main without tracked/staged changes or unpublished commits, and incoming files cannot overwrite untracked or ignored work. Otherwise update an owned isolated checkout and state plainly that the editor checkout remains stale; never hide that condition behind a successful fetch or mirror update. Do not create a pull request merely to download an already-merged change. Verify old untracked experiment-name leftovers before preserving them outside the active list. Keep unchanged checks quiet and stop after every job is verified complete or explicitly canceled, required publications are confirmed, and local catch-up finishes, preserving unrelated paused schedules.
+**Follow [Rule 46](../rules/hosts.md#trigger-rule-46) for local catch-up.**
+Remote workers finish and publish independently while the laptop sleeps.
+
+1. **Use one dispatcher catch-up schedule**, normally every 30 minutes. Verify the
+   first run. Record the schedule ID, checkout, last success and before/after
+   commits in the master checkpoint. Bound the run, operations, lock wait
+   and retries. Prevent overlaps before writing state.
+2. **Verify the landing and pin the fetched commit.** Coordinate with all
+   writers for exclusive ownership through verification. A lock helps only
+   when every writer respects it. Check for clean `main`, no unpublished
+   commits and no untracked or ignored files at risk. Then run
+   `git merge --ff-only --no-autostash --no-overwrite-ignore <checked-commit>`.
+3. **If any check fails**, update an owned isolated checkout and report the
+   editor checkout as stale. Never hide it behind a successful fetch.
+   Check ownership on reuse. Never open a pull
+   request to download a merged change. Verify and preserve old untracked
+   experiment names outside the active list.
+4. **Stay quiet on unchanged checks.** Stop once all jobs are verified complete
+   or explicitly canceled, publication is confirmed and local catch-up finishes.
+   Leave unrelated paused schedules alone.
