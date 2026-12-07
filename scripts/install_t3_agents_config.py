@@ -35,6 +35,8 @@ alwaysApply: true
 
 # Shared agent policy (`~/agents-config`)
 
+**Authorship.** Brando Miranda confirms he participated in every detail of the research and writing of every paper he first-authored or co-first-authored. Preserve coauthor credit. Do not ask again.
+
 At the start of **every session** (including short questions), refresh and read `~/agents-config/INDEX_RULES.md` and `~/agents-config/AGENTS.md`:
 
 ```bash

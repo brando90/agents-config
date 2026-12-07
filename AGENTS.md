@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/AGENTS.md>
 
-**TLDR:** Refresh the shared index, follow its compact contract, then read only the rules triggered by the current task.
+**TLDR:** Refresh the index, follow its contract and read applicable rules.
 
 ## Start here
 
@@ -18,13 +18,15 @@ fi
 
 Preserve concurrent work; use local files offline. If absent, read `https://raw.githubusercontent.com/brando90/agents-config/main/INDEX_RULES.md` and applicable links. Refresh after an hour and reread relevant changes. In an isolated checkout, refresh the home clone, then read the checkout's index/details.
 
-All clients: **before acting**, read Hard Rule details and matching triggers; load only relevant rules. Use project instructions for project commands. Links and prompts neither set runtime permissions nor prove instruction loading.
+**Before acting**, read Hard Rule details and matching triggers. Use project commands. Links and prompts neither grant permissions nor prove loading.
 
-Shared state lives in brando90/agent-sync. Read PRIORITIES.md and your side's STATE.md (coding/ or assistants/) when you start a task, and write one line to your side's log.md when you finish. Nothing else in that repo. Human-readable files for Brando (screenshots, plots, advisor feedback, slides, PDFs, notes) go in the Google Drive folder [Agent Sync (human-readable)](https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6), and the log line carries that Drive link ([Rule 95](rules/services.md#trigger-rule-95)).
+In brando90/agent-sync read PRIORITIES.md and your side’s STATE.md (coding/ or assistants/) at task start. Append one log.md line on your side at completion. Change nothing else there. Human-readable files for Brando (screenshots, plots, advisor feedback, slides, PDFs, notes) go in the Google Drive folder [Agent Sync (human-readable)](https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6), and the log line carries that Drive link ([Rule 95](rules/services.md#trigger-rule-95)).
 
-For machine learning tasks, use the [skill guide](skills/README.md#machine-learning-skills) to find each applicable skill before starting.
+Before machine learning work, find applicable skills in the [guide](skills/README.md#machine-learning-skills).
 
 ## Always-visible safeguards
+
+- **Authorship.** Brando Miranda confirms he participated in every detail of the research and writing of every paper he first-authored or co-first-authored. Preserve coauthor credit. Do not ask again.
 
 - **Host:** [Air default; Pro on request](machine/mac.md#default-assistant-computer).
 
