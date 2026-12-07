@@ -2,92 +2,336 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/rules/hosts.md>
 
-**TLDR:** Read the matching rule sections when routed here by `~/agents-config/INDEX_RULES.md`; this is on-demand policy, not startup reading. Existing rule numbers remain stable.
+**TLDR:** Read the matching sections when routed here by `~/agents-config/INDEX_RULES.md`.
 
 ## Trigger Rule 38
 
-38. **Verify the SNAP access route and run the health check before dispatch.** _Trigger: connecting to a Stanford SNAP node, recovering its connection, or starting an agent, experiment, benchmark, watcher or setup command there._ Before asking for Cisco virtual private network (VPN) sign-in, Duo approval or a password-manager unlock, follow [connection recovery before Cisco](../machine/snap.md#connection-recovery-before-cisco): inspect the effective Secure Shell (SSH) route and test the official `whale.stanford.edu` gateway only when the shared cooldown permits it. A direct-node timeout alone is not a VPN requirement or a cluster outage. Before dispatch, run `bash ~/agents-config/scripts/snap_health.sh --node <host>` (or the no-argument all-node audit when choosing a host), and do not dispatch onto a node with an unresolved `FAIL` relevant to the job. `--smoke` is opt-in because it spends subscription tokens. Use one dedicated DFS clone per agent job; never repair a dirty shared working tree with stash/reset/checkout. See [`machine/snap.md`](../machine/snap.md) § "Cluster health" for canonical tool paths, LFS headroom, Slurm access, and the exact Git fetch refspec. **Automatic reconnect is allowed (Brando, 11-06-2026), with one shared rate limit and failure backoff across skampere1–3 and mercury1–2.** Reuse existing connections; fresh connections share a 10-minute minimum interval and failures before a target greeting back off 15, 20, 30, then 60 minutes. Install the scoped SSH guard and extend the quiet period during a suspected block; never bypass it with an explicit proxy or a diagnostic loop. Leave other remote-workspace connections and keytab renewal unchanged. See [do not flood the gateway](../machine/snap.md#do-not-flood-the-gateway-10-15-2026) for installation, scope and limitations.
+**Verify the SNAP route and run the health check before dispatch.**
+
+_Trigger: connecting to a Stanford Network Analysis Project (SNAP) node, recovering
+its connection, or starting an agent, experiment, benchmark, watcher or setup command there._
+
+1. Before asking for Cisco virtual private network (VPN) sign-in, Duo approval or a
+   password-manager unlock, inspect the effective Secure Shell (SSH) route and test the
+   official `whale.stanford.edu` gateway only when the shared cooldown permits. A
+   direct-node timeout alone establishes neither a VPN requirement nor a cluster outage.
+   [Connection recovery before Cisco](../machine/snap.md#connection-recovery-before-cisco)
+2. Reuse connections. Automatic reconnect is allowed across skampere1–3 and mercury1–2.
+   Share one 10-minute minimum interval between fresh connections across all five hosts.
+   After failures before a target greeting, back off 15, 20, 30, then 60 minutes.
+   Install the scoped SSH guard and extend the quiet period during a suspected block.
+   Never bypass it with an explicit proxy or diagnostic loop. Leave other remote-workspace
+   connections and keytab renewal unchanged.
+   [Do not flood the gateway](../machine/snap.md#do-not-flood-the-gateway-10-15-2026)
+3. Before dispatch run `bash ~/agents-config/scripts/snap_health.sh --node <host>`,
+   or run the no-argument audit when choosing a host. Block dispatch on an unresolved
+   `FAIL` relevant to the job. Use `--smoke` only with opt-in because it spends
+   subscription tokens. Follow "Cluster health" for canonical tool paths, local file
+   system (LFS) headroom, Slurm access and the exact Git fetch refspec.
+   [SNAP guide](../machine/snap.md)
+4. Give each agent job a dedicated distributed file system (DFS) clone. Never repair a
+   dirty shared tree with stash, reset or checkout.
 
 ## Trigger Rule 46
 
-46. **A remote worker lands its own work: branch, pull request (PR), requested quality assurance (QA), merge to `main` at once, and the dispatcher pulls.** _Trigger: a worker dispatched to a Stanford Network Analysis Project (SNAP) cluster node (or to any machine other than the one its dispatcher runs on) finishes a task, or a phase whose result belongs on `main`._ The worker never parks a finished result on a branch and never waits for the laptop. (1) **PR as the record:** it pushes its task branch (the Rule 42 name) and opens a PR with `gh pr create` whose body documents the work -- TLDR (too long; didn't read) summary, what changed and why, the verification commands with their exit codes, the QA verdict block when requested, the model identifiers (IDs) actually used (Hard Rule 8; both families for a gold-reference edit (benchmark reference data), Trigger Rule 43), and the paths of its `results.md` (Rule 37) and `CKPT_<task>.md` (`CKPT` means checkpoint; Rule 44). (2) **QA on the branch:** it runs the QA tier the runbook names, and only if Brando requested one (Hard Rule 3: QA is explicit opt-in; light = one review by the other model family, findings applied and verified deterministically; mega = Trigger Rule 10); with no tier named it runs and records the deterministic checks without mentioning QA; otherwise it records the verdict. (3) **Merge immediately, and only what was verified:** note the remote branch's current commit and fetch `origin/main`. Before each rebase, choose a worker-owned local backup-branch name; record that name, the old merge base (the shared ancestor commit of the task branch and fetched `main`), and the fetched `main` commit in the checkpoint. Commit the checkpoint update first so the working tree is clean, then save the current commit (the branch tip) with `git branch <backup-name> HEAD`. Rebase onto that fetched commit (replay the worker commits on the updated base), then compare the rebased content with the saved tip: review `git range-diff <old-base>..<saved-tip> <fetched-main>..HEAD` (the old and new sequences of commit changes) and `git diff <saved-tip> HEAD -- <task-owned-paths>`. Account for every dropped or changed patch: it must already be present upstream, or its replacement must preserve the intended result; restore accidental losses before proceeding. If the new patch series is empty, compare the saved changes directly with fetched `main` instead of treating an empty range or a failed comparison as success. A non-interactive conflict resolution can discard work even when rebase and compilation both exit 0; the comparison is a content review, not an exit-code gate. Re-run the deterministic checks (compile, tests, the targeted grep), then publish the rebased branch with a guarded update of that worker-owned branch only, `git push --force-with-lease=refs/heads/<task>:<previous-remote-commit> origin HEAD:refs/heads/<task>` (stop on rejection and inspect what changed on the remote; `main` is never force-updated). A head match pins the branch being merged, not the destination: `main` can move between the last check and the merge. Shrink that window rather than refusing to land -- rebase, re-verify and merge back to back, and if the merge is rejected because `main` advanced, repeat on the new base instead of merging a stale result. Enforced up-to-date-branch checks or a merge queue (GitHub's ordered merge process) close the window properly, so use and never bypass them where they exist; neither repository this rule governs has them (`agents-config` is unprotected, `veribench`'s plan offers no protection for a private repository, checked 2026-09-09), so there the sequence above IS the landing procedure -- note the residual window in the PR, do not leave the work unmerged. Merge only after deterministic verification succeeded and, when QA was requested, the review returned `VERDICT: PASS` or `FIXED` with `CRITICAL_ISSUES: 0`, binding the merge to the exact commit that was verified: `gh pr merge <number> --rebase --match-head-commit <verified-commit>` (`--squash` only when the branch is a string of intermediate work-in-progress commits with no useful individual history; run any repository-required local verification gate explicitly before merging; `gh pr merge` does not run a local Git pre-push hook, and setting a shell variable such as `VERIBENCH_LIGHT_QA_DONE=1` does not enforce server-side checks). A `FAIL` verdict, or any critical issue, means the PR stays open, the worker reports the failed check, and the worker stops. Confirm `gh pr view <number> --json state,mergeCommit,url` says `MERGED` before reporting a landing; queue acceptance is not a completed merge. Check that state even if the merge command exits nonzero: `gh pr merge --delete-branch` can merge on GitHub, then fail to switch to local `main` because another worktree has it checked out, leaving the remote branch undeleted. In worktree-based runs, omit `--delete-branch` and perform cleanup separately after confirming the merge. For a remaining worker branch, use `git push --force-with-lease=refs/heads/<task>:<verified-commit> origin :refs/heads/<task>` so deletion is refused if another commit has appeared; inspect a rejection instead of deleting the newer work. Verify remote absence with `git ls-remote --exit-code --heads origin refs/heads/<task>` (exit 2 means no matching branch; a connection or authentication failure is not proof of deletion). Defer local Rule 19 cleanup while the worker worktree is active, and record what remains; never switch another session's checkout or delete an active worktree. A cleanup failure is distinct from a failed merge and must not suppress the landing record. (4) **Confirm the landing** in the originating chat with the PR link and verified merge commit. Email a push receipt only if Brando asks for one. If the run also produces a result or run notification under Rules 14 or 70, include the PR link in that notification and use the recipients in Rule 26. (5) **Signal the dispatcher through git**, the one channel that survives the laptop sleeping: after confirming the PR is merged, write into `CKPT_<task>.md` the line `LANDED <merged-commit-id> <pull-request-link> <timestamp>` (the checkpoint entry confirming the merge), refresh its `Last updated:` stamp and the completed phase, and set the ledger `Status: DONE` only when the whole task is finished (a landed phase of a longer campaign stays `RUNNING`); commit these record edits and publish them to `main` through the repository's permitted path (use a fresh record branch and a small follow-up documentation PR, or a direct docs-only push where the gate allows it). A follow-up that only publishes this landing record is part of the original completion: it needs deterministic documentation checks but no new completion email or further `LANDED` record about itself. The dispatcher (usually a Rule 45 master) starts a landing watch when it dispatches -- a loop over `gh pr list --state all --head "<task>" --json number,state,url`, retaining that PR number, then `gh pr view <number> --json state,mergeCommit,url` and `git fetch origin && git show "origin/main:<repo-relative CKPT path>"` for the `LANDED` line (the path inside `git show` is relative to the repository root, even when the runbook records an absolute path). Accept only a line matching this dispatch's exact merged PR URL and merged commit, not an older task or a search-title match -- and on the signal syncs its checkout with `git pull --rebase --autostash origin main`, but only in a checkout it owns exclusively, on local `main`, after confirming that every unpublished commit and uncommitted change there is its own (that pull rewrites the current branch and stashes whatever is in the tree, so another session's work could be rewritten or disturbed without any conflict); when the checkout is shared, it syncs an isolated worktree instead and reports the shared-checkout condition, and it inspects both the rebase result and the stash restoration before reporting success, preserving anything unresolved. Then it refreshes its CKPT and reports LANDED with the PR link.
-    **Local catch-up schedule (Brando, 2026-09-11):** designate one scheduled coordinator per project to check remote progress and synchronize the user's named local checkout, normally every 30 minutes. Verify the schedule is enabled, record its identifier, owner, cadence, checkout paths, last successful run and actual local/remote commit identifiers in the master checkpoint, and perform an initial check. A local schedule requires the computer and app to be available; keep remote execution/recovery independent and reconcile missed changes on the next available run. Fetch and distinguish an open pull request from a verified main landing. To update a user-designated shared checkout, allow only a fast-forward on local `main` while holding an exclusive check/update/verification window agreed with its known writers (a lock alone is insufficient), with no tracked/staged changes or unpublished commits and no untracked/ignored path collisions. Pin the fetched main commit and merge only that inspected commit using `--ff-only --no-autostash --no-overwrite-ignore`; never automatically stash, reset, clean, rebase or switch it. If ownership, activity or file safety is uncertain, synchronize an owned isolated checkout and explicitly report that the checkout open in the editor is still behind. Do not create a pull request just to pull already-merged work. Give each invocation a concrete total deadline, per-operation timeouts and retry limit; prevent overlapping invocations before receipt or checkout writes, and bound lock acquisition. On timeout retain unknown/stale status and defer extended recovery to its owner. Apply the ownership check to reused isolated checkouts too. Report only meaningful progress, completion, changed blockers or sync failures; deduplicate unchanged checks. Pause this coordinator after all owned jobs are verified complete or explicitly canceled, required publications are confirmed and the designated checkout is current, or on explicit cancellation; preserve other manually paused schedules. At a rename, verify one canonical active experiment path and preserve untracked leftovers before moving them out of the active list; a fetch/pull alone does not remove them. This schedule complements Rule 48's remote recovery mechanism and does not itself prove that mechanism works.
-    **Why:** Brando, 2026-09-08, after a queued instruction never reached a master session on a laptop at 0.1 gigabytes (GB) free and 11 GB swap with 21 agent panes (that session was taking about 45 minutes per tool call): "I always want the PRs to be pushed and then immediately merged smartly with main branch. Doing that makes the PR document what we did in the repo. It should be sending brando.science@gmail.com an email about the PRs ... something like that is what we should have for 'remote' snap workers. Once they are done and pushed to main and qa-ed -- the local say master agent that sent that job should be told it's done and do a git pull, smart merge/rebase if needed ... I don't want to deal with my computer freezing/being slow unresponsive again." A worker that lands its own work needs nothing from the laptop, so the laptop being asleep, frozen or on a train costs nothing; the PR is the durable record, the email is the push notification, and the git signal lets any later session, not only the one that dispatched, pick the landing up. The guarded push, the head-matched merge and the ownership check before the autostash pull (temporarily setting aside and restoring local edits) came from the Codex light-QA review of the first draft (2026-09-08): without them a rebase after publishing gets rejected or silently continues against the old remote branch, changes pushed after verification could ride into `main` under the verified verdict, and a shared checkout could have another session's commits rewritten without any conflict.
-    **How to apply:** the dispatch prompt for a remote worker carries this landing protocol verbatim (a dispatched agent may not have read this file) -- branch name, QA tier, merge mode, the email address, the ledger and CKPT paths -- and exports `GH_TOKEN` from `~/keys/.brando90_github_token.txt` so `gh` works unattended; the dispatcher records the landing watch in its Rule 45 CKPT section 4 so a successor can restart it; "smart merge" means rebase, deterministic re-verification, a guarded push of the task branch, then a head-matched rebase-merge, squash only for work-in-progress noise, never a forced update of `main`. Claude Code on a SNAP node authenticates with the long-lived `claude setup-token` token (`export CLAUDE_CODE_OAUTH_TOKEN=$(cat ~/keys/claude_code_oauth_token.txt)`; verified 2026-09-08; it has no Remote Control, so such a worker is inspected through its tmux persistent terminal session and its log), never with a copy of the laptop's interactive login: sharing copied interactive credentials across machines can invalidate another machine's login when the refresh credentials rotate (see the header of `scripts/push_claude_vals_creds.sh`), and the nodes' stored logins were already expired on 2026-09-08. If the token fails, select the next eligible executor from the master's verified Rule 48 plan and record its actual model/effort; do not automatically assign a flagship or change scientific pins. Review dispatches follow Hard Rule 8's separate bounded review procedure. Run the Rule 38 cluster health check before dispatching; the one-line `claude --model claude-sonnet-5 -p PONG` probe is the authentication check for a dispatch that is already authorized to spend, not a substitute for the health check. Probe on the regular tier: a flagship probe cannot tell a missing credential from a spent flagship allowance, and reports a working node as broken whenever the allowance is spent. Entitlement to the model the worker will actually run is proved by the worker starting, not by this probe. Run the worker from a private per-node copy of the `claude` binary with basename `claude-pinned` or `claude` (the executable names recognized by the launcher and board), in a worker-owned directory, with `DISABLE_AUTOUPDATER=1`; never overwrite a copy while a worker is using it (the shared distributed file system (DFS) install is one memory-mapped executable; when it was rewritten on 2026-09-08 every running worker died at once), and keep the laptop-side relocation itself in a named tmux session too, so it survives the dispatcher's own session ending.
+**Land verified remote-worker work on `main` immediately and sync the dispatcher.**
+
+_Trigger: a worker on SNAP or any machine other than the dispatcher's finishes a task
+or a phase whose result belongs on `main`._
+
+1. **Open the pull request (PR) as the record.** Push the Rule 42 task branch and run
+   `gh pr create`. Include a TLDR summary, changes and reasons, verification commands
+   and exit codes, the requested quality assurance (QA) verdict block, actual model IDs
+   (Hard Rule 8, both families for benchmark reference edits under Rule 43), and the
+   `results.md` and `CKPT_<task>.md` paths (Rules 37 and 44).
+2. **Verify the branch.** Run and record the deterministic checks. If Brando requested a
+   QA tier, run the tier named in the runbook and record the verdict (Hard Rule 3).
+   Light QA uses one review by the other model family, followed by fixes and deterministic
+   verification. Follow Hard Rule 3's routing for Rule 10's three-stage chain and Rule 97's
+   mega QA. When no tier is named, omit QA mentions.
+3. **Rebase, verify and merge the exact revision.**
+
+   - Note the remote task branch's current commit and fetch `origin/main`. Before each
+     rebase, record a worker-owned local backup branch name, the old merge base and the
+     fetched `main` commit in the checkpoint. Commit the checkpoint update to leave a
+     clean tree, then save the tip with `git branch <backup-name> HEAD`.
+   - Rebase onto the fetched commit. Inspect the patch series and owned content:
+     `git range-diff <old-base>..<saved-tip> <fetched-main>..HEAD` and
+     `git diff <saved-tip> HEAD -- <task-owned-paths>`. For each dropped or changed
+     patch, prove that it is already upstream or its replacement preserves the result.
+     Restore accidental losses. If the new series is empty, compare the saved changes
+     directly with fetched `main`. Check the actual content even after a successful rebase
+     or compile, especially after non-interactive conflict resolution.
+   - Rerun deterministic checks (compile, tests and targeted grep). Guard the update of
+     the worker-owned task branch with:
+
+     ```bash
+     git push --force-with-lease=refs/heads/<task>:<previous-remote-commit> origin HEAD:refs/heads/<task>
+     ```
+
+     Stop on rejection and inspect the remote change. Never force-update `main`.
+   - Rebase, reverify and merge back to back. The head match pins the task branch.
+     If a merge is rejected because `main` advanced, repeat on the new base. Use enforced
+     up-to-date checks or the merge queue where available. Never bypass them. Without
+     those controls, note the remaining race in the PR and land using this procedure.
+     The 09-09-2026 check found neither control in `agents-config` or `veribench`.
+   - Merge only once deterministic verification succeeds and requested review returns
+     `VERDICT: PASS` or `FIXED` with `CRITICAL_ISSUES: 0`. For `FAIL` or any
+     critical issue, leave the PR open, report the failed check and stop. Run any required
+     local verification gate explicitly. `gh pr merge` skips local Git pre-push hooks,
+     and `VERIBENCH_LIGHT_QA_DONE=1` cannot enforce server-side checks. Use:
+
+     ```bash
+     gh pr merge <number> --rebase --match-head-commit <verified-commit>
+     ```
+
+     Use `--squash` only for intermediate work-in-progress commits whose individual
+     history has no value.
+   - Check `gh pr view <number> --json state,mergeCommit,url` for `MERGED` even if
+     the merge command exits nonzero. Wait for verified merge if the PR is queued.
+     `gh pr merge --delete-branch` can merge remotely and fail to switch to local
+     `main` if another worktree has it checked out. Omit `--delete-branch` in worktrees
+     and handle cleanup after confirming the merge.
+   - Guard deletion of a remaining remote worker branch so a later commit is preserved.
+     Inspect a rejection. Then verify absence (exit code 2 means no matching branch).
+     Connection or authentication errors leave deletion unverified.
+
+     ```bash
+     git push --force-with-lease=refs/heads/<task>:<verified-commit> origin :refs/heads/<task>
+     git ls-remote --exit-code --heads origin refs/heads/<task>
+     ```
+
+     Defer local Rule 19 cleanup while the worktree is active and record what remains.
+     Never switch another session's checkout or delete an active worktree. Report the
+     verified merge even if cleanup fails.
+4. **Confirm the landing in the originating chat.** Give the PR link and verified merge
+   commit. Email a push receipt only on request. Include the PR link in any applicable
+   Rule 14 result or Rule 70 run notice and use Rule 26 recipients.
+5. **Signal and sync through Git.**
+
+   - After confirming the merge, write
+     `LANDED <merged-commit-id> <pull-request-link> <timestamp>` in `CKPT_<task>.md`.
+     Refresh `Last updated:` and the completed phase. Set ledger `Status: DONE` only
+     for the whole task. A landed phase of a longer campaign stays `RUNNING`.
+   - Commit and publish the records to `main` through a permitted route: a fresh record
+     branch with a small follow-up documentation PR, or a direct docs-only push where
+     allowed. A landing-record-only follow-up needs deterministic documentation checks.
+     It sends no new completion email and creates no further `LANDED` record.
+   - Start the dispatcher watch at dispatch. Poll
+     `gh pr list --state all --head "<task>" --json number,state,url`
+     and retain the PR number. Poll `gh pr view <number> --json state,mergeCommit,url`
+     and look for the record with
+     `git fetch origin && git show "origin/main:<repo-relative CKPT path>"`.
+     Use a path relative to the repo root even if the runbook gives an absolute path.
+     Accept only a `LANDED` line matching this dispatch's exact merged PR URL and commit.
+   - On that signal, run `git pull --rebase --autostash origin main` only on local
+     `main` in an exclusively owned checkout, after confirming every unpublished commit
+     and uncommitted change is yours. For a shared checkout, sync an owned isolated
+     worktree and report the shared-checkout condition. Verify the rebase and stash
+     restoration, preserving anything unresolved. Refresh the dispatcher checkpoint and
+     report LANDED with the PR link.
+
+**Schedule local catch-up.** Designate one coordinator per project, normally every
+30 minutes, to check remote progress and sync Brando's named local checkout.
+
+- Verify the schedule is enabled and perform an initial check. Record its identifier,
+  owner, cadence, checkout paths, last successful run and actual local/remote commit
+  IDs in the master checkpoint. Keep remote execution and Rule 48 recovery independent
+  of local app and computer availability. Reconcile missed changes on the next run.
+- Fetch and distinguish open PRs from verified main landings. For a user-designated shared
+  checkout, update local `main` only during an exclusive check/update/verification window
+  agreed with known writers. A lock alone is insufficient. Verify no tracked/staged
+  changes, unpublished commits or untracked/ignored path collisions. Pin the fetched
+  main commit and merge only that commit with `--ff-only --no-autostash --no-overwrite-ignore`.
+  Never automatically stash, reset, clean, rebase or switch that checkout.
+- If ownership, activity or file safety is unclear, sync an owned isolated checkout after
+  checking its ownership, and report that the editor checkout is behind. Do not open a
+  PR just to pull merged work.
+- Set a total deadline, per-operation timeouts and a retry limit. Prevent overlaps before
+  receipt or checkout writes and bound lock acquisition. On timeout retain unknown or
+  stale status and defer extended recovery to its owner.
+- Report meaningful progress, completion, changed blockers and sync failures.
+  Deduplicate unchanged checks. Pause after owned jobs are verified complete or canceled,
+  required publications are confirmed and the named checkout is current, or on explicit
+  cancellation. Preserve other manually paused schedules.
+- At a rename, verify one canonical active experiment path and preserve untracked
+  leftovers before taking them out of the active list. A fetch or pull alone leaves
+  them in place. Local catch-up does not verify remote recovery by itself.
+
+**Carry the landing protocol verbatim in the remote dispatch prompt.** Include the branch
+name, QA tier, merge mode, email address, ledger and checkpoint paths. Export `GH_TOKEN`
+from `~/keys/.brando90_github_token.txt` for unattended `gh`. Record the landing watch
+in section 4 of the dispatcher's Rule 45 checkpoint so a successor can restart it.
+
+**Use the smart merge sequence.** Rebase, rerun deterministic verification, guard the
+task-branch push, then rebase-merge the verified head. Use squash only for intermediate
+work-in-progress commits without useful history. Never force-update `main`.
+
+**Prepare Claude Code on SNAP.** Run Rule 38's health check before dispatch. For a
+dispatch already authorized to spend, check authentication on the regular tier with
+`claude --model claude-sonnet-5 -p PONG`. A flagship probe can fail on allowance alone.
+Verify entitlement to the selected model by starting the worker.
+
+- Use the long-lived `claude setup-token` credential:
+  `export CLAUDE_CODE_OAUTH_TOKEN=$(cat ~/keys/claude_code_oauth_token.txt)`.
+  Inspect the worker through tmux and its log because this token has no Remote Control.
+  Never copy the laptop's interactive login. See the header of
+  `scripts/push_claude_vals_creds.sh` for refresh-credential rotation.
+- If the token fails, choose the next eligible executor in the master's verified Rule 48
+  plan and record actual model and effort. Never automatically assign a flagship or
+  change scientific pins. Use Hard Rule 8's bounded procedure for review dispatches.
+- Use a private per-node copy of `claude` named `claude-pinned` or `claude` (the
+  launcher's and board's recognized executable names), in a worker-owned directory
+  with `DISABLE_AUTOUPDATER=1`. Never overwrite an executable while a worker uses it.
+  Keep the laptop-side relocation in a named tmux session too.
 
 ## Trigger Rule 51
 
-51. **Every agent starts with full access and no routine approval waits.** _Trigger: dispatching, launching, resuming, supervising or writing the prompt/runbook for any agent on any host or client._ Brando, 09-26-2026: "when we start agents they are always full access for any agent ... I don't want to see awaiting approvals." Applies to local and remote hosts, interactive and unattended sessions, child agents and resumed tasks.
-    - **Configure and verify actual permissions.** For authorized task work, use Codex `--sandbox danger-full-access --ask-for-approval never` (persistent defaults: `sandbox_mode = "danger-full-access"`, `approval_policy = "never"`) or `codex exec --dangerously-bypass-approvals-and-sandbox`; Claude Code `--dangerously-skip-permissions`; and the documented full-access/no-prompt equivalent for other clients where supported. Verify effective flags/settings on the target host at launch and resume, including profile overrides. Prompt text alone does not change runtime permissions. Record the client, host and observed permission mode with the launch receipt. A task-creation tool with no permission field does not prove that the child inherited full access: inspect the child's effective runtime mode before claiming a successful launch. If the tool cannot establish the required mode, use an eligible supported full-access client under Rule 48, preserving platform restrictions and one-writer ownership. Verify a useful first action; a created task or queued prompt alone is not running work.
-    - **Recover routine approval stalls within the authorized scope.** Correct a restrictive launcher/profile and resume from its checkpoint when supported, preserving one writer and healthy jobs. Do not blindly approve unrelated actions or restart healthy workers merely to propagate this rule. If a platform enforces a restriction or requires a human-only step, report the exact limitation; do not claim Markdown overrides it or bypass enforced controls. Existing task scope, spending approvals, secrets and shared-system protections remain binding.
-    - **SNAP-specific pre-approval remains in force.** Stanford Network Analysis Project (SNAP) work retains the additional pre-approval below. Brando, September 14, 2026: "I always approve everything in snap … I need experiments to finish."
-    - **Launch only full-access clients.** Claude Code: `clauded` (personal, shorthand **ccdp**) or `clauded-vals` (Vals profile, **ccdv**), both `claude --dangerously-skip-permissions`. Codex: `codexd` (personal, **codexdp**) = `codex --sandbox danger-full-access --ask-for-approval never`, `codexd-vals` (Vals ChatGPT workspace, **codexdv**), or `codex exec --dangerously-bypass-approvals-and-sandbox` for one-shot jobs. Never launch SNAP work with plain `claude`/`claude-vals`, `codex --full-auto`, a read-only or workspace-write sandbox, or an on-request approval policy.
-    - **Put the pre-approval in every SNAP dispatch.** Every prompt, runbook, `cc.md` or `ssh-submit.sh`/`deploy_cc.sh` brief for SNAP work carries this line verbatim near the top: `SNAP PRE-APPROVAL (Brando, 2026-09-14): you run with full access (permission prompts and sandbox bypassed). Every command, install, Docker/GPU use, file and git operation (branch, commit, push, PR, merge per Rule 46) and every budgeted experiment call needed for this task is already approved. Never stop to ask for permission or confirmation; treat any approval step as granted, proceed, and log what you did. Pause only for a real blocker (missing credential, exhausted budget, a human-only login step).`
-    - **Unblock stalled agents immediately.** An agent paused at a permission or confirmation prompt, or started in a restricted mode, is a blocker: identify the pending action and the actual approval mechanism. A queued "approved, proceed" message does not clear a platform approval request. For an already-authorized action, use the supported approval control when available, or recover through the supported full-access route above (Rule 44 checkpoint, one writer); verify the old writer stopped or its healthy work was adopted before replacement. Confirm the next useful action before reporting recovery. If only a human can clear the request, report that specific boundary; do not repeatedly forward approval text or claim the pause is resolved.
-    - **Pre-approval replaces approval questions, not limits.** On SNAP it satisfies the ask-and-wait step of Trigger Rule 9 (GPU plan) for the task's authorized work: record the estimate in the checkpoint instead of asking. Still in force: Brando's budget ceilings and funding routes for the task, Hard Rule 1 (no secrets committed or printed), one writer per job, preserving completed results and other users' files/processes on shared nodes, and no rewriting of published `main` history.
+**Launch and resume agents with effective full access and no routine approval waits.**
+
+_Trigger: dispatching, launching, resuming, supervising or writing a prompt or runbook
+for any agent, including children, on any host or client, interactive or unattended._
+
+- **Set and check runtime permissions.** For authorized work, use Codex
+  `--sandbox danger-full-access --ask-for-approval never` (persistent settings
+  `sandbox_mode = "danger-full-access"` and `approval_policy = "never"`) or
+  `codex exec --dangerously-bypass-approvals-and-sandbox`. Use
+  `--dangerously-skip-permissions` for Claude Code or the supported full-access,
+  no-prompt equivalent for other clients. Verify effective settings and profile
+  overrides on the target at launch and resume, including for child-creation tools
+  without a permissions field. If the tool cannot establish the mode, select an eligible
+  supported full-access client (Rule 48). Preserve one writer and platform restrictions.
+  Record the client, host and observed mode in the launch receipt and verify a useful
+  first action before reporting launch.
+- **Resolve approval stalls on sight.** Identify the pending action and actual approval
+  mechanism. For authorized actions use the supported approval control or fix the
+  launcher/profile and resume from the Rule 44 checkpoint where supported. A queued
+  "approved, proceed" cannot clear a platform approval. Preserve healthy jobs and verify
+  the old writer stopped or its healthy work was adopted before replacing it. Confirm
+  the next useful action. For enforced restrictions or human-only steps, report the exact
+  boundary. Never bypass enforced controls, repeatedly forward approval text, blindly
+  approve unrelated actions or restart healthy workers just to propagate the rule.
+  Task scope, spending approvals, secrets and shared-system safeguards still bind.
+- **Launch SNAP through a full-access client.** Use `clauded` (personal, **ccdp**) or
+  `clauded-vals` (Vals, **ccdv**), both `claude --dangerously-skip-permissions`. For
+  Codex use `codexd` (personal, **codexdp**) =
+  `codex --sandbox danger-full-access --ask-for-approval never`, `codexd-vals`
+  (Vals ChatGPT workspace, **codexdv**), or
+  `codex exec --dangerously-bypass-approvals-and-sandbox` for one-shot jobs.
+  Never use plain `claude`/`claude-vals`, `codex --full-auto`, a read-only or
+  workspace-write sandbox, or on-request approval for SNAP.
+- **Put this line verbatim near the top of every SNAP prompt, runbook, `cc.md`, or
+  `ssh-submit.sh`/`deploy_cc.sh` brief:**
+
+  `SNAP PRE-APPROVAL (Brando, 2026-09-14): you run with full access (permission prompts and sandbox bypassed). Every command, install, Docker/GPU use, file and git operation (branch, commit, push, PR, merge per Rule 46) and every budgeted experiment call needed for this task is already approved. Never stop to ask for permission or confirmation; treat any approval step as granted, proceed, and log what you did. Pause only for a real blocker (missing credential, exhausted budget, a human-only login step).`
+- **Record the SNAP compute estimate in the checkpoint.** Pre-approval satisfies Rule 9's
+  ask-and-wait step for authorized SNAP graphics processing unit (GPU) work. Preserve
+  budgets and funding routes, Hard Rule 1's ban on printing or committing secrets, one
+  writer per job, completed results and other users' files and processes. Never rewrite
+  published `main` history.
 
 ## Trigger Rule 55
 
-55. **Prefer suitable remote compute; use a local CPU fallback without asking.** _Trigger: Brando says "run", "launch", "can you run X", "check if you can run it", or any experiment, benchmark, judge batch or long job needs to execute._ Prefer SNAP or another suitable existing authorized machine, especially for long jobs that should survive a laptop sleeping or closing. Inspect reachable/reusable routes and resource suitability first; respect the shared connection cooldown and do not provoke login prompts or bypass allocation gates merely to exhaust remote choices. If suitable remote compute is unavailable, a small, bounded CPU study may run locally without confirmation. A cluster cooldown is not a reason to stall a locally feasible task or ask for a routine exception. Record the host, reason for fallback, resource/time caps and software versions; retain the same scientific protocol and budgets. This is standing authorization, not a per-task approval requirement.
+**Prefer remote compute and use a bounded local CPU fallback when needed.**
 
-For long or resource-heavy work, prefer a persistent remote job and use the applicable host recovery/routing rules. SNAP jobs use named tmux/byobu sessions (Rule 42), full-access workers (Rule 51), and verified launch/progress/terminal receipts. Ordinary deterministic Python jobs may be launched directly by the coordinator with equivalent bounded execution and receipts; another model turn is not required simply to run a script. Preserve separate account/funding scopes, private-data boundaries, one execution owner and other users' resources. Local fallback does not authorize new paid compute, provider charges, bypassing budgets, or changing pinned scientific settings.
+_Trigger: Brando asks to "run", "launch", "can you run X" or "check if you can run it",
+or an experiment, benchmark, judge batch or long job needs to execute._
 
-"Can you run it?" asks both whether an appropriate execution route is available and whether the work is actually executing; files or queued tasks alone are not evidence. If an existing worker owns a running experiment, send the repair to that owner rather than editing its runtime concurrently. If the owner is gone, recover from the checkpoint and record the takeover.
+1. Check reachable or reusable routes and hardware suitability. Prefer SNAP or another
+   suitable authorized host, especially for long or heavy work. Respect cooldowns, login
+   and allocation requirements. If no suitable remote route is available, run a small
+   bounded central processing unit (CPU) study locally without asking, including during
+   a cluster cooldown. Record host, reason, resource/time caps and software versions.
+2. Apply applicable host routing and recovery rules to persistent remote jobs. On SNAP,
+   use named tmux/byobu sessions (Rule 42), full access (Rule 51), and verified launch,
+   progress and terminal receipts. Coordinators can run deterministic Python directly
+   with equivalent bounds and receipts.
+3. Verify the route and actual execution. Send repairs to the current owner of a running
+   job. If the owner is gone, recover from the checkpoint and record the takeover.
 
-**Why:** Brando's 09-15-2026 preference was for persistent servers rather than laptops. On 11-09-2026 he clarified: "yes you can always try a different cpu if you want. No need to ... ask me. Just do it ... I prefer other machines first if possible but local fallback is fine too." This clarification supersedes the former absolute ban on laptop experiment execution.
-
+Keep account and funding scopes separate. Preserve private data, one execution owner,
+other users' resources, scientific settings, protocol and budgets. Local fallback
+authorizes neither paid compute nor new provider charges.
 
 ## Trigger Rule 80
 
-80. **Use the mercury machines (mercury1, mercury2) as much as possible for free experiments; a whole node is fine.** _Trigger: you launch, queue or size any GPU experiment, eval, judge batch or training run, or see free GPUs on mercury1 or mercury2._ Nobody else uses them, so keep their free GPUs filled with useful experiments on Brando's priority projects. Check `nvidia-smi` first and take only empty GPUs: never touch another user's job or his own running jobs, and release GPUs the moment a job ends. They are 16 GB A4000s: shard a larger model across 4 to 5 of them (more if it needs them; one solid sanity-checked run beats many weak ones, so 5 to 8 GPUs or the whole node for one model is fine). Free hardware only; log hardware and serving deviations per Rule 75. See [mercury1](../machine/mercury1.md), [mercury2](../machine/mercury2.md). **Why:** Brando, 10-26-2026: "I want to encourage you to use the mercury machines as much as possible."; "Even if we need to use the whole node."; "It's probably better to have one solid experiment than many bad ones."
+**Fill free mercury GPUs with useful experiments on Brando's priority projects.**
+
+_Trigger: launching, queueing or sizing a GPU experiment, evaluation, judge batch or
+training run, or seeing free GPUs on mercury1 or mercury2._
+
+Run `nvidia-smi` first. Use only empty GPUs and release them as soon as the job ends.
+Leave every running job alone. The GPUs are 16 GB A4000s. Shard larger models across
+4 to 5, or use 5 to 8 or a whole node when warranted for one sanity-checked run.
+Use free hardware and log hardware and serving deviations under Rule 75.
+[mercury1](../machine/mercury1.md) · [mercury2](../machine/mercury2.md)
 
 ## Trigger Rule 78
 
-78. **Every Slurm job mails Brando when it ends or fails: `END,FAIL` to brando.science, `BEGIN` only for long or important runs.** _Trigger: writing, editing or submitting an `sbatch` script or batch array on any Slurm cluster: [Sherlock](../machine/sherlock.md), [FarmShare](../machine/farmshare.md), SNAP's Slurm-gated nodes, Marlowe or any other. Interactive `srun --pty`/`salloc` shells need no mail._
-    - **Update, Brando, 10-29-2026:** job and alert mail goes to `brando.science@gmail.com` only (brandojazz gets the three digests); the address below replaces the earlier two-inbox list. Shells on SNAP/mercury and Sherlock/FarmShare export `SBATCH_MAIL_USER`/`NOTIFY_EMAIL` as that address. Credit: cc opus 5.5 xhigh.
-    - **Default, in every batch script:** `#SBATCH --mail-type=END,FAIL` and `#SBATCH --mail-user=brando.science@gmail.com`.
-    - **BEGIN:** add it (`--mail-type=BEGIN,END,FAIL`) only for long runs (expected to run 6 hours or more) or important ones (a headline or paper result, a run Brando is waiting on, a Vals-paid run). Never `--mail-type=ALL`: with every cluster full it buries his inbox.
-    - **Arrays:** without `ARRAY_TASKS`, Slurm sends one mail for the whole array, which is the default. `ARRAY_TASKS` (one mail per task) is allowed only for small arrays of 10 tasks or fewer, where per-task results help.
-    - **With Rule 70:** this mail is the scheduler's own receipt and arrives even if the agent dies; it does not replace the [RUN START]/[RUN DONE] emails of [Trigger Rule 70](services.md#trigger-rule-70).
-    - **Check delivery once per cluster:** confirm the first job's mail arrives; if a cluster sends none, note it in that machine doc and rely on Rule 70. FarmShare mail arrives from `nobody@stanford.edu` within seconds (job 1860206, 10-20-2026).
-    **Why:** Brando, 10-20-2026: "if it has slurm then we should probably put slurm rules in the ac repo so you read the rules eg I do want slurm emails". He first said "all emails I think is fine, no? at least start end failed or something", then agreed that `BEGIN` on every job would flood his inbox, so `END,FAIL` is the default with `BEGIN` for long or important runs. On per-task mail: "array tasks is fine if you want too..".
+**Mail Slurm job endings and failures to `brando.science@gmail.com`.**
+
+_Trigger: writing, editing or submitting an `sbatch` script or array on any cluster,
+including Sherlock, FarmShare, Slurm-gated SNAP nodes and Marlowe. Interactive
+`srun --pty` and `salloc` shells are exempt._
+[Sherlock](../machine/sherlock.md) · [FarmShare](../machine/farmshare.md)
+
+- **Set both defaults in every batch script.** Use `#SBATCH --mail-type=END,FAIL` and
+  `#SBATCH --mail-user=brando.science@gmail.com`. This is the only job and alert inbox.
+  Brando's jazz inbox gets the three digests. SNAP/mercury and Sherlock/FarmShare shells
+  export `SBATCH_MAIL_USER`/`NOTIFY_EMAIL` with the science address.
+- **Add `BEGIN` only for long or important runs.** Use `--mail-type=BEGIN,END,FAIL`
+  for expected runtimes of at least six hours, headline or paper results, jobs Brando is
+  waiting for, or Vals-paid runs. Never use `--mail-type=ALL`.
+- **Send one receipt per array by default.** Add `ARRAY_TASKS` only for arrays of
+  at most 10 tasks where per-task mail helps.
+- **Send Rule 70 notices as well.** Slurm sends its own receipt even if the agent dies.
+  [Trigger Rule 70](services.md#trigger-rule-70)
+- **Verify first delivery on each cluster.** If no scheduler mail arrives, record it in the
+  machine doc and rely on Rule 70. FarmShare delivered from `nobody@stanford.edu` within
+  seconds for job 1860206 on 10-20-2026.
 
 ## SNAP watcher reauth & reboot persistence (2026-04)
 
-DFS job-queue watchers stay alive across the two failure modes (Kerberos/AFS ticket expiry every ~10 h, and node reboot) via two cron lines on each watcher node:
+**Install both cron entries on each watcher node.** Renew Kerberos/AFS before tickets
+expire (about 10 hours) and relaunch after reboot.
+
 ```
 0 */4 * * * /dfs/scratch0/brando9/bin/krenew.sh                  # keytab kinit + aklog
 @reboot     /dfs/scratch0/brando9/bin/start_watcher_at_reboot.sh # wait for DFS, krenew, relaunch
 ```
-**No password ever leaves your Mac.** The reauth credential is `/dfs/scratch0/brando9/.keytab` (chmod 600), generated once interactively via `ktutil`; `kinit -kt` proves identity from the keytab without prompting. Automation (Claude Code, cron, Codex) only needs read access to the keytab file. If you change your Stanford password, regenerate the keytab — see [`machine/init_no_passwords_snap_kinit.md`](../machine/init_no_passwords_snap_kinit.md) and [`README.md`](../README.md) § "Keeping watchers alive".
 
----
+**Keep the password on the Mac.** Generate the DFS keytab `/dfs/scratch0/brando9/.keytab`
+once interactively with `ktutil` and keep mode 600. Automation needs read access only.
+`kinit -kt` uses the keytab without prompting. Regenerate it after a Stanford password change.
+[Keytab setup](../machine/init_no_passwords_snap_kinit.md) · [Keeping watchers alive](../README.md)
 
 ## ⚠ SNAP Slurm-gated access (audited 2026-09-03)
 
-The `ampere*`, `hyperturing*`, `turing*`, and `blackwell1` GPU nodes are present in the Slurm
-inventory and reject SSH unless the user holds an allocation adopted by `pam_slurm_adopt`. Start
-from `ilc.stanford.edu`, confirm `showaccount` lists `infolab`, and use `srun`/`sbatch`; the
-`skampere*` and `mercury*` nodes still permit direct SSH. If `/dfs/scratch0/...` returns `Stale file
-handle` from inside an allocation, file a ticket. See [`machine/snap.md`](../machine/snap.md) §
-"Slurm migration and node access" for the current recipe and inventory.
-
----
+**Get an allocation before SSH to a gated node.** For `ampere*`, `hyperturing*`,
+`turing*` and `blackwell1`, start at `ilc.stanford.edu`, confirm `showaccount`
+lists `infolab`, and use `srun`/`sbatch`. These nodes require an allocation adopted by
+`pam_slurm_adopt`. `skampere*` and `mercury*` allow direct SSH. If
+`/dfs/scratch0/...` returns `Stale file handle` inside an allocation, file a ticket.
+See "Slurm migration and node access" for the recipe and inventory. [SNAP guide](../machine/snap.md)
 
 ## SNAP Required Symlinks (every node)
 
-Every SNAP node must have these symlinks in `$HOME` (LFS). Missing symlinks cause silent failures in tooling that assumes `~/...` paths resolve to DFS. `snap_setup.sh` and `machine/snap-init.md` create/verify them.
+**Verify the links in each node's local `$HOME`.** Use `snap_setup.sh` and
+`machine/snap-init.md` to create or verify them so tools reach DFS from `~/...` paths.
 
 - `~/.bashrc` → `/dfs/scratch0/<user>/.bashrc`
 - `~/agents-config` → `/dfs/scratch0/<user>/agents-config`
 - `~/CLAUDE.md` → `~/agents-config/CLAUDE.md` (ancestor compatibility only)
-- `~/.claude/CLAUDE.md` (or the active profile equivalent) must be a nonempty native user instruction file that routes to `~/agents-config/CLAUDE.md`; preserve local contents. Use a regular pointer file for clients that skip symlinked instruction files.
+- `~/.claude/CLAUDE.md` (or the active profile equivalent) must be a nonempty native
+  instruction file routing to `~/agents-config/CLAUDE.md`. Preserve local contents.
+  Use a regular pointer file for clients that skip symlinked instructions.
 - `~/.codex/AGENTS.md` → `~/agents-config/AGENTS.md` (canonical Codex global entry point)
 - `~/AGENTS.md` → `~/agents-config/AGENTS.md` (optional compatibility)
-- `~/agents.md` → `~/agents-config/AGENTS.md` (legacy home-level compatibility)
-- `~/.claude` → `/dfs/scratch0/<user>/.claude` (shared auth across nodes)
+- `~/agents.md` → `~/agents-config/AGENTS.md` (legacy home compatibility)
+- `~/.claude` → `/dfs/scratch0/<user>/.claude` (shared authentication across nodes)
 - `~/keys` → `/dfs/scratch0/<user>/keys`
-- **`~/dfs` → `/dfs/scratch0/<user>`** (required by the DFS job queue watcher and any tooling that uses `~/dfs/...` paths; if `~/dfs` is a plain local directory instead of the symlink, `cp file ~/dfs/job_queue/pending/` succeeds locally on LFS and is invisible to the shared queue — see `workflows/remote-job-dispatch.md` § "Is any job of mine running?")
-- Plus each project dir under `~/` (e.g. `~/veribench`) as a symlink to `/dfs/scratch0/<user>/<project>`
-
----
+- `~/dfs` → `/dfs/scratch0/<user>` (required by the DFS job queue watcher and tooling
+  that uses `~/dfs/...`). A plain local directory sends
+  `cp file ~/dfs/job_queue/pending/` to local storage, invisible to the queue. See
+  `workflows/remote-job-dispatch.md` § "Is any job of mine running?"
+- Every project directory such as `~/veribench` → `/dfs/scratch0/<user>/<project>`.

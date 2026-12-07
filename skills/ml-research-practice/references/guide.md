@@ -1,6 +1,10 @@
 # ml-research-practice.md — Expect-then-verify ML research skill
 
-**TLDR:** Before you run any ML experiment, evaluation or judge study, write down what every measurement should read, including the score of an agent that follows your instructions *exactly*. Then look at the raw outputs, run controls, and treat every gap between expected and observed as a bug until you can explain it. The lessons are Rylan Schaeffer's CS229 lecture (02-19-2025), turned into checks. They are hardened against the VeriBench `sorry`-mandate defect Amy Lu found in 08-2026, which none of these checks were in place to catch.
+**TLDR:** Before an experiment, evaluation or judge study, write down the expected
+value of each measurement, including the score for following instructions exactly. Inspect
+raw outputs, run controls and treat every discrepancy as a bug until explained.
+These checks apply Rylan Schaeffer’s CS229 advice to failures such as the
+VeriBench `sorry` requirement Amy Lu found in August 2026.
 
 ## References (origin)
 

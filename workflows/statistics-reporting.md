@@ -71,24 +71,42 @@ Pearson, Spearman and Kendall alone would have shown a strong judge. Only the ab
 
 ## Compact results entry
 
-**Default format (Brando, 10-15-2026): 1–2 sentences plus two links.** Use this for task-list results, weekly-update items and chat result summaries. Lead with the answer and decisive measured numbers, including the relevant denominator or split. Use the second sentence only for the main limitation, practical consequence or next test. Follow with exactly the two verified report links when both exist:
+For a task list, weekly update or chat summary, give the finding, decisive
+numbers and denominator or split. Add a second sentence only for a material
+limitation, consequence or next test. Include both verified links when available.
 
 ```markdown
 - **result**: <Finding, decisive numbers and scope>. <Material limitation or consequence>.
 - Table: [.md](verified_markdown_report_url), [gdoc](verified_google_doc_url)
 ```
 
-The linked reports hold full factor tables, 95% intervals and resampling units, p-values or `p-val=n/a`, bias, repeat variability, source conditions and reproducible methods. Keep a caveat in the short entry if omitting it changes the conclusion (for example, historical results do not validate frontier models). Do not paste the whole report or a long running-work log beneath `results:`. Use existing reports and the relevant Google document or deck under [Rule 16](../rules/responses.md#trigger-rule-16); substantial saved knowledge gets a verified Google companion by default, preserving sharing/data rules. Put the conclusion and decisive caveats visibly in a deck, with methods and calculations in speaker notes or an appendix. If a destination is unavailable, report the missing link rather than fabricating it.
-
-This later format supersedes the long example below **for compact entries only**. It preserves all statistical evidence requirements for the full reports. Do not copy an example's equations or numerical claims without checking them.
-
-When giving Brando research results, also include a **Copy-ready message** of 1–2 sentences in his voice for the intended collaborator, following [Hard Rule 4](../rules/responses.md#hard-rule-4). Keep it scientific and easy to read, with the finding and any caveat that changes its interpretation; detailed evidence stays in the reports. This is a draft for Brando to share, not authorization to send it.
+- Keep the decisive caveat in the summary. Put full tables, 95% intervals,
+  resampling units, p-values or `p-val=n/a`, bias, repeat variability,
+  source conditions and methods in the reports.
+- Reuse [existing reports and Google companions](../rules/responses.md#trigger-rule-16).
+  Preserve access restrictions. Identify missing links. On slides, show the
+  conclusion and caveats. Put calculations in notes or an appendix.
+- Include a [copy-ready draft](../rules/responses.md#hard-rule-4) for the collaborator
+  in Brando’s voice. Use one or two sentences with the finding and key caveat.
+  Get authorization before sending.
 
 <a id="canonical-example-of-a-results-summary-item-brando-10-02-2026"></a>
 
 ## Detailed report example (Brando, 10-02-2026)
 
-The following older example illustrates the evidence depth of a full results report or appendix; compact entries use the format above. A detailed report can use this shape: the project tag in bold; one line stating the hypothesis being de-risked as a question plus "Measured via <metric>"; then bold-labelled bullets in this order where they apply: the old or baseline result with the instrument named; the judge or measuring instrument with its agreement on the train, val and test splits, each with n and `x [lo, hi]` intervals; the new results, one line per system; a "Saturated?" (or "Verdict?") bullet that reads the numbers against the pre-declared threshold and names what the instrument has not been shown to do; and a "Next step" bullet. Remarks go as numbered sub-items under the bullet they qualify. Every interval is `x [lo, hi]` with `p-val=Z` naming the test, or `p-val=n/a`; mean bias is judge minus human with the split named. Brando's own final version of the first item, kept as the reference:
+Use this structure for a full report or appendix. Check all figures and equations
+against their sources before reuse.
+
+1. Give the project in bold, the hypothesis as a question and the metric.
+2. Describe the baseline and measurement instrument. Report agreement by
+   training, validation and test split with sample counts and intervals.
+3. Give each new system its own line. Use `x [lo, hi] p-val=Z` and name the
+   test, or write `p-val=n/a`. Define mean bias as judge minus human by split.
+4. Compare the result with the prespecified threshold. State what the
+   instrument cannot establish. Number remarks beneath the relevant item.
+5. Give the next step.
+
+Brando’s original example follows.
 
 > 1. **vbv1 (public paper)**. Hypothesis being de-risked: when the models create the trust artifacts (tests & formal specs/unproved thms), are they "correct" i.e. the intended f-specs? Measured via Formal Spec Coverage (FSC with an AI judge, prev TE1/TC) score:
 >    - **May Result**: the "unsaturated" FSC coverage reported in May was 0.102 with a ("unvalidated") Claude Sonnet 4.6. The r=0.7 codex isotonic judge that was validated to humans was not used to score unfortunately.

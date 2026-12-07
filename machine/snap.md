@@ -85,8 +85,25 @@ After route setup, run the ordinary health preflight and obey failures relevant 
 `whale.stanford.edu` blocks a machine that opens SSH connections too fast, the way attack protection does. From about 11:15 PDT on 10-15-2026 it refused Brando's Mac, and every agent there lost SNAP. The likely trigger was the ChatGPT/Codex desktop app: it had five SNAP remote hosts saved and reconnected through `whale` about every 3 seconds (14 to 18 new connections in 30 to 60 seconds).
 
 - **Signature.** `sleep 3 | nc -w 5 whale.stanford.edu 22` connects but prints no `SSH-2.0-` greeting, and `ssh` fails with `kex_exchange_identification: read: Connection reset by peer`, while another Stanford host such as `snap.stanford.edu` greets normally. That is a block on this machine, not a network or VPN problem.
-- **Prevent (Brando, 11-06-2026). Automatic reconnect is allowed; rapid independent retries are not.** For `skampere1`–`3` and `mercury1`–`2`, short and `.stanford.edu` names, share one admission lock, cooldown and failure count across clients and processes. Admit at most one fresh target connection per 10 minutes across all five hosts, not one per host. Failures before a target SSH greeting back off for 15, 20, 30, then 60 minutes (capped at 60); a successful greeting resets that failure count. This greeting establishes transport reachability, not successful target authentication. Reuse existing target and gateway connections (`ControlMaster auto`, `ControlPersist`) for repeated commands. These are local conservative limits, not a verified Stanford blocking threshold or a guarantee against blocks. Keep one watcher per purpose and do not bypass the shared limiter for interactive retries.
-- **Install locally, without connecting.** Run `python3 ~/agents-config/scripts/snap_reconnect.py --install --defer-minutes 60` while recovering from a suspected block. This backs up `~/.ssh/config` privately and prepends a scoped `ProxyCommand` for just those five hosts. Shared state lives in `~/.ssh/snap-reconnect/`; a nonblocking file lock serializes startup and persistent timestamps survive app restarts. Rejected retries exit locally without touching the network or accumulating sleeping processes. An admitted proxy reuses the gateway control socket and opens one bounded, noninteractive attempt; failures or interruption before greeting retain failure backoff. Existing target masters bypass the proxy and remain usable. `--status` inspects the cooldown locally; `--defer-minutes 60` extends a quiet period without connecting. Do not delete/reset state to evade backoff. The gateway setup script preserves this guard's precedence on refresh.
+- **Share one reconnect limit.** Automatic reconnect is allowed. Serialize all
+  clients and processes for `skampere1`–`3` and `mercury1`–`2`, including both
+  short names and `.stanford.edu`. Use one lock, cooldown and failure count.
+  Admit one fresh target connection per 10 minutes across all five hosts.
+  Reuse target and gateway sockets with `ControlMaster auto` and `ControlPersist`.
+- **Back off before a greeting.** Wait 15, 20, 30 and then 60 minutes on failures
+  or interruptions. Cap at 60. Reset on the target SSH greeting, which proves
+  transport only. These are conservative local limits. Keep one watcher per
+  purpose and respect the limiter even for manual retries.
+- **Install without connecting.** For a suspected block run
+  `python3 ~/agents-config/scripts/snap_reconnect.py --install --defer-minutes 60`.
+  It backs up `~/.ssh/config` privately and prepends a five-host `ProxyCommand`.
+  The gateway setup preserves its precedence.
+- **Check the guard.** Use `--status` locally or `--defer-minutes 60` to extend
+  quiet time. Preserve the nonblocking lock and timestamps in `~/.ssh/snap-reconnect/`.
+  Rejected attempts exit locally without sleepers. An admitted attempt reuses
+  the gateway socket for one bounded noninteractive try. Existing target masters
+  stay usable. Never reset state to evade backoff.
+
 - **Client scope.** Leave Codex's five auto-connect flags enabled if already enabled (`remote-connection-auto-connect-by-host-id` in `~/.codex/.codex-global-state.json`); do not change other remote-workspace connections. No Codex restart or saved-state edit is needed to install the SSH guard. The client owns retry scheduling: this guard admits or rejects an attempt and does not create a retry daemon or guarantee that a client keeps retrying. Clients that override the SSH proxy, explicitly contact `whale`, or use different host aliases must follow the same shared policy; the five-host configuration cannot intercept those routes. Leave Kerberos keytab renewal alone; it is not an SSH retry loop. Never force-quit running tasks to repair reconnect behavior.
 - **Recover.** Find the local SSH loops with `ps -axo pid,ppid,etime,command | grep -E 'ssh.*(whale|skampere|mercury)'` and stop the flooding one (only processes you own or the user approves), and slow the other pollers. Do not expect a quick recovery: on 10-15-2026 the block outlasted a 40-minute quiet period and lasted over 3.5 hours. After about an hour, ask Brando to connect Cisco VPN, which restored access at once (both through `whale`, which accepted the VPN address, and directly), and email `il-action@cs.stanford.edu` from his Stanford account with the time window, the cause and the blocked public IP (sent 10-15-2026 14:45 PDT).
 

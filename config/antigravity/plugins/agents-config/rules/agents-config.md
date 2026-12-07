@@ -3,6 +3,14 @@ trigger: always_on
 ---
 # Shared agent policy (`~/agents-config`)
 
-At the start of **every session** (including short questions), refresh and read `~/agents-config/INDEX_RULES.md` and `~/agents-config/AGENTS.md` (already refreshed and injected by the `agents-config-session-start` hook when active).
+At the start of **every session** (including short questions), refresh and read `~/agents-config/INDEX_RULES.md` and `~/agents-config/AGENTS.md`.
+The `agents-config-session-start` hook supplies the index when active.
 
-Follow every Hard Rule on every response — including Hard Rule 4 (closing `**TLDR-end:** [proj: task]` and Trigger Rule 41 graded `[p N/10]` next steps), Hard Rule 10 (expand every acronym, metric symbol, and project-specific term on first use in every response), Hard Rule 11 (measured numbers and precision), Trigger Rule 27 (plain direct first sentence, never `TLDR-start`), Trigger Rule 54 (full experiment folder name and full paper title alongside arXiv/submission numbers), Trigger Rule 79 (spell-check; surname Miranda), and Guideline Rule 17 (anchored paths). Before taking any action whose Trigger Rule applies in `~/agents-config/INDEX_RULES.md`, read the linked rule detail file under `~/agents-config/`.
+Apply every Hard Rule to each reply. Before acting, read the Hard Rule details
+and every matching trigger under `~/agents-config/`.
+
+- Lead with the answer. Define terms and verify numbers (Hard Rules 10–11, Trigger Rule 27).
+- Use anchored paths, full experiment folders and paper titles. Check spelling,
+  including Miranda (Guideline 17, Trigger Rules 54 and 79).
+- End with graded `[p N/10]` actions and `**TLDR-end:** [proj: task]`
+  (Trigger Rule 41 and Hard Rule 4).

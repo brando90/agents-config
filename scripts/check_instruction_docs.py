@@ -10,11 +10,9 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 # Local maintenance budgets, not claims about model context windows.
 BUDGETS = {
-    'AGENTS.md': (8200, 1060, 200),
-    'CLAUDE.md': (8200, 1060, 200),
-    # 12-03-2026: 29000 -> 29300 bytes and 3610 -> 3650 words for Trigger Rule 97.
-    # 12-05-2026: 29300 -> 29400 bytes for Trigger Rule 98.
-    'INDEX_RULES.md': (29400, 3650, 250),
+    'AGENTS.md': (6300, 760, 140),
+    'CLAUDE.md': (6300, 760, 140),
+    'INDEX_RULES.md': (22000, 2750, 240),
 }
 EXPECTED = {'hard': set(range(1, 12)), 'trigger': set(range(6, 99)),
             'guideline': set(range(14, 26))}
@@ -119,7 +117,7 @@ def check(root=ROOT):
     index_path = root / 'INDEX_RULES.md'
     if not index_path.is_file():
         return errors, counts, 0, 0
-    index = index_path.read_text()
+    index = prose(index_path.read_text())
     for label, kind, number in re.findall(r'\[(\d+)\]\(rules/[^)]+#(trigger|guideline)-rule-(\d+)\)', index):
         if label != number:
             errors.append(f'Index label {label} points to {kind} rule {number}')
@@ -129,8 +127,12 @@ def check(root=ROOT):
     seen = {kind: set() for kind in EXPECTED}
     rule_files = sorted((root / 'rules').glob('*.md'))
     for path in rule_files:
-        for kind, number in re.findall(r'^## (Hard|Trigger|Guideline) Rule (\d+)$', path.read_text(), re.M):
-            kind, number = kind.lower(), int(number)
+        contents = prose(path.read_text())
+        for heading in re.finditer(r'^## (Hard|Trigger|Guideline) Rule (\d+)$', contents, re.M):
+            kind, number = heading[1].lower(), int(heading[2])
+            body = contents[heading.end():].split('\n## ', 1)[0].strip()
+            if not body:
+                errors.append(f'{path.name}: empty {kind} rule {number}')
             if number in seen[kind]:
                 errors.append(f'Duplicate {kind} rule {number}')
             seen[kind].add(number)
@@ -141,15 +143,18 @@ def check(root=ROOT):
         if seen[kind] != expected:
             errors.append(f'{kind} coverage mismatch: missing={sorted(expected-seen[kind])}, extra={sorted(seen[kind]-expected)}')
     paths = entries + [root / 'INDEX_RULES.md', root / 'CATALOG.md'] + rule_files
-    paths += [root / p for p in ('README.md', 'docs/setup-reference.md', 'docs/reference/background.md', 'workflows/repo-init.md', 'workflows/question-screenshot-ingest.md', 'workflows/broad-investigation.md', 'machine/snap-init.md') if (root / p).is_file()]
-    paths += sorted((root / 'docs/instruction-audit').glob('*.md'))
-    # Follow skill links relative to their source, including links into shared rules.
-    for folder in ('skills', 'writing'):
-        paths += sorted((root / folder).rglob('*.md'))
-    for relative in SKILL_GUIDES.values():
-        guide = root / relative
-        if guide.is_file() and guide not in paths:
-            paths.append(guide)
+    # Include task instructions even when no startup document links to them.
+    for name in ('README.md', 'docs/setup-reference.md', 'docs/reference/background.md',
+                 'tools/plan-router/README.md', 'jobs-inbox/README.md'):
+        if (root / name).is_file():
+            paths.append(root / name)
+    for folder in ('docs/instruction-audit', 'skills', 'writing', 'workflows',
+                   'machine', 'config', 'plugins', 'personal', 'automation'):
+        for path in sorted((root / folder).rglob('*.md')):
+            parts = path.relative_to(root).parts
+            if any(part in {'private', 'private-skills', 'agent-board-design'} for part in parts):
+                continue
+            paths.append(path)
     link_count = 0
     for path in paths:
         if not path.is_file():

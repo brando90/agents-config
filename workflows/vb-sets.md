@@ -18,7 +18,17 @@ The GitHub repository is `brando90/veribench-inf` (previous GitHub names: `verib
 
 Rules of use:
 
-- **One VeriBench: 896 tasks, all six splits; no "Core" split and no 614-task view (Brando, 10-24-2026; restated 11-18-2026: "I don't want there to be a core vs other split every again on this. ... Idk why I keep seeing from my agents that a core exists. That's not something I ever approved."; "we only have 1 version of vb with all the splits").** Never write "Core", "VB-Core", "core 614", "614-task core", "core vs other", "core vs Industry" or "non-core", and never keep that subset alive under another name ("the 614 tasks outside IndustrySet", "non-IndustrySet tasks") as a table, a headline number or a comparison. Compute and report every number on all 896 tasks, per split plus the 896 total; when saved per-task scores cover all 896 tasks, a 614-task number is an error to recompute, never to relabel. Only when a system was truly not run on a split may a number cover fewer tasks: say so as missing coverage ("ran 614 of the 896 tasks; IndustrySet not run"), show unmeasured cells as unknown or a range, never zero, and list the missing runs. A subset is only an explicitly named, designed sample from the table above. Old file and run ids (`core_614.json`, `core_256.json`, pack `core_614`, experiments 144 to 154 `*_core614_*`) stay as identifiers only; new names never copy them. In `brando90/veribench`, `tests/test_no_core_split.py` enforces this on the paper, the rule files and new folder names.
+- **Report all 896 tasks and each of the six splits.** Never report a 614-task
+  “Core” or compare IndustrySet with the rest under another name. Recompute
+  from all 896 scores whenever available. Only the designed samples above
+  count as subsets.
+- **Show missing coverage.** If a split was never run, say, for example,
+  “ran 614 of the 896 tasks, IndustrySet not run.” List missing runs.
+  Mark unmeasured cells unknown or give a range. Never substitute zero.
+- **Retain historical identifiers only.** Preserve `core_614.json`, `core_256.json`,
+  pack `core_614` and experiments 144–154 `*_core614_*`. Keep those terms out
+  of new names. Check `tests/test_no_core_split.py` in `brando90/veribench`.
+
 - Write the name and the denominator together: "VB256 (256 of 896)", "VeriBench (896)".
 - TinyVeriBench-256 and Tiny96 contain no IndustrySet tasks; they say nothing about IndustrySet. A TinyVeriBench-256 result does not establish a full-set result.
 - IRT (item response theory) was compared against stratified sampling in experiment 116; neither VB256 nor TinyVeriBench-256 was selected by IRT, and no learned selector tested there beat a random sample at both ends of the score (some were closer at the floor end and further at the high end).

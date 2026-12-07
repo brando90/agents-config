@@ -23,16 +23,16 @@ predictions with human ratings.
 
 ## Write a skill
 
-Use [Pedro Cattori’s skill guide](https://github.com/pcattori/skills/blob/main/skill-write/SKILL.md)
+Read the [shared writing guide](../docs/instruction-audit/README.md#write-agent-instructions),
+[Pedro Cattori’s skill guide](https://github.com/pcattori/skills/blob/main/skills/skill-write/SKILL.md)
 and the [Stanford defense example](phd-defense-stanford/SKILL.md).
-Match the folder and frontmatter name. Describe when to load the skill
-in the words someone would use to ask for it. Give the reader one task
-heading, short instructions and relative links to supporting material.
-Keep procedures in `references/` and examples close to the step they explain.
-The original writing and workflow URLs show the same short skill text.
-When updating a skill, update its paired guide and adjust relative links.
-Run `python3 scripts/check_instruction_docs.py` from the repository root
-to check links and section anchors, including those in references.
+
+1. Match the folder and frontmatter name. Describe the distinct requests that
+   load the skill in the user’s words.
+2. Give `SKILL.md` one task heading. State the required steps and their checks
+   there. Link specialized procedures and examples in `references/` where needed.
+3. Update any paired writing or workflow guide with the same text. Rebase its
+   relative links. Run `python3 scripts/check_instruction_docs.py` from the root.
 
 ## Skills
 

@@ -6,9 +6,12 @@
 
 ## Default assistant computer
 
-Brando's standing preference, 11-13-2026: **Sanmi's MacBook Air is the assistant's default machine; the MacBook Pro is his main laptop.** Use the Air for browser tabs, computer use, screen control and other visible app work so the assistant does not interrupt him on the Pro. Verify the selected computer before opening or manipulating an app, and carry the same choice into subagent handoffs and scheduled tasks.
+**Use Sanmi’s MacBook Air for visible work.** Check the selected computer before
+opening a tab or controlling an app. Carry this choice into handoffs and schedules.
 
-This is a default, not a blanket ban: **if Brando explicitly asks to use the Pro, use the Pro.** Do not silently fall back to the Pro for visible work when the Air is unavailable. Non-disruptive command-line work on an explicitly requested computer remains within the task's scope. A machine preference neither grants unrelated action permission nor bypasses authentication or platform requirements.
+Use the MacBook Pro when Brando asks. If the Air is unavailable, never switch
+silently to visible work on his Pro. Non-disruptive commands on a requested
+machine remain in scope. Check authorization and sign-in separately.
 
 ## Behavioral Constraints
 
@@ -94,15 +97,65 @@ unattended runs.
 
 ### Agent board (which agent is in which tmux window)
 
-One page listing every agent session — local Claude Code (personal `cc` and Vals `ccv` configs), local Codex (`cxd`), and the jobs running in byobu/tmux sessions on the SNAP nodes — with the **same eight columns in every table**: `tmux | Agent | Id | Where | Model+effort | Task | Expt | Last` (personal table first, then Vals, Codex, SNAP). **Where** is the fully expanded working directory — the `/Users/<you>` prefix says which laptop, a DHCP hostname does not; SNAP rows are `node:/lfs/…`. **Expt** is the `experiments/<NN_name>` directory the agent's own recent actions and prose reference most (last 200 mentions in cwd, user/assistant text and tool inputs; tool outputs are ignored so a `cat CLAUDE.md` does not count), a runner-up beneath when it has at least half as many, `-` when the session never referenced one; SNAP rows use the job's experiment dir; cached per transcript in `~/.agent-board/expts.json`. **Every table reads in your terminal's tab order** (Brando 2026-09-04): a tab's position is the birth time of the oldest process on the tty its tmux client is attached to — a terminal app spawns one shell per tab and lists tabs in the order they were opened — so the board reads top-to-bottom like the Cursor integrated terminal and re-derives itself whenever a tab opens or closes. Do **not** use the tty *number*: ptys are recycled, and on 2026-09-04 session 3 held `ttys022` while session 6 held `ttys025` although 6's tab was opened eight minutes earlier, which mis-ordered the Vals table. The sort key is tab position alone and the sort is stable, so rows with no tab of their own (SNAP jobs, exited sessions) keep their table's existing order at the bottom instead of being reshuffled. Code lives in this repo; the runtime is per machine.
+Use the same columns for personal Claude Code (`cc`), Vals Claude Code (`ccv`),
+Codex (`cxd`) and SNAP, in that order.
+
+```text
+tmux | Agent | Id | Where | Model+effort | Task | Expt | Last
+```
+
+- **Where.** Show the full working directory, including `/Users/<you>` on a Mac
+  or `node:/lfs/…` on SNAP.
+- **Expt.** For each local transcript, count the last 200 experiment mentions
+  in working paths, user and assistant messages and tool inputs. Exclude tool
+  output. Show the most frequent `experiments/<NN_name>`, then the runner-up if
+  it has at least half the mentions. Use `-` for none. Cache in
+  `~/.agent-board/expts.json`. Use the job’s directory on SNAP.
+- **Order.** Match terminal tabs using the oldest process start time on each
+  attached terminal. Recompute when tabs change. Terminal numbers get reused.
+  Sort stably by tab order alone. Keep unattached rows in order at the bottom.
 
 - Install / re-install on any Mac (idempotent; SNAP nodes need nothing, the Mac polls them over ssh):
   `bash ~/agents-config/scripts/agent_board_install.sh` — writes the two launchd jobs (`com.brando.agentboard` renders `~/.agent-board/board.html` every 20 s with `--snap`; `com.brando.agentboard.summarize` tops up one-line session summaries every 5 min via `claude -p --model claude-sonnet-5`), adds the `board` / `board-open` zsh aliases, and registers `scripts/agent_session_register.sh` as a Claude Code `SessionStart` hook in `~/.claude` and `~/.claude-vals`.
 - View: `board` (terminal, last 24 h) · `board-open` (browser, auto-refreshes) · errors in `~/.agent-board/agentboard.err`.
 - Phone: `python3 ~/agents-config/scripts/agent_board_phone.py` installs a dedicated private Tailscale connection after `brew install tailscale`; see [`~/agents-config/machine/mac-agent-board-phone.md`](mac-agent-board-phone.md) for sign-in, Home Screen access, and stopping. Serve only the single board file, never the runtime directory. The page stacks rows on phones and warns when its snapshot is more than 90 seconds old.
-- **Freshness contract (Brando 2026-09-04): every column shows the CURRENT state, derived from the newest evidence — never the first occurrence in a transcript.** The render already runs every 20 s, so a stale cell is a bug in how the value is read, not a cadence problem. Concretely: model and effort come from the *tail* of the transcript (`current_model()`), because `/model` and `/effort` mid-session rewrite those fields in later lines and a head-only scan reported `fable5` for a session already switched to `opus`. When adding a column, ask what makes it go stale and read the end, not the beginning; a column that cannot be kept true does not belong on the board.
-- **Bringing sessions back after a restart or a dead tmux server (2026-09-08):** a killed `claude` process loses nothing but itself — the conversation is the transcript under `~/.claude*/projects/<cwd-slug>/<id>.jsonl`. `python3 ~/agents-config/scripts/agent_board.py --resume-dead` (a week back by default; the `board` alias pins `--hours 24`, so pass `--hours 168` with it) lists every interactive transcript with no process behind it; `--resume-dead <id> [<id>…]` or `--resume-dead all` opens one tmux window per session in the tmux session you run it from (else the first one, else a new detached `recovered`), `cd`s to the session's own cwd and types `clauded --resume <id>` (`clauded-vals` for `ccv`) into it. Nothing reaches the model until you type in that window; `--dry-run` prints the tmux commands, `--fork` adds `--fork-session` (new id, original transcript untouched). What does not survive the process: the session-only `/effort` override (re-run it), background agents, the old window mapping. Live sessions and finished one-shots are refused by name, an id given twice (a prefix and its full form) opens once, only UUIDs are ever typed into the shell, and when the process table cannot be read (a live session would look dead and get forked) nothing is resumed at all; the exit code is 1 whenever any pick did not open. Recovery attempts are serialized per transcript and refresh live-process evidence before opening a window. A recovery window that is still starting, or whose startup failed, reserves that transcript: inspect it, close only that specific failed window, then retry. The refusal prints exact `tmux select-window` and `tmux kill-window` commands; reservations never expire just because time passed. On 2026-09-06 a restart with the lid closed killed nine idle sessions (five `cc`, four `ccv`); all came back this way.
-- Where the tmux column comes from: Claude Code's own per-process registry `~/.claude*/sessions/<pid>.json` (`"tmux":"8:@8.%8"` = session:window.pane) — exact, no inference; Codex threads first match an explicit resume identifier; newly created threads use process start time (rollout `session_meta`). A live resume selected by `--last`, a picker, or a session name has uncertain thread identity and displays `? (resume)` instead of a false stopped/running claim; SNAP rows show the tmux session name on that node (`tmux attach -t <name>` there). `cursor` / `chatgpt` / `vscode` mark an app terminal outside tmux; `—` means no live process (`board --hours 168 --resume-dead <id>` brings it back, see below; by hand `clauded --resume <id>` from its cwd); `one-shot` means a `claude -p` job that has finished — its answer is the transcript, there is nothing to resume, and it was never waiting on you (read from the `"entrypoint":"sdk-cli"` stamp on its records; interactive sessions carry `cli`, the desktop app `claude-desktop`). One row per **live process**, not per session: `claude --resume <id>` run in a second window is a second process appending to the same transcript, so it gets its own row naming the other window and carrying its pid — two forks of one conversation, keep one.
+- **Check freshness.** Read each field from the newest evidence. Use
+  `current_model()` on the transcript tail after `/model` or `/effort` changes.
+  If a column goes stale despite the 20-second refresh, fix the lookup.
+  Add a column only if it can stay current.
+
+- **Recover a session after a restart.** Claude keeps the transcript in
+  `~/.claude*/projects/<cwd-slug>/<id>.jsonl`. Reapply session-only `/effort`
+  settings and restart any needed background agents. Old window assignments expire.
+
+  1. List inactive interactive sessions with
+     `python3 ~/agents-config/scripts/agent_board.py --resume-dead`. It checks
+     one week. The `board` alias defaults to 24 hours, so pass `--hours 168`.
+  2. Preview with `--dry-run`. Select `--resume-dead <id> [<id>…]` or
+     `--resume-dead all`. Use `--fork` for `--fork-session` and a new ID.
+     The command opens a window per session in the current tmux session,
+     the first available one or a new detached `recovered` session. Each
+     window runs `clauded --resume <id>` (`clauded-vals` for `ccv`) in its
+     original directory. The model waits for your input.
+  3. Check the exit code. A skipped selection returns 1. Recovery serializes
+     attempts per transcript, rechecks processes and refuses live sessions,
+     finished one-shots or an unreadable process table. It deduplicates IDs
+     and types only full UUIDs. A starting or failed window reserves the
+     transcript indefinitely. Use the printed `tmux select-window` command
+     to inspect it. Use `tmux kill-window` only on that failed window, then retry.
+
+- **Read the tmux column.** Each live process gets a row. Two resumes can write
+  to one transcript. Identify them by window and process ID and keep one.
+
+  | Entry | How to interpret it |
+  |---|---|
+  | Claude | `~/.claude*/sessions/<pid>.json` gives session, window and pane, e.g. `"tmux":"8:@8.%8"`. |
+  | Codex | Match an explicit resume ID first. Match new threads by rollout `session_meta` and process start time. |
+  | `? (resume)` | A picker, session name or `--last` leaves thread identity uncertain. |
+  | SNAP | Attach on that node with `tmux attach -t <name>`. |
+  | `cursor`, `chatgpt`, `vscode` | App terminal outside tmux. |
+  | `—` | No live process. Use `board --hours 168 --resume-dead <id>` or resume manually in the original directory. |
+  | `one-shot` | Finished `claude -p`. Read its transcript. The `"entrypoint":"sdk-cli"` stamp distinguishes it from `cli` and `claude-desktop`. |
 - Source: `~/agents-config/scripts/agent_board.py` (`--hours`, `--all`, `--html`, `--snap`, `--summarize`).
 
 ### Remote status receipt contract

@@ -35,13 +35,13 @@ if not index_path.is_file():
 else:
     header = [
         "MANDATORY SESSION-START POLICY (~/agents-config/INDEX_RULES.md):",
-        "Follow ALL Hard Rules on EVERY response (including short questions): "
-        "Hard Rule 4 (closing **TLDR-end:** [proj: task] + Trigger Rule 41 graded [p N/10] next steps), "
-        "Hard Rule 10 (expand every acronym/symbol on first use in every response), "
-        "Hard Rule 11 (measured numbers/precision), Trigger Rule 27 (plain direct first sentence, never TLDR-start), "
-        "Trigger Rule 54 (full experiment folder name + full paper title with arXiv/submission ID), "
-        "Trigger Rule 79 (spell-check; surname Miranda), Guideline Rule 17 (anchored paths).",
-        "Before taking any action whose Trigger Rule applies below, read its linked detail file under ~/agents-config/.",
+        "Read the index below even for short questions. Apply all Hard Rules to every reply.",
+        "Before acting, read Hard Rule details and matching triggers under ~/agents-config/.",
+        "Trigger Rule 27: Lead with the answer. Never open TLDR-start.",
+        "Hard Rule 10: Expand acronyms and symbols on first use. Hard Rule 11: Verify numbers and precision.",
+        "Guideline Rule 17: Anchor paths. Trigger Rule 54: Give full experiment folder names and paper titles with arXiv/submission ID.",
+        "Trigger Rule 79: Check spelling (Miranda). Trigger Rule 41: Grade next steps [p N/10].",
+        "Hard Rule 4: Close with **TLDR-end:** [proj: task].",
     ]
     if refresh_note:
         header.append(f"Refresh notice: {refresh_note}")

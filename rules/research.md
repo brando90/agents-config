@@ -2,118 +2,634 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/rules/research.md>
 
-**TLDR:** Read the matching rule sections when routed here by `~/agents-config/INDEX_RULES.md`; this is on-demand policy, not startup reading. Existing rule numbers remain stable.
+**TLDR:** Read the matching sections when routed here by `~/agents-config/INDEX_RULES.md`.
 
 ## Trigger Rule 9
 
-9. **GPU discipline: baseline → estimate → ask → verify → clean up.** _Trigger: about to launch a GPU job._ Before launching any experiment on a GPU, first run or reason from a 1-device baseline whenever practical. Report to the user: (a) estimated VRAM, (b) expected utilization pattern (compute-bound vs CPU/IO-bound), and (c) estimated duration, or explicitly state that the duration is unknown. If the workload appears mostly CPU or IO bound, or uses only brief compute bursts, say so clearly and suggest a smaller machine or a CPU-only node. Do not silently claim multiple devices. Present the per-device allocation plan and wait for user approval (on SNAP, Trigger Rule 51 pre-approves this: record the plan in the checkpoint and proceed). Hardware allows sharing, but PyTorch's caching allocator means memory footprints can spike unpredictably, causing OOM crashes for others. Furthermore, spreading low-utilization work across multiple devices hogs the system's PCIe bandwidth. Therefore, the etiquette rule is: a small memory footprint on one shared device is fine; spreading low-utilization work across multiple devices, or holding idle devices for long durations, must be avoided. **Hard Rule:** The agent MUST explicitly set `export CUDA_VISIBLE_DEVICES=<chosen_ids>` in the bash environment before executing any python script. Verify with `nvidia-smi` within a few minutes of launch. If utilization stays persistently low, report it to the user and suggest consolidating, fixing the input pipeline, or moving off the device. After completion, clean up orphaned processes and report the final state. See [`workflows/expts-and-results.md`](../workflows/expts-and-results.md) § Allocation Rules and § Post-Experiment Cleanup.
+**Size, verify and release graphics processing unit (GPU) allocations.** Before launching
+an experiment on a GPU, read the Allocation Rules and Post-Experiment Cleanup sections
+of the [experiment workflow](../workflows/expts-and-results.md).
+
+1. **Start with one device.** Run or reason from a one-device baseline when practical.
+   Report estimated GPU memory (VRAM), expected utilization, and estimated duration
+   or that it is unknown. If the job is mostly bound by the central processing unit
+   (CPU) or input/output, or has brief compute bursts, say so and suggest a smaller
+   machine or a CPU-only node.
+2. **Show the allocation per device and wait for approval.** On the Stanford Network
+   Analysis Project (SNAP) cluster, record the plan in the checkpoint and proceed under
+   Rule 51's pre-approval. A small footprint on a shared device is fine. Avoid spreading
+   low-utilization work across devices or holding them idle for long periods.
+3. **Isolate and verify the run.** Set `export CUDA_VISIBLE_DEVICES=<chosen_ids>` in Bash
+   before executing any Python script. Check `nvidia-smi` within a few minutes of launch.
+   If utilization stays low, report it and suggest consolidation, input-pipeline fixes
+   or moving the job off the GPU.
+4. **Clean up on completion.** Remove orphaned processes from the run and report the
+   final device state.
 
 ## Trigger Rule 20
 
-20. **Verify Lean by actually compiling with the project's pinned toolchain — even in cloud sandboxes.** _Trigger: any request that requires Lean compilation / type-checking / proof verification (e.g., "check this proof", "does `imp ≡ functional` hold", "compile this file", "do the tests pass")._ (1) Find the pinned toolchain — `lean-toolchain` first (e.g., `~/veribench/veribench_dataset/lean_src/lean-toolchain`), else grep `.github/workflows/*.yml` for `leanprover/lean4:v` / `elan toolchain install`. (2) Install via elan and run `lake build` (or `lake env lean <file>`) for real: `curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y && export PATH="$HOME/.elan/bin:$PATH" && elan toolchain install <pinned> && elan default <pinned>`. (3) Report the actual `lake` output, not your guess. **Applies in Anthropic cloud / restricted sandboxes too** — install Lean and verify; never substitute "looks correct" for a real compile. **Why:** Brando uses Lean often; CI is the source of truth for the version that works; an unverified "this proves" claim is worse than admitting you didn't run it.
+**Compile with the project's pinned Lean toolchain.** Do this for compilation, type
+checking, proof verification or Lean tests, including in restricted and Anthropic
+cloud sandboxes.
+
+1. Check `lean-toolchain` first (for example,
+   `~/veribench/veribench_dataset/lean_src/lean-toolchain`). If missing, search
+   `.github/workflows/*.yml` for `leanprover/lean4:v` or `elan toolchain install`.
+2. Install the pin via elan.
+
+   ```bash
+   curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y && export PATH="$HOME/.elan/bin:$PATH" && elan toolchain install <pinned> && elan default <pinned>
+   ```
+
+3. Run `lake build` or `lake env lean <file>` and report the actual output.
 
 ## Trigger Rule 28
 
-28. **Save user-attached images / photos / scans into the relevant hypothesis or experiment folder's `assets/` folder.** _Trigger: the user attaches an image (photo of a handwritten note, screenshot, diagram, paper figure, whiteboard) in a prompt and asks to save / transcribe / file / keep it, or asks to create a research hypothesis / experiment / GitHub issue / prompt from the image._ (1) Identify the target hypothesis / experiment / project folder from context (the user usually names it, e.g. "experiment 02_", "hypothesis 00_", "the openclaw experiment", or the current repo if obvious). (2) Create `<that-folder>/assets/` if it doesn't already exist (`mkdir -p`). (3) Copy the original image there with a descriptive snake_case filename (`source_photo.jpg`, `summary_update_photo.jpg`, `handwritten_<topic>.jpg`, `whiteboard_<date>.png`, `screenshot_<feature>.png`) — not the original opaque UUID upload name. (4) Before writing or finalizing `pre_prompt.md`, `issue.md`, transcriptions, plans, or README entries from the image, add a provenance line pointing to the saved `assets/...` file and, when available, the original upload path. (5) For research hypotheses, include a compact summary block near the top with: one-sentence **Goal**, **Confidence** (percentage or low/medium/high), **Importance** (0-10 or low/medium/high), and any **Key uncertainty**. (6) If a transcription is requested, save it as a sibling `.md` next to the image, same basename, with provenance, the original image path, and a `**TLDR:**` header per Trigger Rule 16. (7) Commit both the image and the transcription / prompt / issue file as part of normal repo workflow. **Why:** the original upload path under `~/.claude/uploads/<uuid>/`, `/tmp/codex-remote-attachments/<uuid>/`, or similar is ephemeral and opaque — it disappears across sessions and machines, and the UUID filename tells future Brando (and future agents) nothing about what's in it. Co-locating the original image with the hypothesis / experiment keeps the artifact discoverable via `git log` / `ls`, lets readers cross-reference the transcription with the original handwriting / pixels, and avoids one-off "images" or "scratch" top-level folders that erode over time. **How to apply:** default to `assets/` (singular precedent: `experiments/01_toy_ebm_training/assets/`). If the user names a different subfolder (e.g. `figures/`, `notes/`), honor that instead. If the target folder doesn't exist yet but the task is to create it, create the folder and its `assets/` subfolder together; if the target is genuinely ambiguous, ask. If the image is a screenshot of a *third-party* paper / figure, also flag it in the transcription so it's clear what's original vs. cited. Mirror briefly in [`workflows/expts-and-results.md`](../workflows/expts-and-results.md) so it's discoverable from the experiment workflow doc.
+**Save the original attachment with its project.** Apply when asked to save, file,
+keep or transcribe an attached image, or to make a hypothesis, experiment, issue or
+prompt from it.
+
+1. Identify the target hypothesis, experiment or project from the request and repo.
+   Ask if the target is genuinely ambiguous. Use `<that-folder>/assets/` unless the
+   user names another subfolder, such as `figures/` or `notes/`. If creating the target
+   is part of the task, create both directories together with `mkdir -p`.
+2. Copy the original under a descriptive snake_case name, such as
+   `source_photo.jpg`, `handwritten_<topic>.jpg`, or `screenshot_<feature>.png`.
+   Replace opaque upload filenames.
+3. Before drafting or finalizing the derived `pre_prompt.md`, `issue.md`,
+   transcription, plan or README entry, link the saved `assets/…` path (or its
+   specified equivalent) and the original upload path when available.
+4. For a hypothesis, put **Goal** (one sentence), **Confidence** (percentage or
+   low/medium/high), **Importance** (0–10 or low/medium/high) and any **Key uncertainty**
+   near the top. For a transcription, put a same-basename `.md` next to the image,
+   include provenance and the original image path, and add Rule 16's `**TLDR:**`
+   header. Mark screenshots of third-party papers or figures as such.
+5. Commit the image and the transcription, prompt or issue file in the normal workflow.
+   Keep this convention discoverable in the
+   [experiment workflow](../workflows/expts-and-results.md).
 
 ## Trigger Rule 37
 
-37. **A long or dispatched run keeps `results.md` live in the repo — not a report at the end.** _Trigger: you start any run that will take more than a few minutes, or you dispatch one to another agent / a cluster node (a benchmark sweep, a labelling pass, a multi-phase experiment, a build campaign)._ Create the experiment's root `results.md` **at launch**, with `**Status:** RUNNING (started <ts>)`, and **update it every time a meaningful result lands** — a phase completing, a gate producing counts, a tier table, a score — then commit and push that update. Each revision carries `**Last updated:** <ts>`, a phase table (`DONE` / `IN PROGRESS` / `PENDING`) and the numbers obtained so far, and it closes with a `**TLDR-end:**` carrying Hard Rule 4's `[proj: task]` tag, with no opening `**TLDR-start:**` or `**TLDR:**` (end-only, Brando 09-22-2026; this overrides Rule 16's opening summary). **A progress file that lives only on the cluster does not count:** a `PROGRESS.md` under `/dfs/...` or `/lfs/...` is invisible to Brando, who then cannot answer "what is the state of this thing?" without opening an ssh session — which is exactly the situation he is dispatching work to avoid. **When you dispatch to another agent, put this obligation verbatim in the prompt** (a dispatched agent may not have read this file), including where the repo `results.md` lives and that it must be committed as the run proceeds; and if the dispatched agent cannot push (no credentials, a protected branch, a shared dirty tree), the *dispatching* session owns mirroring the node's progress into the repo at each check-in. **Experiment-folder Markdown (`.md`) reports are the canonical reproducible record**. Mirror substantial human-facing findings in the relevant Google document or deck under [Rule 16](responses.md#trigger-rule-16) (Brando, 10-16-2026); every reported result also gets a dated Google Doc with its link in the message ([Rule 92](#trigger-rule-92)). Weights & Biases (W&B) logging, dashboards, and Reports are optional and run only when the user explicitly requests them; W&B credentials or dashboard publication are never prerequisites for ordinary experiment progress, completion, notifications, or handoff. Preserve historical report links and receipts. For multi-stage metrics, also publish each example's available components, its combined score when defined and complete, running aggregates with their row counts, and the blocked stage; follow [Streaming multi-stage metrics](../workflows/expts-and-results.md#streaming-multi-stage-metrics). **Why:** stated by Brando 2026-09-03 — experiment 74 had been running for over an hour on a SNAP node and had already produced real numbers (878/896 gold files compiling, 18 failures, a 10/539/347 easy/medium/hard tiering) while the repo showed nothing at all: "74_ doesn't have a results .md so I'm confused what the state of the thing is. The results should always have a tldr at the end too and be continually updated as meaningful results are obtained." The end-of-run report is not a substitute; it is the archival record, and `results.md` is the live one. See [`workflows/expts-and-results.md`](../workflows/expts-and-results.md) § Results Storage.
+**Publish live results from launch.** Apply to any run longer than a few minutes and
+any run dispatched to an agent or cluster node.
 
-**Results report filenames (Brando, 09-15-2026).** Name reader-facing results reports `RESULTS_<concise_topic>.md`, for example `RESULTS_judge_validation.md` or `RESULTS_theorem_coverage.md`. Use a short, descriptive lowercase topic with underscores; keep the report in its canonical experiment or relevant phase folder and link it from the experiment README and live `results.md`. This names the readable report, not raw data or the mandatory live `results.md` ledger. Follow [Results Storage](../workflows/expts-and-results.md#results-storage) for versioned snapshots, provenance and safe renames.
+> Create the experiment's root `results.md` **at launch**, with
+> `**Status:** RUNNING (started <ts>)`, and **update it every time a meaningful result lands**
+> — a phase completing, a gate producing counts, a tier table, a score — then commit and
+> push that update. Each revision carries `**Last updated:** <ts>`, a phase table
+> (`DONE` / `IN PROGRESS` / `PENDING`) and the numbers obtained so far, and it closes
+> with a `**TLDR-end:**` carrying Hard Rule 4's `[proj: task]` tag, with no opening
+> `**TLDR-start:**` or `**TLDR:**`.
+
+The end-only format overrides Rule 16's opening summary.
+
+- **Dispatch with the live-results obligation verbatim.** Copy the quoted text above
+  into the prompt and name the repo's `results.md` path. If the worker cannot push
+  (credentials, branch protection or a shared dirty tree), the dispatcher mirrors
+  progress into the repo at each check-in. Cluster-only files such as `PROGRESS.md`
+  under `/dfs/...` or `/lfs/...` do not meet the requirement.
+- **Keep experiment Markdown canonical.** Mirror substantial findings in the relevant
+  Google document or deck under [Rule 16](responses.md#trigger-rule-16).
+  Each reported result also gets a dated Google Doc linked from the reporting message
+  ([Rule 92](#trigger-rule-92)). Use Weights & Biases (W&B) logging, dashboards and
+  Reports only on explicit request. Their credentials and publication never gate
+  progress, completion, notifications or handoff. Preserve historical links and receipts.
+- **Stream multi-stage metrics.** Publish each example's available components, its
+  combined score once defined and complete, running aggregates with row counts, and
+  the blocked stage. Follow [Streaming multi-stage metrics](../workflows/expts-and-results.md#streaming-multi-stage-metrics).
+- **Name readable reports `RESULTS_<concise_topic>.md`.** Use short lowercase words
+  separated by underscores, as in `RESULTS_judge_validation.md` or
+  `RESULTS_theorem_coverage.md`. Keep the report in the experiment or phase folder
+  and link it from the README and live `results.md`. Keep the live ledger name and
+  raw data names distinct from this report convention. Follow the
+  [experiment workflow](../workflows/expts-and-results.md) and
+  [Results Storage](../workflows/expts-and-results.md#results-storage) for versioned
+  snapshots, provenance and safe renames.
 
 ## Trigger Rule 39
 
-39. **Experiment folders: name them after the setup, and keep the folder list to ACTIVE work.** _Trigger: starting, continuing, finishing, or renaming an experiment in any repo._ Two rules, both from Brando on 2026-09-04 ("I only have active or important expts on the experiments folder"; "we should be more precise in the expt names ... the folder should say what the setup is"). **(a) The name states the setup** — what is being searched or measured, and over what split — not a vague noun phrase; six weeks later nobody remembers what "main table" or "heldout selection" meant. `76_judge_config_search_train_val_test_start_12Nov2026` (plus `_end_<DDMonYYYY>` once done, [Rule 88](#trigger-rule-88)) is the shape to copy. **User-assigned labels (September 11):** when Brando identifies workstreams with labels such as `E1` or `S1`, use `<NN>_<LABEL>_<descriptive_setup>` and define the label in the project experiment index. Keep one canonical root per number; follow an exact user-specified name, including pause-marker order; otherwise place a requested pause marker after the label, such as `<NN>_<LABEL>_PAUSED_<descriptive_setup>`. Do not invent labels for other work or retrospectively renumber archives. Coordinate concurrent owners, update prospective path consumers, and verify preserved contents; frozen evidence and running private checkout paths retain their recorded identities. **(b) Numbered homes directly under `experiments/` hold core work; `experiments/ideas/` holds optional research.** A strand with a final verdict and no live dependency moves to `experiments/archive/` with a one-sentence outcome row in `experiments/archive/README.md`; archiving keeps it readable in-repo, it is not deletion. **Archive when done (Brando, 09-28-2026: "archive means done basically, not active"):** the agent that records an experiment's final verdict (a `results.md` or checkpoint saying COMPLETE, DONE or STOPPED) moves the folder to the archive in that same commit, unless its README names the live dependency that keeps it active. **Before archiving, grep the source tree (`py_src/`, `scripts/`, `src/`, tests, CI, the paper) for the folder path: a folder that holds live infrastructure is PROMOTED to a first-class home, never archived** — that is how VeriBench's expt 35 became `vb_harbor/` and expt 38 became `scripts/scsc/`. Keep rename history (old → new) in the archive index only, never in a rules file or a project CLAUDE.md, so that grepping live files for a stale folder name stays a real check instead of hitting its own changelog.
+**Give experiments one setup-named home.** Apply when starting, continuing, finishing
+or renaming an experiment in any repo.
 
-**Keep an experiment’s data and code together (Brando, 09-19-2026).** The default home for all experiment-specific material is that experiment’s canonical folder: source snapshots/archives, raw and derived data, candidate datasets, code, prompts, configurations, manifests, logs, results and documentation. Use sensible subfolders and version folders there; being importable code or a generated dataset does not by itself justify moving it into repo-level `src/`, `scripts/`, `data/` or a separate checkout. For example, VeriSoftBench (VSB) → VeriBench V2 (VBV2) construction belongs under `experiments/91_lean_to_python_hopefully_unsaturated_vb/`. Promote only shared code used by multiple experiments or production or an intentionally released dataset to its established project home, and link that dependency from the experiment README instead of duplicating it. If size, remote execution, licensing or access restrictions require external storage, keep a manifest/pointer in the experiment with the exact location, reason, version/hash where practical and retrieval command; prefer the same experiment-relative layout on the execution host. Keep private data ignored and credentials in their existing secret store: keeping files together does not authorize committing or publishing them. Honor user moves and existing canonical homes; coordinate relocations, update live references and preserve frozen receipts and running checkouts. Details: [keep data and code together](../workflows/expts-and-results.md#keep-data-and-code-together). **Results tables go in git (Brando, 10-15-2026).** A per-item results table (one row per task, system or cell, such as scores, pass/fail checks and costs) is not raw data: commit every one that an analysis or reported number reads, even when the run executed on a cluster. Only bulky raw outputs (generated files, logs, trajectories, checkpoints) may stay external, behind the manifest above. Withhold only the rows a binding rule makes private, such as blinded rating items, sealed values or secrets; commit the rest of the table and state which rows are withheld, why, until when and where they live. Nobody should need cluster access to recompute a committed number. **Why:** Brando, 10-15-2026, after an analysis stalled because VeriBench experiment 111's per-task tables existed only on SNAP while SNAP was unreachable: "I would have expected that the runs data is in the experiment folder and therefore in every git push to the repo?"
-
-**New experiments and continuations.** Unless the optional-ideas exception below applies, a newly authorized distinct experiment defaults to a checked-available numbered, setup-descriptive home directly under `experiments/`, with a project experiment-index row. Inspect existing, archived and reserved work plus active branches/owners before allocating; honor exact user numbers, labels and names without silently repurposing an occupied number. Continue matching work in its existing canonical home instead of creating a duplicate. Automatically follow the repository's existing experiment documentation conventions without reminders: concise goal/hypothesis and decision criterion, inputs/protocol/runbook, live `results.md` at launch, and a dated resumable checkpoint for qualifying runs (Rules 37/44). Use [the experiment workflow](../workflows/expts-and-results.md#starting-or-continuing-an-experiment); ordinary edits, short lookups and research conversations alone do not require experiment folders.
-
-**Research repos have no branches (Brando, 11-09-2026: "there should be no branches, merge them all to main … it's a research project (that's the algorithm for research I handle them via experiment folders"; earlier 10-28 and 10-31).** Prefer a numbered experiment folder on `main` (`experiments/NN_<setup_name>_start_<DDMonYYYY>/`) over branches or GitHub issues (Brando, 11-26-2026 and 11-27-2026): the folder on `main` is the canonical record (design, code, numerical results, figures, and proofs), never a branch or issue. Every research project works through numbered experiment folders, and each agent commits and pushes straight to `main` (after `git fetch` and a fast-forward check, Hard Rule 2). Do not create branches or pull requests there, including Codex or Cursor session branches. If a leftover branch turns up, merge it into `main` without force-push, delete it, and list any other repo with leftover branches. If a merged experiment folder has the same number as one already on `main`, keep the one on `main`, renumber the other to the next free number and update its internal references (not recorded outputs). Put this rule in each research repo's `CLAUDE.md` and `AGENTS.md`. This overrides the branch/PR option in Rule 81 for research repos.
-
-**Optional ideas (Brando, September 12).** Put research whose priority or paper inclusion is uncertain under `experiments/ideas/<descriptive_setup>/`, indexed in `experiments/ideas/README.md`. Honor user-assigned identifiers such as `IDEA_00` and exact paths. Distinguish execution status (`DEFERRED — NOT RUN`, `PLANNED`, `RUNNING`, `BLOCKED`, `DONE`) from paper-inclusion status (`UNDECIDED`, `INCLUDE`, `OMIT`). Recording an idea alone does not launch it; an explicit request to run it authorizes execution in its existing ideas home without mandatory promotion. A deferred proposal needs only a short README with a hypothesis, motivation/source links, priority/reason, key uncertainty, minimal comparison and revisit condition. Once execution starts, all ordinary experiment, live-results, checkpoint, review, resource, dispatch and publication requirements apply; `ideas/` is not an exemption. Check existing workstreams before creating duplicate work. If promoted to core work, coordinate the move, preserve provenance and update indexes/links; never move a running private checkout. Keep completed optional work while a live inclusion decision depends on it; otherwise use the project's established archive. Details: [optional research ideas](../workflows/expts-and-results.md#optional-research-ideas).
+- **Allocate or reuse a number.** Continue matching work in its canonical home. For
+  a distinct authorized core experiment, check active, archived and reserved work,
+  branches and owners before allocating a free number directly under `experiments/`.
+  Add a project index row. Routine edits, short lookups and research discussions
+  need no experiment folder.
+- **Name the setup and split.** Describe what is searched or measured and on which
+  split, for example `76_judge_config_search_train_val_test_start_12Nov2026`.
+  Honor exact user-specified numbers, names, labels and pause-marker order.
+  For an assigned label such as `E1` or `S1`, use
+  `<NN>_<LABEL>_<descriptive_setup>` and define it in the index. When Brando asks
+  for a pause marker without specifying the order, use
+  `<NN>_<LABEL>_PAUSED_<descriptive_setup>`. Use only assigned labels. Keep one root
+  per number and preserve archived numbers. Use [Rule 88](#trigger-rule-88) for dates.
+- **Start with the repo's experiment records.** Give the goal or hypothesis and the
+  decision criterion, capture inputs and the protocol or runbook, keep `results.md`
+  live from launch, and give qualifying runs a dated resumable checkpoint (Rules 37
+  and 44). Follow [Starting or Continuing an Experiment](../workflows/expts-and-results.md#starting-or-continuing-an-experiment).
+- **Commit and push directly to `main` in research repos.** Use
+  `experiments/NN_<setup_name>_start_<DDMonYYYY>/` as the canonical record of design,
+  code, results, figures and proofs. Run `git fetch` and check fast-forward safety first
+  (Hard Rule 2). Do not create branches (including Codex or Cursor session branches)
+  or pull requests, and use numbered experiments in place of GitHub issues. Merge
+  leftover branches into `main` without force-pushing, delete them, and list any
+  other repo with leftover branches. If two experiment numbers collide, keep the
+  number already on `main`, move the incoming one to the next free number, and
+  update live internal references. Preserve recorded outputs. Put this convention in
+  both `CLAUDE.md` and `AGENTS.md`. It overrides Rule 81's branch/PR option here.
+- **Keep data and code together.** Put experiment-specific source snapshots, raw and
+  derived data, candidate datasets, code, prompts, configurations, manifests, logs,
+  results and documents in the experiment, using subfolders or version folders.
+  Importability alone does not justify moving code to root `src/` or `scripts/`,
+  putting a generated dataset under root `data/`, or using a separate checkout.
+  For example, the VeriSoftBench to VeriBench V2 construction belongs under
+  `experiments/91_lean_to_python_hopefully_unsaturated_vb/`. Promote only code shared
+  by multiple experiments or production, or intentionally released datasets. Use the
+  established project home and link it from the README without duplicating it.
+- **Document external storage.** For size, remote execution, licensing or access
+  exceptions, keep a manifest with the exact location, reason, version or hash where
+  practical, and retrieval command. Prefer the same experiment-relative layout on
+  the host. Keep private data ignored and credentials in their existing secret store.
+  Honor user moves and canonical homes. Coordinate concurrent owners, update live
+  path consumers and verify content. Preserve frozen evidence, recorded paths and
+  running private checkouts.
+  [Keep data and code together](../workflows/expts-and-results.md#keep-data-and-code-together)
+- **Commit per-item results tables.** Include every table an analysis or reported
+  number reads, including per-task, system or cell scores, pass/fail checks and costs
+  from cluster runs. Only bulky raw outputs (generated files, logs, trajectories,
+  checkpoints) may stay external via the manifest. Withhold only rows made private
+  by binding rules (blinded items, sealed values, secrets). Commit the remaining rows
+  and say which were withheld, why, until when and where they live. Make committed
+  numbers reproducible without cluster access.
+- **Archive when the final verdict is recorded.** In the same commit that records
+  `COMPLETE`, `DONE` or `STOPPED` in `results.md` or the checkpoint, move the folder
+  to `experiments/archive/` and add a one-sentence outcome in
+  `experiments/archive/README.md`. Keep it active if its README names a live
+  dependency. Before moving it, search for the path
+  in `py_src/`, `scripts/`, `src/`, tests, continuous integration and the paper.
+  Promote live infrastructure to a first-class home under Rule 49. Leave experiment
+  rename history in the archive index only. Keep old paths out of rules and project
+  `CLAUDE.md` so stale-path checks stay useful.
+- **Track optional ideas separately.** For uncertain priority or paper inclusion,
+  use `experiments/ideas/<descriptive_setup>/` and index it in
+  `experiments/ideas/README.md`. Honor exact paths and identifiers such as
+  `IDEA_00`. Track execution (`DEFERRED — NOT RUN`,
+  `PLANNED`, `RUNNING`, `BLOCKED`, `DONE`) separately from inclusion (`UNDECIDED`,
+  `INCLUDE`, `OMIT`). A deferred proposal needs a short README with the hypothesis,
+  motivation and source links, priority and reason, key uncertainty, minimal
+  comparison and revisit condition. Recording an idea leaves it unrun. An explicit
+  request to run it authorizes work in its existing home, with the ordinary
+  experiment, live-results, checkpoint, review, resource, dispatch and publication
+  rules. Check for overlapping workstreams. Coordinate any promotion, preserve
+  provenance, update indexes and live links, and leave running private checkouts in
+  place. Keep completed optional work while inclusion remains a live decision,
+  then follow the project archive convention.
+  [Optional research ideas](../workflows/expts-and-results.md#optional-research-ideas)
 
 ## Trigger Rule 49
 
-49. **Research repo layout: four buckets at the root, everything else is a stray.** _Trigger: creating a top-level directory or file in a research repo, onboarding a repo, or being asked to tidy/simplify a repo root._ Brando, 2026-09-12, on a `~/veribench` root that had grown to 24 top-level entries: *"I prefer to keep things simple. Usually I only really need 1. experiments folder with all my experiments, results etc 2. latex file for my papers/notes 3. src for the main code and prompts."* The root holds at most **four buckets** — `experiments/` (every experiment, its scripts, results and checkpoints; naming and archiving inside it are Trigger Rule 39), `paper_latex_and_notes/` (anything a human reads: papers, notes, blog, talks, paper-support scripts — one bucket, because notes become papers), `src/` (shared production/library code **and** shared prompts: `src/py_src/`, `src/prompts/`, `src/scripts/`; experiment-specific code/data/prompts remain together in the experiment home under Rule 39, even when importable), and **only if the repo ships a data artifact** one data bucket (`<name>_dataset/` or `data/`, kept at the root because it is the product, not source) — plus an allowlist of root files: `README.md`, `CLAUDE.md`/`AGENTS.md`, `LICENSE`, one package config, one lockfile, one setup script, `tests/` (pytest convention wins over bucket purity), and dotfiles.
-    - **Route every stray, never grow a fifth bucket.** Unrelated to the repo's purpose (coursework, another project) ⇒ **out of the repo** — copy it somewhere safe *first*, then `git rm`, since `git rm` preserves nothing but history. Zero inbound `git grep` references is supporting evidence, never sufficient on its own: confirm the purpose mismatch, and check for consumers git-grep cannot see (CI, other repos, a person's muscle memory). Generated or ephemeral (`tmp/`, `_build/`, caches, a lone `*_cache.json`) ⇒ `.gitignore`, never a directory. Otherwise: a run/result/ledger ⇒ `experiments/`; prose a human reads ⇒ `paper_latex_and_notes/`; code, prompts or shared tooling ⇒ `src/`; the released artifact ⇒ the data bucket. Unsure ⇒ `experiments/`; promoting out of it later is cheap, a new root directory is not. Never create a root directory for one file, never leave an empty one, and when Rule 39 promotes live infrastructure out of `experiments/`, promote it **into `src/`** rather than onto the root.
-    - **A reorg is a mass rename: inventory in-flight work before moving anything.** Run `git worktree list`, `gh pr list`, and `git diff --name-only origin/main...<branch> | cut -d/ -f1` over every unmerged branch. A branch cut *before* a rename still carries the old paths. Git's rename detection follows *edits* to a renamed file into its new home, but a branch that **adds** a file under the old directory re-creates that directory on merge, and every stale path string in prose, config, CI and runbooks merges back verbatim — so the tidy root regrows one merge at a time. Stage accordingly: move what nothing in flight touches now, defer the rest to an announced flag day once the open PRs land.
-    - **Move with `git mv`; update live references only.** `git mv` preserves rename detection (`git log --follow`, `git blame`); confirm with `git diff --cached -M --name-status`, which prints `R100 old new` (`--stat` shows `{old => new}/f` instead, never the `R` code). Update packaging, CI, hooks, `CLAUDE.md`, imports and anything still run — but never rewrite frozen manifests, recorded results or archived READMEs, which state what the path *was* at run time. Re-check the three things a rename **silently** disarms. (i) Hook and CI path globs: a `case`-style matcher such as `*/paper_latex/*` stops matching after the rename, falls through to its no-op branch and exits 0, so the hook never errors — it just never runs again; fire it once to prove it still works. (ii) Implicit `sys.path`: a package importable only because it sat at the repo root breaks under `src/` — add `pythonpath` in the same commit and run the tests. (iii) Relative paths inside the moved files, which all shift by the depth you moved them. Leave the dated old→new map in the repo's `LAYOUT.md` — never in a rules file and never in a project `CLAUDE.md`, which Rule 39 reserves so that grepping those files for a stale name stays a real check. Full procedure, canonical tree and audit command: [research repo layout](../workflows/research-repo-layout.md).
+**Keep at most four top-level buckets.** Apply when adding root files or directories
+to a research repo, onboarding it or tidying its layout.
+
+- `experiments/` holds experiment-specific code, prompts, data, results and checkpoints
+  under Rule 39, including importable code.
+- `paper_latex_and_notes/` holds papers, notes, blog posts, talks and paper-support scripts.
+- `src/` holds shared code, prompts and tools, such as `src/py_src/`, `src/prompts/`
+  and `src/scripts/`. Promote live experiment infrastructure here.
+- `<name>_dataset/` or `data/` holds the shipped data artifact, only if the repo ships one.
+
+**Allow only standard root entries.** Keep `README.md`, `CLAUDE.md` and `AGENTS.md`,
+`LICENSE`, one package config, one lockfile, one setup script, `tests/` and dotfiles.
+Put ambiguous items under `experiments/`. Use `.gitignore` for generated or ephemeral
+files such as `tmp/`, `_build/`, caches or a lone `*_cache.json`. Never add a fifth
+bucket, a directory for a single file, or an empty directory.
+
+**Move unrelated work out safely.** Copy it somewhere safe before `git rm`. Confirm
+that it falls outside the project's purpose. Check consumers beyond `git grep`,
+including continuous integration (CI), other repos and people's workflows.
+
+**Inventory in-flight work before moving paths.** Run `git worktree list`,
+`gh pr list` and `git diff --name-only origin/main...<branch> | cut -d/ -f1` for
+every unmerged branch. Move untouched paths now and announce a coordinated date for
+the rest after open pull requests land. Branch additions and stale path strings can
+bring old directories back.
+
+**Move with `git mv` and verify the rename.** Use `git diff --cached -M --name-status`
+to check for `R100 old new` (the `--stat` view uses `{old => new}/f`). Preserve
+`git log --follow` and `git blame` history. Update packaging, CI, hooks, `CLAUDE.md`,
+imports and runnable references. Preserve frozen manifests, recorded results and
+archived READMEs. Check three failure modes.
+
+1. Exercise hooks and CI path globs that can silently fall through, such as
+   `*/paper_latex/*` in a `case` matcher.
+2. If moving under `src/` breaks an implicit `sys.path` import, add `pythonpath` in
+   the same commit and run the tests.
+3. Recheck relative paths inside the moved files.
+
+Leave the dated old-to-new map in the repo's `LAYOUT.md`, keeping it out of rules
+files and project `CLAUDE.md`. Follow the full
+[research repo layout procedure](../workflows/research-repo-layout.md).
 
 ## Trigger Rule 50
 
-50. **Choose the consequential uncertainty, then shorten the path to evidence.** _Trigger: uncertain research, design or experiment work._ Apply this by default, without a reminder. **Vectoring** means choosing the failure-critical uncertain assumption that can be attacked now; **research velocity** means the rate of reducing that chosen uncertainty. Based on Brando's [Vectoring: Attack the Biggest Uncertainty First](https://brando90.github.io/brandomiranda/2026/04/16/vectoring-in-research.html) and [Velocity in Research](https://brando90.github.io/brandomiranda/2026/04/16/velocity-in-research.html):
-    - Name the central assumption whose failure would undermine the objective, and the next decision the evidence must inform. Separate this core question from peripheral implementation or polish.
-    - Choose the cheapest sufficient, falsifiable test that distinguishes the relevant possibilities. Reuse existing evidence/code; reduce scope or fidelity, use a subset, manual check or simulation when it still answers that question. Build only the infrastructure needed for a trustworthy test.
-    - Before measuring, record what evidence supports continuing, redirecting or stopping, plus a justified bound on the test's scope, time or cost. Keep inconclusive evidence explicit; do not force a verdict or impose an arbitrary universal deadline. Use the existing experiment record/protocol when applicable, not a new planning bureaucracy or permission checkpoint.
-    - Judge progress by useful uncertainty reduced, not code volume, infrastructure or positive results. A decisive negative finding is progress. As evidence arrives, revisit the chosen uncertainty and next test; redirect on evidence, not frustration. Document deviations and new iterations without rewriting a locked protocol or frozen results; follow the `PROTOCOL.md` contract in [the experiment workflow](../workflows/expts-and-results.md).
-    - Speed never waives correctness, valid measurement, safety, required review, permissions or budget controls. These terms guide agent planning; preserve Rules 23–24 by using plain-language equivalents in reader-facing prose. Follow the linked posts when more context or examples are needed.
+**Test the assumption that could derail the objective.** Apply by default to
+uncertain research, design or experiment work. *Vectoring* means choosing the
+failure-critical assumption you can test now. *Research velocity* means the rate
+at which you reduce that uncertainty.
+
+1. **Name the assumption and the next decision.** Set aside implementation or
+   polish that cannot answer the core question.
+2. **Choose the cheapest sufficient falsifiable test.** Reuse evidence or code.
+   Use a subset, lower fidelity, manual check or simulation if it can answer the
+   question. Build only what a trustworthy test needs.
+3. **Record criteria and bounds before measuring.** Say what would justify continuing,
+   changing direction or stopping, and justify the test's scope, time or cost.
+   Use the existing experiment record or protocol when applicable. Skip new planning
+   paperwork, permission gates and arbitrary universal deadlines.
+4. **Measure progress by uncertainty reduced.** Keep inconclusive results explicit.
+   Count decisive negative findings as progress. Update the next test as evidence
+   changes. Record deviations and new iterations without rewriting locked protocols
+   or frozen results. Follow the `PROTOCOL.md` contract in the
+   [experiment workflow](../workflows/expts-and-results.md).
+
+Speed leaves correctness, measurement validity, safety, review, permission and
+budget requirements in force. Use plain language with readers under Rules 23–24.
+For examples, see [Vectoring: Attack the Biggest Uncertainty First](https://brando90.github.io/brandomiranda/2026/04/16/vectoring-in-research.html)
+and [Velocity in Research](https://brando90.github.io/brandomiranda/2026/04/16/velocity-in-research.html).
 
 ## Trigger Rule 61
 
-61. **Run every solver/agent evaluation through its full declared set without premature orchestration stops.** _Trigger: planning, dispatching, continuing or reporting any solver/agent evaluation, for any model, provider, harness or project._ Read and enforce [the uninterrupted evaluation contract](../workflows/expts-and-results.md#uninterrupted-evaluation-of-the-full-declared-set). Freeze all files/tasks/questions and every model × task × seed/repetition cell before measurement; preflight nested timeouts, resources and finalization for the whole set; provide persistent execution and monitoring. Every initial and continuation prompt carries the strict [solver completion reminder](../workflows/expts-and-results.md#solver-completion-reminder). Let healthy work follow the fixed bounded procedure, verify actual final artifacts/logs/compiler or other checks, and reconcile every cell. A smoke pass or one clean task is not a completed evaluation. Keep failures, missing outputs and interrupted rows in the full denominator; distinguish clean procedure completion, budget-exhausted incomplete generation and infrastructure interruption from correctness. Preserve prior evidence/accounting and freeze unplanned recovery as a separate prospective condition without score-based cherry-picking, unlimited retries or silent model/settings changes. Explicit cancellation and genuine limits still apply; this rule promises neither impossible immunity from outages nor nonzero scores. It complements Rules 39/44/48/55/58 and constrains executor-recovery advice whenever the agent itself is being measured. **Why:** Brando, 09-20-2026, requires uninterrupted evaluation of all files/tasks/questions in the entire declared data-point set for every solver/agent, with a strict reminder to finish the assigned task.
+**Execute and account for the full declared solver evaluation.** When planning,
+dispatching, continuing or reporting any solver or agent evaluation, read and enforce
+the [uninterrupted evaluation contract](../workflows/expts-and-results.md#uninterrupted-evaluation-of-the-full-declared-set).
+It applies across models, providers, harnesses and projects.
+
+1. **Freeze the inputs and matrix.** Declare every file, task and question, and
+   every model × task × seed or repetition cell before measurement.
+2. **Preflight the whole set.** Check nested timeouts, resources and finalization.
+   Make execution and monitoring persistent. Put the strict
+   [solver completion reminder](../workflows/expts-and-results.md#solver-completion-reminder)
+   in every initial and continuation prompt.
+3. **Let healthy work reach its declared terminal condition.** Honor the fixed
+   bounds, explicit cancellation and genuine limits. Verify final artifacts, logs,
+   compilation and other checks. Reconcile every cell before calling the evaluation
+   complete. A smoke pass or one clean task is insufficient.
+4. **Keep the full denominator.** Retain failed, missing and interrupted rows.
+   Report clean procedure completion, budget-exhausted incomplete generation,
+   infrastructure interruption and measured correctness distinctly.
+5. **Preserve prior evidence and accounting.** Freeze any unplanned recovery as a
+   separate prospective condition. Avoid score-based selection, unlimited retries
+   and silent model or settings changes. Apply this constraint to executor recovery
+   when the agent itself is under evaluation, alongside Rules 39, 44, 48, 55 and 58.
 
 ## Trigger Rule 64
 
-64. **Weekly updates live in the project's `experiments/weekly_update/` folder, newest first.** _Trigger: Brando explicitly asks for a weekly update ("give me my weekly update", "draft the Monday update", "fill in my update to the team"); not an ordinary status reply._ Write the update as a file, not only as chat: one folder per update holding the post text and every image, table render or script it uses, under the project repo's `experiments/weekly_update/`. For VeriBench that is [`~/veribench/experiments/weekly_update/`](file:///Users/brandomiranda/veribench/experiments/weekly_update/) (GitHub: <https://github.com/brando90/veribench/tree/main/experiments/weekly_update>; its [README](https://github.com/brando90/veribench/blob/main/experiments/weekly_update/README.md) holds the content rules). Name the folder `<key>_<MM-DD-YYYY>_<slug>/` with `key = 99999999 - YYYYMMDD` (10-01-2026 gives `79738998_10-01-2026_vals_team_update/`), so ascending order in Cursor's explorer, GitHub and `ls` shows the latest update first and no folder is ever renamed; create it with `python3 experiments/weekly_update/new_update.py --date MM-DD-YYYY` (copy that script into any other project that starts weekly updates, and check keys with `--check`). Content, in two parts: **Part 1, the Slack post** he copy-pastes (it starts at `Update <Mon D, YYYY>:` with one numbered item per project he uses for the Vals team, public VeriBench vbv1, private VeriBench vbv2 and Scalable-Cert-Judge unless he names another audience, each giving the hypothesis being de-risked, the result and the numbers that lead to it, plain sub-bullets, no tables, short enough to read in Slack; then a closing `TLDR:` line with one clause per project, and the last line `full update: <GitHub URL of the file>`; the "Hi team" intro and the three-project recap appeared only in the first update of 10-01-2026 and are not repeated unless the audience changes), and **Part 2, an appendix for Brando** (long version of each item, answers to his questions, provenance sheet); each Part 1 result item uses 1–2 sentences plus the verified `.md` and `gdoc` links from the [compact-results format](../workflows/statistics-reporting.md#compact-results-entry); the detailed statistical evidence belongs in Part 2 and the linked reports; every number traceable to a full experiment folder name with its judge and scope stated (Trigger Rule 54, Hard Rule 11); sealed values stay sealed; acronyms expanded for the audience (Hard Rule 10); the copy-ready weekly-update sentence of Hard Rule 4 at the top of the reply. In the reply give the clickable path to the new folder, the copy-ready sentence and the full Part 1 text itself (always both, file and reply; Brando, 10-02-2026), commit and push the folder (Trigger Rule 8), and mirror the knowledge into the relevant Google document or deck under [Rule 16](responses.md#trigger-rule-16), preserving his task-list text under Trigger Rule 56; the repo folder remains the reproducible record. **Why:** Brando, 10-02-2026: "where did you put the weekly update?" after an agent left the first filled-in update in a session scratchpad that was cleared overnight; he wants updates in a dated folder "so that the most recent appears at the top as time passes, in the cursor work tree" and the path given "clearly so I can click to it".
+**File and publish explicitly requested weekly updates.** Apply to requests such as
+“give me my weekly update”, “draft the Monday update” or “fill in my update to the
+team”. Ordinary status replies follow their usual format.
+
+1. **Create one newest-first folder per update.** Put the post and every image, table
+   render and script it uses in `experiments/weekly_update/<key>_<MM-DD-YYYY>_<slug>/`,
+   with `key = 99999999 - YYYYMMDD` (for example
+   `79738998_10-01-2026_vals_team_update/`). Use
+   `python3 experiments/weekly_update/new_update.py --date MM-DD-YYYY` and verify keys
+   with `--check`. Copy the script into other projects when they start weekly updates.
+   Keep existing folder names stable. For VeriBench see the
+   [local folder](file:///Users/brandomiranda/veribench/experiments/weekly_update/),
+   [GitHub folder](https://github.com/brando90/veribench/tree/main/experiments/weekly_update)
+   and [content rules](https://github.com/brando90/veribench/blob/main/experiments/weekly_update/README.md).
+2. **Part 1 is the copy-ready Slack post.** Start with `Update <Mon D, YYYY>:`.
+   Use one numbered item per project. For the Vals team, default to public VeriBench
+   (vbv1), private VeriBench (vbv2) and Scalable-Cert-Judge unless Brando names another
+   audience. State the hypothesis being de-risked, result and decisive numbers. Use
+   plain sub-bullets, no tables, and the [compact-results format](../workflows/statistics-reporting.md#compact-results-entry)
+   of 1–2 sentences and verified `.md` and `gdoc` links per result. End with
+   `TLDR:` (one clause per project), then `full update: <GitHub URL of the file>`
+   as the last line. Repeat the first update's “Hi team” and three-project recap only
+   if the audience changes.
+3. **Part 2 is Brando's appendix.** Give the long version of each item, answers to
+   his questions, and the provenance sheet. Put statistical details here and in
+   linked reports. Trace every number to the full experiment folder, judge and
+   scope (Rule 54, Hard Rule 11). Keep sealed values sealed and expand acronyms for
+   the audience (Hard Rule 10).
+4. **Publish and return both forms.** Commit and push the folder (Rule 8). Mirror
+   knowledge into the relevant Google document or deck under
+   [Rule 16](responses.md#trigger-rule-16) and preserve Brando's task-list text under
+   Rule 56. The repo folder is canonical. Open the reply with Hard Rule 4's copy-ready
+   weekly status sentence, include the clickable folder path and paste all of Part 1.
 
 ## Guideline Rule 19
 
-19. **Select experiment systems by relevant capability and total cost.** Before choosing a new, unpinned model, agent harness or artificial-intelligence judge, read the [model-and-agent selection workflow](../workflows/model-and-agent-selection.md). Use current primary evidence and existing task-level receipts, compare full configurations, and prefer an affordable system meeting the justified quality requirement. Validate judges on their actual role; unrelated solver rankings do not establish judge validity. Reuse evidence before an authorized bounded pilot, and report cost, coverage and uncertainty separately. An evaluation judge is an experiment workload, not a review dispatch. Preserve Hard Rule 8's coordinator defaults, exact scientific pins, funding limits and Rule 43's independent reference acceptance; never silently replace a model or shrink a frozen manifest. Record exact selected and delivered model/version, effort, harness, prompts and fallback policy. This 10-22-2026 guidance replaces the older blanket regular-tier workload recommendation, not required master or acceptance models.
+**Choose experiment systems by relevant capability and total cost.** Before selecting an
+unpinned model, agent harness or artificial intelligence judge, read the
+[model-and-agent selection workflow](../workflows/model-and-agent-selection.md).
+
+1. Compare full configurations using current primary evidence and task-level
+   receipts. Prefer an affordable system that meets the justified quality bar.
+   Validate judges on their intended role. Treat judging as an experiment workload.
+2. Reuse evidence before an authorized, bounded pilot. Report cost, coverage and
+   uncertainty separately.
+3. Record exact selected and delivered model and version, effort, harness, prompts
+   and fallback policy. Preserve Hard Rule 8's coordinator defaults, scientific
+   pins, funding limits and Rule 43's independent reference acceptance. Never
+   silently substitute models or shrink a frozen manifest.
 
 ## Guideline Rule 25
 
-25. **VeriBench and VB private: a task is saturated above 0.98; lower accuracy is better news.** On VeriBench and VB private (the Vals and BMG sets), judge a task by the best frontier model's accuracy on the harsh metric. Above 0.98 the task is saturated and does not count as unsolved. At or below 0.9 is good news, at or below 0.5 is great news, and 0 is the best (no frontier model solves it). When you report a count of tasks, give the buckets with denominators: saturated (above 0.98), at most 0.9, at most 0.5 and exactly 0, and name the set and the frontier models behind each score. Use only the set names in [`workflows/vb-sets.md`](../workflows/vb-sets.md) (VeriBench 896, VB256, TinyVeriBench-256, VB private, ...), each with its denominator; VeriBench has no "Core" split and no 614-task view (Brando, 11-18-2026), so every VeriBench number is on all 896 tasks or states which split was not run. **Why:** Brando, 10-22-2026: "0.98> is saturated for sure"; "anything below .9 is great news. Good news is like below .5, zero is the best news". The 0.9 / 0.5 / 0 tiers are as he stated them in a voice note (transcript wording is loose); 0.98 is the only cut he fixed explicitly.
+**Use harsh scores to assess VeriBench saturation.** For VeriBench and VB private
+(the Vals and BMG sets), use the best frontier model's accuracy on the harsh
+metric. Above 0.98 is saturated and excluded from the unsolved count. At most 0.9
+is good, at most 0.5 is great, and exactly 0 is best (no frontier model solved it).
 
-**General saturation heuristic, any benchmark (Brando, 10-22-2026; a heuristic, not a hard rule).** For any benchmark metric where higher is better, a best-model score near 0.98 to 0.99 or above means the benchmark is solved (saturated), whether the metric is smooth or harsh (0/1). Treat it as a rule of thumb and say so when you use it; judge by the best frontier model and name the set, metric and models. The VeriBench / VB private tiers above are the stricter version on top of it. **Why:** Brando, 10-22-2026: "if I looked at a score and they look 0.99, assuming higher is better, I would say that benchmark is solved, regardless of if it's a smooth or hard score ... it's not a harsh rule, but a heuristic".
+- **Report counts and denominators.** Give all four buckets, name the set and frontier
+  models behind the scores, and use the names in [VeriBench sets](../workflows/vb-sets.md),
+  such as VeriBench 896, VB256, TinyVeriBench-256 and VB private. Use all 896 tasks for
+  VeriBench numbers or name which split was not run. VeriBench has no `Core` split or
+  614-task view.
+- **Label the general heuristic.** When higher is better, treat the best frontier
+  score near 0.98 to 0.99 or above as solved, for smooth or harsh (0/1) metrics.
+  Call this a rule of thumb and name the set, metric and models. Apply the stricter
+  VeriBench and VB private tiers for those sets.
 
-**Reporting words for VeriBench and VB private (Brando, 10-24-2026).** Call the all-or-nothing score the "harsh metric" (never "strict"): a task is a harsh pass only when `IC_tests = 1` AND `IC_proofs = 1` AND `FSC = 1` (Brando's Sanmi deck, slide sanmi_1016_saturation: "Harsh = count(T=P=C=1)/N", full task denominator); the count without the judge (`IC_tests = IC_proofs = 1`: Lean compiles with at least one `example` and every named theorem is proved) is "IC-pass", never "harsh". Never write "judged" for harsh (old name, dropped 10-24-2026). The partial-credit score is "smooth", SCSC = (IC_tests*IC_proofs*FSC)^(1/3) in 0-1; system smooth applies it to the means of the three factors, a per-task mean is a sensitivity analysis and the table must label it; FSC is "formal specification coverage" (the judge factor, a score in [0,1]; the scorer takes an integer 0-10, median of 3 calls, divided by 10, so FSC = 1 means 10/10). That 0-10 scale is the in-repo scorer and the open-weight Gemini runs; the paper's and Sanmi deck's validated judge (experiment 100 H2) has two members rated 0-5 (median of 3, mean of members, /5), so there FSC = 1 needs both at 5/5; harsh compares each factor with 1 within 1e-9 (exact computation of slide 5: veribench `paper_support/open_weight_pi_runs/SLIDE5_EXACT_COMPUTATION_10-24-2026.md`). `IC_tests` means "compiles with at least one `example`", not all unit tests; property-based tests are not scored. Table captions take each definition verbatim from the paper and the deck, confirmed against the scorer, with sources, and mark anything unconfirmed. One problem is a "task" (task/problem both fine); write counts as "614 tasks", never "task 614". In reports to Brando show results as ASCII tables in code blocks. Name the harness (Pi or another agent harness) behind every model run, judge or eval, or say it was a "single-call LLM". **Why:** Brando, 10-24-2026: "call the problems tasks. That's whats most common"; "ps: i prefer the ascii tables for now"; "call it harsh metric"; "remember to report the harness if ur using one? otherwise it's a single call llm"; "I thought it would be that AND (conjunction) of all formal specs type checking and theorems being proved"; and his deck defines harsh with coverage = 1.
+**Use the established score names and definitions.**
 
-**VB private shared status file (Brando, 10-26-2026).** Before any VB private (`vb-priv`) work, `git pull` the construction repo brando90/vb-priv-bmg and read `experiments/vb-priv/SYNC.md` (current counts, rules, owners, log) and the table it links; after anything important (a count changes, a review or frontier run finishes, a task's public Python or gold is edited, a rule changes) append one dated line to its Log and update its Current state, then commit and push, so Brando does not relay between his agents. Quote counts only from that file or a table regenerated by `experiments/vb-priv/reconcile_table.py`. Acceptance (Brando, 10-26-2026): Claude-side review pass (Fable or Opus 5.5 xhigh/max from any of his Claude accounts), then harsh <= 0.9 on a frontier agent run on the exact bytes of the reviewed task; smooth is tracked, never decides. A saved frontier cell counts only if its solver input is byte-identical to the reviewed public Python and its judgment used the current reference. Brando's words: "You guys should coordinate/sync".
+- **Harsh metric.** A harsh pass requires `IC_tests = IC_proofs = FSC = 1` on
+  the same task, each within `1e-9` of 1. Use the full task denominator.
+  Use “harsh metric” and retire the labels “strict” and “judged”. See
+  `paper_support/open_weight_pi_runs/SLIDE5_EXACT_COMPUTATION_10-24-2026.md`
+  in VeriBench for slide 5's exact computation.
+- **IC-pass.** Count tasks with `IC_tests = IC_proofs = 1` without the judge.
+  `IC_tests = 1` means Lean compiles with at least one `example`.
+  `IC_proofs = 1` means every named theorem is proved. Property-based tests
+  are unscored, and compilation does not establish that all unit tests pass.
+- **Formal specification coverage (FSC).** This judge factor ranges from 0 to 1.
+  The in-repo scorer and open-weight Gemini runs use integer scores 0–10, the
+  median of three calls divided by 10. The paper and Sanmi deck's validated judge
+  (experiment 100 H2) uses two members rated 0–5, takes the median of three for
+  each, averages the members and divides by 5. FSC = 1 requires 10/10 for the
+  former scorer or 5/5 from both members for the latter.
+- **Smooth metric.** SCSC is `(IC_tests*IC_proofs*FSC)^(1/3)` in `[0,1]`.
+  The system score applies the formula to the factor means. Label a mean of
+  per-task smooth scores as a sensitivity analysis.
 
-**Four metric versions for VeriBench (Brando, 10-24-2026).** Internal: HCSCv_int = count of tasks with `IC_tests = IC_proofs = FSC = 1`; SCSCv_int = (mean IC_tests x mean IC_proofs x mean FSC)^(1/3). Internal + reference: hCSCv_int_ref = count of tasks where all five factors (IC_tests, IC_proofs, FSC, RC_tests, RC_proofs) equal 1 on the same task; sCSCv_int_ref = (five term means)^(1/5). Every smooth metric is the geometric mean of its N main terms, each averaged over all tasks of the same denominator; state N and the version (internal or internal + reference) in every column header. RC = reference consistency (previously EC): the gold's tests and theorems run on the agent's code. Report RC-based columns only when RC was computed; otherwise mark them not computed with the reason.
+**Distinguish the four metric versions.** Report the term count N and version
+(internal or internal + reference) in every column header. Average each main term
+over tasks sharing the same denominator, then take the geometric mean of the N
+term means for the smooth score.
 
-**Captions and result notes are exact (Brando, 10-24-2026).** Every table caption, figure caption and result note in research work states only what is verified in the paper or the code that produced the numbers, names the source (file, section or script) for each definition and number, and marks anything unconfirmed as unconfirmed. No guessed definitions: if the paper and the scorer disagree, say so. Include the scorer version, judge model and rubric, and harness. **Why:** Brando, 10-24-2026: "captions must be accurate and correct ... no hallucinations, precision first".
+- `HCSCv_int` counts tasks where all three internal factors equal 1.
+- `SCSCv_int` is `(mean IC_tests x mean IC_proofs x mean FSC)^(1/3)`.
+- `hCSCv_int_ref` counts tasks where all five factors equal 1 on the same task.
+- `sCSCv_int_ref` is `(five term means)^(1/5)`.
+
+The added factors `RC_tests` and `RC_proofs` measure reference consistency
+(previously EC) by running the gold tests and theorems on the agent's code.
+Report reference columns when computed. Otherwise mark them uncomputed and explain why.
+
+**Cite exact definitions and numbers.** Quote table definitions verbatim from the
+paper and deck, check them against the scorer and cite the specific sources.
+In every research table caption, figure caption and result note, give verified
+definitions and values with a file, section or script for each one. Mark unconfirmed
+details and disclose disagreements between paper and scorer. Include scorer version,
+judge model and rubric, and harness. Name the harness for each model run, judge or
+evaluation, or use “single-call LLM” (large language model). Use “task” or “problem”,
+write counts as “614 tasks”, and show Brando ASCII tables in code blocks.
+
+**Synchronize VB private before working.** Run `git pull` in `brando90/vb-priv-bmg`,
+then read `experiments/vb-priv/SYNC.md` and its linked table. Use that status file
+or a table regenerated by `experiments/vb-priv/reconcile_table.py` for counts.
+After a material change (count, finished review or frontier run, public Python or
+gold edit, or rule change), add a dated Log line, update Current state, and commit
+and push.
+
+**Apply VB private acceptance in order.** First get a Claude-side pass (Fable or
+Opus 5.5 at xhigh or max, from any of Brando's Claude accounts). Next require harsh
+`<= 0.9` on a frontier-agent run on the exact reviewed task bytes. Track smooth
+without using it to decide acceptance. Count a saved frontier cell only when its
+input is byte-identical to the reviewed public Python and its judgment used the
+current reference.
 
 ## Trigger Rule 76
 
-76. **Load `workflows/ml-research-practice.md` before designing, launching or interpreting any experiment or evaluation.** _Trigger: planning or changing an experiment, benchmark or agent evaluation, a large language model (LLM) judge or reward-model study, or a prompt, harness, scorer or parser that feeds a reported number; writing a results table, scoreboard row or paper claim; or seeing a surprising number._ Read [`workflows/ml-research-practice.md`](../workflows/ml-research-practice.md). Before running, commit a measurement contract that predicts every metric under the oracle, the intended behaviour, **literal compliance with the delivered instructions**, degenerate submissions and the baselines. Read the prompts the harness actually delivers against the metric, trace one item end to end, pass controls on a smoke set, read raw outputs across the score range, and treat every gap between expected and observed as a bug until explained. **Why:** in 08-2026 Amy Lu found that VeriBench's solver prompt told agents to leave proofs as `sorry`, while the proof-consistency factor (IC_proofs, the fraction of the agent's theorems that are proved) correctly gave `sorry`'d theorems zero credit. Obedient agents should have scored 0; the published nonzero values measured disobedience. The question "what does an agent that follows our prompt exactly score?" would have caught it before any run (Rylan Schaeffer, Stanford CS229, 02-19-2025: "ask yourself what is the behavior that you should expect? And then ask whether or not what comes out is what you should expect.").
+**Read the machine learning research workflow before designing, running or
+interpreting an experiment.** Apply when planning or changing an experiment,
+benchmark, agent evaluation, judge or reward-model study, or changing a prompt,
+harness, scorer or parser that feeds a reported number. Also apply to results
+tables, scoreboard rows, paper claims and surprising numbers.
+[Machine learning research practice](../workflows/ml-research-practice.md)
+
+1. **Commit a measurement contract before running.** Predict each metric for the
+   oracle, intended behavior, literal compliance with the delivered instructions,
+   degenerate submissions and baselines.
+2. **Trace and check.** Compare the actual delivered prompts with the metrics,
+   trace one item end to end, pass controls on a smoke set, and inspect raw
+   outputs across the score range.
+3. **Explain surprises.** Treat each gap between prediction and observation as a
+   bug until explained.
 
 ## Trigger Rule 77
 
-77. **Load `workflows/llm-judge-recipe.md` before building, selecting, validating or deploying any large language model (LLM) judge.** _Trigger: an LLM-as-a-judge metric, automatic grader, rubric scorer or reward model is being designed, tuned, validated, re-validated or applied to a new population of outputs, or its human labels are being collected; or a claim says a judge "agrees with humans" or "is validated"._ Read [`workflows/llm-judge-recipe.md`](../workflows/llm-judge-recipe.md), which applies Karpathy's "A Recipe for Training Neural Networks" (2019) to judges. Before tuning: (1) hash-compare the exact judge inputs with what the human raters saw; (2) inspect the untuned judge's score distribution; (3) run a label-reproduction test (given the human label in its prompt, the judge must return it; an unconstrained fit on 2–3 items must succeed or be explained); (4) run controls with predicted values, plus human and dumb baselines. Then overfit the training split toward the human ceiling one change at a time, select on validation, test once with a receipt, report agreement in level as well as order (intraclass correlation ICC(A,1), absolute agreement, beside ICC(C,1), consistency), and re-validate on the population the judge will score. **Why:** VeriBench's formal-specification-coverage judge studies (experiments 75, 83, 92 and 92c) fed their judges a 09-03-2026 reference snapshot while the raters had rated April–May references; 9 of the 25 tasks' theorem statements differed. A one-line theorem-count baseline reached Spearman 0.543 with the references the raters saw, beating every one of those judges (0.17–0.28). Experiment 100's "overfit" step reached only 0.641 on training labels against a 0.794 human ceiling, and no one had tested whether the pipeline could reproduce labels at all (Karpathy: "If they do not, there is a bug somewhere and we cannot continue to the next stage.").
+**Read the judge recipe before using a large language model (LLM) judge.** Apply to
+design, selection, tuning, validation or deployment of an automatic grader, rubric
+scorer or reward model, to collecting human labels, and to scoring a new output
+population. Apply to claims such as “agrees with humans” or “is validated”.
+[LLM judge recipe](../workflows/llm-judge-recipe.md)
+
+1. **Audit the inputs and baseline.** Hash-compare the exact judge inputs with
+   what the raters saw. Inspect the untuned score distribution.
+2. **Prove label reproduction before tuning.** Put the human label in the prompt
+   and verify the judge returns it. An unconstrained fit on 2–3 items must work
+   or have an explanation. Run controls with predicted values plus human and
+   simple baselines.
+3. **Train, validate, then test once.** Overfit the training split toward the
+   human ceiling one change at a time. Select on validation and keep the test
+   receipt. Report absolute agreement with intraclass correlation `ICC(A,1)`
+   alongside consistency `ICC(C,1)`. Revalidate on the population the judge
+   will score.
 
 ## Trigger Rule 98
 
-98. **Load `workflows/ml-training-recipe.md` before training, fine-tuning, or tuning against an evaluation.** _Trigger: you start or resume a neural-network training or fine-tuning run; you change the data, prompt, chat template, loss, or evaluation that run uses; or you choose a learning rate, an epoch count, or a regularizer for a reported result._ Read [`workflows/ml-training-recipe.md`](../workflows/ml-training-recipe.md) and follow its checklist. Before regularizing or searching hyperparameters: inspect real examples and the exact evaluation bytes; fix the seed; check the loss at initialization; compare an input-independent baseline and other dumb baselines; overfit one batch; and, for a pretrained model, show that a no-update run reproduces the base metrics. Read the raw predictions where the loss and the metric consume them, and score a few by hand. Record every check as pass, fail, or skip with evidence in the experiment directory. Search learning rate and epochs widely. Report seed noise, or label the result a single seed. **Why:** Andrej Karpathy, "A Recipe for Training Neural Networks" (04-25-2019, <https://karpathy.github.io/2019/04/25/recipe/>): training fails silently, so each added piece of complexity has to pass a check stated in advance.
+**Read the training recipe before training or tuning.** Apply when starting or
+resuming neural-network training or fine-tuning, changing its data, prompt, chat template,
+loss or evaluation, or choosing learning rate, epochs or regularization for a
+reported result. Follow the
+[training checklist](../workflows/ml-training-recipe.md) before regularizing or
+searching hyperparameters.
+
+1. Inspect real examples and the exact evaluation bytes. Fix the seed, verify
+   the initial loss, and compare an input-independent baseline and other simple
+   baselines.
+2. Overfit one batch. For pretrained models, verify that a no-update run
+   reproduces base metrics. Inspect the raw predictions fed to the loss and
+   metric, and score a few by hand.
+3. Record every check as pass, fail or skip with evidence in the experiment
+   directory. Search learning rates and epochs widely. Report seed noise or
+   label the result single-seed.
+
+Reference: [A Recipe for Training Neural Networks](https://karpathy.github.io/2019/04/25/recipe/).
 
 ## Trigger Rule 82
 
-82. **Every VeriBench experiment uses the current public VeriBench release, and says which one.** _Trigger: you plan, launch, score or report anything on VeriBench (the public set, `brando90/veribench`), or pin or update its task pack, scorer or splits._ As of 10-28-2026 the current public release is `veribench@1.3` (Harbor registry): 896 tasks in six splits (EasySet 41, CSSet 25, HumanEval 56, RealCodeSet 32, SecuritySet 460, IndustrySet 282) with the agent-spec v2 instruction; `veribench@1.0` to `@1.2` are superseded and only reproduce the NeurIPS-2026 numbers. `brando90/veribench` `main` was at `21846fd73b` that day. The authority is the `README.md` section "Public release and reproducibility" on `origin/main`, never your memory or an old pin. **Before each run:** run `git ls-remote https://github.com/brando90/veribench.git refs/heads/main` and read that README section; if the release, task count or splits differ from the above, use the new one and update this rule and the project's pin in the same reviewed commit. A new protocol uses the current release; a locked protocol keeps its recorded pins, which you name. Name the version beside every VeriBench number (VBV1 is the public set; the private VBV2 and `vb-priv-bmg` sets are separate). **Why:** Brando, 10-28-2026: "we also need an agent's config file, ClaudeMD file, so that we are always using the state-of-the-art VeriBench public for this."
+**Use and report the current public VeriBench release.** Apply when planning,
+running, scoring or reporting public VeriBench, or pinning or updating its task
+pack, scorer or splits.
+
+1. **Verify before every run.** Run
+   `git ls-remote https://github.com/brando90/veribench.git refs/heads/main` and
+   read “Public release and reproducibility” in `README.md` on `origin/main`.
+   This section defines the release. If the release, task count or splits change,
+   use the new release and update this rule and the project pin in the same reviewed
+   commit.
+2. **Preserve locked protocols.** Use the current release for new protocols and
+   name the recorded pins for locked protocols.
+3. **Put the version beside every number.** VBV1 is public VeriBench. Private VBV2
+   and `vb-priv-bmg` are separate sets.
+
+On 10-28-2026 (`brando90/veribench` `main` at `21846fd73b`), the Harbor registry
+release was `veribench@1.3` with the agent-spec v2 instruction and 896 tasks across
+six splits (EasySet 41, CSSet 25, HumanEval 56, RealCodeSet 32, SecuritySet 460,
+IndustrySet 282). Releases `veribench@1.0` through `@1.2` only reproduce the
+NeurIPS-2026 numbers.
 
 ## Trigger Rule 83
 
-83. **High-uncertainty work (research, startup): ask first whether the thing should exist, test it fast, then push velocity.** _Trigger: a research, experiment, eval or startup request where the outcome or the need for the thing is unknown._ Agents bias toward building something big and complicated before anyone knows it should exist. Instead: **(1)** name the highest-risk question; **(2)** run the quickest test that de-risks it, on the machine you are already on, with the harness at hand (Pi or Claude Code; a state-of-the-art harness named approximately is enough); **(3)** email Brando the results and write them into the repo's MD files (vb-priv, vb-priv-bmg). Build endpoints, queues and cross-machine paths in parallel, as second priority. **Trade-off:** the highest-risk direction is not the only thing that matters; velocity does too. Once the test obviously covers the main risk, optimize velocity aggressively. This refines Rule 50 and waives none of its limits (correctness, safety, budgets, permissions); GPU jobs still follow Rules 55 and 80. Logins follow the "Login checks and machine access" section of each project's `AGENTS.md`. Background he named: Stanford Lean LaunchPad, *The Lean Startup*, Michael Bernstein's CS197. **Why:** Brando, 10-29-2026, after the frontier evals on the private VeriBench set were held up by queues, logins and endpoint building: why are you overcomplicating this; his agents should have had these de-risking rules. Credit: cc opus 5.5 xhigh.
+**Test whether the thing should exist.** Apply when the outcome or need is unknown
+in research, an experiment, an evaluation or startup work.
+
+1. Name the highest-risk question. Run the quickest test that addresses it on
+   the current machine with the harness at hand (Pi or Claude Code, for example).
+   An approximate name for a state-of-the-art harness is sufficient here.
+2. Email Brando the results and record them in the repo's Markdown files, including
+   for `vb-priv` and `vb-priv-bmg`.
+3. Build endpoints, queues and cross-machine paths in parallel at lower priority.
+   Once the test covers the main risk, optimize for speed.
+
+Keep Rule 50's correctness, safety, budget and permission limits. Apply Rules 55 and
+80 to GPU (graphics processing unit) jobs. Follow “Login checks and machine access”
+in the project's `AGENTS.md` for logins.
 
 ## Trigger Rule 84
 
-84. **vb-priv: int_ref is the most important metric; run it first and lead every update with it.** _Trigger: you run, score or report anything on vb-priv or vb-priv-bmg (also VeriBench, VeriBench DT, cert/search judge for new runs)._ Run the internal + reference evaluation (int_ref) once, save every per-task result, and derive int from those saved scores instead of running int separately (int_ref is a superset of int). Lead each update with harsh int_ref, then smooth int_ref, then int; if int_ref was not computed, say so and why. **Why:** Brando, 10-29-2026: "we should be doing int_ref as the most important metric." and "int_ref is a super set of int, shouldn't we be computing int_ref and then from that we compute int?" Credit: cc opus 5.5 xhigh.
+**Compute internal + reference (`int_ref`) first.** Apply whenever running, scoring
+or reporting `vb-priv` or `vb-priv-bmg`, and for new VeriBench,
+VeriBench differential testing (DT), and cert/search judge runs.
+
+1. Run `int_ref` once and save every per-task result. Derive internal-only
+   (`int`) from those saved scores without a separate run.
+2. Lead each update with harsh `int_ref`, then smooth `int_ref`, then `int`.
+   If `int_ref` was not computed, explain why.
 
 ## Trigger Rule 88
 
-88. **Experiment folder lifecycle dates: append `_start_<DDMonYYYY>` when started, and `_end_<DDMonYYYY>` only when done.** _Trigger: creating a new experiment folder, recording an experiment's completion/closure, archiving an experiment, or backfilling folder dates in an existing repository._
-    - **Format:** `<NN>_<descriptive_setup>_start_<DDMonYYYY>` while active, paused or awaiting a declared gate in `results.md` (for example `02_design_a_judge_that_predicts_human_ratings_0_to_5_start_06Nov2026`), and `<NN>_<descriptive_setup>_start_<DDMonYYYY>_end_<DDMonYYYY>` once the experiment reaches its final verdict (`COMPLETE`, `DONE`, or `STOPPED` with no `PENDING` phases in `results.md`), for example `_start_12Nov2026_end_13Nov2026` (or same-day `_start_09Nov2026_end_09Nov2026`). `<DDMonYYYY>` uses a two-digit day (`01`–`31`), TitleCase three-letter English month (`Jan`–`Dec`), and four-digit year in `America/Los_Angeles` local date unless a recorded receipt pins another date. Prose, checkpoints and dated files inside the folder keep `MM-DD-YYYY` ([Rule 53](responses.md#trigger-rule-53)).
-    - **Truthful lifecycle state:** Never append `_end_<DDMonYYYY>` to an active experiment, a paused multi-phase study with unstarted phases, or a study whose `results.md` phase table still marks a declared review/closure step `Pending`; such a study is not done and stays outside the archive. Unstarted optional proposals (`experiments/ideas/` or unnumbered proposed plans) carry neither `_start_` nor `_end_` until authorized work begins, so `_start_` strictly means started.
-    - **`_end_` means archived:** only folders in `experiments/archive/` carry `_end_<DDMonYYYY>`; every folder directly under `experiments/` is active and has `_start_` only. Appending `_end_` and moving the folder to `experiments/archive/` happen together in one commit ([Rule 39](#trigger-rule-39)). A finished run that a live dependency (paper integration, a pending review) keeps in the active folder stays without `_end_` until it is archived. **Why:** Brando, 11-13-2026: "Only experiments with an end date are experiments actually done and in the archive folder."
-    - **Live creation vs backfilling unlabeled/migrated experiments:** When creating a new experiment folder or closing/archiving one live for the first time, append the current local date (`_start_<DDMonYYYY>` at creation; `_end_<DDMonYYYY>` at completion) by default. When backfilling unlabeled "old" or migrated folders, **never** use a downstream repository-split, import, or folder-consolidation commit date as `_start_` or `_end_`: trace `SOURCE_MANIFEST.json`, `MIGRATION.json`, `SOURCE_INDEX.md`, `provenance.json`, and `git log` all the way back to the **original upstream source repository** (for example `brando90/veribench` `03May2026`–`29Sep2026` for `01_`, `28Sep2026` for `09_`, and `04Nov2026` for `15_`, rather than their November 2026 import/move commits in `trustworthy-theorem-judges`). Distinguish **importing/migrating an upstream experiment** (inherits the upstream experiment's genuine start/end dates) from **launching a brand-new experiment that analyzes an older frozen dataset** (uses the new experiment's own start/end dates); report `unknown` rather than guessing if unverifiable. `_end_<DDMonYYYY>` records when the study's own run and report completed: later clerical moves, byte-copied archival memos, or zero-call post-hoc bootstrap supplements at import keep the original `_end_` date; only reopening a study for a new experimental phase drops `_end_` while active and sets the new completion date when finished.
-    - **Git history is the authority for dates:** folder dates are day-level labels for quick reading. When exact times matter, or a label looks wrong, `git log --follow -- <folder>` in the repo, and in the original upstream repo for imported folders, settles it. Each repo's experiment index says so and lists the commit evidence behind every backfilled date, so readers can check it. **Why:** Brando, 11-13-2026: the protocol "should say to see git history if needed for accuracy of dates".
-    - **Safe rename procedure:** Load [`skills/experiment-dates/SKILL.md`](../skills/experiment-dates/SKILL.md) before renaming existing folders: check `git worktree list` and running sessions first ([Rule 49](#trigger-rule-49)), move folders with `git mv` (`R092`–`R100` in `git diff --cached -M --name-status`), never alter bytes of freeze-bound files (`FREEZE.json`, `SOURCE_MANIFEST.json`, `inference_freeze.json`, `construction_manifest.json`) or archived READMEs/results, update live navigation, `.gitattributes`/`.gitignore` globs, and runnable path consumers (`AGENTS.md`/`CLAUDE.md`, `.cursor/rules/`, `experiments/README.md`, `experiments/archive/README.md` rename table, check scripts, cross-experiment imports, `brando90/agent-sync` and sister repos), and verify deterministic checks before pushing straight to `main`. **Why:** Brando, 11-12-2026: "I'm getting confused on my experiments in general. I think we put a date of when it was started at the end eg _start_12Nov2026... once the experiment is done, we can append at the end, _end_13Nov2026" and "you need to actually go through the original source of the experiments, when producing the labels from unlabeled 'old' experiments. If it's the first time it's created or archived, it will be appended correctly by default."
+**Put true lifecycle dates in experiment folder names.** Apply when creating a
+folder, recording closure, archiving or backfilling dates.
+
+- **Start when work starts.** Use `<NN>_<descriptive_setup>_start_<DDMonYYYY>`
+  for active, paused and gated studies, for example
+  `02_design_a_judge_that_predicts_human_ratings_0_to_5_start_06Nov2026`.
+  Leave unstarted optional proposals in `experiments/ideas/` and unnumbered plans
+  without start or end dates.
+- **End when archived.** Add `_end_<DDMonYYYY>` in the same commit that moves
+  the folder to `experiments/archive/` ([Rule 39](#trigger-rule-39)). Require a
+  final `COMPLETE`, `DONE` or `STOPPED` verdict and no `PENDING` phases in
+  `results.md`, including review and closure. Only archived folders use
+  `<NN>_<descriptive_setup>_start_<DDMonYYYY>_end_<DDMonYYYY>`. Keep active, paused
+  and dependency-held folders outside the archive with just `_start_`. Examples
+  are `_start_12Nov2026_end_13Nov2026` and `_start_09Nov2026_end_09Nov2026`.
+- **Use local calendar dates for live work.** Default to `America/Los_Angeles`
+  unless a receipt pins another date. Use a two-digit day, a three-letter
+  TitleCase English month (`Jan`–`Dec`), and a four-digit year. Use
+  `MM-DD-YYYY` in prose, checkpoints and dated files inside the folder
+  ([Rule 53](responses.md#trigger-rule-53)).
+- **Trace backfills to the original upstream repo.** Use `SOURCE_MANIFEST.json`,
+  `MIGRATION.json`, `SOURCE_INDEX.md`, `provenance.json` and `git log`. Inherit
+  genuine upstream dates for an imported study. Use a new study's own dates if it
+  analyzes older frozen data. Exclude split, import and consolidation dates when
+  naming migrated studies. Say `unknown` when dates are unverifiable.
+- **Keep end dates tied to run and report completion.** Clerical moves,
+  byte-copied memos and zero-call post-hoc bootstrap supplements at import keep
+  the recorded date. Change it only when a new experimental phase reopens the
+  study. Remove `_end_` while active and stamp its new completion when archiving.
+- **Use Git history for exact dates.** Run `git log --follow -- <folder>` in the
+  project and in the original upstream repo for imports. Say in the experiment
+  index that Git history is authoritative and list the commit evidence for each
+  backfill.
+- **Verify safe renames.** Load the [experiment dates skill](../skills/experiment-dates/SKILL.md)
+  before renaming existing folders. Check `git worktree list` and running sessions
+  ([Rule 49](#trigger-rule-49)). Move with `git mv` and verify `R092`–`R100` in
+  `git diff --cached -M --name-status`. Preserve the bytes of `FREEZE.json`,
+  `SOURCE_MANIFEST.json`, `inference_freeze.json`, `construction_manifest.json`,
+  and other freeze-bound files, plus archived READMEs and results. Update live
+  navigation, `.gitattributes` and `.gitignore` globs, `AGENTS.md` and `CLAUDE.md`,
+  `.cursor/rules/`, `experiments/README.md`, the `experiments/archive/README.md`
+  rename table, check scripts, cross-experiment imports, `brando90/agent-sync`
+  and sister repos. Run
+  deterministic checks before pushing to `main`.
 
 ## Trigger Rule 92
 
-92. **Every research or experiment result is a `results.md` in the experiment folder AND one dated Google Doc, with the Doc link and the commit link in the message that reports it.** _Trigger: you report, hand off or finish any research or experiment result for Brando (a judge or benchmark run, an analysis, a pilot, a re-run), or you are an agent he guides personally and you finish one._ (1) Write `results.md` in the experiment folder (Rule 37 for long runs; the repo file stays the canonical record) and commit and push it to `main`. (2) Create **one** Google Doc of the same result: search Drive first for an existing Doc on the matter and add a new dated part to it instead of making a duplicate (Rule 90); share it per Rule 68 and with Brando. (3) Give the Doc a **good, specific, dated title**: what was measured and on what, then the date (`Trustworthy judge, old + new human ratings pooled: RPS, CE, TVD, Spearman (11-24-2026)`), never `Results` or `Report 2`. (4) Format, in both: a one-paragraph bottom line first, then the results table, then caveats, methods and harness/model in an appendix; start with Rule 16's title, link and TLDR header and Rule 90's date lines. (5) The results table reports **every** eval metric the project defines, never one alone: for judge work that is RPS, CE and TVD next to Spearman and Pearson (Brando, 11-24-2026 12:16: "u should be reporting all the eval metrics more clearly, were is the RPS, TVD, CE, etc? You only said Corr"). (6) The message that reports the result carries the Doc link, the GitHub commit link and the bottom line; a chat answer or small status line needs no Doc. When you dispatch work to another agent, include the text of this rule in its prompt. **Why:** Brando, 11-24-2026 12:14: "We should likely add it to ac repo since I want my agents I personally guide to do results.md + result gdoc with a good title for gdoc", after "you should also be creating google docs and share me the links to those too please. This should be a new way you act."
+**Publish each research result in Git and one dated Google Doc.** Apply when
+reporting, handing off or finishing any research or experiment result for Brando,
+including pilots and reruns, and when an agent he personally guides finishes one.
+Ordinary chat answers and small status lines need no Doc. Include this rule's text
+in prompts when dispatching the work.
+
+1. **Write the canonical `results.md`** in the experiment folder and commit and
+   push to `main`. For long runs follow Rule 37.
+2. **Reuse the companion Doc.** Search Drive first. If a Doc already covers it,
+   add a dated part (Rule 90). Otherwise create one. Share it under Rule 68
+   and with Brando. Title it with the measurement, population and date, for example
+   `Trustworthy judge, old + new human ratings pooled: RPS, CE, TVD, Spearman (11-24-2026)`.
+   Avoid generic titles like `Results` or `Report 2`.
+3. **Use the same layout in both files.** Start with Rule 16's title, link and
+   TLDR header and Rule 90's date lines, applying Rule 37's live-ledger format where
+   it governs. Give a one-paragraph bottom line, then a table of every defined
+   evaluation metric. For judge work include ranked probability score (RPS),
+   cross-entropy (CE), total variation distance (TVD), Spearman and Pearson.
+   Put caveats, methods, harness and model in an appendix.
+4. **Report the bottom line and include both links.** Give the Google Doc link
+   and GitHub commit link in the result message.
 
 ## Trigger Rule 93
 
-93. **Experiments are numbered, every result gets its own `.tex` in the repo's LaTeX folder, and a mega tech report builds all of them, in chronological order, into one PDF.** _Trigger: you finish, report or update a result in a research repo; you start an experiment in a repo that has no `NN_` numbers yet; or Brando asks for "the tech report", "all results" or "the whole record"._ (1) **Number:** every experiment folder starts `NN_` ([Rule 88](#trigger-rule-88) format); never reuse a number; number the unnumbered ones the next time you touch them (Brando, 11-24-2026: "next time maybe I should number them"). (2) **One `.tex` per result:** `<latex folder>/results/NN_<slug>.tex`, where the latex folder is the repo's existing report LaTeX folder, else `latex/` (create it with `skills/mega-tech-report/build_mega_report.py --init`). It is a fragment (no preamble) that starts with the header lines `%% title:`, `%% result-date: MM-DD-YYYY`, `%% result-time: HH:MM`, `%% experiment:`, `%% headline:` and then follows Rule 92's layout: bottom line, the results table (every eval metric; for judge work RPS, CE and TVD first, Spearman and Pearson only as secondary columns), caveats, then methods, harness and model in an appendix, with the `results.md`, Google Doc and commit links. A second result from the same experiment is a new file with its own slug; a re-run of the same result is a dated "Update" subsection of the same file. (3) **Chronological:** `result-date` is the day the result first landed on `main` (`git log --follow` on its `results.md`), never the folder's `_start_` date and never the NN; the order is result-date, then time, then NN. (4) **Mega report:** `<latex folder>/mega_tech_report.tex` is built only by `python3 ~/agents-config/skills/mega-tech-report/build_mega_report.py --latex-dir <latex folder>`; it never lists results by hand, so at any time the whole record of results is one document, `mega_tech_report.pdf`, committed with the `.tex` files. `--single NN` builds one result alone. (5) **Every new result:** add its `.tex`, rebuild the PDF, and commit and push both to `main` together with its `results.md` (Rule 92); the message that reports the result adds the PDF link next to the Doc and commit links. If no LaTeX is installed, say so and push the `.tex` anyway. (6) **Public repos:** no rater names, emails or rater-level rows in any `.tex`. (7) Copy a number into a `.tex` from the experiment's `results.md`, never retype it from memory, and check every number token against the source. When you dispatch work to another agent, include the text of this rule in its prompt. **Why:** Brando, 11-24-2026 19:30 (voice): "next time maybe I should number them ... we should have a mega tech report that chronologically lists all the results in the LaTeX path, and we can author one dot LaTeX per result or something. And then at the end, we have a mega one. This can be in the agent's config, and we can test in some of the repos too."
+**Build one chronological technical report from per-result LaTeX fragments.**
+Apply when finishing, reporting or updating a research result, starting an
+experiment in a repo without `NN_` numbers, or when Brando asks for “the tech
+report”, “all results” or “the whole record”. Include this rule's text in worker
+prompts.
+
+1. **Number experiments once.** Begin folders with `NN_` and use
+   [Rule 88](#trigger-rule-88) for dates. Never reuse a number. Number unnumbered
+   experiments the next time you touch them.
+2. **Create one fragment per result.** Write `<latex folder>/results/NN_<slug>.tex`
+   in the existing report LaTeX folder. If there is none, create `latex/` with
+   `skills/mega-tech-report/build_mega_report.py --init`. Use a new slug for
+   another result from the same experiment. Add a dated “Update” subsection
+   to the existing fragment for a rerun of the same result.
+3. **Use chronological metadata.** Start the fragment without a preamble and with
+   these exact header fields.
+
+   ```text
+   %% title:
+   %% result-date: MM-DD-YYYY
+   %% result-time: HH:MM
+   %% experiment:
+   %% headline:
+   ```
+
+   Find `result-date` from the result's first landing on `main` using
+   `git log --follow` on `results.md`. Order by date, then time, then NN.
+4. **Follow Rule 92's layout.** Give the bottom line and a table with every
+   metric, then caveats and an appendix with methods, harness and model.
+   For judge work, put RPS, CE and TVD first, with Spearman and Pearson
+   as secondary columns. Link `results.md`, the Doc and the commit. Copy
+   numbers directly from `results.md` and verify each number token there.
+   Keep rater names, emails and rater-level rows out of public repo fragments.
+5. **Build the report and publish the set.** Generate `<latex folder>/mega_tech_report.tex`
+   and its automatic result list with
+   `python3 ~/agents-config/skills/mega-tech-report/build_mega_report.py --latex-dir <latex folder>`.
+   Use `--single NN` to build one result. Rebuild `mega_tech_report.pdf` for each new
+   result and commit and push it with the `.tex` files and `results.md` to `main`.
+   If LaTeX is unavailable, report that and push the fragment anyway. Add the
+   PDF link alongside the Doc and commit links in the reporting message.

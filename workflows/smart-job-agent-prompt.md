@@ -10,7 +10,7 @@ duplicating the wrapper.
 This file is the **single source of truth** for the agent-wrapper prompt used in smart-mode job execution across all remote-dispatch paths:
 
 - [`workflows/remote-job-dispatch.md`](remote-job-dispatch.md) § **SSH fire-and-forget** — used by [`scripts/ssh-submit.sh`](../scripts/ssh-submit.sh)
-- [`workflows/remote-job-dispatch.md`](remote-job-dispatch.md) § **DFS watcher daemon** — used by the watcher's `_build_smart_prompt` in [`job_scheduler_uu/scheduler.py`](../../ultimate-utils/py_src/uutils/job_scheduler_uu/scheduler.py)
+- [`workflows/remote-job-dispatch.md`](remote-job-dispatch.md) § **DFS watcher daemon** — used by the watcher's `_build_smart_prompt` in [`job_scheduler_uu/scheduler.py`](https://github.com/brando90/ultimate-utils/blob/main/py_src/uutils/job_scheduler_uu/scheduler.py)
 - [`workflows/remote-job-dispatch.md`](remote-job-dispatch.md) § **Phone dispatch (git-inbox)** — the poller drops jobs into the DFS watcher queue, so jobs get this same wrapper
 
 Changes to the prompt **must be made here first**, then propagated (the scheduler currently embeds a copy in Python — keep them in sync when editing).
