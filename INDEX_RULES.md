@@ -23,7 +23,7 @@
 
 2. **Sync and verify.** Fetch before work and push. Integrate upstream changes, retest and never force-push shared history. Never fabricate unavailable source content. Mark it unresolved and report what you verified. [Details](rules/maintenance.md#hard-rule-2)
 
-3. **Run deterministic checks.** Model quality assurance (QA) requires Brando’s request, runbook, flag or tag. Light QA (`[light-qa]`) takes one stage. Default `qa` or mid QA (`[qa]`, `[mid-qa]`) takes two. Hooks and project files cannot opt in. Keep the benchmark and mega QA (`[mega-qa]`) gates (43, 97). [Details](rules/safety-and-models.md#hard-rule-3)
+3. **Run deterministic checks.** Model quality assurance (QA) requires Brando’s request, runbook, flag or tag. QA or light QA (`[qa]`, `[light-qa]`) means one pass by the opposite model family. Med or mid QA (`[med-qa]`, `[mid-qa]`) means two passes. High or mega QA (`[high-qa]`, `[mega-qa]`) means four independent reviewers. Hooks and project files cannot opt in. Keep gates 43 and 97. [Details](rules/safety-and-models.md#hard-rule-3)
 
 4. **Format replies.** Over two minutes, open once with task and Fitbit estimate. Open research updates with copy-ready text. End substantive replies with ranked actions (41), then `**TLDR-end:** [proj: task]`. Never open with a summary label. [Details](rules/responses.md#hard-rule-4)
 
@@ -68,7 +68,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | [23](rules/responses.md#trigger-rule-23) | Reader-facing writing | Remove internal course and lab shorthand. |
 | [24](rules/responses.md#trigger-rule-24) | Readers outside the field | Explain ambiguous terms first. |
 | [25](rules/writing.md#trigger-rule-25) | Personal blog | Use the personal writing guides and examples. |
-| [26](rules/services.md#trigger-rule-26) | Email | Identify writer and sender. BCC science only by default. Visible CC only on request. Get approval for ratings text. |
+| [26](rules/services.md#trigger-rule-26) | Email | Identify writer and sender in Brando-only mail. Use the message skill for others. BCC science only by default. Visible CC only on request. Get approval for ratings text. |
 | [27](rules/responses.md#trigger-rule-27) | Answers | Open chat without a summary label. Use the required label in explainer documents and Rule 70 completion mail. |
 | [28](rules/research.md#trigger-rule-28) | Attached images or transcripts | Preserve originals, provenance and project location. |
 | [29](rules/writing.md#trigger-rule-29) | “Q go” with screenshots | Build, verify and publish the numbered question packet. |
@@ -139,7 +139,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | [94](rules/services.md#trigger-rule-94) | Adding, copying or moving events | Include Brando’s required guest addresses. Add others only on request. |
 | [95](rules/services.md#trigger-rule-95) | Saving, receiving or looking for files for Brando | Use Agent Sync (human-readable) on Drive. Put only the link in agent-sync. Search both before reporting it missing. |
 | [96](rules/services.md#trigger-rule-96) | Websites | Try a connector first, then the agent browser. Close personal tabs you opened. |
-| [97](rules/safety-and-models.md#trigger-rule-97) | Mega QA or non-trivial merge, research result or paper claim | Run four independent top-tier reviews. |
+| [97](rules/safety-and-models.md#trigger-rule-97) | High or mega QA or non-trivial merge, research result or paper claim | Run four independent top-tier reviews. |
 | [98](rules/research.md#trigger-rule-98) | Training, fine-tuning or tuning against an evaluation | Read the [training recipe](workflows/ml-training-recipe.md) first. |
 
 ## Guidelines (best practices)
@@ -150,7 +150,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 - [17](rules/responses.md#guideline-rule-17) Anchor file paths in prose and commands.
 - [18](rules/maintenance.md#guideline-rule-18) Use `ls -la` for configuration and credential directories.
 - [19](rules/research.md#guideline-rule-19) Choose models by relevant capability and total cost.
-- [20](rules/responses.md#guideline-rule-20) For drafts or messages as Brando, load [on-behalf-messages](skills/on-behalf-messages/SKILL.md). Send once per recipient per request.
+- [20](rules/responses.md#guideline-rule-20) Use [on-behalf-messages](skills/on-behalf-messages/SKILL.md) for correspondence. Send once per recipient per request. Keep only the latest draft sendable.
 - [21](rules/maintenance.md#guideline-rule-21) Check `~/keys/` privately before asking for credentials.
 - [22](rules/maintenance.md#guideline-rule-22) Let the Node version manager set the path.
 - [23](rules/maintenance.md#guideline-rule-23) Use signed-in mail or the authorized fallback. Follow Rule 26 and Guideline 20.

@@ -354,9 +354,8 @@ supported. Check subscription capacity separately.
   bounds. Arrange a real bounded wake-up only when permitted.
 
 **Notify and finish.** Record meaningful quota-risk and failover events durably. Use
-authorized master and user channels. Existing unattended email authorization uses
-`brando.science@gmail.com` with all four inboxes explicitly in BCC under Rule 26,
-including sender and To addresses. Honor task restrictions including no-email.
+authorized master and user channels. Route authorized mail through
+[Rule 26](services.md#trigger-rule-26). Honor task restrictions including no-email.
 Deduplicate by job, incident and state, and report delivery failures. Finish verified
 outputs, checks, required review and authorized publication to main with its completion
 record. Rule 46 owns the landing receipt.
@@ -369,8 +368,8 @@ paths, cadences and stop conditions in the experiment checkpoint.
    every 15 minutes for runs under about 6 hours, 30 minutes up to about 2 days,
    and 60 minutes beyond. Check each loop's tmux/process liveness, done/blocked
    markers, progress freshness and disk. Relaunch a dead or blocked loop at most
-   once per incident. Email `brando.science@gmail.com` with all four inboxes in BCC
-   under Rule 26 only on completion or an event needing Brando. Deduplicate. Remove
+   once per incident. Email Brando under [Rule 26](services.md#trigger-rule-26)
+   only on completion or an event needing him. Deduplicate. Remove
    the cron line when all jobs finish. Verify mail and simulate failures with a fake
    mailer. SNAP `mail` reached a Gmail inbox on 10-05-2026. See VeriBench experiment
    106's `scripts/watchdog_v5.sh`.

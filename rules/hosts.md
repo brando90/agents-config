@@ -46,9 +46,9 @@ or a phase whose result belongs on `main`._
    `results.md` and `CKPT_<task>.md` paths (Rules 37 and 44).
 2. **Verify the branch.** Run and record the deterministic checks. If Brando requested a
    QA tier, run the tier named in the runbook and record the verdict (Hard Rule 3).
-   Light QA uses one review by the other model family, followed by fixes and deterministic
+   Plain or light QA uses one review by the other model family, followed by fixes and deterministic
    verification. Follow Hard Rule 3's routing for Rule 10's three-stage chain and Rule 97's
-   mega QA. When no tier is named, omit QA mentions.
+   high or mega QA. Omit QA mentions when no model review was requested or required.
 3. **Rebase, verify and merge the exact revision.**
 
    - Note the remote task branch's current commit and fetch `origin/main`. Before each

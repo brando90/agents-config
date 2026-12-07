@@ -150,11 +150,11 @@ def check(root=ROOT):
             paths.append(root / name)
     for folder in ('docs/instruction-audit', 'skills', 'writing', 'workflows',
                    'machine', 'config', 'plugins', 'personal', 'automation'):
-        for path in sorted((root / folder).rglob('*.md')):
-            parts = path.relative_to(root).parts
-            if any(part in {'private', 'private-skills', 'agent-board-design'} for part in parts):
-                continue
-            paths.append(path)
+        for directory, subdirs, filenames in os.walk(root / folder):
+            # Installed packages, local profiles and archived design notes are out of scope.
+            excluded = {'node_modules', '.venv', 'private', 'private-skills', 'agent-board-design'}
+            subdirs[:] = sorted(name for name in subdirs if name not in excluded)
+            paths.extend(Path(directory) / name for name in sorted(filenames) if name.endswith('.md'))
     link_count = 0
     for path in paths:
         if not path.is_file():

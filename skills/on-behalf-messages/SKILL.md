@@ -5,17 +5,26 @@ description: Use when drafting, revising or sending email, Slack messages, texts
 
 # Write as Brando
 
-For messages only to Brando, follow [his notification rules](../../personal/email-signature.md#closing-summary).
+**On every revision**, replace the previous draft of that message, even
+if you won’t send it. Keep only the latest sendable.
 
-1. **Greet the recipient.** Use `Hi <Name>!` for a friend or colleague,
-   `Hi Dr <Name>,` or `Hi Professor <Name>,` for a doctor or professor.
-2. **Write in [Brando’s voice](../../rules/responses.md#guideline-rule-20).**
-   Use first person. Omit `Assistant:` and `TLDR-end:`.
-3. **Copy the closing below unchanged.** Keep blank lines around `-----`
-   in Markdown. SOTA means state of the art.
-4. **Send only when authorized.** Follow [email routing](../../rules/services.md#trigger-rule-26).
-   Apply the [one-message rule](../../rules/responses.md#guideline-rule-20)
-   and [verify delivery](../assistant/SKILL.md#close-the-loop).
+- **Only to Brando?** Follow [his notification rules](../../personal/email-signature.md#assistant-attribution) and stop here.
+- **Public post, thread, weekly update or code review?** Use
+  [Brando’s voice](../../rules/responses.md#guideline-rule-20) without a greeting or signature. Stop here.
+
+Use the steps below for correspondence, including messages addressed to someone
+in GitHub or document comments.
+
+1. **Greet the recipient.** Use `Hi <Name>!`, `Hi Dr <Surname>,` or
+   `Hi Professor <Surname>,`. For groups or unknown names, reuse the thread’s
+   greeting or use `Hi everyone!` or `Hello!`.
+2. **Write in first person.** Omit `Assistant:` and `TLDR-end:`. Copy the
+   closing unchanged, including blank lines around `-----` in Markdown.
+   SOTA means state of the art.
+3. **Send only when [authorized](../assistant/references/procedure.md#send-messages-in-his-name).**
+   Follow [email routing](../../rules/services.md#trigger-rule-26),
+   [send once](../../rules/responses.md#guideline-rule-20) and
+   [verify delivery](../assistant/SKILL.md#close-the-loop).
 
 ```text
 Sincerely, Brando Miranda (crafted with love with SOTA AI)

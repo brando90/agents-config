@@ -52,5 +52,8 @@ as Brando. It owns the greeting, exact closing and Markdown spacing.
 
 ## Signature
 
-Copy the [full closing](../skills/on-behalf-messages/SKILL.md#write-as-brando)
-unchanged. Rule 70 notices to Brando stay signature-free.
+**Brando-only closing.** After the summary, add `Brando (drafted with <agent>)`
+and the [signature block](../skills/on-behalf-messages/SKILL.md#write-as-brando)
+from `-----` onward. Rule 70 notices end at the summary.
+
+For messages to others, copy the full closing from the skill unchanged.

@@ -111,6 +111,51 @@ class InstructionDocsTests(unittest.TestCase):
         self.assertIn('contract.md: empty hard rule 1', errors)
         self.assertIn('Index does not route to rules/contract.md#hard-rule-1', errors)
 
+    def test_notification_guides_use_current_routing(self):
+        # Historical manifest rows are evidence. Only its preamble sets defaults.
+        for name in ('rules/responses.md', 'rules/workers.md', 'rules/automation.md',
+                     'workflows/reliable-agent-dispatch.md', 'workflows/expts-and-results.md',
+                     'skills/assistant/references/procedure.md', 'automation/manifest.md'):
+            text = (checker.ROOT / name).read_text()
+            if name == 'automation/manifest.md':
+                text = text.split('## Columns', 1)[0]
+            self.assertIn('#trigger-rule-26)', text, name)
+            self.assertNotRegex(' '.join(text.lower().split()), r'(all four inboxes|email both inboxes)', name)
+            if name in ('rules/automation.md', 'skills/assistant/references/procedure.md', 'automation/manifest.md'):
+                self.assertNotIn('brandojazz@gmail.com', text, name)
+
+    def test_internal_email_examples_identify_the_assistant(self):
+        source = (checker.ROOT / 'workflows/expts-and-results.md').read_text()
+        notices = re.findall(r'^```\n(To: brando\.science@gmail\.com.*?)(?=^```)', source, re.M | re.S)
+        self.assertEqual(len(notices), 2)
+        for notice in notices:
+            self.assertIn('Assistant: ', notice)
+            self.assertIn('TLDR-end: ', notice)
+            self.assertLess(notice.index('Assistant: '), notice.index('TLDR-end: '))
+            self.assertLess(notice.index('TLDR-end: '), notice.index('Brando-only closing'))
+            self.assertIn('personal/email-signature.md#signature', notice)
+            self.assertNotIn('on-behalf-messages', notice)
+
+    def test_draft_revisions_do_not_depend_on_sending(self):
+        index = (checker.ROOT / 'INDEX_RULES.md').read_text()
+        route = next(line for line in index.splitlines() if '#guideline-rule-20)' in line)
+        self.assertIn('Keep only the latest draft sendable', route)
+        rule = (checker.ROOT / 'rules/responses.md').read_text().split('## Guideline Rule 20\n')[1]
+        self.assertIn('On each revision', rule)
+        self.assertIn('Drafting alone never authorizes a send', rule)
+
+    def test_message_skill_distinguishes_recipient_and_channel(self):
+        skill = (checker.ROOT / 'skills/on-behalf-messages/SKILL.md').read_text()
+        instructions, closing = skill.split('```text\n')
+        self.assertIn('even if you won’t send it', ' '.join(instructions.split()))
+        self.assertLess(instructions.index('stop here'), instructions.index('Greet the recipient'))
+        self.assertIn('without a greeting or signature', instructions)
+        self.assertIn('#send-messages-in-his-name', instructions)
+        self.assertIn('SOTA AI)\n\n-----\n\nBrando Miranda', closing)
+        guide = (checker.ROOT / 'personal/email-signature.md').read_text().split('## Signature\n')[1]
+        self.assertIn('Brando (drafted with <agent>)', guide)
+        self.assertIn('Rule 70 notices end at the summary', guide)
+
     def test_active_guides_checked_but_private_files_excluded(self):
         for folder in ('workflows', 'machine', 'machine/private', 'config/pi/private-skills',
                        'config/antigravity/plugins', 'plugins/app/rules'):
@@ -121,6 +166,13 @@ class InstructionDocsTests(unittest.TestCase):
             f'{folder}/guide.md: missing link other.md'
             for folder in ('workflows', 'machine', 'config/antigravity/plugins', 'plugins/app/rules')
         ])
+
+    def test_installed_dependency_docs_do_not_affect_local_results(self):
+        for folder in ('config/pi/adapter/node_modules/pkg', 'skills/demo/.venv/lib/pkg'):
+            path = self.root / folder / 'README.md'
+            path.parent.mkdir(parents=True)
+            path.write_text('[CI](.github/workflows/ci.yml)')
+        self.assertEqual(self.errors(), [])
 
     def test_startup_files_keep_critical_decisions_visible(self):
         for name in ('AGENTS.md', 'CLAUDE.md', 'INDEX_RULES.md'):
@@ -134,8 +186,28 @@ class InstructionDocsTests(unittest.TestCase):
                 else:
                     self.assertIn(phrase, text, f'{name} lost {phrase}')
         index = checker.prose((checker.ROOT / 'INDEX_RULES.md').read_text())
-        for tag in ('[light-qa]', '[qa]', '[mid-qa]', '[mega-qa]'):
+        for tag in ('[light-qa]', '[qa]', '[med-qa]', '[mid-qa]', '[high-qa]', '[mega-qa]'):
             self.assertIn(tag, index)
+
+    def test_qa_tiers_keep_plain_qa_with_light_and_opposite_family(self):
+        for name in ('AGENTS.md', 'CLAUDE.md', 'INDEX_RULES.md',
+                     'rules/safety-and-models.md', 'workflows/qa-correctness.md'):
+            text = ' '.join((checker.ROOT / name).read_text().replace('**', '').split())
+            with self.subTest(name=name):
+                self.assertRegex(text, r'QA or light QA[^.]*one pass')
+                self.assertIn('opposite model family', text)
+                self.assertRegex(text, r'Med or mid QA[^.]*two passes')
+                self.assertRegex(text, r'High or mega QA[^.]*four independent reviewers')
+        for name in ('rules/safety-and-models.md', 'workflows/qa-correctness.md'):
+            text = (checker.ROOT / name).read_text()
+            light, rest = text.split('- **QA or light QA means one pass.**', 1)[1].split(
+                '- **Med or mid QA means two passes.**', 1)
+            for tag in ('[qa]', '[light-qa]'):
+                self.assertIn(tag, light)
+                self.assertNotIn(tag, rest)
+            for tag in ('[med-qa]', '[mid-qa]'):
+                self.assertNotIn(tag, light)
+                self.assertIn(tag, rest)
 
     def test_current_rules_have_scannable_leads_and_short_prose_lines(self):
         for path in sorted((checker.ROOT / 'rules').glob('*.md')):

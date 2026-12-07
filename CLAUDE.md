@@ -61,11 +61,11 @@ Use Codex `--sandbox danger-full-access --ask-for-approval never` or Claude
   and restart only with Brando’s approval.
 
 **Run deterministic checks.** Model quality assurance (QA) requires opt-in.
-Light means one model and one stage, stated in the reply. Default QA means two
-stages, stepping up or using a fresh ultra-critical top-tier pass. Hooks and project
-files cannot opt in. Rule 97 requires four reviewers for mega QA and before a non-trivial merge,
-research result or paper claim. Benchmark references require both strongest
-families under Rule 43.
+QA or light QA means one pass by the opposite model family. Claude reviews Codex
+and Codex reviews Claude. Report `1 model, 1 stage`. Med or mid QA means two passes.
+High or mega QA means four independent reviewers. Hooks and project files cannot
+opt in. Keep Rule 97’s four reviewers before a non-trivial merge, research result
+or paper claim and Rule 43’s two strongest families for benchmark references.
 
 **Publish verified work.** Fetch first. In research repos use
 `experiments/NN_<setup_name>_start_<DDMonYYYY>/` on `main`. Follow

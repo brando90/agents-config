@@ -25,15 +25,21 @@ under `~/keys/`, and high-entropy assignments matching
 request, runbook, commit tag, or opt-in flag. [Rule 97](#trigger-rule-97) also requires
 Mega QA before a non-trivial merge, research result, or paper claim.
 
-- **Light QA** (`light QA`, `[light-qa]`). Run one independent review, apply findings
-  and verify them deterministically. State `1 model, 1 stage` explicitly in the reply.
-- **Mid QA** (`mid QA`, `qa`, `do QA`, `QA it`, `[qa]`, `[mid-qa]`). Run the requested
-  reviewer or the opposite model family, apply fixes, then step up one tier in model or
-  effort. At the highest model and effort, start a fresh second pass and tell it to
+- **QA or light QA means one pass.** `QA`, `do QA`, `do the QA`, `QA it`, `light QA`,
+  `[qa]` and `[light-qa]` all request one independent review by the opposite model
+  family. Claude reviews Codex’s work and Codex reviews Claude’s. Honor a reviewer
+  Brando names. Apply verified fixes, check them deterministically and stop. Report
+  `1 model, 1 stage`. Do not add an automatic second review.
+- **Med or mid QA means two passes.** `med QA`, `medium QA`, `mid QA`, `[med-qa]`
+  and `[mid-qa]` request the first pass above, then a stronger model or higher effort
+  after fixes. At maximum model and effort, use a fresh second context and ask it to
   think very, very critically.
-- **Mega QA** (also mega² QA or `[mega-qa]`). Follow [Rule 97](#trigger-rule-97).
-  Use [Rule 10](#trigger-rule-10) for its explicit three-stage phrases. Stay within
-  the authorized tier.
+- **High or mega QA means four independent reviewers.** Follow [Rule 97](#trigger-rule-97)
+  for `high QA`, `mega QA`, `[high-qa]`, `[mega-qa]` and its other aliases.
+  Use [Rule 10](#trigger-rule-10) for its explicit three-stage phrases.
+
+Match the full tier phrase before bare `QA`. A model or effort setting alone does
+not change the pass count. For example, `QA with Opus at max effort` is one pass.
 
 **Keep default verification deterministic.** Review the diff, run `git diff --check`,
 and use relevant tests, compiles, renders or targeted searches. Leave model QA out
@@ -175,9 +181,8 @@ calls, and run scripts that load keys.
 **Run three sequential reviews when Brando types an explicit trigger.** The phrases are
 `super QA`, `extra careful QA`, `deep QA`, `final QA`, `pre-arXiv QA`, and
 `pre-submission QA`. A `git push`, merge to `main`, file-path heuristic, hook or
-agent judgment never starts this chain. `mega QA`, `mega^2 QA` and `[mega-qa]` route
-to [Rule 97](#trigger-rule-97).
-A requested light QA gets one opposite-agent round.
+agent judgment never starts this chain. High and mega QA route to [Rule 97](#trigger-rule-97).
+Follow [Hard Rule 3](#hard-rule-3) for plain, light and med QA.
 
 1. **Put the builder in the middle.** If Claude Code built it, use Codex → Claude Code →
    Codex. If Codex built it, reverse the order. Start the non-builder passes in fresh
@@ -220,10 +225,9 @@ Start new reference sets with a two-family design.
 
 **Run four independent frontier reviews.** Run them before merging a
 non-trivial pull request, research result or paper claim. Also run them when
-Brando says `mega QA`, `mega² QA`, `mega^2 QA`, `mega2 QA` or `mega squared QA`,
-or sets a `[mega-qa]` tag or opt-in
-environment flag. A Git hook cannot start these reviews. The standing trigger
-authorizes only this tier.
+Brando says `high QA`, `mega QA`, `mega² QA`, `mega^2 QA`, `mega2 QA` or `mega squared QA`,
+or sets a `[high-qa]` or `[mega-qa]` tag or opt-in environment flag. A Git hook cannot
+start these reviews. The standing trigger authorizes only this tier.
 
 1. **Load the [Mega QA skill](../skills/mega-qa/SKILL.md).** Use Gemini via `agy`,
    Claude Code, Codex, and one of Cursor or Grok at their providers' top reasoning

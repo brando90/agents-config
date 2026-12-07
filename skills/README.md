@@ -47,7 +47,7 @@ and the [Stanford defense example](phd-defense-stanford/SKILL.md).
 | [`fork-sync`](fork-sync/SKILL.md) | Onboard and keep Brando's working forks in sync with read-only `upstream` (`no_push`), enforce pre-prompt experiment non-interference checks, preserve `README.md` order, and stamp `AGENTS.md` / `CLAUDE.md` + `.cursor/rules/*.mdc`. |
 | [`interactive-html-explainer`](interactive-html-explainer/SKILL.md) | Build a one-page lesson with a diagram, equations and an interactive chart. |
 | [`llm-judge-recipe`](llm-judge-recipe/SKILL.md) | Validate a model judge against human ratings and check for bias. |
-| [`mega-qa`](mega-qa/SKILL.md) | Mega QA (mega² QA): four independent frontier reviewers at top reasoning, each on a clean worktree of one commit, no GitHub writes. Loaded by Trigger Rule 97. Before a non-trivial merge, result, or paper claim, and when Brando says mega QA (12-02-2026). |
+| [`mega-qa`](mega-qa/SKILL.md) | High or mega QA (mega² QA): four independent frontier reviewers at top reasoning, each on a clean worktree of one commit, no GitHub writes. Loaded by Trigger Rule 97. Before a non-trivial merge, result, or paper claim, and when Brando says high QA or mega QA (12-07-2026). |
 | [`mega-tech-report`](mega-tech-report/SKILL.md) | One `.tex` per research result in the repo's LaTeX folder, built into one chronological `mega_tech_report.pdf` (Rule 93); script, preamble and result template. |
 | [`ml-research-practice`](ml-research-practice/SKILL.md) | Predict metric values, trace one example and explain unexpected results. |
 | [`ml-research-writing`](ml-research-writing/SKILL.md) | Match manuscript claims to evidence and apply the research writing conventions. |

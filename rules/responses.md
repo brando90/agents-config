@@ -198,8 +198,8 @@ never zero. Keep the wording mirrored in VeriBench's `AGENTS.md` and
 ## Trigger Rule 15
 
 **Answer substantive questions in chat.** Use email only if Brando explicitly
-requests it. Send one email to `brando.science@gmail.com` with all four inboxes
-in BCC under Trigger Rule 26. Visible CC requires an explicit request.
+requests it. Send one email to `brando.science@gmail.com`. Follow
+[Rule 26](services.md#trigger-rule-26) for copies and attribution.
 Use subject `Q -> A: <brief question> -> <brief answer>`. Answer directly
 in conversational prose and end with Hard Rule 4's `TLDR-end:` before any
 sign-off and signature. Keep ordinary clarification and diagnosis in chat.
@@ -415,17 +415,16 @@ bare paths like `docs/agent-docs/`.
 
 ## Guideline Rule 20
 
-**Write in Brando's voice in every channel.** Before drafting or sending,
-load the [on-behalf messaging skill](../skills/on-behalf-messages/SKILL.md).
-In email, chat, texts, social
-messages and GitHub or document comments, use his first-person, concise,
-friendly register (casual in chat, plain in mail). Reread as Brando before
-sending and remove third-person narration about him and chatbot phrasing.
-Apply to paste-ready drafts too, including weekly updates (Rule 64) and
-tweet threads (Rule 32). For email use Rule 26 routing and the signature.
-The signature's voice guidance applies across channels.
-[Email signature](../personal/email-signature.md)
+**Write in Brando's voice in every channel.** Use first person. Keep chat casual
+and email plain. Reread as Brando and cut third-person narration and chatbot phrasing.
+Apply this to paste-ready drafts, posts, weekly updates (Rule 64), tweet threads
+(Rule 32) and GitHub or document comments.
 
-**Send once per recipient per request.** Edit the draft in place or supersede
-all older drafts before sending so only the latest can go out. Check the sent
-folder or channel before retrying.
+For email or a message addressed to someone, use the
+[message skill](../skills/on-behalf-messages/SKILL.md). For email, follow
+[Rule 26](services.md#trigger-rule-26) and the [signature guide](../personal/email-signature.md).
+
+**Send once per recipient per request.** On each revision, update the draft
+in place or replace older drafts of that message. Keep only the latest sendable.
+Before retrying, check the sent folder or channel. Retry only after confirming
+the first attempt failed. Drafting alone never authorizes a send.

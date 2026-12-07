@@ -11,7 +11,7 @@ whether to merge. [Rule 97](../../../rules/safety-and-models.md#trigger-rule-97)
 
 Brando’s standing instruction of 12-02-2026 covers changes to behavior, results,
 experiments, shared policy, or a paper’s claims, numbers or citations. He can also ask
-explicitly with “mega QA,” “mega^2 QA,” “mega2 QA” or “mega squared QA,” or set the
+explicitly with “high QA,” “mega QA,” “mega^2 QA,” “mega2 QA” or “mega squared QA,” or set the
 corresponding tag or flag. A hook alone cannot start a review. For typo, comment or
 formatting changes alone, deterministic checks suffice unless he requests review.
 
