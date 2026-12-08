@@ -99,11 +99,15 @@ and quote the relevant Stanford page.
   20 lines of its `log.md`. Open only requests addressed to you. At completion append one
   `date | agent | what | link` line. Update state only when it changes. Coding agents then
   refresh `chats/BRIEF.md`. [Shared state](../../../workflows/agent-sync.md)
-- **Research repositories.** Use no branches: put numbered experiments on `main` instead
-  of branches or GitHub issues. Record the convention in both entry files. Integrate
-  leftover branches and pull requests into `main` under the
+- **Repositories.** Commit and push directly to `main`, following the owner's standing
+  instruction. Inspect changes and preserve concurrent work: `git pull --rebase` before
+  pushing, never force-push, and never clobber in-flight edits. Do not open a feature
+  branch or pull request. Each piece of work lives in `experiments/<name>/` on
+  `main`, never in a long-lived branch. Use
+  `experiments/NN_<setup_name>_start_<DDMonYYYY>/` as the canonical record. Record that convention in both
+  entry files. Integrate leftover branches into `main` under the
   [experiment rule](../../../rules/research.md#trigger-rule-39) and
-  [merge review policy](../../../rules/safety-and-models.md#hard-rule-3). For review prefer a
+  [direct-push rule](../../../rules/maintenance.md#trigger-rule-81). For review prefer a
   different model of equal or greater capability.
 - **Notes and drafts.** Add notes newest first. Put Brando’s project notes and photos in
   both the Google Doc and matching GitHub repo. Archive or remove only superseded duplicates
@@ -121,9 +125,11 @@ corrections since then with these instructions. Date the source of each change a
 omissions or stale advice together. If nothing changed, say nothing.
 
 Run `python3 scripts/check_instruction_docs.py`. Follow the applicable review tier,
-preferably with a different model of equal or greater capability. Open a pull request in
-agents-config and text Brando the link for his 👍 or 🙌. Leave the merge to him. This is his
-weekly review procedure of 11-06-2026.
+preferably with a different model of equal or greater capability. Commit and push
+directly to `main` in agents-config and text Brando the commit link. Do not open a
+pull request. The 11-06-2026 review left a pull request for him to merge. The standing
+instruction is now the direct push in
+[Trigger Rule 81](../../../rules/maintenance.md#trigger-rule-81).
 
 ub9sc compiled these instructions from Brando’s messages, 10-09-2026 through 11-21-2026.
 [Canonical skill](https://github.com/brando90/agents-config/blob/main/skills/assistant/SKILL.md)

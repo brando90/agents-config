@@ -128,16 +128,22 @@ or renaming an experiment in any repo.
   decision criterion, capture inputs and the protocol or runbook, keep `results.md`
   live from launch, and give qualifying runs a dated resumable checkpoint (Rules 37
   and 44). Follow [Starting or Continuing an Experiment](../workflows/expts-and-results.md#starting-or-continuing-an-experiment).
-- **Commit and push directly to `main` in research repos.** Use
-  `experiments/NN_<setup_name>_start_<DDMonYYYY>/` as the canonical record of design,
-  code, results, figures and proofs. Run `git fetch` and check fast-forward safety first
-  (Hard Rule 2). Do not create branches (including Codex or Cursor session branches)
-  or pull requests, and use numbered experiments in place of GitHub issues. Merge
-  leftover branches into `main` without force-pushing, delete them, and list any
-  other repo with leftover branches. If two experiment numbers collide, keep the
-  number already on `main`, move the incoming one to the next free number, and
-  update live internal references. Preserve recorded outputs. Put this convention in
-  both `CLAUDE.md` and `AGENTS.md`. It overrides Rule 81's branch/PR option here.
+- **Commit and push directly to `main`.** Follow
+  [Trigger Rule 81](maintenance.md#trigger-rule-81). Inspect changes and preserve
+  concurrent work: `git pull --rebase` before pushing, never force-push, and never
+  clobber in-flight edits. Each piece of work lives in `experiments/<name>/`
+  on `main`, never in a long-lived branch. Use
+  `experiments/NN_<setup_name>_start_<DDMonYYYY>/` as the canonical record of
+  design, code, results, figures and proofs. Do not create branches, including
+  Codex or Cursor session branches, or pull requests for that work, and use
+  numbered experiments in place of GitHub issues. Shared files such as
+  `README.md`, `AGENTS.md`, `CLAUDE.md` and the manuscript stay where they
+  belong. Merge leftover
+  branches into `main` without force-pushing, delete them, and list any other repo
+  with leftover branches. If two experiment numbers collide, keep the number already
+  on `main`, move the incoming one to the next free number, and update live internal
+  references. Preserve recorded outputs. Put this convention in both `CLAUDE.md`
+  and `AGENTS.md`.
 - **Keep data and code together.** Put experiment-specific source snapshots, raw and
   derived data, candidate datasets, code, prompts, configurations, manifests, logs,
   results and documents in the experiment, using subfolders or version folders.

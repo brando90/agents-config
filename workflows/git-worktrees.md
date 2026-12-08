@@ -6,7 +6,7 @@
 
 ## Ownership and location
 
-Reuse a suitable owned checkout before creating another. Each concurrent writer needs its own working directory and task branch; never switch another agent's checkout. The canonical project stays at `~/project`; temporary checkouts must not become sibling projects such as `~/project-cc-work`.
+Reuse a suitable owned checkout before creating another. Each concurrent writer needs its own working directory so it does not clobber another writer's uncommitted edits. Never switch another agent's checkout. Publish by rebasing onto current `main` and pushing `main`. Do not open a feature branch or pull request, and do not leave a long-lived branch. Each piece of work lives in `experiments/<name>/` on `main`. The canonical project stays at `~/project`; temporary checkouts must not become sibling projects such as `~/project-cc-work`.
 
 Record the canonical path, temporary path, task and cleanup owner in the existing task checkpoint. The worker owns cleanup; its dispatcher takes over if the worker exits or runs out of context or allowance. Creating a worktree is not permission to discard another owner's changes.
 
@@ -17,12 +17,13 @@ Run these commands from a shell that stops on errors. A failed worktree creation
 ```bash
 set -euo pipefail
 PROJECT="$HOME/project"
-CC_WORKTREE="$HOME/.worktrees/project/cc-feature"
-CODEX_WORKTREE="$HOME/.worktrees/project/codex-feature"
+CC_WORKTREE="$HOME/.worktrees/project/cc-task"
+CODEX_WORKTREE="$HOME/.worktrees/project/codex-task"
 mkdir -p "$HOME/.worktrees/project"
 
-git -C "$PROJECT" worktree add -b cc-feature-branch "$CC_WORKTREE"
-git -C "$PROJECT" worktree add -b codex-feature-branch "$CODEX_WORKTREE"
+git -C "$PROJECT" fetch origin
+git -C "$PROJECT" worktree add --detach "$CC_WORKTREE" origin/main
+git -C "$PROJECT" worktree add --detach "$CODEX_WORKTREE" origin/main
 git -C "$PROJECT" worktree list
 ```
 
@@ -31,14 +32,14 @@ Point each agent at its assigned checkout with full access and no routine approv
 ```bash
 # Terminal 1: Claude Code
 set -euo pipefail
-cd "$HOME/.worktrees/project/cc-feature"
+cd "$HOME/.worktrees/project/cc-task"
 claude --dangerously-skip-permissions
 ```
 
 ```bash
 # Terminal 2: Codex
 set -euo pipefail
-cd "$HOME/.worktrees/project/codex-feature"
+cd "$HOME/.worktrees/project/codex-task"
 codex --sandbox danger-full-access --ask-for-approval never
 ```
 
@@ -48,11 +49,11 @@ For work that needs a persistent terminal, follow [Rule 42](../rules/workers.md#
 
 ```bash
 set -euo pipefail
-byobu new-session -d -s cc-project-feature \
-  -c "$HOME/.worktrees/project/cc-feature" \
+byobu new-session -d -s cc-project-task \
+  -c "$HOME/.worktrees/project/cc-task" \
   'claude --dangerously-skip-permissions'
-byobu new-session -d -s codex-project-feature \
-  -c "$HOME/.worktrees/project/codex-feature" \
+byobu new-session -d -s codex-project-task \
+  -c "$HOME/.worktrees/project/codex-task" \
   'codex --sandbox danger-full-access --ask-for-approval never'
 byobu list-sessions
 ```
@@ -61,14 +62,16 @@ Give each agent its task brief. Verify its actual process, effective permissions
 
 ## Finish and remove
 
-Before removing a checkout, inspect active owners, processes and scheduled consumers; staged and unstaged changes; untracked and ignored files; and unpublished history. Verify needed work and recovery evidence reached the canonical project. A clean status or a merged branch alone does not establish that removal is safe. Follow [Rule 19](../rules/maintenance.md#trigger-rule-19) for the full preservation and cleanup procedure.
+Before removing a checkout, inspect active owners, processes and scheduled consumers; staged and unstaged changes; untracked and ignored files; and unpublished history. Rebase onto current `origin/main` and push `HEAD:main`. If that push is rejected, rebase and retry. Never force-push. Verify the commits are on `origin/main` before the worktree is removed. A clean status alone does not establish that removal is safe. Follow [Rule 19](../rules/maintenance.md#trigger-rule-19) and [Rule 81](../rules/maintenance.md#trigger-rule-81).
 
 Once the owned checkout is inactive and its needed work is preserved:
 
 ```bash
 set -euo pipefail
-git -C "$HOME/project" worktree remove "$HOME/.worktrees/project/cc-feature"
-git -C "$HOME/project" branch -d cc-feature-branch
+git -C "$HOME/.worktrees/project/cc-task" fetch origin
+git -C "$HOME/.worktrees/project/cc-task" rebase origin/main
+git -C "$HOME/.worktrees/project/cc-task" push origin HEAD:main
+git -C "$HOME/project" worktree remove "$HOME/.worktrees/project/cc-task"
 git -C "$HOME/project" worktree list
 ```
 

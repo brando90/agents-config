@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# TLDR: fast-forward a shared checkout (the one open in Brando's editor) to origin/main after workers land their
-# PRs, so the editor always shows what main actually contains -- and refuse, loudly and without touching anything,
-# in every case where a fast-forward would not be honest.
+# TLDR: fast-forward a shared checkout (the one open in Brando's editor) to origin/main after workers push
+# directly to main, so the editor always shows what main actually contains -- and refuse, loudly and without
+# touching anything, in every case where a fast-forward would not be honest.
 #
 # WHY: workers land with `git push origin <branch>:main` from their own worktrees. That advances origin/main and
 # never touches the shared checkout, so ~/veribench silently falls behind -- 52 commits by 2026-09-09, which is how
@@ -16,7 +16,7 @@
 # WHAT IT WILL NOT DO (each one is a real failure mode, not caution for its own sake):
 #   - never rebase or merge across history: fast-forward only, so no history is rewritten under a live session;
 #   - never touch a checkout that is ahead of origin: those commits are somebody's unpushed work, and the fix is to
-#     branch and open a PR for them, which this script prints rather than doing;
+#     rebase onto main and push main from an owned checkout, which this script prints rather than doing;
 #   - never overwrite a local file that an incoming commit would land on -- untracked, ignored, or locally modified,
 #     and counting rename destinations, not just added paths: it names them and stops;
 #   - never stash and never delete: tracked modifications belong to whichever session is writing them.
@@ -72,9 +72,8 @@ EOF
 if [ "${ahead:-0}" -gt 0 ]; then
   warn "STOP: $REPO has $ahead commit(s) that are not on origin/$BRANCH. They are somebody's unpushed work."
   git log --oneline "origin/$BRANCH..HEAD" | sed 's/^/       /' >&2
-  warn "       Publish them first, then re-run:"
-  warn "         cd $REPO && git branch -f <topic-branch> HEAD && git push -u origin <topic-branch>"
-  warn "         gh pr create --base $BRANCH --head <topic-branch>"
+  warn "       Publish them from an owned checkout, then re-run. Do not force-push and do not open a pull request:"
+  warn "         git fetch origin && git pull --rebase origin $BRANCH && git push origin HEAD:$BRANCH"
   exit 2
 fi
 

@@ -63,6 +63,18 @@ Remove from the project's `CLAUDE.md`:
 
 ### 4. Keep project-specific content
 
+The project's `CLAUDE.md` and `AGENTS.md` should still contain the standing publication rule, in these words:
+
+> Commit and push directly to `main`, following the owner's standing instruction.
+> Inspect changes and preserve concurrent work: `git pull --rebase` before pushing,
+> never force-push, and never clobber in-flight edits. Each piece of work lives in
+> `experiments/<name>/` on `main`, never in a long-lived branch. Use
+> `experiments/NN_<setup_name>_start_<DDMonYYYY>/` as the canonical record.
+> Do not create branches or pull requests for that work. Shared files such as
+> `README.md`, `AGENTS.md`, `CLAUDE.md` and the manuscript stay where they belong.
+
+The detailed procedure is [Trigger Rule 81](../rules/maintenance.md#trigger-rule-81). Do not replace it with a feature branch or a pull request.
+
 The project's `CLAUDE.md` should still contain:
 - Project overview and architecture
 - Build / test / run commands specific to the project

@@ -39,97 +39,77 @@ its connection, or starting an agent, experiment, benchmark, watcher or setup co
 _Trigger: a worker on SNAP or any machine other than the dispatcher's finishes a task
 or a phase whose result belongs on `main`._
 
-1. **Open the pull request (PR) as the record.** Push the Rule 42 task branch and run
-   `gh pr create`. Include a TLDR summary, changes and reasons, verification commands
-   and exit codes, the requested quality assurance (QA) verdict block, actual model IDs
-   (Hard Rule 8, both families for benchmark reference edits under Rule 43), and the
-   `results.md` and `CKPT_<task>.md` paths (Rules 37 and 44).
-2. **Verify the branch.** Run and record the deterministic checks. If Brando requested a
-   QA tier, run the tier named in the runbook and record the verdict (Hard Rule 3).
-   Plain or light QA uses one review by the other model family, followed by fixes and deterministic
-   verification. Follow Hard Rule 3's routing for Rule 10's three-stage chain and Rule 97's
-   high or mega QA. Omit QA mentions when no model review was requested or required.
-3. **Rebase, verify and merge the exact revision.**
+1. **Commit the work on `main`.** Follow
+   [Trigger Rule 81](maintenance.md#trigger-rule-81). Each piece of work lives in
+   `experiments/<name>/` on `main`, never in a long-lived branch. Do not create a
+   branch or pull request for that work. Record a TLDR, the changes and reasons,
+   verification commands and exit codes, any requested quality assurance (QA)
+   verdict, actual model IDs (Hard Rule 8, both families for benchmark reference
+   edits under Rule 43), and the `results.md` and `CKPT_<task>.md` paths
+   (Rules 37 and 44) in that folder.
+2. **Verify before the push.** Run and record the deterministic checks. If Brando
+   requested a QA tier, run the tier named in the runbook and record the verdict
+   (Hard Rule 3). Plain or light QA uses one review by the other model family,
+   followed by fixes and deterministic verification. Follow Hard Rule 3's routing
+   for Rule 10's three-stage chain and Rule 97's high or mega QA. Omit QA mentions
+   when no model review was requested or required. Push only after deterministic
+   verification succeeds and any requested review returns `VERDICT: PASS` or
+   `FIXED` with `CRITICAL_ISSUES: 0`. For `FAIL` or any critical issue, do not
+   push, report the failed check and stop.
+3. **Rebase onto current `main` and push a fast-forward.**
 
-   - Note the remote task branch's current commit and fetch `origin/main`. Before each
-     rebase, record a worker-owned local backup branch name, the old merge base and the
-     fetched `main` commit in the checkpoint. Commit the checkpoint update to leave a
-     clean tree, then save the tip with `git branch <backup-name> HEAD`.
+   - Fetch `origin/main`. Before each rebase, record a worker-owned local backup
+     name, the old merge base and the fetched `main` commit in the checkpoint.
+     Commit the checkpoint update to leave a clean tree, then save the tip with
+     `git branch <backup-name> HEAD`. The backup is local recovery, not a feature
+     branch and not the home of the work.
    - Rebase onto the fetched commit. Inspect the patch series and owned content:
      `git range-diff <old-base>..<saved-tip> <fetched-main>..HEAD` and
      `git diff <saved-tip> HEAD -- <task-owned-paths>`. For each dropped or changed
-     patch, prove that it is already upstream or its replacement preserves the result.
-     Restore accidental losses. If the new series is empty, compare the saved changes
-     directly with fetched `main`. Check the actual content even after a successful rebase
-     or compile, especially after non-interactive conflict resolution.
-   - Rerun deterministic checks (compile, tests and targeted grep). Guard the update of
-     the worker-owned task branch with:
+     patch, prove that it is already upstream or its replacement preserves the
+     result. Restore accidental losses. If the new series is empty, compare the
+     saved changes directly with fetched `main`. Check the actual content even
+     after a successful rebase or compile, especially after non-interactive
+     conflict resolution.
+   - Rerun the deterministic checks. Push only a fast-forward of `main`:
 
      ```bash
-     git push --force-with-lease=refs/heads/<task>:<previous-remote-commit> origin HEAD:refs/heads/<task>
+     git push origin HEAD:main
      ```
 
-     Stop on rejection and inspect the remote change. Never force-update `main`.
-   - Rebase, reverify and merge back to back. The head match pins the task branch.
-     If a merge is rejected because `main` advanced, repeat on the new base. Use enforced
-     up-to-date checks or the merge queue where available. Never bypass them. Without
-     those controls, note the remaining race in the PR and land using this procedure.
-     The 09-09-2026 check found neither control in `agents-config` or `veribench`.
-   - Merge only once deterministic verification succeeds and requested review returns
-     `VERDICT: PASS` or `FIXED` with `CRITICAL_ISSUES: 0`. For `FAIL` or any
-     critical issue, leave the PR open, report the failed check and stop. Run any required
-     local verification gate explicitly. `gh pr merge` skips local Git pre-push hooks,
-     and `VERIBENCH_LIGHT_QA_DONE=1` cannot enforce server-side checks. Use:
-
-     ```bash
-     gh pr merge <number> --rebase --match-head-commit <verified-commit>
-     ```
-
-     Use `--squash` only for intermediate work-in-progress commits whose individual
-     history has no value.
-   - Check `gh pr view <number> --json state,mergeCommit,url` for `MERGED` even if
-     the merge command exits nonzero. Wait for verified merge if the PR is queued.
-     `gh pr merge --delete-branch` can merge remotely and fail to switch to local
-     `main` if another worktree has it checked out. Omit `--delete-branch` in worktrees
-     and handle cleanup after confirming the merge.
-   - Guard deletion of a remaining remote worker branch so a later commit is preserved.
-     Inspect a rejection. Then verify absence (exit code 2 means no matching branch).
-     Connection or authentication errors leave deletion unverified.
-
-     ```bash
-     git push --force-with-lease=refs/heads/<task>:<verified-commit> origin :refs/heads/<task>
-     git ls-remote --exit-code --heads origin refs/heads/<task>
-     ```
-
-     Defer local Rule 19 cleanup while the worktree is active and record what remains.
-     Never switch another session's checkout or delete an active worktree. Report the
-     verified merge even if cleanup fails.
-4. **Confirm the landing in the originating chat.** Give the PR link and verified merge
-   commit. Email a push receipt only on request. Include the PR link in any applicable
-   Rule 14 result or Rule 70 run notice and use Rule 26 recipients.
+     If the push is rejected because `main` moved, fetch, rebase, reverify and
+     push again. Never force-push and never force-update `main`. If branch
+     protection rejects the direct push, say so and stop. Open a pull request
+     only in that case, and say that the direct push was blocked.
+   - After `origin/main` contains the commit, delete the local backup and any
+     temporary branch a tool created. Inspect a rejection. Do not delete another
+     owner's branch. Defer local Rule 19 cleanup while the worktree is active and
+     record what remains. Never switch another session's checkout or delete an
+     active worktree. Report the verified commit even if cleanup fails.
+4. **Confirm the landing in the originating chat.** Give the commit link on
+   `main`. Email a push receipt only on request. Include that commit link in any
+   applicable Rule 14 result or Rule 70 run notice and use Rule 26 recipients.
 5. **Signal and sync through Git.**
 
-   - After confirming the merge, write
-     `LANDED <merged-commit-id> <pull-request-link> <timestamp>` in `CKPT_<task>.md`.
-     Refresh `Last updated:` and the completed phase. Set ledger `Status: DONE` only
-     for the whole task. A landed phase of a longer campaign stays `RUNNING`.
-   - Commit and publish the records to `main` through a permitted route: a fresh record
-     branch with a small follow-up documentation PR, or a direct docs-only push where
-     allowed. A landing-record-only follow-up needs deterministic documentation checks.
-     It sends no new completion email and creates no further `LANDED` record.
-   - Start the dispatcher watch at dispatch. Poll
-     `gh pr list --state all --head "<task>" --json number,state,url`
-     and retain the PR number. Poll `gh pr view <number> --json state,mergeCommit,url`
-     and look for the record with
-     `git fetch origin && git show "origin/main:<repo-relative CKPT path>"`.
-     Use a path relative to the repo root even if the runbook gives an absolute path.
-     Accept only a `LANDED` line matching this dispatch's exact merged PR URL and commit.
+   - After confirming the commit is on `origin/main`, write
+     `LANDED <commit-id> <timestamp>` in `CKPT_<task>.md`.
+     Refresh `Last updated:` and the completed phase. Set ledger `Status: DONE`
+     only for the whole task. A landed phase of a longer campaign stays `RUNNING`.
+   - Commit that record directly to `main` with the same fetch, rebase and
+     fast-forward push. A record-only follow-up needs deterministic documentation
+     checks. It sends no new completion email and creates no further `LANDED` line.
+   - Start the dispatcher watch at dispatch. Accept the landing only when
+     `git merge-base --is-ancestor <commit-id> origin/main` succeeds after
+     `git fetch origin`, and
+     `git show "origin/main:<repo-relative CKPT path>"` shows this task's
+     `LANDED` line and commit id. Use a path relative to the repo root even if
+     the runbook gives an absolute path.
    - On that signal, run `git pull --rebase --autostash origin main` only on local
-     `main` in an exclusively owned checkout, after confirming every unpublished commit
-     and uncommitted change is yours. For a shared checkout, sync an owned isolated
-     worktree and report the shared-checkout condition. Verify the rebase and stash
-     restoration, preserving anything unresolved. Refresh the dispatcher checkpoint and
-     report LANDED with the PR link.
+     `main` in an exclusively owned checkout, after confirming every unpublished
+     commit and uncommitted change is yours. For a shared checkout, sync an owned
+     isolated worktree and report the shared-checkout condition. Verify the rebase
+     and stash restoration, preserving anything unresolved. Refresh the dispatcher
+     checkpoint and report LANDED with the commit link.
 
 **Schedule local catch-up.** Designate one coordinator per project, normally every
 30 minutes, to check remote progress and sync Brando's named local checkout.
@@ -138,15 +118,16 @@ or a phase whose result belongs on `main`._
   owner, cadence, checkout paths, last successful run and actual local/remote commit
   IDs in the master checkpoint. Keep remote execution and Rule 48 recovery independent
   of local app and computer availability. Reconcile missed changes on the next run.
-- Fetch and distinguish open PRs from verified main landings. For a user-designated shared
+- Fetch and distinguish unpublished local commits from commits already on
+  `origin/main`. For a user-designated shared
   checkout, update local `main` only during an exclusive check/update/verification window
   agreed with known writers. A lock alone is insufficient. Verify no tracked/staged
   changes, unpublished commits or untracked/ignored path collisions. Pin the fetched
   main commit and merge only that commit with `--ff-only --no-autostash --no-overwrite-ignore`.
   Never automatically stash, reset, clean, rebase or switch that checkout.
 - If ownership, activity or file safety is unclear, sync an owned isolated checkout after
-  checking its ownership, and report that the editor checkout is behind. Do not open a
-  PR just to pull merged work.
+  checking its ownership, and report that the editor checkout is behind. Do not open
+  a pull request to download work that is already on `main`.
 - Set a total deadline, per-operation timeouts and a retry limit. Prevent overlaps before
   receipt or checkout writes and bound lock acquisition. On timeout retain unknown or
   stale status and defer extended recovery to its owner.
@@ -158,14 +139,14 @@ or a phase whose result belongs on `main`._
   leftovers before taking them out of the active list. A fetch or pull alone leaves
   them in place. Local catch-up does not verify remote recovery by itself.
 
-**Carry the landing protocol verbatim in the remote dispatch prompt.** Include the branch
-name, QA tier, merge mode, email address, ledger and checkpoint paths. Export `GH_TOKEN`
-from `~/keys/.brando90_github_token.txt` for unattended `gh`. Record the landing watch
-in section 4 of the dispatcher's Rule 45 checkpoint so a successor can restart it.
+**Carry the landing protocol verbatim in the remote dispatch prompt.** Include the
+experiment folder, QA tier, direct push to `main`, email address, ledger and
+checkpoint paths. Export `GH_TOKEN` from `~/keys/.brando90_github_token.txt` for
+unattended `gh`. Record the landing watch in section 4 of the dispatcher's Rule 45
+checkpoint so a successor can restart it.
 
-**Use the smart merge sequence.** Rebase, rerun deterministic verification, guard the
-task-branch push, then rebase-merge the verified head. Use squash only for intermediate
-work-in-progress commits without useful history. Never force-update `main`.
+**Use the direct-push sequence.** Fetch, rebase onto `origin/main`, rerun
+deterministic verification, then fast-forward `main`. Never force-update `main`.
 
 **Prepare Claude Code on SNAP.** Run Rule 38's health check before dispatch. For a
 dispatch already authorized to spend, check authentication on the regular tier with

@@ -9,16 +9,21 @@
 **Fetch at task start and verify before pushing.**
 
 1. Fetch at task start to base work on current `main` and catch overlapping work.
-   In research repos, use numbered experiment folders directly on `main` without branches
-   or pull requests. [Trigger Rule 39](research.md#trigger-rule-39)
+   Each piece of work lives in `experiments/<name>/` on `main`, never in a
+   long-lived branch or pull request. [Trigger Rule 39](research.md#trigger-rule-39)
 2. Before any `git push`, run `git fetch origin && git status -sb`. If upstream advanced,
    run `git pull --rebase` or rebase onto the updated base, then rerun the relevant tests.
-   Never force-push a shared branch.
+   Never force-push. Never clobber someone else's in-flight edits.
 3. Check the diff for secrets, unintended changes and broken imports. Never fabricate
    unavailable source content. Mark it unresolved. Run the relevant deterministic checks and report observed
    results and limitations.
-4. For an explicit feature branch in a non-research repo, branch from current `main`,
-   push it, open a pull request and merge it once verified. [Trigger Rule 81](#trigger-rule-81)
+4. Commit and push directly to `main`, following the owner's standing instruction.
+   Do not create a branch or pull request for that work. Use
+   `experiments/NN_<setup_name>_start_<DDMonYYYY>/` as the canonical record.
+   Shared files such as `README.md`, `AGENTS.md`, `CLAUDE.md` and the manuscript
+   stay where they belong. If the repository's default branch is not `main`,
+   push that branch the same way.
+   [Trigger Rule 81](#trigger-rule-81)
 
 ## Hard Rule 6
 
@@ -50,9 +55,15 @@ consistent. Commit and push before starting the next task.
 
 ## Trigger Rule 7
 
-**Open a short pull request.**
+**Open a short pull request only when a direct push is blocked.**
 
 _Trigger: creating a pull request._
+
+Owner repositories do not open a pull request by default. Commit and push
+directly to `main` under [Trigger Rule 81](#trigger-rule-81). Use this format
+only when branch protection rejected that push, or when the change is in a
+repository the owner does not push. Say so when that is the reason. Never
+force-push.
 
 - Start with **Summary** (at most 10 concise bullets, fewer for small changes).
 - Follow with **Test plan** (2–3 bullets). Include links to the experiment-folder Markdown
@@ -107,8 +118,8 @@ completed evaluation (including abstract numbers consistent with appendix tables
 polish or sections few reviewers read closely._
 
 1. Run `git diff --stat origin/main...<branch>` and read the diffs.
-2. For changes within scope, merge without per-merge approval. Follow the repo's convention:
-   `git merge --ff` when possible, a small merge commit or an immediately merged pull request.
+2. For changes within scope, push directly to `main` after `git pull --rebase`.
+   Do not open a pull request unless branch protection blocks that push.
 3. Hold and ask if the diff changes substantive claims beyond consistency with new appendix
    numbers. This includes the abstract argument, introduction framing, method definitions
    or new headline evaluation numbers. Honor an explicit "don't push to main".
@@ -118,7 +129,7 @@ polish or sections few reviewers read closely._
 **Keep one canonical project and remove finished temporary checkouts.**
 
 _Trigger: creating a worktree, temporary clone or file/folder directly in `~`,
-`~/Documents` or `~/Desktop`, completing or canceling that task, or landing a feature branch._
+`~/Documents` or `~/Desktop`, completing or canceling that task, or landing a temporary checkout._
 
 **Choose the checkout and owner.** Reuse a suitable owned checkout first. For a worktree,
 use the app's managed location or `~/.worktrees/<project>/<task>`. On compute hosts, use
@@ -218,18 +229,29 @@ trajectories. Omit the flag in evaluation scripts and QA prompts. Backstop with
 _Trigger: work in any Brando repository, by any agent or host, passes deterministic checks
 and any requested QA returns PASS or FIXED with no critical issues._
 
-1. Push directly to `main` after `git fetch` and a fast-forward check (Hard Rule 2).
-   Where a pull request is useful as a record, open and merge it at once under Trigger
-   Rule 46. In research repos, use numbered experiment folders straight on `main` in
-   place of branches, pull requests or GitHub issues. [Trigger Rule 39](research.md#trigger-rule-39)
+1. Commit and push directly to `main`, following the owner's standing instruction.
+   Inspect changes and preserve concurrent work: `git pull --rebase` before pushing,
+   never force-push, and never clobber someone else's in-flight edits. Do not create
+   a branch or pull request for that work. Each piece of work lives in
+   `experiments/<name>/`
+   on `main`, never in a long-lived branch. Use
+   `experiments/NN_<setup_name>_start_<DDMonYYYY>/` as the canonical record.
+   Shared files such as `README.md`, `AGENTS.md`, `CLAUDE.md` and the manuscript
+   stay where they belong.
+   [Trigger Rule 39](research.md#trigger-rule-39) [Hard Rule 2](#hard-rule-2)
 2. Track the user's `origin/main` from local `main`. Never set a read-only mirror such
-   as `vals/main` as its upstream or force-update `main`.
-3. Land without asking whether to merge or parking finished work on a branch or open pull
-   request. Remove temporary branches and worktrees under Trigger Rule 19.
+   as `vals/main` as its upstream or force-update `main`. When the default branch is
+   not `main`, push that branch with the same rebase rule.
+3. Land without asking whether to merge, and do not park finished work on a branch or
+   open pull request. If a tool created a temporary checkout branch, rebase it onto
+   current `main`, push `main`, and delete the temporary branch once its commits are
+   on `origin/main`. Remove worktrees under Trigger Rule 19.
 
-Honor an explicit "don't push to main", protected branches and merge queues, failed
-verification or requested QA FAIL, other owners' work, and Rule 43's two-family
-acceptance for benchmark references. Never bypass those requirements.
+If branch protection rejects the direct push, say so and stop. Do not force-push.
+Open a pull request only in that case. Honor an explicit "don't push to main",
+failed verification or requested QA FAIL, other owners' work, and Rule 43's
+two-family acceptance for benchmark references. Never bypass those requirements.
+A repository the owner does not push keeps that project's own review path.
 
 ## Guideline Rule 14
 

@@ -316,7 +316,7 @@ itself. Before a non-trivial merge, research result, or paper claim, run
 Mega QA (Trigger Rule 97), not this chain:
 
 - End of work day / before sleep — let it run overnight
-- After a long multi-commit feature branch
+- After a long stack of commits on `main`
 - Reviewing the overall state of a repo (not just the latest changes)
 
 ### Verdict
