@@ -56,6 +56,7 @@ and the [Stanford defense example](phd-defense-stanford/SKILL.md).
 | [`phd-defense-slides`](phd-defense-slides/SKILL.md) | Doctoral-defense-style research talks: four-part narrative, Stanford template, three-slide batches, source and visual verification, Google Slides and synchronized repository artifacts. |
 | [`phd-defense-stanford`](phd-defense-stanford/SKILL.md) | Stanford computer science doctoral defenses across papers. Includes a recurring contribution map, two restricted references and [slides 5 and 6 on evidence versus inference](phd-defense-stanford/references/evidence-vs-inference.md). |
 | [`pi-local-herdr`](pi-local-herdr/SKILL.md) | Local Pi (Gemini and Ollama) and Herdr machine profiles. |
+| [`proof-lean-numeric`](proof-lean-numeric/SKILL.md) | Prove a claim with a Lean build (exact file, axioms checked, no `sorry`) or a numerical run with invalid-result rules; label Lean-checked, numerically checked or reading only. Adapted from Pedro Cattori's `pr-proof` (12-07-2026). |
 | [`question-screenshot-ingest`](question-screenshot-ingest/SKILL.md) | Turn a “Q go” screenshot into a numbered research question packet. |
 | [`research-launch-stack`](research-launch-stack/SKILL.md) | Kesh-style paper launch bundle: project page, tweprint, blog draft, links, asset manifest. |
 | [`review-paper`](review-paper/SKILL.md) | Paper review in Brando's words (moved here from `writing/ml_research/`). |

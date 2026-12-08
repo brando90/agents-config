@@ -19,6 +19,13 @@ Reviewers return findings without writing to GitHub. Wait for all four
 reports. A crash or an off-task response leaves a missing reviewer.
 Only Brando can waive that requirement.
 
+## Launch with the runner
+
+Run [`mega_qa_runner.py`](../../tools/mega-qa-runner/README.md) on the pinned
+worktree to start all four seats at once, with logged transcripts, deadlines and
+a verdict table. A missing seat makes the run `INCOMPLETE`; the runner never
+fills it with another provider.
+
 ## Resolve the findings
 
 Combine duplicates and keep the supporting evidence. Fix each confirmed
