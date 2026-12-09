@@ -6,7 +6,7 @@
 | Field | Value |
 |---|---|
 | Deck | <https://docs.google.com/presentation/d/1kTg6SSm4TRbogwz18_CtanJftYsj8Khx6W8UJQbQgYI/edit?usp=sharing> (link from Brando, 09-29-2026) |
-| Local copies | The PDF (84 pages, 5.0 MB, SHA-256 `d3194b14e751c1fe110a4e5d72a9f6ca9cf41adb0574b0c4108e3d9c23842c2d`) and Google Slides' text export (SHA-256 `2149dd2c68988b16300959c56abade759530cfbc10941748966482471a78f6ef`), downloaded 09-29-2026 through Google Slides' `/export/pdf` and `/export/txt`, are kept only in `brando90/veribench` (private), `docs/research_skills/01_rs_ml_research_skill_file/slides/`. They are not copied into this public repository. |
+| Local copies | The PDF (84 pages, 5.0 MB, SHA-256 `d3194b14e751c1fe110a4e5d72a9f6ca9cf41adb0574b0c4108e3d9c23842c2d`) and Google Slides' text export (SHA-256 `2149dd2c68988b16300959c56abade759530cfbc10941748966482471a78f6ef`), downloaded 09-29-2026 through Google Slides' `/export/pdf` and `/export/txt`, are not copied into this public repository. Brando kept them in the private `brando90/veribench` until 12-09-2026; that history still holds them at commit `02cee654` under `docs/research_skills/01_rs_ml_research_skill_file/slides/`. Re-export from the deck link if the deck changed. |
 | Recording | [`transcript.md`](transcript.md) |
 | Rights | This is Rylan's material. This repository links the deck and does not host a copy of the slides. |
 
