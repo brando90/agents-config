@@ -7,14 +7,25 @@ client entry points before publishing.
 
 ## Write agent instructions
 
-As of 12-07-2026
+As of 12-09-2026
 
-Use this format for anything an agent follows, including shared rules, skills,
-workflow steps, machine guides and instructions printed by hooks or installers.
-See Pedro Cattori’s guides to [skills](https://github.com/pcattori/skills/blob/64d930e04731ab60babade61f7d69e1bbeb7a07f/skills/skill-write/SKILL.md)
-and [readable Markdown](https://github.com/pcattori/skills/blob/64d930e04731ab60babade61f7d69e1bbeb7a07f/skills/write-for-humans/SKILL.md).
+When writing or revising any agent instruction, use Pedro Cattori’s Markdown conventions.
+They apply to personal and project rules, skills, workflow steps, machine guides and the
+instructions that hooks, templates and installers produce.
+See Pedro Cattori’s guides to [skills](https://github.com/pcattori/skills/blob/b8d862b7719f998380b486c75f0b68c4b90ff738/skills/skill-write/SKILL.md)
+and [readable Markdown](https://github.com/pcattori/skills/blob/b8d862b7719f998380b486c75f0b68c4b90ff738/skills/write-for-humans/SKILL.md).
 
-1. **Name the task.** Say when the instruction applies in words the user would use.
+**Keep the file’s native format.** Use the same writing style wherever the client reads the rule.
+
+| Instruction file | What the client needs |
+| --- | --- |
+| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and other Markdown entries | Keep the discovery filename, scope, existing imports and local overrides. Use ordinary Markdown for the body. |
+| Cursor `.cursor/rules/*.mdc` | Keep the YAML header and its activation settings, including any `description`, `globs` and `alwaysApply` fields. Put the instructions below it. |
+| `<name>/SKILL.md` | Keep the skill name and other supported metadata. In the description, name the requests or situations that should load it. |
+| Templates, hooks and other adapters | Preserve placeholders, native metadata and required literal commands. Check the instructions the client receives after rendering. |
+
+1. **Name the task.** Open with one title and a sentence that says when the rule applies.
+   Give longer bodies descriptive section headings. Use bold action leads for long list items.
    For a numbered rule, keep the stable heading and start its body with the action.
 2. **Put required steps first.** Use short orders in execution order. Keep approvals,
    exact commands, limits, exceptions and stop conditions beside the decision.
@@ -30,6 +41,10 @@ For example, [Rule 95](../../rules/services.md#trigger-rule-95) owns the Drive
 copy procedure. A paper edit still updates the PDF in the project repository.
 The private agent log gets the Drive link. A question about the draft neither
 creates a new copy nor changes who can read it.
+
+For an entry point, link to the procedure and tell the agent when to open it. A raw URL
+alone does not load the instructions. A short rule can fit under its title without
+additional sections.
 
 Open each numbered rule with a **bold action**. Wrap ordinary rule text near
 80–100 characters. Tests flag lines over 200, excluding tables, fenced blocks,
@@ -109,7 +124,7 @@ These are repository-chosen growth guardrails, not vendor guarantees:
 
 | File | Bytes at most | Whitespace words at most | Lines at most |
 |---|---:|---:|---:|
-| Each entry point | 6,300 | 760 | 140 |
+| Each entry point | 6,400 | 770 | 140 |
 | Index | 22,000 | 2,750 | 240 |
 
 Read the index explicitly. Never import all the detail pages into a startup file.

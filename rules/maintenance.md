@@ -266,6 +266,10 @@ deleting production data.
 
 ## Guideline Rule 16
 
+**Write all agent rules in pcattori style.** When creating or revising agent instructions,
+read the [authoring guide](../docs/instruction-audit/README.md#write-agent-instructions). Apply it to shared and
+project entries, Cursor rules, skills, and instructions that templates or hooks generate.
+
 **Keep agents-config and installed instructions consistent.** Keep `INDEX_RULES.md`,
 `README.md` and listed paths accurate. Mirror shared behavior reminders in Codex's
 `AGENTS.md` and Claude's `CLAUDE.md`. Keep the full rule here or in its linked workflow.

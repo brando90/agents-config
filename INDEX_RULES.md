@@ -146,7 +146,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 
 - [14](rules/maintenance.md#guideline-rule-14) Complete authorized requests without asking twice.
 - [15](rules/maintenance.md#guideline-rule-15) Read only the relevant references.
-- [16](rules/maintenance.md#guideline-rule-16) Keep routes, entries and setup docs consistent. Verify host loading.
+- [16](rules/maintenance.md#guideline-rule-16) Write all agent instructions in [pcattori style](docs/instruction-audit/README.md#write-agent-instructions). Preserve client formats and verify loading.
 - [17](rules/responses.md#guideline-rule-17) Anchor file paths in prose and commands.
 - [18](rules/maintenance.md#guideline-rule-18) Use `ls -la` for configuration and credential directories.
 - [19](rules/research.md#guideline-rule-19) Choose models by relevant capability and total cost.

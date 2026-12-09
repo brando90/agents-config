@@ -7,8 +7,24 @@ alwaysApply: true
 
 **Doc link:** <https://github.com/brando90/<REPO>/blob/<DEFAULT_BRANCH>/.cursor/rules/merge-to-main.mdc>
 
-- **Merge with `<DEFAULT_BRANCH>` by default:** Commit and push directly to `origin/<DEFAULT_BRANCH>` (`brando90/<REPO>`), following the owner's standing instruction. Inspect changes and preserve concurrent work: `git pull --rebase` before pushing, never force-push, and never clobber someone else's in-flight edits. Do not open a feature branch or pull request. Each piece of work lives in `experiments/<name>/` on `<DEFAULT_BRANCH>`, never in a long-lived branch. Use `experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/` as the canonical record.
-- If any non-`<DEFAULT_BRANCH>` branch exists locally or on `origin`, inspect its diff against `<DEFAULT_BRANCH>` so no work is lost, merge it into `<DEFAULT_BRANCH>` by default (no force-push; use `-s ours` only after verifying its contents are already landed/superseded on `<DEFAULT_BRANCH>`), push `<DEFAULT_BRANCH>` to `origin`, and delete the merged branch so only `<DEFAULT_BRANCH>` remains on `origin`.
+When writing agent rules, follow the [pcattori authoring guide](https://github.com/brando90/agents-config/blob/main/docs/instruction-audit/README.md#write-agent-instructions).
+
+- **Merge with `<DEFAULT_BRANCH>` by default:** Commit and push directly to `origin/<DEFAULT_BRANCH>`
+  (`brando90/<REPO>`), following the owner's standing instruction. Inspect changes
+  and preserve concurrent work: `git pull --rebase` before pushing, never force-push,
+  and never clobber someone else's in-flight edits. Do not open a feature branch or
+  pull request. Each piece of work lives in `experiments/<name>/` on `<DEFAULT_BRANCH>`,
+  never in a long-lived branch. Use `experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/`
+  as the canonical record.
+- If any non-`<DEFAULT_BRANCH>` branch exists locally or on `origin`, inspect its
+  diff against `<DEFAULT_BRANCH>` so no work is lost, merge it into `<DEFAULT_BRANCH>`
+  by default (no force-push; use `-s ours` only after verifying its contents are already
+  landed/superseded on `<DEFAULT_BRANCH>`), push `<DEFAULT_BRANCH>` to `origin`, and
+  delete the merged branch so only `<DEFAULT_BRANCH>` remains on `origin`.
 - Never push to, open a PR/issue on, or delete branches on read-only `upstream` (`<UPSTREAM_OWNER>/<UPSTREAM_REPO>`).
-- Run mandatory deterministic checks before pushing: `python -m pytest -q` (if tests exist), `ruff check .` (when Python changes), `cmp -s CLAUDE.md AGENTS.md`, link resolution on edited Markdown files, and `git diff --check`.
-- Light QA and Mid QA are explicit opt-in only per `agents-config` Hard Rule 3. Mega QA is Trigger Rule 97 (four independent reviewers) before a non-trivial merge, result, or paper claim, and when Brando says mega QA.
+- Run mandatory deterministic checks before pushing: `python -m pytest -q` (if tests
+  exist), `ruff check .` (when Python changes), `cmp -s CLAUDE.md AGENTS.md`, link
+  resolution on edited Markdown files, and `git diff --check`.
+- Light QA and Mid QA are explicit opt-in only per `agents-config` Hard Rule 3. Mega
+  QA is Trigger Rule 97 (four independent reviewers) before a non-trivial merge, result,
+  or paper claim, and when Brando says mega QA.

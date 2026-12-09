@@ -7,11 +7,26 @@ alwaysApply: true
 
 **Doc link:** <https://github.com/brando90/<REPO>/blob/<DEFAULT_BRANCH>/.cursor/rules/result-clarity.mdc>
 
-**TLDR:** A reader must know, without opening code, which data/split a number was computed on, which metric it is, what was subtracted from what, its uncertainty, and which model + effort + harness produced it.
+When writing agent rules, follow the [pcattori authoring guide](https://github.com/brando90/agents-config/blob/main/docs/instruction-audit/README.md#write-agent-instructions).
 
-1. **Data & split:** state `train`, `validation`, or held-out `test`, exact `n`, and prior exposure; label in-sample numbers explicitly.
-2. **Metric:** name, one-line definition, range/units, better direction, and baseline/reference scale; spell out acronyms on first use (e.g., ranked probability score (RPS), cross-entropy (CE), total variation distance (TVD), formal specification coverage (FSC)).
-3. **Differences:** always subtract the same metric on the same data and write the subtraction order and sign meaning in words.
-4. **Uncertainty:** interval type and level, resampling unit, >= 1,000 bootstrap draws, and Holm-Bonferroni correction across declared cells.
-5. **Model, effort, harness & selection:** record exact pinned model ID, effort/thinking mode, prompt, harness (`single-call LLM` vs coding/agent harness), and search/optimizer details where judges are selected.
-6. **Plots, live `results.md`, Google Docs & replies:** call `ax.grid(True)` on every Matplotlib data subplot with metric/split/order on axis labels; add `HOW_TO_READ_RESULTS.md` in each experiment folder when results land without rewriting frozen files; keep `results.md` live at launch (Rule 37) and `CKPT_<task>.md` for long runs (Rule 44); mirror finished results to one dated Google Doc (Rule 92); close replies with `TLDR-end: [project: task] ...`.
+**TLDR:** A reader must know, without opening code, which data/split a number was
+computed on, which metric it is, what was subtracted from what, its uncertainty,
+and which model + effort + harness produced it.
+
+1. **Data & split:** state `train`, `validation`, or held-out `test`, exact `n`, and
+   prior exposure; label in-sample numbers explicitly.
+2. **Metric:** name, one-line definition, range/units, better direction, and baseline/reference
+   scale; spell out acronyms on first use (e.g., ranked probability score (RPS), cross-entropy
+   (CE), total variation distance (TVD), formal specification coverage (FSC)).
+3. **Differences:** always subtract the same metric on the same data and write the
+   subtraction order and sign meaning in words.
+4. **Uncertainty:** interval type and level, resampling unit, >= 1,000 bootstrap draws,
+   and Holm-Bonferroni correction across declared cells.
+5. **Model, effort, harness & selection:** record exact pinned model ID, effort/thinking
+   mode, prompt, harness (`single-call LLM` vs coding/agent harness), and search/optimizer
+   details where judges are selected.
+6. **Plots, live `results.md`, Google Docs & replies:** call `ax.grid(True)` on every
+   Matplotlib data subplot with metric/split/order on axis labels; add `HOW_TO_READ_RESULTS.md`
+   in each experiment folder when results land without rewriting frozen files; keep
+   `results.md` live at launch (Rule 37) and `CKPT_<task>.md` for long runs (Rule 44);
+   mirror finished results to one dated Google Doc (Rule 92); close replies with `TLDR-end: [project: task] ...`.

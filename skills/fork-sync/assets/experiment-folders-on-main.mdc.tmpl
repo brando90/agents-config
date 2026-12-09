@@ -7,11 +7,28 @@ alwaysApply: true
 
 **Doc link:** <https://github.com/brando90/<REPO>/blob/<DEFAULT_BRANCH>/.cursor/rules/experiment-folders-on-main.mdc>
 
-**TLDR:** Commit and push directly to `<DEFAULT_BRANCH>`, following the owner's standing instruction. Inspect changes and preserve concurrent work: `git pull --rebase` before pushing, never force-push, and never clobber in-flight edits. Each piece of work lives in `experiments/<name>/` on `<DEFAULT_BRANCH>`, never in a long-lived branch or pull request. Use `experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/` as the canonical record (see [`merge-to-main.mdc`](merge-to-main.mdc) and [`AGENTS.md`](../../AGENTS.md)).
+When writing agent rules, follow the [pcattori authoring guide](https://github.com/brando90/agents-config/blob/main/docs/instruction-audit/README.md#write-agent-instructions).
 
-- Prefer numbered experiment folders on `<DEFAULT_BRANCH>` over branches, PRs, or GitHub issues; merge any non-`<DEFAULT_BRANCH>` `origin`/local branch into `<DEFAULT_BRANCH>` by default and delete the merged branch.
-- Name every new active experiment `experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/` (next free 2-digit number, plain setup-descriptive name, local `<DDMonYYYY>` date per `agents-config` Trigger Rule 88 and `skills/experiment-dates`).
-- Archive completed or paused studies in `experiments/archive/NN_<descriptive_setup>_start_<DDMonYYYY>_end_<DDMonYYYY>/`; put unstarted proposals in `experiments/ideas/<descriptive_setup>/` (no `_start_`/`_end_`).
-- Keep `README.md`, `PROTOCOL.md`, `cc.md`/prompts, scripts, manifests, configs, logs, results, and live `results.md` colocated in the experiment folder; link and pin shared upstream code rather than duplicating it.
-- Update `experiments/README.md` and `experiments/STATUS.md` in the same commit; `git log --follow` is the date authority.
-- Commit with explicit pathspecs (`git add -- <files>`), never `git add -A`. Do not edit `.gitignore` unless Brando explicitly asks. Credentials and secrets never enter Git.
+**TLDR:** Commit and push directly to `<DEFAULT_BRANCH>`, following the owner's
+standing instruction. Inspect changes and preserve concurrent work: `git pull --rebase`
+before pushing, never force-push, and never clobber in-flight edits. Each piece
+of work lives in `experiments/<name>/` on `<DEFAULT_BRANCH>`, never in a long-lived
+branch or pull request. Use `experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/`
+as the canonical record (see [`merge-to-main.mdc`](merge-to-main.mdc) and [`AGENTS.md`](../../AGENTS.md)).
+
+- Prefer numbered experiment folders on `<DEFAULT_BRANCH>` over branches, PRs, or
+  GitHub issues; merge any non-`<DEFAULT_BRANCH>` `origin`/local branch into `<DEFAULT_BRANCH>`
+  by default and delete the merged branch.
+- Name every new active experiment `experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/`
+  (next free 2-digit number, plain setup-descriptive name, local `<DDMonYYYY>` date
+  per `agents-config` Trigger Rule 88 and `skills/experiment-dates`).
+- Archive completed or paused studies in `experiments/archive/NN_<descriptive_setup>_start_<DDMonYYYY>_end_<DDMonYYYY>/`;
+  put unstarted proposals in `experiments/ideas/<descriptive_setup>/` (no `_start_`/`_end_`).
+- Keep `README.md`, `PROTOCOL.md`, `cc.md`/prompts, scripts, manifests, configs, logs,
+  results, and live `results.md` colocated in the experiment folder; link and pin
+  shared upstream code rather than duplicating it.
+- Update `experiments/README.md` and `experiments/STATUS.md` in the same commit; `git log --follow`
+  is the date authority.
+- Commit with explicit pathspecs (`git add -- <files>`), never `git add -A`. Do not
+  edit `.gitignore` unless Brando explicitly asks. Credentials and secrets never enter
+  Git.

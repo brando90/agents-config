@@ -6,6 +6,8 @@ trigger: always_on
 At the start of **every session** (including short questions), refresh and read `~/agents-config/INDEX_RULES.md` and `~/agents-config/AGENTS.md`.
 The `agents-config-session-start` hook supplies the index when active.
 
+When writing agent rules, follow the [pcattori authoring guide](https://github.com/brando90/agents-config/blob/main/docs/instruction-audit/README.md#write-agent-instructions).
+
 Apply every Hard Rule to each reply. Before acting, read the Hard Rule details
 and every matching trigger under `~/agents-config/`.
 

@@ -32,26 +32,29 @@ tree, the "where does X go?" table, and the staged migration procedure.
 
 ### 1. Add the redirect header to the project's `CLAUDE.md`
 
-The **first two lines** of the project's `CLAUDE.md` must be:
+Start with one project title and the steps the client must follow. Use the
+[shared authoring guide](../docs/instruction-audit/README.md#write-agent-instructions)
+for both entries and the body of each Cursor rule. Preserve the Cursor activation fields.
 
-```
-# Claude Code: run `git clone https://github.com/brando90/agents-config.git ~/agents-config 2>/dev/null || git -C ~/agents-config pull --ff-only 2>/dev/null` to bootstrap/update config.
-# Read `~/agents-config/INDEX_RULES.md` for all agent documentation and routing. Local `~/agents-config/` is the fallback if GitHub is unreachable.
+```markdown
+# Work on PROJECT
+
+Refresh the shared rules at the start of a task. If the checkout is missing, run
+`git clone https://github.com/brando90/agents-config.git ~/agents-config`.
+Run `git -C ~/agents-config pull --ff-only` when it already exists.
+Offline, use the local copy. Read `~/agents-config/INDEX_RULES.md` and its matching rules.
+
+When writing agent rules, follow the [pcattori authoring guide](URL).
 ```
 
-Line 1 ensures agents always get the latest config from GitHub (clone if missing, pull if present). Line 2 tells them what to read. If GitHub is unreachable, the local copy serves as fallback.
+Replace `PROJECT` with the repository name and `URL` with
+<https://github.com/brando90/agents-config/blob/main/docs/instruction-audit/README.md#write-agent-instructions>.
 
 ### 2. Add uppercase `AGENTS.md` for Codex / other agents
 
-Create `AGENTS.md` in the project root (Codex discovery is case-sensitive):
-
-```
-# Codex / other agents: run `git clone https://github.com/brando90/agents-config.git ~/agents-config 2>/dev/null || git -C ~/agents-config pull --ff-only 2>/dev/null` to bootstrap/update config.
-# Read `~/agents-config/INDEX_RULES.md` for all agent documentation and routing. Local `~/agents-config/` is the fallback if GitHub is unreachable.
-# Then read `~/PROJECT/CLAUDE.md` for project-specific instructions.
-```
-
-Replace `PROJECT` with the actual project directory name.
+Use the same startup and authoring instructions in the project root's `AGENTS.md`.
+Tell the agent to read [the project's rules](#4-keep-project-specific-content)
+in the repository's `CLAUDE.md` before working. Keep local paths relative to the entry.
 
 ### 3. Remove stale init patterns
 
@@ -119,7 +122,7 @@ ln -sf ~/agents-config/AGENTS.md ~/agents.md       # legacy home-level compatibi
 After migration, verify the full routing chain works:
 1. Active Claude user file → shared `CLAUDE.md` → `~/agents-config/INDEX_RULES.md`; verify the optional home-level link separately
 2. `~/agents-config/INDEX_RULES.md` → global rules + doc routing
-3. `~/project/CLAUDE.md` → first line is the redirect header, then project docs
+3. `~/project/CLAUDE.md` → starts with the shared-rule route, then project docs
 4. `~/project/AGENTS.md` → exists and redirects to both `INDEX_RULES.md` and `CLAUDE.md`
 5. Agent loads the right machine config for current environment
 

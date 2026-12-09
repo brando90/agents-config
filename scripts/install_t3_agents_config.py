@@ -28,6 +28,12 @@ AC_CLAUDE_MD = AC_DIR / "CLAUDE.md"
 AGY_PLUGIN_SRC = AC_DIR / "config" / "antigravity" / "plugins" / "agents-config"
 CLAUDE_HOOK_CMD = "bash ~/agents-config/scripts/claude-session-start-agents-config.sh"
 
+AUTHORING_RULE = (
+    "When writing agent rules, follow the [pcattori authoring guide]"
+    "(https://github.com/brando90/agents-config/blob/main/"
+    "docs/instruction-audit/README.md#write-agent-instructions)."
+)
+
 CURSOR_RULE_CONTENT = """---
 description: Always refresh and follow ~/agents-config/INDEX_RULES.md on every session
 alwaysApply: true
@@ -49,6 +55,7 @@ fi
 
 Apply every Hard Rule to each reply. Before acting, read the Hard Rule details
 and every matching trigger under `~/agents-config/`.
+""" + AUTHORING_RULE + """
 
 - Lead with the answer. Never open `TLDR-start` (Trigger Rule 27). Expand acronyms,
   symbols and project terms on first use (Hard Rule 10). Verify numbers (Hard Rule 11).
@@ -76,7 +83,8 @@ Shared state lives in brando90/agent-sync. Read PRIORITIES.md and your side's ST
 
 This profile (`CODEX_HOME=~/.codex-su`) is the Stanford University enterprise ChatGPT login.
 Never mix it with the personal profile in `~/.codex`.
-"""
+
+""" + AUTHORING_RULE + "\n"
 
 
 def ensure_symlink(link_path: Path, target: Path, apply: bool) -> tuple[bool, str]:
@@ -149,8 +157,17 @@ def ensure_codex_su(apply: bool) -> tuple[bool, str]:
     agents_md = su_dir / "AGENTS.md"
     if agents_md.is_symlink():
         return False, f"CONFLICT {agents_md} is a symlink (install_codex_su_node.sh requires a regular 0600 file)"
-    if agents_md.is_file() and "At the start of **every session**" in agents_md.read_text(encoding="utf-8"):
-        return True, f"OK Codex Stanford {agents_md} (regular 0600 file)"
+    if agents_md.is_file():
+        current = agents_md.read_text(encoding="utf-8")
+        if "At the start of **every session**" in current:
+            if AUTHORING_RULE not in current:
+                if not apply:
+                    return False, f"STALE authoring rule in {agents_md}"
+                with agents_md.open("a", encoding="utf-8") as stream:
+                    if not current.endswith("\n"):
+                        stream.write("\n")
+                    stream.write("\n" + AUTHORING_RULE + "\n")
+            return True, f"OK Codex Stanford {agents_md} (regular 0600 file)"
     if not apply:
         return False, f"STALE Codex Stanford {agents_md}"
     agents_md.write_text(CODEX_SU_CONTENT, encoding="utf-8")

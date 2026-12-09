@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/AGENTS.md>
 
-**TLDR:** Refresh the index, read the rules for this task, then verify the result.
+**TLDR:** Refresh the index, follow matching rules and verify results.
 
 ## Start here
 
@@ -97,8 +97,8 @@ Do not create branches or pull requests for that work. Follow
 
 ## Maintain this repository
 
-Keep both entries identical except their document links. Preserve rule IDs and routes.
-Follow the [authoring guide](docs/instruction-audit/README.md#write-agent-instructions).
+Write all agent rules in [pcattori style](docs/instruction-audit/README.md#write-agent-instructions).
+Mirror entries except their document links. Preserve rule IDs and routes.
 Run `python3 scripts/check_instruction_docs.py` and `git diff --check`.
 Verify each host’s files and report reload status separately.
 Keep [dotfiles](dotfiles/README.md) here. Preserve local settings and exclude secrets.

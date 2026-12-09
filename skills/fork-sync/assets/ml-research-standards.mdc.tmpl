@@ -1,5 +1,5 @@
 ---
-description: Scientific bar: pre-registered PROTOCOL.md, frontier + open models, uninterrupted full-set denominator, zero-sorry Lean 4 + pytest checks
+description: "Scientific bar: pre-registered PROTOCOL.md, frontier + open models, uninterrupted full-set denominator, zero-sorry Lean 4 + pytest checks"
 alwaysApply: true
 ---
 
@@ -7,10 +7,31 @@ alwaysApply: true
 
 **Doc link:** <https://github.com/brando90/<REPO>/blob/<DEFAULT_BRANCH>/.cursor/rules/ml-research-standards.mdc>
 
-**TLDR:** Pre-register `PROTOCOL.md` before measured calls, include strongest reachable frontier models alongside open-weight models, execute the full declared manifest, and back mathematical claims with zero-`sorry` Lean 4 proofs plus deterministic `pytest` checks.
+When writing agent rules, follow the [pcattori authoring guide](https://github.com/brando90/agents-config/blob/main/docs/instruction-audit/README.md#write-agent-instructions).
 
-1. **Pre-registered `PROTOCOL.md`:** commit locked question, hypotheses, primary/secondary metrics, split/denominator, resampling unit, paired tests, pass/fail decision rule, budget cap, and pinned `upstream/<DEFAULT_BRANCH>` SHA + input hashes **before** measured calls.
-2. **Frontier + open-weight coverage:** consult `~/agents-config/workflows/model-and-agent-selection.md`; include strongest reachable frontier models across families (plus thinking/effort settings) whenever testing general judge/model behavior; no paid API spend without Brando's explicit go.
-3. **Preflight & uninterrupted full-set evaluation:** run an end-to-end preflight with positive/negative controls first; keep missing, interrupted, malformed, and failed rows in the full denominator; never report a clean subset as the full evaluation.
-4. **Lean 4 + deterministic `pytest` for mathematical claims:** state general theorems in Lean 4 (pinned toolchain, zero `sorry`, `#print axioms` standard three only, compiler output saved; use `lake exe cache get`) alongside seeded deterministic `pytest` checks (exact fractions where rational, claimed-false cases tested as failures). Label anything else explicitly (`"numerically checked, Lean pending"`, `"analytical"`, or `"cited"`).
-5. **Terminology & precision:** every reported number must be printed by a repo script; never fabricate numbers or citations; use `rating` (data), `rater` (humans), `judge` (model), `task` (preferred over `data point`), no `"calibrat*"` for judge validation, and tag VeriBench metrics `DT` or `no DT`.
+**TLDR:** Pre-register `PROTOCOL.md` before measured calls, include strongest reachable
+frontier models alongside open-weight models, execute the full declared manifest,
+and back mathematical claims with zero-`sorry` Lean 4 proofs plus deterministic
+`pytest` checks.
+
+1. **Pre-registered `PROTOCOL.md`:** commit locked question, hypotheses, primary/secondary
+   metrics, split/denominator, resampling unit, paired tests, pass/fail decision rule,
+   budget cap, and pinned `upstream/<DEFAULT_BRANCH>` SHA + input hashes **before**
+   measured calls.
+2. **Frontier + open-weight coverage:** consult `~/agents-config/workflows/model-and-agent-selection.md`;
+   include strongest reachable frontier models across families (plus thinking/effort
+   settings) whenever testing general judge/model behavior; no paid API spend without
+   Brando's explicit go.
+3. **Preflight & uninterrupted full-set evaluation:** run an end-to-end preflight with
+   positive/negative controls first; keep missing, interrupted, malformed, and failed
+   rows in the full denominator; never report a clean subset as the full evaluation.
+4. **Lean 4 + deterministic `pytest` for mathematical claims:** state general theorems
+   in Lean 4 (pinned toolchain, zero `sorry`, `#print axioms` standard three only,
+   compiler output saved; use `lake exe cache get`) alongside seeded deterministic
+   `pytest` checks (exact fractions where rational, claimed-false cases tested as failures).
+   Label anything else explicitly (`"numerically checked, Lean pending"`, `"analytical"`,
+   or `"cited"`).
+5. **Terminology & precision:** every reported number must be printed by a repo script;
+   never fabricate numbers or citations; use `rating` (data), `rater` (humans), `judge`
+   (model), `task` (preferred over `data point`), no `"calibrat*"` for judge validation,
+   and tag VeriBench metrics `DT` or `no DT`.

@@ -7,6 +7,7 @@ import re
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 import _path  # noqa: F401  (puts scripts/ on sys.path)
 import check_instruction_docs as checker
 
@@ -210,6 +211,43 @@ class InstructionDocsTests(unittest.TestCase):
                     continue
                 visible = re.sub(r'https?://[^\s)]+', 'URL', line)
                 self.assertLessEqual(len(visible), 200, f'{path.name}: {line[:50]}')
+
+    def test_rule_entry_points_and_fork_templates_link_to_the_authoring_guide(self):
+        import install_t3_agents_config as installer
+
+        root = checker.ROOT
+        guide = 'docs/instruction-audit/README.md'
+        self.assertIn('write-agent-instructions', checker.anchors((root / guide).read_text()))
+        route = guide + '#write-agent-instructions'
+        templates = root / 'skills/fork-sync/assets'
+        entries = [root / name for name in ('AGENTS.md', 'CLAUDE.md', 'INDEX_RULES.md')]
+        entries.extend([templates / 'AGENTS_CLAUDE.md.tmpl', *templates.glob('*.mdc.tmpl')])
+        entries.append(root / 'config/antigravity/plugins/agents-config/rules/agents-config.md')
+        bodies = {str(path.relative_to(root)): path.read_text() for path in entries}
+        bodies['generated Cursor instructions'] = installer.CURSOR_RULE_CONTENT
+        bodies['generated Stanford Codex instructions'] = installer.CODEX_SU_CONTENT
+        for name, body in bodies.items():
+            with self.subTest(name=name):
+                targets = [m[1] or m[2] for m in checker.LINK.finditer(checker.prose(body))]
+                self.assertTrue(any(t == route or t.endswith('/' + route) for t in targets))
+                self.assertEqual(len(re.findall(r'^# ', checker.prose(body), re.M)), 1)
+
+    def test_stanford_profile_upgrade_preserves_local_rules_and_is_idempotent(self):
+        import install_t3_agents_config as installer
+
+        profile = self.root / '.codex-su' / 'AGENTS.md'
+        profile.parent.mkdir()
+        original = 'At the start of **every session**, read the shared rules.\nKeep local settings.'
+        profile.write_text(original)
+        profile.chmod(0o600)
+        with patch.object(installer, 'HOME', self.root):
+            self.assertFalse(installer.ensure_codex_su(False)[0])
+            self.assertEqual(profile.read_text(), original)
+            self.assertTrue(installer.ensure_codex_su(True)[0])
+            self.assertTrue(installer.ensure_codex_su(False)[0])
+            self.assertTrue(installer.ensure_codex_su(True)[0])
+        self.assertEqual(profile.read_text(), original + '\n\n' + installer.AUTHORING_RULE + '\n')
+        self.assertEqual(profile.stat().st_mode & 0o777, 0o600)
 
     def test_startup_hooks_route_with_or_without_an_index(self):
         home = self.root / 'home'
