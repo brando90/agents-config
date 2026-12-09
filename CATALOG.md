@@ -26,7 +26,7 @@ Choose the host you are using. Inspect current hardware with `uname -m` or `nvid
 | Investigate a failed operation | [Diagnosis and recovery](workflows/broad-investigation.md) · [Desktop and cloud connectors](workflows/codex-connector-tandem.md) · [Reuse a working host](workflows/verified-host-bootstrap.md) |
 | Configure accounts | [Separate client profiles](workflows/multi-account-agent-clis.md) · [Subscription choice](workflows/subscription-plan-routing.md) · [Valkyrie](workflows/valkyrie.md) |
 | Share state and recover sessions | [Agent sync and Drive](workflows/agent-sync.md) · [Claude profiles](skills/claude-app-session-sync/SKILL.md) · [Cross-machine proposal](workflows/cross-machine-projects.md) |
-| Set up a repository | [Project instructions](workflows/repo-init.md) · [Fork and upstream](skills/fork-sync/SKILL.md) · [Research layout](workflows/research-repo-layout.md) |
+| Set up a repository | [Project instructions](workflows/repo-init.md) · [Skills every client loads](skills/README.md#share-skills-with-every-client) · [Fork and upstream](skills/fork-sync/SKILL.md) · [Research layout](workflows/research-repo-layout.md) |
 | Isolate parallel work | [Worktrees](workflows/git-worktrees.md) · [Cleanup](workflows/checkout-cleanup.md) |
 | Dispatch agents | [Budget, handoff and recovery](workflows/reliable-agent-dispatch.md) · [Local and remote launchers](workflows/remote-job-dispatch.md) · [Legacy wrapper](workflows/smart-job-agent-prompt.md) · [Required SNAP paths](rules/hosts.md#snap-required-symlinks-every-node) |
 | Check changes | [Review tiers and acceptance](workflows/qa-correctness.md) · [Rule 97](rules/safety-and-models.md#trigger-rule-97) · [Mega QA](skills/mega-qa/SKILL.md) · [Structural checks](workflows/qa-structural.md) |

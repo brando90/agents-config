@@ -167,7 +167,7 @@ Host routes: [catalog](CATALOG.md#machine-configs): [Mac](machine/mac.md), [SNAP
 
 ## Workflows
 
-[Machine learning skills by task](skills/README.md#machine-learning-skills)
+[Machine learning skills by task](skills/README.md#machine-learning-skills) · [Write a skill or add one every client loads](skills/README.md#write-a-skill)
 
 Use matching trigger links first. The [workflow catalog](CATALOG.md#workflows) indexes detailed procedures; [instruction maintenance](docs/instruction-audit/README.md) records the size budgets and client compatibility.
 

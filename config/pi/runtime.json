@@ -50,6 +50,7 @@
   "skillLinkRoots": [
     "${HOME}/.codex/skills",
     "${HOME}/.claude/skills",
-    "${HOME}/.agents/skills"
+    "${HOME}/.agents/skills",
+    "${HOME}/.gemini/config/skills"
   ]
 }

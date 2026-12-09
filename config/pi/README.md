@@ -173,7 +173,7 @@ rsync -a --chmod=D700,F600 --backup --backup-dir="/dfs/scratch0/brando9/.local/s
 
 The backup directory is on the destination. This copy does not delete remote-only files. Reconcile deletions or conflicting edits deliberately. Git pull and the local drift check cannot establish that a private copy on another machine is current.
 
-The installer creates canonical links for these skills in `~/.codex/skills`, `~/.claude/skills` and `~/.agents/skills`. A first migration of an existing independent copy requires `--adopt-skill-copies`; it moves the old copy into the private `~/.local/state/agents-config/skill-backups/` directory before linking. Without that flag, conflicting copies are preserved and reported. Built-in/vendor directories and unrelated skills are untouched. Pi deduplicates links resolving to the same source file.
+The installer creates canonical links for these skills in `~/.codex/skills`, `~/.claude/skills`, `~/.agents/skills` and Antigravity's `~/.gemini/config/skills` (added 12-09-2026; see [which client reads which folder](../../skills/README.md#share-skills-with-every-client)). A first migration of an existing independent copy requires `--adopt-skill-copies`; it moves the old copy into the private `~/.local/state/agents-config/skill-backups/` directory before linking. Without that flag, conflicting copies are preserved and reported. Built-in/vendor directories and unrelated skills are untouched. Pi deduplicates links resolving to the same source file.
 
 ```bash
 python3 ~/agents-config/config/pi/install.py --runtime-only --adopt-skill-copies

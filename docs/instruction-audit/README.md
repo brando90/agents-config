@@ -106,6 +106,10 @@ This compares with the recorded baseline and is specific to this migration; late
 
 Checked official documentation on 10-04-2026. Heuristics, parser limits and application-specific memory limits are distinct.
 
+As of 12-09-2026, a canary test supersedes this table for which rules file and
+skill folders each client loads. Read [What each client reads](../../skills/README.md#what-each-client-reads).
+It found that Grok loads no project rules or skills until you trust the folder.
+
 | Client | Loading and size guidance | Repository choice |
 |---|---|---|
 | Codex | Global `$CODEX_HOME/AGENTS.md` (usually `~/.codex/AGENTS.md`); nonempty override takes precedence. Project files accumulate root-to-working-directory. Documented default combined instruction limit is 32 KiB. | Small uppercase entry, explicit index read, no increase to the cap. Verify loaded paths and active profile. |
