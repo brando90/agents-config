@@ -91,7 +91,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | [46](rules/hosts.md#trigger-rule-46) | Remote publication | Push the verified commit directly to `main`, record it and sync. |
 | [47](rules/services.md#trigger-rule-47) | Another agent’s progress | Check the task. Separate activity, schedule and results. |
 | [48](rules/workers.md#trigger-rule-48) | Dispatch, limits or “ac-scheduler” | Check capacity, bound recovery and keep one writer. Use [subscription routing](workflows/subscription-plan-routing.md) for heavy jobs. |
-| [49](rules/research.md#trigger-rule-49) | Research repo layout | Check consumers before reorganizing the four content areas. |
+| [49](rules/research.md#trigger-rule-49) | Research repo layout | Keep one LaTeX folder. Check consumers before reorganizing the four content areas. |
 | [50](rules/research.md#trigger-rule-50) | Uncertain research or design | Choose a decisive test and state the criterion first. |
 | [51](rules/hosts.md#trigger-rule-51) | Launching, resuming or supervising agents | Verify full access, approval bypass and first useful action. Include exact SNAP pre-approval. |
 | [52](rules/workers.md#trigger-rule-52) | Jobs on the board | Verify fresh run evidence, process health and board entry. |
@@ -135,7 +135,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | [90](rules/responses.md#trigger-rule-90) | Notes, documents, decks or logs | Date the title and body. Mark each update “As of”. |
 | [91](rules/writing.md#trigger-rule-91) | Math, derivations or proofs for Brando | Typeset the full derivation, verify and deliver in GitHub and Drive. |
 | [92](rules/research.md#trigger-rule-92) | Research result | Sync `results.md` and a dated Google Doc. Send both links. |
-| [93](rules/research.md#trigger-rule-93) | Experiment numbering or completed results | Maintain one source per result and rebuild the technical report. |
+| [93](rules/research.md#trigger-rule-93) | Experiment numbering or completed results | Maintain one source per result and rebuild the technical report in the paper folder. |
 | [94](rules/services.md#trigger-rule-94) | Adding, copying or moving events | Include Brando’s required guest addresses. Add others only on request. |
 | [95](rules/services.md#trigger-rule-95) | Saving, receiving or looking for files for Brando | Use Agent Sync (human-readable) on Drive. Put only the link in agent-sync. Search both before reporting it missing. |
 | [96](rules/services.md#trigger-rule-96) | Websites | Try a connector first, then the agent browser. Close personal tabs you opened. |

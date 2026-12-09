@@ -4,10 +4,13 @@
 Use when a research repo follows Rule 93 (one .tex per result) and you add or change a result, or want the whole
 record of results as one document. Needs python3 only; compiling needs latexmk or pdflatex on PATH.
 
-  python3 build_mega_report.py --latex-dir latex --init     # first time: create the folder, preamble, template
-  python3 build_mega_report.py --latex-dir latex            # regenerate mega_meta.tex, mega_results.tex, the PDF
-  python3 build_mega_report.py --latex-dir latex --single 25   # standalone PDF of result 25 only
-  python3 build_mega_report.py --latex-dir latex --check    # headers and order only, no compile
+Run from the repository root. The report folder is mega_tech_report/ inside the paper folder
+(paper_latex_and_notes/ or an existing paper_latex/); --latex-dir overrides it. A root latex/ is never created.
+
+  python3 build_mega_report.py --init          # first time: create the folder, preamble, template
+  python3 build_mega_report.py                 # regenerate mega_meta.tex, mega_results.tex, the PDF
+  python3 build_mega_report.py --single 25     # standalone PDF of result 25 only
+  python3 build_mega_report.py --check         # headers and order only, no compile
 
 Each results/NN_<slug>.tex starts with header lines (see assets/result_template.tex):
   %% title:, %% result-date: MM-DD-YYYY, %% result-time: HH:MM (optional), %% experiment:, %% headline:
@@ -15,6 +18,7 @@ Order: result-date, then result-time, then NN. result-date = the day the result 
 """
 import argparse
 import datetime as dt
+import os
 import re
 import shutil
 import subprocess
@@ -26,6 +30,34 @@ TEMPLATES = HERE.parent / "assets"
 REQUIRED = ("title", "result-date", "experiment", "headline")
 NAME = re.compile(r"^(\d+)([a-z]?)_[A-Za-z0-9_\-]+\.tex$")
 HEADER = re.compile(r"^%%\s*([a-z\-]+):\s*(.*?)\s*$")
+PAPER_DIRS = ("paper_latex_and_notes", "paper_latex")  # the repo's one LaTeX folder (Rule 49)
+REPORT = "mega_tech_report"
+MOVE_HINT = "git mv latex <paper folder>/mega_tech_report (Rules 49 and 93)"
+
+
+def default_report_dir(root=Path(".")):
+    """The report folder in the paper folder. A root latex/ that already holds a report is reused until moved."""
+    for paper in PAPER_DIRS:
+        if (root / paper / REPORT).is_dir():
+            return root / paper / REPORT
+    if (root / "latex" / "results").is_dir():
+        return root / "latex"
+    for paper in PAPER_DIRS:
+        if (root / paper).is_dir():
+            return root / paper / REPORT
+    return root / PAPER_DIRS[0] / REPORT
+
+
+def repo_root():
+    """The enclosing git repository root, else the current folder."""
+    here = Path.cwd()
+    return next((d for d in (here, *here.parents) if (d / ".git").exists()), here)
+
+
+def is_root_latex(latex_dir):
+    """True for a folder named latex directly under a git repository root."""
+    full = latex_dir.resolve()
+    return full.name == "latex" and (full.parent / ".git").exists()
 
 
 def parse(path):
@@ -111,15 +143,19 @@ def compile_pdf(latex_dir, tex):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--latex-dir", default="latex", help="the repo's LaTeX folder (default: latex)")
+    ap.add_argument("--latex-dir", help="the report folder (default: mega_tech_report/ in the repo's paper folder)")
     ap.add_argument("--init", action="store_true", help="create results/, mega_preamble.tex, mega_tech_report.tex, a template")
     ap.add_argument("--single", metavar="NN", help="build a standalone PDF of one result (its experiment number, e.g. 25 or 25b)")
     ap.add_argument("--check", action="store_true", help="check headers and order, no compile")
     ap.add_argument("--no-compile", action="store_true", help="write the generated .tex files only")
     ap.add_argument("--date", help="build date MM-DD-YYYY (default: today)")
     args = ap.parse_args()
-    latex_dir = Path(args.latex_dir)
+    latex_dir = Path(args.latex_dir) if args.latex_dir else Path(os.path.relpath(default_report_dir(repo_root())))
     results = latex_dir / "results"
+    if is_root_latex(latex_dir):
+        if not results.is_dir():
+            sys.exit(f"Refusing to use a root latex/ folder. Keep the report in <paper folder>/{REPORT} (Rules 49 and 93).")
+        print(f"note: {latex_dir}/ is the old report location. Move it: {MOVE_HINT}", file=sys.stderr)
     if args.init:
         results.mkdir(parents=True, exist_ok=True)
         for src, dst in (("mega_preamble.tex", latex_dir / "mega_preamble.tex"),

@@ -42,6 +42,7 @@ buckets, so "where does this go?" has an answer instead of a new directory.
 │   └── archive/              #    finished strands, one-line outcome in archive/README.md
 ├── paper_latex_and_notes/    # 2. anything a human READS: papers + notes
 │   ├── <VENUE>_<Year>_<Proj>/#    one dir per venue, main file 00_main_*.tex
+│   ├── mega_tech_report/     #    the technical report (Rule 93); never a root latex/
 │   ├── notes/                #    research notes, standards docs, tweets, threads
 │   ├── support/              #    figure/table generators, reference checkers for the paper
 │   └── site/                 #    blog, talks, handoff docs, any static site
@@ -92,6 +93,7 @@ Ask in this order; stop at the first yes.
 
 - **A root directory for one file.** `results/judge_cache.json` is a gitignore entry, not a bucket.
 - **A root directory that is empty.** That is a bug; delete it.
+- **A second LaTeX folder.** A root `latex/` beside the paper bucket hides where the paper is. The technical report goes in `paper_latex_and_notes/mega_tech_report/` (Rule 93).
 - **A root directory only an *archived* script imports.** That is a compatibility shim — archive it *with* the script it serves, not at the root.
 - **Near-synonymous code dirs** (`utils/`, `<proj>_metric/`, `<proj>_prompts/`, `py_src/` all at the root). They are one bucket: `src/`.
 - **A root scratchpad.** Use the session scratchpad or `experiments/<current>/`.

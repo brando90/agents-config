@@ -200,7 +200,9 @@ to a research repo, onboarding it or tidying its layout.
 
 - `experiments/` holds experiment-specific code, prompts, data, results and checkpoints
   under Rule 39, including importable code.
-- `paper_latex_and_notes/` holds papers, notes, blog posts, talks and paper-support scripts.
+- `paper_latex_and_notes/` holds papers, notes, blog posts, talks, paper-support scripts and
+  the technical report ([Rule 93](#trigger-rule-93)). It is the repo's only LaTeX folder.
+  Never add a root `latex/`.
 - `src/` holds shared code, prompts and tools, such as `src/py_src/`, `src/prompts/`
   and `src/scripts/`. Promote live experiment infrastructure here.
 - `<name>_dataset/` or `data/` holds the shipped data artifact, only if the repo ships one.
@@ -608,11 +610,13 @@ prompts.
 1. **Number experiments once.** Begin folders with `NN_` and use
    [Rule 88](#trigger-rule-88) for dates. Never reuse a number. Number unnumbered
    experiments the next time you touch them.
-2. **Create one fragment per result.** Write `<latex folder>/results/NN_<slug>.tex`
-   in the existing report LaTeX folder. If there is none, create `latex/` with
-   `skills/mega-tech-report/build_mega_report.py --init`. Use a new slug for
-   another result from the same experiment. Add a dated “Update” subsection
-   to the existing fragment for a rerun of the same result.
+2. **Create one fragment per result.** Write `<report folder>/results/NN_<slug>.tex`.
+   The report folder is `mega_tech_report/` inside the repo's one paper folder,
+   `paper_latex_and_notes/` or an existing `paper_latex/`. If it is missing, create it with
+   `skills/mega-tech-report/build_mega_report.py --init`. Never create a root `latex/`.
+   If one exists, move it to the report folder first under [Rule 49](#trigger-rule-49).
+   Use a new slug for another result from the same experiment. Add a dated “Update”
+   subsection to the existing fragment for a rerun of the same result.
 3. **Use chronological metadata.** Start the fragment without a preamble and with
    these exact header fields.
 
@@ -632,9 +636,9 @@ prompts.
    as secondary columns. Link `results.md`, the Doc and the commit. Copy
    numbers directly from `results.md` and verify each number token there.
    Keep rater names, emails and rater-level rows out of public repo fragments.
-5. **Build the report and publish the set.** Generate `<latex folder>/mega_tech_report.tex`
+5. **Build the report and publish the set.** Generate `<report folder>/mega_tech_report.tex`
    and its automatic result list with
-   `python3 ~/agents-config/skills/mega-tech-report/build_mega_report.py --latex-dir <latex folder>`.
+   `python3 ~/agents-config/skills/mega-tech-report/build_mega_report.py --latex-dir <report folder>`.
    Use `--single NN` to build one result. Rebuild `mega_tech_report.pdf` for each new
    result and commit and push it with the `.tex` files and `results.md` to `main`.
    If LaTeX is unavailable, report that and push the fragment anyway. Add the

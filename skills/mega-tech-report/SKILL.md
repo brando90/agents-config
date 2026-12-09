@@ -10,7 +10,10 @@ of that result on `main`, even if its experiment started earlier.
 
 ## Add a result
 
-Use the [builder](scripts/build_mega_report.py) with `--init` once.
+Run the [builder](scripts/build_mega_report.py) with `--init` once, from the repository root.
+It creates `mega_tech_report/` inside the repo's paper folder, `paper_latex_and_notes/`
+or an existing `paper_latex/`. Never create a root `latex/`. If one exists, move it to
+the report folder first under [Rule 49](../../rules/research.md#trigger-rule-49).
 Copy the [template](assets/result_template.tex) to
 `results/NN_<slug>.tex`. Fill the headers and check every number against
 the experiment’s results record. Update the existing fragment for a rerun.
@@ -22,8 +25,8 @@ metrics, links and privacy. Keep the generated result list automatic.
 
 ```bash
 builder="$HOME/agents-config/skills/mega-tech-report/scripts/build_mega_report.py"
-python3 "$builder" --latex-dir latex --check
-python3 "$builder" --latex-dir latex
+python3 "$builder" --check
+python3 "$builder"
 ```
 
 Read the rendered pages. Commit the fragments, results record and rebuilt

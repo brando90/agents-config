@@ -12,16 +12,20 @@ repository to use this layout was `brando90/trustworthy-theorem-judges` on
 
 ## Set up the report directory
 
-Reuse the repository's existing report LaTeX directory, or create `latex/`.
-From the repository root, initialize it once with the [report builder](../scripts/build_mega_report.py).
+Keep the report in `mega_tech_report/` inside the repository's paper folder,
+`paper_latex_and_notes/` or an existing `paper_latex/`. Never create a root `latex/`.
+If the repository has one, move it into the paper folder with `git mv` before the
+next build, under [Rule 49](../../../rules/research.md#trigger-rule-49).
+From the repository root, initialize the folder once with the [report builder](../scripts/build_mega_report.py).
+The builder finds the folder itself. Pass `--latex-dir <folder>` only to override it.
 
 ```sh
 builder="$HOME/agents-config/skills/mega-tech-report/scripts/build_mega_report.py"
-python3 "$builder" --latex-dir latex --init
+python3 "$builder" --init
 ```
 
 ```text
-latex/
+paper_latex_and_notes/mega_tech_report/
   mega_preamble.tex       shared packages and macros, now owned by this repo
   mega_tech_report.tex    report wrapper
   mega_meta.tex           generated
@@ -66,8 +70,8 @@ Omit rater names, emails and rater-level rows from public repositories.
 ## Build and read the PDF
 
 ```sh
-python3 "$builder" --latex-dir latex --check
-python3 "$builder" --latex-dir latex
+python3 "$builder" --check
+python3 "$builder"
 ```
 
 The first command checks headers and lists the order. The second regenerates
