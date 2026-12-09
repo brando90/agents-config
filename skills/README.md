@@ -11,7 +11,7 @@ If your client does not list a skill, open its `SKILL.md` under `~/agents-config
 
 | What are you doing? | Skills to read | Shared rules |
 |---|---|---|
-| Design an experiment, check a scorer or explain a surprising result | [Research practice](ml-research-practice/SKILL.md) | [76](../rules/research.md#trigger-rule-76) |
+| Design an experiment, check a scorer or explain a surprising result | [Research practice](ml-research-practice/SKILL.md) · [Lecture sources](ml-research-practice/references/source-cs229/README.md) | [76](../rules/research.md#trigger-rule-76) |
 | Train, fine-tune or tune against an evaluation | [Training recipe](ml-training-recipe/SKILL.md) · [Optional diagnostics](ml-training-recipe/references/checklist.md) | [98](../rules/research.md#trigger-rule-98) |
 | Build or validate a large language model judge or reward model | [Judge recipe](llm-judge-recipe/SKILL.md) | [77](../rules/research.md#trigger-rule-77) |
 | Write a paper or report | [Research writing](ml-research-writing/SKILL.md) · [Scientific terminology](scientific-terminology/SKILL.md) | [13](../rules/writing.md#trigger-rule-13), [85](../rules/writing.md#trigger-rule-85) |

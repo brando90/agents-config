@@ -8,8 +8,8 @@ VeriBench `sorry` requirement Amy Lu found in August 2026.
 
 ## References (origin)
 
-- Source lecture: Rylan Schaeffer, Stanford CS229 guest lecture on ML advice, 02-19-2025: <https://www.youtube.com/watch?v=sl55buSIJPA&list=PLB3sDpSRdrOs7Ea9wIgWqKOsFNWJehlvK&index=12&t=1031s>. A linked transcript is in [`assets/rylan_schaeffer_cs229_ml_advice_02-19-2025_transcript.md`](../../../workflows/assets/rylan_schaeffer_cs229_ml_advice_02-19-2025_transcript.md); the verbatim YouTube copy and its generator stay in `brando90/veribench` (private), `docs/research_skills/01_rs_ml_research_skill_file/`.
-- Lecture slides ("ML Advice", 84 slides): <https://docs.google.com/presentation/d/1kTg6SSm4TRbogwz18_CtanJftYsj8Khx6W8UJQbQgYI/edit?usp=sharing>. [`assets/rylan_schaeffer_cs229_ml_advice_02-19-2025_slide_index.md`](../../../workflows/assets/rylan_schaeffer_cs229_ml_advice_02-19-2025_slide_index.md) maps every slide to its sources, its moment in the talk and the step below. It also lists the lessons that appear only in the slides.
+- Source lecture: Rylan Schaeffer, Stanford CS229 guest lecture on ML advice, 02-19-2025: <https://www.youtube.com/watch?v=sl55buSIJPA&list=PLB3sDpSRdrOs7Ea9wIgWqKOsFNWJehlvK&index=12&t=1031s>. A linked transcript is in [`source-cs229/transcript.md`](source-cs229/transcript.md); the verbatim YouTube copy and the script that rebuilds the transcript from it sit beside it (see the [source files](source-cs229/README.md)).
+- Lecture slides ("ML Advice", 84 slides): <https://docs.google.com/presentation/d/1kTg6SSm4TRbogwz18_CtanJftYsj8Khx6W8UJQbQgYI/edit?usp=sharing>. [`source-cs229/slide_index.md`](source-cs229/slide_index.md) maps every slide to its sources, its moment in the talk and the step below. It also lists the lessons that appear only in the slides.
 - Sources behind each step, as cited on the slides:
 
   | Step | Sources |
@@ -20,7 +20,8 @@ VeriBench `sorry` requirement Amy Lu found in August 2026.
   | 7: optimize toward the right thing | Ouyang et al. 2022, <https://arxiv.org/abs/2203.02155>; Gao et al. 2023, <https://arxiv.org/abs/2210.10760>; Lilian Weng, "Reward Hacking in Reinforcement Learning", 2024, <https://lilianweng.github.io/posts/2024-11-28-reward-hacking/>; Goodhart's law, <https://en.wikipedia.org/wiki/Goodhart%27s_law> |
   | 8: report distributions, not the best run | Agarwal et al. 2021, "Deep Reinforcement Learning at the Edge of the Statistical Precipice", <https://arxiv.org/abs/2108.13264> |
   | 10: hill-climb the right hills | Anton Osika's tweet of 10-22-2024 recalling Jonas Adler on AlphaFold (slide 28); Sutton, "The Bitter Lesson", 2019, <http://www.incompleteideas.net/IncIdeas/BitterLesson.html> |
-- Motivating failure: `brando90/veribench`, `research_archive/experiments/70_fixing_judge_sepc_amy_spotted_mistake/ISSUE_MAP.md` (Amy Lu, 08-18-2026) and `experiments/101_neurips_te1_judge_validation_audit/README.md`.
+- Motivating failure: `brando90/veribench`, `research_archive/experiments/70_fixing_judge_sepc_amy_spotted_mistake/ISSUE_MAP.md` (Amy Lu, 08-18-2026) and `research_archive/experiments/101_neurips_te1_judge_validation_audit/README.md`.
+- Request: Brando asked for this skill on 09-29-2026: "Create one from Rylan's video → this probably would have avoided the issue that Amy found."
 - Sibling skill: [`llm-judge-recipe.md`](../../../workflows/llm-judge-recipe.md) (Karpathy's recipe applied to building and validating LLM judges).
 - Sibling skill: [`ml-training-recipe.md`](../../../workflows/ml-training-recipe.md) (Karpathy's training sanity checks, before regularization or a hyperparameter search).
 

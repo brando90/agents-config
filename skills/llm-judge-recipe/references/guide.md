@@ -12,9 +12,10 @@ it can approach human performance on training labels before tuning further.
 - Andrej Karpathy, "A Recipe for Training Neural Networks", 04-25-2019: <https://karpathy.github.io/2019/04/25/recipe/>. The quotes below are short excerpts; read the original.
 - VeriBench (`brando90/veribench`) judge search:
   - `experiments/100_karpathy_recipe_tc_judge_search_human_train_val_test/` (`README.md`, `PROTOCOL.md`, `REPORT.md`, `results.md`, `JUDGE_EXPLAINER.md`, `results/sanity/TRAIN_TEST_GAP.md`);
-  - `experiments/104_fsc_judge_5fold_cross_validation_all_75_expert_labels/` (cross-validating the recipe; created as 103 and renumbered);
-  - `experiments/101_neurips_te1_judge_validation_audit/` (the NeurIPS-era judge);
+  - `research_archive/experiments/104_fsc_judge_5fold_cross_validation_all_75_expert_labels/` (cross-validating the recipe; created as 103 and renumbered);
+  - `research_archive/experiments/101_neurips_te1_judge_validation_audit/` (the NeurIPS-era judge);
   - earlier negative studies 75, 76, 83, 92 and 92c.
+- Request: Brando asked for this skill on 09-29-2026: "a similar skill file too using https://karpathy.github.io/2019/04/25/recipe/ karpathy but using my search for llm judge as an example. I can't believe I didn't do a sanity check when searching the llm judge (which I still not convinced why our corrs on the train set is not 100% for the 'validated' judge)."
 - Sibling skill: [`ml-research-practice.md`](../../../workflows/ml-research-practice.md) (expect-then-verify; Rylan Schaeffer's CS229 lessons).
 - Sibling skill: [`ml-training-recipe.md`](../../../workflows/ml-training-recipe.md) (the same recipe for training and fine-tuning runs).
 

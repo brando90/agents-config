@@ -1,0 +1,629 @@
+Transcript
+
+Search transcript
+Search transcript
+
+3:453 minutes, 45 secondsCool. Okay. Um, yeah, thank you all for coming CS229. I know I'm the newcomer here, but it's a lot of fun to be here.
+3:533 minutes, 53 secondsUh, San Me and Ludvig couldn't make it, so I was asked to give a lecture on ML advice, and I wasn't quite sure what this is
+4:014 minutes, 1 secondsupposed to be about, and they gave me slides. Um, unfortunately, the previous slides I felt were pretty anacronistic.
+4:074 minutes, 7 secondsThey seemed really focused from like 2013. How to do machine learning in production. You want to build a spam classifier for Gmail. How do you do
+4:144 minutes, 14 secondsthat? And that's all well and good, but I also felt like, you know, we're in a new era. There's lots of new applications, new products, new
+4:214 minutes, 21 secondstechnologies. So, I thought uh I would give a completely different talk. It's still going to be about ML advice, but modernized to 2025.
+4:294 minutes, 29 secondsDoes that sound good or would you prefer? I I'm I'm very happy to give the previous talk. It's polished, time tested. Okay. The the downside is these
+4:374 minutes, 37 secondsslides are not polished, so might be a little bit rough. Uh I've also tried to provide attribution, but if I've missed any, feel free to reach out to pointers.
+4:444 minutes, 44 secondsAnd um unfortunately, the best stories are not public. And I would really like to have shared some stories, but this talk is recorded, so I've tried to find
+4:534 minutes, 53 secondspublic alternatives where possible. Uh if that makes sense. I'm happy to tell you stories privately, just not on the record.
+5:015 minutes, 1 secondCool. Excellent. And a road map for today. I thought we would break this up into I didn't know what ML advice meant.
+5:065 minutes, 6 secondsI thought there might be three different interpretations of that. First, advice for being an ML practitioner and there's many different use cases and many
+5:145 minutes, 14 secondsdifferent scenarios. Second, I want to talk about career advice. I assume many of you are undergraduates, masters, PhD, maybe posttos and you're interested in what should you be doing with your
+5:225 minutes, 22 secondslives. So, that's number two. And third is going to be personal advice. What can ML teach you about your lives? Does that sound good? And if people have like a
+5:305 minutes, 30 secondsstrong preference, we can change this order and prioritize certain things.
+5:345 minutes, 34 secondsAlso, um if anybody has any questions, you're more than welcome to interrupt as we go along. So, I thought part one, let's dive into practitioning advice.
+5:415 minutes, 41 secondsAnd what I did in order to put these slides together is I asked probably like 50 of my friends who work in industry, academia, doing research in all manner
+5:495 minutes, 49 secondsof different ML settings. And this is kind of a summary of many of the lessons that they thought people should know. So
+5:565 minutes, 56 secondsum first before starting I want to point out that like when we talk about machine learning machine learning is not homogeneous. There's many different settings that you yourself might find
+6:056 minutes, 5 secondsyourself in. So for example you might be interested in doing a small scale hobby project. You might be interested in doing academic studies or research.
+6:126 minutes, 12 secondsMaybe you're a researcher here. You might also be doing consulting. Somebody hires you to take a data set and produce some insight for their business for
+6:196 minutes, 19 secondstheir startup. You of course could also do production ML engineering. So you might for example be at Door Dash and you're trying to build a system that predicts how many people are going to
+6:276 minutes, 27 secondsorder, when are they going to order, how much should I charge them. You could of course be working on AGI at a frontier lab. So maybe that really interests some of you and you want to hear all about
+6:356 minutes, 35 secondsthat. Or maybe none of you want to hear about that. Um but even then, even within this like frontier setting, and this is the one that I'm kind of going to be biased towards, um there's many
+6:436 minutes, 43 secondsdifferent roles of machine learning, all of which are very different. So for example, you might work on training or improving models, optimizers, and data.
+6:506 minutes, 50 secondsor you might actually study models as organisms. So for example, Anthropic has an entire team studying the social impacts of these models. So in that
+6:596 minutes, 59 secondscase, you're doing machine learning large scale large data sets trying to make sense of this unstructured data, but it's very different than actually training the models. And then third, you
+7:087 minutes, 8 secondscan also be deploying these models as products. Maybe you work at a startup or at OpenAI and again you're interested in taking these capabilities and actually
+7:157 minutes, 15 secondsgetting them out there to people. So all of these are different settings in which machine learning is applicable.
+7:207 minutes, 20 secondsAnd they're all going to be very unique experiences. So each is unique in its own ways. And what I've tried to do in in what we're going to go through, I've tried to focus on generally applicable
+7:287 minutes, 28 secondsadvice, but I'm going to be biased towards the last two because that's where my familiarity lies.
+7:347 minutes, 34 secondsAny questions? Okay. Excellent. Um I'm actually going to uh skip over this one.
+7:407 minutes, 40 secondsI'm just going to jump uh or skip over the first story. I decided that maybe it's not in the interest of time. The first lesson I want to communicate and this is the fundamentally most important
+7:487 minutes, 48 secondsthing about any machine learning in any of those scenarios we discussed. Look at your data. This is the most unglamorous part.
+7:557 minutes, 55 secondsThere's a there's a running joke where like you ask a hundred people who wants to work on GPT7, everybody raises their hand. You said who wants to build me the data set to train it? Nobody's
+8:058 minutes, 5 secondsinterested. Data is the most unglamorous part and it's also the most important.
+8:108 minutes, 10 secondsUm something private I could say here but I can't. So I maybe I should have asked him not to record the talk.
+8:148 minutes, 14 secondsAnyways, the point is I want to tell you guys a couple of stories about how important looking at your data really is. And instead of having you take it from me, I'm going to have you take it from people who are much more skilled
+8:228 minutes, 22 secondsthan me. So the first story comes from a gentleman named Alec Radford. He's the first author. This paper, in case you don't know, this is the Clip paper. Clip
+8:308 minutes, 30 secondscompletely revolutionized how we do computer vision and it's still a dominant paradigm today. Alec Radford is also the person who did GPT2 and
+8:388 minutes, 38 secondscontributed to GPT3. So when you're thinking about this era of large language models, Alec Radford is pretty much I don't want to say solely responsible but played a significant
+8:468 minutes, 46 secondsrole in both modern computer vision and modern natural language processing. So Alec is a titan of deep learning and in
+8:548 minutes, 54 secondsthis clip paper everybody of course or maybe not I shouldn't say everybody but those who are academically interested or who use these clip models are very familiar with this and they talk about the architecture and how they do these
+9:039 minutes, 3 secondscomparisons and loss functions and then how you're going to use it and evaluate it and there's all of these details and that's all well and good. I'm not I'm not castigating any of that. But what I
+9:129 minutes, 12 secondsreally appreciate about this paper is that they put together data to train it.
+9:179 minutes, 17 secondsAnd they put this footnote talking about how the the the first author who had done these monumental accomplishments had spent so much time learning about the actual data himself.
+9:299 minutes, 29 secondsAnd that's because models are going to learn whatever you feed them. So you need to make sure you're giving them a high quality diet. And models will make
+9:369 minutes, 36 secondsmistakes that are reflected by whatever errors exist in your data. So if your data is problematic and it could be problematic in like there are genuine
+9:449 minutes, 44 secondserrors or problematic in a more society minded sense like there are implicit biases in the data set, your model is going to suck them up. And so only by
+9:529 minutes, 52 secondslooking at the data and actually figuring out whether or not those problems exist will you actually be able to figure out are you giving your model the right things to be learning from.
+10:0010 minutesData is super important. I'm also going to use a couple of other examples. So this right here is by Jason Weey. So Jason is a researcher at OpenAI. He's
+10:0810 minutes, 8 secondsalso probably most famous for um Chain of Thought or being a contributor to Chain of Thought. And here he has actually a couple of stories that I really like. So one of them he alludes
+10:1710 minutes, 17 secondsto um Andre Scarpathy who you guys might know as a Stanford alumnus. Back in like 2014, imagenet was all the rage convolutional deep convolutional neural
+10:2510 minutes, 25 secondsnetworks. And what he did is it's quite famous is he actually went through the data set trying to do it by hand. 200 way classification, you know, thousands
+10:3410 minutes, 34 secondsif not millions of examples trying to figure out are these labels correct? Why is my model screwing up? What's happening with the data? Right? So, here
+10:4210 minutes, 42 secondsyou have a world-class researcher who's literally sitting there and trying to do the task himself by hand to really understand the structure of the task.
+10:4910 minutes, 49 secondsJason also talks about here at the bottom about when he was uh helping pathologists to label a lot of data to train a lung cancer classifier. he felt
+10:5710 minutes, 57 secondsthat he'd labeled so many images that he probably had a comp and worked with so many pathologists that he was really familiar with this domain. So again it
+11:0411 minutes, 4 secondsgoes into looking at your data and then the last point I'll highlight here is he says that when he joined open AI he spent a ton of time building infrastructure so that he could look at
+11:1211 minutes, 12 secondshis data quickly. So the point that I'm trying to drive here is these are people at variety of different stages in life.
+11:1811 minutes, 18 secondsAll of whom are spending so much time looking at their data to make sure their models are receiving the best quality data and that there aren't problems with that data. So I I know I'm beloring the
+11:2711 minutes, 27 secondspoint, but I really want to drive this home. Look at your data. I think that's lesson number one. Another example, this one's really fun. So um web forums have
+11:3511 minutes, 35 secondsall kinds of random stuff. So you might have some sort of community and they might just say, "Hey," and then someone responds, "Hey." And so you end up with an entire document that's just people posting on these online forums with some
+11:4311 minutes, 43 secondsmeme responding. And it turns out that you might think that this data is low quality and but it's probably not that big of a deal. I don't really need to be
+11:5111 minutes, 51 secondsconcerned with it. The problem is that data like this will absolutely kill your models. So there's a famous paper by anthropic about scaling laws and
+11:5911 minutes, 59 secondsinterpretability of learning from repeated data. And in this paper and in private stories, there are people who found that if you train language models
+12:0712 minutes, 7 secondson small amounts of data that is highly repetitive, it absolutely kills your model.
+12:1412 minutes, 14 secondsThis is not obvious from the get-go, but instead, how do you find it? You're training your model, everything seems fine, and then all of a sudden, gradients spike, losses spike, your model suddenly nanss out. What happened?
+12:2512 minutes, 25 secondsand then you go investigate and you find out that this data just for whatever reason unbeknownst to us is what's killing your model. So then of course
+12:3212 minutes, 32 secondsyou can remove it but these are the sorts of problems that can occur. Okay, the second lesson I want to talk about.
+12:3912 minutes, 39 secondsSo these are all like practitioning lessons actually. Sorry, let me pause. These are all practitioning lessons.
+12:4412 minutes, 44 secondsI'll come to you in a second. Is this a good pace? Is this too detailed, too high level? Do you want me to go faster, slower?
+12:5212 minutes, 52 secondsOkay, seems okay. Yes. Question.
+12:5612 minutes, 56 secondsWhy does it break your expecting sentences? Like smooth way.
+13:0413 minutes, 4 secondsYeah. So just just to be clear here the backstory is so not in not in this paper but um in a private setting there were people training language models on the
+13:1213 minutes, 12 secondsorder of tens of billions of parameters and they're training on trillions of tokens and you would exactly think that this doesn't cause that much damage surely like this is you know I don't
+13:2013 minutes, 20 secondsknow it's a document maybe 32k tokens I'm training on trillions of tokens it can't do that much damage it literally kills the model
+13:2813 minutes, 28 secondswhy I don't know I don't think they know but if you remove this from the data set the model continues training and otherwise it literally goes to
+13:3513 minutes, 35 secondsbecomes unusable. Yeah. Yeah. Yes. We'll talk more about failures in a second, but yeah. Go on. Sorry. I guess I'm a little skeptical. Yeah. I'm a little
+13:4313 minutes, 43 secondsconfused as to like how even if I had it was like I like trillions of tokens that I'm training on how I would be able to
+13:5013 minutes, 50 secondsfind like oh it's because of this pattern of repeatability. I guess like how do you curate data that is like I don't even know how you systemically go
+13:5913 minutes, 59 secondsin in in this particular setting. And I'm actually going to talk more about failures and how to actually debug them.
+14:0314 minutes, 3 secondsUm, one of the things that you can do is you can spend a lot of time and effort in making at least in this setting because Okay, so maybe I should add some context. Pre-training language models is extremely expensive when done at scale.
+14:1314 minutes, 13 secondsIt requires a lot of capex in order to have the compute necessary to train the models. And so one of the things that you do is you invest heavily in making
+14:2114 minutes, 21 secondssure everything is reproducible. And the reason why is because any individual failure can completely waste, you know, tens of hundreds of millions of dollars,
+14:2814 minutes, 28 secondsmaybe even more. So you need to make sure everything is repeatable. In a setting like this, what you can do is because your data loader is resumable, you can go back and you can resume
+14:3614 minutes, 36 secondstraining. And if it's constantly failing at this exact batch, you know something is wrong with the batch. At which point you have two options. You can either just throw the batch out and continue
+14:4514 minutes, 45 secondsstepping over it. You know, roll the model back, throw the batch out, keep training. That's one option. Or two, you can say, I'm actually going to investigate, find this, and I'm going to
+14:5314 minutes, 53 secondshave to resume training with a different data mixture. Yeah. So data will kill your models. Bad data will kill your models. The second one is about understanding measurements. By the way,
+15:0215 minutes, 2 secondsgreat questions. Um, cool. So, this right here, this is a famous figure from the GPT3 paper. And what they found is
+15:1015 minutes, 10 secondsas you make models bigger and bigger and bigger, so here we're scaling up the parameters per model till we get to 175 billion, they're evaluating the ability
+15:1815 minutes, 18 secondsof these language models to do arithmetic things like twodigit, threedigit, fourdigit, subtraction, addition, etc. And what they found is
+15:2615 minutes, 26 secondsthat these models seem to change unpredictably.
+15:3115 minutes, 31 secondsYou can see that if I try and extrapolate how good the model will be, if I were to continue extrapolating up to 175b, the performance far surpasses this.
+15:4115 minutes, 41 secondsAnd people were really fascinated by this. Why? I know that arithmetic might seem simple to you, but maybe we want our models to be able to do arithmetic.
+15:4815 minutes, 48 secondsAnd this is saying that I can train all these tiny little models and they're going to say they can't do the task at all. But if I make my model just an
+15:5615 minutes, 56 secondsorder of magnitude bigger, it suddenly goes from wholly unable to do the task like in green and red to almost at ceiling performance.
+16:0416 minutes, 4 secondsSo these were of strong interest to lots of companies.
+16:0916 minutes, 9 secondsThey were like, what are these capabilities? Why is it that small models don't have them? Why is it that big models do? How do we get there? How do we predict this? All sorts of
+16:1716 minutes, 17 secondsquestions. There's a science question and there's an engineering question and it wasn't just arithmetic. So here again this is addition but it's also things like this very famous benchmark called
+16:2516 minutes, 25 secondsMMLU or generating Python code. So in all of these cases models are getting much better in unexpected unpredictable ways.
+16:3916 minutes, 39 secondsAnd actually all right one last slide.
+16:4016 minutes, 40 secondsOkay sure. And it turns out it's actually much more general than that.
+16:4216 minutes, 42 secondsYou can find modular arithmetic, IPA transliterate, um, Persian question answering, uh, word in context, grounded mappings, truthful QA. It seems like in
+16:5116 minutes, 51 secondsmany of these tasks, performance was changing unexpectedly.
+16:5516 minutes, 55 secondsBut this is a story about understanding your measurements. And when I say understand your measurements, I mean ask yourself what is the behavior that you
+17:0217 minutes, 2 secondsshould expect? And then ask whether or not what comes out is what you should expect.
+17:0817 minutes, 8 secondsSo how do we like how could we explain this? Should we be surprised by this?
+17:1217 minutes, 12 secondsAnd the answer I claim is no. If you look at all of these metrics, you'll notice that I I'll talk about blue in a second, but you'll notice that so many of them are accuracy.
+17:2317 minutes, 23 secondsWhy is accuracy important? Because accuracy in this context, like let's take arithmetic for concreteness. I give you five digits, two five-digit numbers,
+17:3217 minutes, 32 secondsand I ask you to add them. I say that you get it correct if and only if you manage to add up every single digit
+17:3817 minutes, 38 secondscorrectly. If you make a single mistake, you get no credit. So what that means is
+17:4517 minutes, 45 secondsthe smaller models might actually be improving continuously predictably, but the biggest models are the only ones that actually have a reasonable chance
+17:5317 minutes, 53 secondsof succeeding. To give you a sense of like how that might work out, like imagine the model, each model has some probability of making a mistake at each
+18:0018 minutesdigit. Well, in order for me to do five digits correctly, I need to make sure at each digit I don't mess up. So if each
+18:0818 minutes, 8 secondsmodel is getting better, the problem is is the probability of getting correct is the individual probability exponentiated to the length. So if I have to do five
+18:1618 minutes, 16 secondsdigits, I have to evade five errors. And so what that means is, and so there was some research that I was part of that showed this is that these seemingly
+18:2418 minutes, 24 secondsunpredictable changes are actually more attributable to the metrics than they actually are to fundamental changes in the models.
+18:3318 minutes, 33 secondsAnd that's not a problem. It's just merely a story of saying that like many people were fascinated by this behavior, but this behavior is actually exactly what you should expect.
+18:4418 minutes, 44 secondsI'm happy to go into more details if people are confused. I can like walk through why we should expect this or I can keep going.
+18:5318 minutes, 53 secondsOkay, I'm going to keep I'm going to Okay, I'm going to keep going. But yes, so I always get so confused. What is
+19:0119 minutes, 1 secondlike absolutely thank you for asking. I'm glad if anybody at any point I I I don't
+19:0919 minutes, 9 secondsknow what your backgrounds and familiarities are. So if anybody doesn't understand anything, please ask.
+19:1319 minutes, 13 secondsExcellent. So we talk about scaling models and in this particular case flops
+19:2019 minutes, 20 secondsstands for floatingpoint operations. So it's how many actual floatingoint operations these models were trained on.
+19:2619 minutes, 26 secondsAnd so when I say floatingoint operations, you're thinking about things like multiplication and addition. The sort of breadand butter that that we then uh use we like we we parallelize
+19:3519 minutes, 35 secondsthese in terms of like vector matrix products, but these are still multiplications and summations. So these floatingoint operations are really the
+19:4419 minutes, 44 secondscost or the the effort that goes into training these models. Yeah. Does that Yeah. Okay. So yeah. So just to be concrete um you know this this is a
+19:5319 minutes, 53 secondslittle bit confusing because you might want to know like the total number of floatingoint operations that go into training a model loosely are the size of
+20:0120 minutes, 1 secondthe model because if I do like a forward pass through the model that's going to require some matrix multiplications and then also it's going to require
+20:0820 minutes, 8 secondsbackwards passes. So I have to be moving back and forth through my model. But then it's also the amount of data. How many optimization steps am I taking and
+20:1620 minutes, 16 secondsover how much data? So this flops is kind of like an all-encompassing term that takes into account the size of the model, how many optimization steps, how many data points I'm using. Yeah, great.
+20:2720 minutes, 27 secondsLove it. So I guess like if this is reflecting like all or nothing accuracy,
+20:3520 minutes, 35 secondsthen if we were to show something like just like loss, say like how far your thing is from the correct answer, it would be more linear is you're making.
+20:4420 minutes, 44 secondsYeah. Yeah. And I feel like we've seen like the scaling laws on a map like that. Okay. Yeah, that makes sense. Oh, so you guys have actually seen scaling
+20:5020 minutes, 50 secondslaws. Oh, cool. Okay. If you want, we could step through how you go from scaling laws to something like this. But I I maybe you want to be cautious about spending too much time here. Yes. Yeah.
+21:0021 minutesAlso, um I guess like when you're doing something like arithmetic and you want to like multi-digit arithmetic and you want to see how close it gets, obviously
+21:0721 minutes, 7 secondslike a error in a bigger digit would seem like a proportionally larger error.
+21:1221 minutes, 12 secondsSo I guess that too, how do you account for that? But like it's not actually a bigger model problem to get a to get something wrong in a big video. It's not
+21:2021 minutes, 20 secondslike a more fundamental issue. I think that this is a great question. So this ties into like choosing the right metrics. So one notion like here we're saying any error and you get no credit.
+21:3021 minutes, 30 secondsNow maybe if I have my tax accountant or or your tax accountant doing something, you want to make sure they make no errors. So accuracy is the right thing for you. But maybe you're just you want
+21:3921 minutes, 39 secondsthe right ballpark. So your point is the most significant digit that matters a lot more. So maybe I want to have a loss function that like actually computes the
+21:4621 minutes, 46 secondstwo integers, the the true integer, the true result as well as what the model outputs and then takes a difference, right? That would then take into account
+21:5421 minutes, 54 secondsthe leading digit. Or maybe I I just want to know what is sort of maybe the string edit distance. I just want to know how many of these digits are off.
+22:0222 minutes, 2 secondsAnd all three of these metrics capture different things that might matter to different people. So it's really a question about you know for the use case you care about what is the right way to
+22:0922 minutes, 9 secondsmeasure and evaluate this. Yes. So if it's the case that like on a fivedigit plus five digit edition I am really just adding up these sort of
+22:1822 minutes, 18 secondspseudoindependent like you know trials with single singular digit addition shouldn't we expect that you know just by testing singular digit edition I sort
+22:2722 minutes, 27 secondsof get everything I want for the rest of the editions. I can kind of predict the probability of successful. That's exactly right. Yes. Yeah.
+22:3422 minutes, 34 secondsDid you actually want to see that or or I was wondering if that's I I wasn't gonna delve into this, but if you want I can show we can walk through the research paper together. Do you guys want to see it or not? This is my own
+22:4322 minutes, 43 secondsresearch, so like I didn't want to talk about it, but like Okay.
+22:4822 minutes, 48 secondsUh here we go. Uh there we go. Let's see if you guys can all see this. Uh so this is some work that I did with my adviser
+22:5622 minutes, 56 secondsSammy as well as a lab mate Brando of mine. Um and the point that I want to make, so let me see if I can zoom in. So this is a schematic and then we're going
+23:0323 minutes, 3 secondsto look at real data. So here we're going to start with a scaling law. So here I'm just going this is like a toy mathematical model to show you how you
+23:1223 minutes, 12 secondsgo from something smooth and predictable to something that seemingly is unpredictable.
+23:1723 minutes, 17 secondsAnd so here what I'm saying let's just assume that as we make our models bigger the pre-training loss obeys a power law.
+23:2523 minutes, 25 secondsSo if you guys have seen neural scaling laws from like Kaplan I'm just saying let's just you know there's been a lot of empirical evidence. Let's just assume that this holds. Well, this cross
+23:3323 minutes, 33 secondsentropy, the loss gives us exactly the per token probability of getting it right. So that's a I just exponentiate
+23:4123 minutes, 41 secondsthe negative loss. And that tells me each model at each token, what's the probability it quote unquote does the right thing? This is just a simple
+23:5023 minutes, 50 secondsinversion of a of a function. And now I'm going to say, well, what's the probability that the model can get five
+23:5723 minutes, 57 secondsoutput tokens correct? Well, it's going to be this individual probability.
+24:0124 minutes, 1 secondRoughly, they're pseudointependent as you alluded to. Um, they're not really independent, but let's just assume that they are. I exponentiate each of these probabilities to the fifth power because I need to get all five of them, right?
+24:1124 minutes, 11 secondsSo, what happens is this one, which is like 90%, well, 90% to the fifth is still a pretty large number, but this one, which is like 10% to the fifth, is
+24:1824 minutes, 18 secondsgoing to be much tinier. So, what happens is the the the 10% gets shrunk down to near zero. This one gets shrunk down to near
+24:2624 minutes, 26 secondszero. whereas the 90% remains relatively high. And this matches this this tiny toy model qualitatively matches this
+24:3524 minutes, 35 secondsinset figure which is from a previous publication.
+24:3924 minutes, 39 secondsAnd so what you might instead do is you might instead say well let's instead of looking at whether or not you get all five digits correct, let's look at what we call the edit distance. Basically
+24:4724 minutes, 47 secondscount the number of errors the model makes. And if you instead do that, you end up with something that looks more like this. that is much so this is the
+24:5524 minutes, 55 secondsnegative number of incorrect tokens and so what this is counting is it's saying as the models improve they're generally getting better making fewer errors now
+25:0425 minutes, 4 secondsthis of course is a tiny mathematical model is it actually true well this research is a little bit outdated um back then at the time the best we had
+25:1025 minutes, 10 secondswas uh GPT3 family and so here what I'm doing is this is the predictions of a tiny toy mathematical model and what we're saying is that for a single token
+25:1925 minutes, 19 secondsyou should expect something that looks like this but as you have to get more and more tokens you get that approximately geometric decay. And when we look at the GPT3 family on addition
+25:2725 minutes, 27 secondsand multiplication, you see this qualitative difference. So if GPT only has to do single-digit addition, it ends up with something that looks like this
+25:3625 minutes, 36 secondsor looks like this. But that as I required the length of the target to be longer, three digits, four digits, five digits, we find this approximately geometric decay.
+25:4625 minutes, 46 secondsAnd that's precisely what this model, this toy mathematical model predicts.
+25:5025 minutes, 50 secondsAnd so what this is saying is it's saying that like if I knew going back to your question, if I knew how likely the model is to get just one token correct, then I can approximately predict how
+25:5925 minutes, 59 secondswell it's going to do on longer length outputs. Um, and of course if you just using the exact same data, if you just change the metric
+26:0726 minutes, 7 secondshere, you go from this sort of uh emergent behavior which is unpredictable. If you just change the metric, the toy model predicts that you should get something that looks much
+26:1526 minutes, 15 secondsmore predictable, something that's smoothly increasing as you increase the size of your model. And qualitatively, that's what we found in the GPT3 family.
+26:2326 minutes, 23 secondsSo my point was on the same data, let me just zoom out real quick. On the same data, the top row corresponds to using one
+26:3126 minutes, 31 secondsmetric, accuracy. The bottom row corresponds to using a different metric.
+26:3526 minutes, 35 secondsAnd when analyzing the exact same data, you can end up with something that seemingly is unpredictable or you can end up with something that is much more predictable.
+26:4626 minutes, 46 secondsThis is about how metrics matter. And both metrics are fine. I'm not saying one is better than the other. I'm simply saying that based on the metric you
+26:5326 minutes, 53 secondschoose, you should understand, you should expect what sort of outcomes are reasonable. And then I can actually ask, are my actual results consistent with what I should expect? Yes or no?
+27:0427 minutes, 4 secondsOkay, I've spent a bit too much time on this. I do like this topic, but um there's lots of other things to us to discuss. Cool. Um optimize towards the
+27:1127 minutes, 11 secondsright thing. So, um many of you, I'm sure, use Claude, ChatgPT, maybe DeepSeek, these sorts of models. So, a
+27:1927 minutes, 19 secondslot of them are trained with something that's called RLHF, reinforcement learning from human feedback. And I don't know if you've have you covered that in this class or are you like people generally familiar with this?
+27:2727 minutes, 27 secondsOkay, really quickly, let me just briefly explain how this method works.
+27:3127 minutes, 31 secondsYou pre-train a language model. It's this rough thing that doesn't behave socially, doesn't follow instructions, isn't good. So, how do you tame it so that you can actually serve it to users?
+27:4127 minutes, 41 secondsAnd what the idea is, you're going to have your language model and you're going to ask humans to do a bunch of ratings, pair-wise preferences. I'm
+27:5027 minutes, 50 secondsgoing to say, here's a question. Here's two model outputs. That's these things right here. What how do you prefer these different model outputs? And humans are
+27:5927 minutes, 59 secondsgoing to evaluate this. And then I'm going to collect this human preference data and then I'm going to train what's called a reward model. What a reward model is I take that language model and
+28:0728 minutes, 7 secondsI ask it to learn to emulate the human evaluators.
+28:1228 minutes, 12 secondsWhy am I doing this? I'm doing this because I want my model to generate things that humans like. But humans are slow and expensive and noisy. So what
+28:1928 minutes, 19 secondsI'm going to do is I'm going to generate this data set and then I'm going to train a reward model which is a language model trained to emulate these rankers.
+28:2628 minutes, 26 secondsI'm going to then have my reward model that can emulate human evaluators. And that's now useful to me because instead of me needing to go out there and pay for these human evaluators that again
+28:3428 minutes, 34 secondsare slow, expensive, and noisy, I might just instead use my reward model as a proxy. And now what I can do is I can take my my starting language model and I
+28:4328 minutes, 43 secondscan have it generate outputs. I take them to the reward model and say, which of these outputs do you prefer? The reward model says I like A over B. And now I can go back to my language model
+28:5228 minutes, 52 secondsand I can say generate outputs more consistent with A, generate fewer outputs consistent with B. So that's generally I mean this I'm simplifying
+29:0029 minutestons and tons and tons of details but at a high level RLHF oftenimes works by having a reward model that evaluates the goodness of outputs.
+29:0829 minutes, 8 secondsSo this is great. I learn from humans but then I can use this reward model and then I can use the reward model to train my language model. That's how we get
+29:1629 minutes, 16 secondsthings like chat GPT and claude. Why is this problematic and why do I say optimize towards the right thing?
+29:2429 minutes, 24 secondsWell, it turns out that reward models aren't perfect.
+29:2829 minutes, 28 secondsAnd so what happens is so here um we can focus on either of these. Let's just focus on this one right here. The x-axis here is measuring the amount of
+29:3729 minutes, 37 secondsoptimization that I've done. So I had my original language model and now I'm going to use my reward model to improve it.
+29:4529 minutes, 45 secondsSo what I'm doing is this is the amount of optimization I've done and the yaxis is how good I'm doing. And what you see
+29:5329 minutes, 53 secondsis that if you look at the dashed lines, the dashed lines, that's how good the reward model thinks that you're doing.
+30:0030 minutesSo I'm training my language model. It generates some outputs. I take them to the reward model. The reward model says, "Yeah, that's okay." I do another gradient step. I generate more outputs,
+30:0730 minutes, 7 secondstake it to the reward model, says that's a little better. And I repeat this process. And over time, the reward model, the dashed lines, the reward model is just getting better and better and better. It's saying, "You're doing
+30:1530 minutes, 15 secondsgreat. You're doing even better. You're improving. You're improving." But if you go back to the human evaluators, it turns out that initially they're
+30:2430 minutes, 24 secondshappier and happier and happier, but you keep optimizing and they become less and less and less happy because this model is now starting to do weird things. So let me give you some concrete examples.
+30:3430 minutes, 34 secondsSo this is called reward model overoptimization. You're overoptimizing or overfitting to the reward model at the expense of generating useful outputs. So let me give you a couple of
+30:4230 minutes, 42 secondsconcrete examples. One of them was um there was a company that was trying to apply this technique and they had a problem. Their language model was too
+30:5130 minutes, 51 secondsverbose. It would just output so much text and not stop talking. So they said, well, we have our reward model. Let's also penalize the length of the output.
+31:0331 minutes, 3 secondsWe want our language model to learn to be more concise. So there will be a prompt. The language model will generate and we'll count the number of words and
+31:1131 minutes, 11 secondsthen kind of penalize the number of words.
+31:1431 minutes, 14 secondsSo that way we're going to have a new reward function and then again we can do this training process. Does anyone want to guess what happened? Just one word useless answers. It could do that.
+31:2231 minutes, 22 secondsThat's a great not what it did but great guess.
+31:2831 minutes, 28 secondsThe way the length of the output was calculated is we split on white space and the language model learned if you
+31:3531 minutes, 35 secondsjust hyphenate between words it's one word. So it just kept talking as long as it did before but instead everything was now hyphenated. Um, another example
+31:4331 minutes, 43 secondsabout this overfitting is it turns out that um, if we're having a conversation and we're having, you know, texting, WhatsApp, whatever, and we're having a really good time, we might use some emojis. So, I collect a lot of data and
+31:5331 minutes, 53 secondshumans are really happy when emojis are being sent. So, the reward model learns, ah, if there are emojis, humans are
+32:0032 minuteshappy. So, the language model starts adding emojis. And the reward model goes, oh, this has two emojis. It's a good answer. The language model adds
+32:0732 minutes, 7 secondsthree. Even better. Eventually, you end up with a language model that just speaks purely in emojis.
+32:1232 minutes, 12 secondsAnd so this is that's what I mean. You know, using a smiley face or a thumbs up seems reasonable, but speaking purely in emojis makes you want to like throw the
+32:2032 minutes, 20 secondsmodel in the trash, right? So this is what I mean by optimize towards the right thing. Make sure that in this case the reward model is useful up until a
+32:2832 minutes, 28 secondspoint at which points it becomes counterproductive.
+32:3132 minutes, 31 secondsSo at different stages while you're optimizing, make sure that you're always optimizing towards the thing you care about. There's an amazing blog post by
+32:3932 minutes, 39 secondsLillian Wang. Um this is sometimes called reward hacking where um the you have some reward function you're trying to maximize and the agent or the
+32:4732 minutes, 47 secondslanguage model in the previous example will find a workaround that maximizes its score but is not really the correct thing to do. So this is amazing blog
+32:5432 minutes, 54 secondspost there's lots of examples about this happening and also some of you might have heard this called something else before Goodart's law when a measure becomes a target it ceases to be a good measure.
+33:0433 minutes, 4 secondsSo the point here is that often times we have proxies of the thing that we actually care about. We can use them for optimization up until a point but we
+33:1333 minutes, 13 secondscan't we should not overfit to them overoptimize against them. So always make sure that what you're however you're improving your models, however you're improving your data set is in the right direction.
+33:2333 minutes, 23 secondsAll right. Excellent. Let me check time.
+33:2633 minutes, 26 secondsOkay, cool. Uh this one is about relentlessly hill climbing the right hills. So here the previous point was
+33:3333 minutes, 33 secondsmake sure you've identified the right hill. What are you going to be hill climbing? Hill climbing is a term that means improve your models at a
+33:4033 minutes, 40 secondsparticular task. And so the story that I want to tell here is about alpha fold by Google deep mind. So I was not part of this project but many of you probably
+33:4933 minutes, 49 secondshave have heard something about it. This won a Nobel prize and has unlocked tons of computational biology.
+33:5633 minutes, 56 secondsAnd I want to tell you a story about this fellow here named Jonas Adler. So he was instrumental in AlphaFold and he has um uh so I I don't have the direct
+34:0434 minutes, 4 secondsquote from him but I do have evidence from somebody on Twitter. So what this person was saying is that the best AI researchers I know swear by not being
+34:1234 minutes, 12 secondsclever, just do hill climbing. And what he meant by that is you find something wrong, find a bottleneck, fix it,
+34:2034 minutes, 20 secondsrepeat. It's that simple. And so uh the quote here and this is not an exact quote but um each new person so I write
+34:2734 minutes, 27 secondsI'm reading up here. Each new person joining Alphafold said, "Oh, we need to add some physics and chemistry principles here." We're deeply
+34:3434 minutes, 34 secondsdisappointed. The only thing that mattered was how fast you did your hill climbing. Make sure you have the right target and then sprint up the hill. And
+34:4234 minutes, 42 secondsthen once you've hit that target, choose the next target and hill climb that. That's how you make fast progress.
+34:4834 minutes, 48 secondsAnd um yeah, you know, yeah. Uh I have other things I could say here, but I think maybe not. Okay, cool. I I'll
+34:5534 minutes, 55 secondsbriefly mention this one, too. This is a story about um climbing the wrong hills.
+34:5934 minutes, 59 secondsSo, this is a personal story and I'm I'm not sure I'm supposed to share it, but um hopefully no one will find out about it. So, uh a long time ago I was doing an internship and we were interested in
+35:0835 minutes, 8 secondsstudying what's called hierarchical reinforcement learning. So, reinforcement learning is about training agents to do the right things. And
+35:1535 minutes, 15 secondshierarchical reinforcement learning is this idea that if you have a hierarchically structured agent, something that first sets a long-term goal and then kind of figures out what's
+35:2335 minutes, 23 secondsa medium-term goal and then figures out okay, what do I need to do now? The hypothesis was that this hierarchy allows for faster learning. And one of
+35:3135 minutes, 31 secondsthe intuitions might be that you don't need to learn the the primitive skills like if I learn how to walk, I can apply walking to I can then learn how to run.
+35:3835 minutes, 38 secondsAnd if I have running, I can play basketball, I can play soccer, I don't need to learn them independently. So the hope of this hierarchical RL was that it would be compositional, faster learning,
+35:4635 minutes, 46 secondsreally fun. And the game, the environment that we were using was this 2048.
+35:5135 minutes, 51 secondsAnd um we were comparing two agents. We were comparing a reinforcement learning agent that has to learn how to swipe on the phone versus one that we already give it the four cardinal directions.
+36:0236 minutes, 2 secondsActually, sorry, I should have paused.
+36:0336 minutes, 3 secondsDo people know this game? Okay. All right. Let's worry that like Okay. If you don't know, you swipe in four directions. So anyways, we're comparing
+36:1036 minutes, 10 secondstwo agents. one of which it has to learn how to swipe on the phone and the other of which we give it the four cardinal directions. We say these are the only
+36:1836 minutes, 18 secondsactions and we wanted to know if it had those primitives, the four directions, can it learn faster? Because it doesn't need to learn how to figure out the
+36:2536 minutes, 25 secondsswiping. And what we found is initially having the four kernel directions helps the agent. It has a smaller action space, easier to figure out what to do.
+36:3336 minutes, 33 secondsBut if you keep training these agents longer and longer and longer, the one that didn't have the four cardinal directions, the non- hierarchical agent beat it.
+36:4536 minutes, 45 secondsDoes anybody want to guess how the free agent were able to explore more
+36:5336 minutes, 53 secondslike to like is this framework of exploration exploitation? Could be. So um it turns out in this case it was not that. But I certainly could think that
+37:0137 minutes, 1 secondlike maybe if you're doing your own swiping, maybe you're doing more exploration and you find something more useful. Actually, I think the real answer is maybe actually could be expressed in that way. It does have to
+37:0937 minutes, 9 secondsdo with exploration. Tell me more. It's like or or I don't mean to put you on the spot. Yeah, that's just the idea
+37:1537 minutes, 15 secondsthat if you don't know the like you can do. Yeah, absolutely. So, this non- hierarchical agent was doing random
+37:2437 minutes, 24 secondsthings and you guys want to guess what it figured out?
+37:2837 minutes, 28 secondsI know when you play the game, you're generally only supposed to swipe in like two directions, and I wonder if the agent ended up just not learning two of the direction swiping. No, good guess.
+37:3737 minutes, 37 secondsActually, that that's that's actually a really clever guess. So, of sometimes a good strategy is is not to use both. But what it actually figured out is that this game was implemented incorrectly.
+37:4637 minutes, 46 secondsInstead of checking whether or not swipes were in the four cardinal directions, it checked whether or not the swipe was up or down and separately checked whether or not the swipe was
+37:5437 minutes, 54 secondsleft or right. So if you swiped exactly along either of the two diagonals, you could do two moves in one turn.
+38:0338 minutes, 3 secondsAnd no human can do this because nobody can swipe that precisely. But the RL agent because it gets a direct interface with the pixels of the Android emulator could do this.
+38:1238 minutes, 12 secondsSo the point here was and and then in this case they were like, "Oh, that's not what we wanted to show. Let's go change the game." And so this is what I
+38:2038 minutes, 20 secondsmean by choosing the right hills. In this case, they didn't like the result.
+38:2438 minutes, 24 secondsSo they changed the task that we were doing. And this to me was an example about not climbing about climbing the wrong hills.
+38:3338 minutes, 33 secondsUm you know if if you're trying Yes.
+38:3538 minutes, 35 secondsAnyways, I don't want to blavorver the point. Cool. Uh excellent. Okay. Another key example. Oh yes, please. One thing that this makes me think about though is
+38:4338 minutes, 43 secondslike if your goal is at the end to have some ability to interpret your model and see like some organizing principle of your system. Let's say this is like a a physics system or something like that.
+38:5238 minutes, 52 secondsthen you having the primitives start at the bottom that you've already decided and you know already matter gives you
+39:0039 minutesmore interpretability later on even if your inferenceability is lower 100%. So yes, let me be a little bit more nuanced. What they did what what what we did here is not necessarily a problem.
+39:1039 minutes, 10 secondsIt depends on what your goal is. So the goal here was to show that hierarchical agents are better, but here hierarchical agents were being beat. So that was the
+39:1839 minutes, 18 secondsinconsistency. But in your case, if your point is like look, I actually care about say the interpretability or I care that like these are the accessible action space or or atoms to combine,
+39:2739 minutes, 27 secondsthen yes. So there was nothing intrinsically wrong with what was done here. was like what was the goal and how it was in commensorate with what we
+39:3339 minutes, 33 secondsspecifically did. Yes. Um why should we expect that just doing one move might make the model better? I mean that move
+39:4239 minutes, 42 secondsis still possible with two cardinal directions. You just move twice. What does it mean to do better? Um so by better here I mean achieving a higher
+39:4839 minutes, 48 secondsmax score. And the point is is that if I so I could have the four cardinal directions or I have these two additional ones. And it turns out that
+39:5639 minutes, 56 secondssometimes in certain moves, swiping diagonally allows you to compress compress more blocks. So I can actually clear up the playing field much easier.
+40:0340 minutes, 3 secondsIt's literally a move that would not have been possible at all in the other.
+40:0740 minutes, 7 secondsIt's it's more Yes. Exactly. Also, a new square spawns each time you do a move in the game, right? Yes. So if you can do two moves without a new square spawn.
+40:1540 minutes, 15 secondsYeah. So by giving it the four cardinal directions, it we prevented it from figuring out this diagonal thing from cheating. Yeah. From Well, yeah. From cheating in some sense. Um, which again
+40:2440 minutes, 24 secondsalso goes back to like uh uh the reward model over optimization that like maybe you care about being good at the game as humans interpret it and the emulator is
+40:3140 minutes, 31 secondsnot a faithful it's it has this discrepancy. It allows for these diagonal moves. So maybe we were we were training on the wrong task. Okay, this
+40:4040 minutes, 40 secondslesson is about don't fool yourself. So one thing that's really easy to do in machine learning is convince yourself that things are going really well and they're actually not. So I remember the
+40:4940 minutes, 49 secondsfirst internship that I ever did it was about this is back in like 2016. And we were doing sequencetose tosequence models for DNA sequencing. And the idea
+40:5640 minutes, 56 secondswas that you receive like this sequence of lights and you want to figure out what the sequence is of nucleic bases act and G. And you train this model and
+41:0541 minutes, 5 secondsthe first result I got was that we could with 100% accuracy predict every single nucleic base. And I was just blown away.
+41:1241 minutes, 12 secondsI was like this is absolutely incredible. The problem is I had offset my indices by one and I was feeding in the ground truth as the input.
+41:2241 minutes, 22 secondsSo it was a sequence model and instead of having the target being offset by one, it was just merely here's an a predict for me a and the model was
+41:3141 minutes, 31 secondsexcellent at this. So if things are, you know, maybe there's like a sub point here, which is that like if things are too good to be true, it's because you screwed up. And machine learning is one
+41:3841 minutes, 38 secondsof these things where it's like it's it's not clear how to go about I mean, we'll talk about this later, but machine learning is one of these things where there's not necessarily explicit
+41:4641 minutes, 46 secondsfailures, errors. Like with classic software engineering, if you have type checking, something can be like this function, this argument, this is the incompatible and you know that. But here
+41:5541 minutes, 55 secondsin this case, there are no errors. The tensors were all appropriately shaped. Losses were computed. They went down.
+42:0042 minutesEverything seemed fine. So anyways, um the point that I want to talk about here is about don't fool yourself. So what do I mean by don't fool yourself? It's easy to think that you're making progress
+42:0842 minutes, 8 secondswhen you're actually not. So this right here was I think in Nurup's 2021 best paper award, deep reinforcement learning at the edge of the statistical precipice. And this was back in the era
+42:1742 minutes, 17 secondswhen this is like prel and they were I mean like LLMs were just coming about but everybody was crazy about reinforcement learning. And what they
+42:2542 minutes, 25 secondsstudied was there were all of these different algorithms. So here you can see in the little color legend there were all of these different deep
+42:3242 minutes, 32 secondsreinforcement learning algorithms that people were claiming were better than one another. And the field felt like it was making progress. We had one algorithm then we have a second. They're
+42:4142 minutes, 41 secondsimproving third, fourth and fifth. And what they pointed out in this paper is they said, "Let's actually run these agents many, many, many times." And what
+42:4942 minutes, 49 secondswe're going to do is by running an agent many times, training it, we're going to end up with a distribution of agent scores. We're asking what typically how
+42:5742 minutes, 57 secondswell does this algorithm do? What is the performance of an agent trained under each of these algorithms? So what each of these uh uh curves are, is there a
+43:0643 minutes, 6 secondsdistribution of the fraction of runs that achieve some sort of particular score? So you can see for example this pink one over here actually typically
+43:1443 minutes, 14 secondsgets the worst and whereas this orange one you know it's a bit more spread out but it tends to have the highest average. And what the authors then did
+43:2243 minutes, 22 secondsis they said let's go back to the original publications and and and extract what the authors reported and they're going to show those
+43:3143 minutes, 31 secondsin these dashed lines. So this orange one you can see the distribution of scores and what they reported was this
+43:3843 minutes, 38 secondstall orange vertical bar. So above average but still relatively consistent with the distribution.
+43:4643 minutes, 46 secondsWhereas here you can see the yellow distribution and the the reported score this yellow vertical bar. It's you know it's it's on the upper end of the
+43:5443 minutes, 54 secondsdistribution. And then meanwhile over here we have the pink distribution and you can see that the yellow uh the pink vertical bar it seems like is you know
+44:0344 minutes, 3 secondsthe 99th.999th percentile.
+44:0644 minutes, 6 secondsSo my point here is this was kind of a meta commentary about the field of deep reinforcement learning saying it seems like the field is making progress. We're publishing papers, but if we're more
+44:1544 minutes, 15 secondsstatistically precise about what scores typically are for different algorithms, it turns out that maybe what we think is the case might not actually be the case.
+44:2644 minutes, 26 secondsSo this is really easy to do in machine learning. You want to have models that are good. You want to have algorithms that work. You want things to go well.
+44:3344 minutes, 33 secondsBut if you fool yourself, you only end up leading yourself into a place from which you just have to backtrack.
+44:3944 minutes, 39 secondsSo it's much more important to figure out what the truth is so you can keep moving in a good way other than uh confusing yourself or misleading
+44:4744 minutes, 47 secondsyourself such that you end up in a backwards eddy and have to backtrack from there.
+44:5344 minutes, 53 secondsUm okay, this this is now getting to my more favorite parts. Okay, cool. Uh do simple things at scale. So I love this example of DeepSeek. You guys all
+45:0145 minutes, 1 secondprobably saw this recently. Um, Deepseek back in December came out with V3, this amazing language model. More recently came out with R1. R1 made more of a
+45:0745 minutes, 7 secondssplash, but Deepseek V3 was also uh uh something of a of uh a significant technical contribution. And the reason why I like talking about DeepSeek is
+45:1645 minutes, 16 secondsbecause they're producing a model with a team that's comparatively much smaller than a lot of American frontier labs. So it's estimated that DeepSeek the
+45:2445 minutes, 24 secondsorganization has maybe 100 to 200 research engineers whereas something like Google or Meta or OpenAI or Anthropic might have an order of
+45:3245 minutes, 32 secondsmagnitude more people working. And what is it that allowed Deepseek? I in my opinion this is now me editorializing.
+45:3845 minutes, 38 secondsWhat is it that allowed Deepseek to be so capable to produce a relatively good model compared to the resources they had? And the answer is that we live in
+45:4645 minutes, 46 secondstwo worlds or like there's two worlds we could live in and it turns out we live in one. One of the two the two worlds that we could live in are you don't have
+45:5445 minutes, 54 secondsenough people. So everybody has to do something very very very simple and then you do the simple thing and then you just ask if I make it bigger 10 times
+46:0346 minutes, 3 secondsbigger if I train it on more GPUs if I feed it more data it's going to hopefully do better. The other world that you could be in is where everybody
+46:1046 minutes, 10 secondsdoes something very complicated and then you ask as I scale this up how much better does it get? And it turns out that we live in the first world. We live
+46:1846 minutes, 18 secondsin a world where things, algorithms, models tend to do better as you make them bigger, as you feed them more data.
+46:2446 minutes, 24 secondsAnd so by having relatively few people and doing simple things that then when you feed them more data, when you put them on more accelerators,
+46:3246 minutes, 32 secondswhen you make them bigger, they naturally do better. So, uh maybe I'm ineply explaining that, but the point here is do simple things that scale
+46:4046 minutes, 40 secondswell. And what I really mean by that is this is a nice uh image that I stole off of Twitter. The point is what you can
+46:4846 minutes, 48 secondsask is you can say I might have a proposed approach this orange one and I can look how it compares to some sort of baseline and I can ask as models get
+46:5646 minutes, 56 secondsbigger or as you know we put more training compute into them what does performance look like and in this particular case you can see that this
+47:0347 minutes, 3 secondsorange strategy it's going to work for a bit of time but on a long enough time scale because we're always moving towards bigger models eventually the
+47:1047 minutes, 10 secondsorange one is going to lose out whereas over here this green one is going to win. This is what I mean by do simple things that scale.
+47:2147 minutes, 21 secondsSimple ideas carried far. I should have there's there's an Ilia Sutzk tweet. I can't believe I didn't put this. Like the best success is do something that's
+47:2847 minutes, 28 secondsincredibly simple because you can't screw it up, but that carries you all the way to AGI. Like that is the dream.
+47:3547 minutes, 35 secondsUm okay, cool. Um there's of course you probably have heard about this about the bitter lesson by Rich Sutton. He says the biggest lesson from the past 70 years is that general methods that
+47:4247 minutes, 42 secondsleverage computation are ultimately the most effective and by a large uh margin.
+47:4747 minutes, 47 secondsUm time spent. So he talks about how you have like two options. You can try and do something bespoke, try and do something clever or you can try and do something simple and scalable. And he
+47:5547 minutes, 55 secondssays that between these two time spent on one is time not spent on the other.
+47:5947 minutes, 59 secondsAnd on the long run anything that leverages additional computation is going to win. So simple algorithms that
+48:0648 minutes, 6 secondsscale well are going to beat complicated algorithms that don't scale as well.
+48:1148 minutes, 11 secondsYes. How do you tell if your algorithm scales well? Yes. Absolutely. Scaling ladders. So what you do is you might say, I'm going to take the baseline and
+48:1948 minutes, 19 secondsI'm going to take your method and we're going to train them on tiny tiny tiny models and maybe your method is terrible. Maybe it does much worse. And then we're going to train just a little bit bigger and a little bit bigger and a
+48:2748 minutes, 27 secondslittle bit bigger and you're going to build up the scaling ladder and then you're going to extrapolate. is that we found that those uh extrapolations are
+48:3548 minutes, 35 secondsare reasonable like typically yeah so it really depends I mean it's a great so like the whole field of scaling laws is I think everybody loves scaling laws and
+48:4248 minutes, 42 secondsone of the complications of scaling laws is um okay so first of all what do I mean by scaling laws scaling laws are exactly this and empirical science of trying to figure out can we extrapolate
+48:5048 minutes, 50 secondsfrom small scale to big scale the problem is there's a lot of survivorship bias in the field so everybody talks about we ran so and so experiment and we found that so for example earlier this
+48:5848 minutes, 58 secondsweek I'll just show you a quick example or maybe it was last Apple just came out with this Apple scaling laws distillation. Let me just show you this right here.
+49:0749 minutes, 7 secondsSo, I don't know if you guys know what distillation is. Um, it's where you use one model to train another. So, you have like a student and a teacher. And here they are right here. They're saying if
+49:1449 minutes, 14 secondsyour teacher is this good, here's your teacher's loss. And you use your teacher to train your student, here's what your student's loss is going to be. And they're saying here's sort of functional
+49:2249 minutes, 22 secondsforms that'll let us know how these two quantities interact. And and this is all great work. This is just the most recent one. So lots of people do these scaling
+49:2949 minutes, 29 secondsstudies, but the point I wanted to make is if it doesn't work, if someone does a scaling study and finds out it's not predictive, you can't really publish
+49:3749 minutes, 37 secondsthat. So I I want to say scaling studies do work, but how frequently they work is difficult to assess. There's also, I
+49:4549 minutes, 45 secondsthink, an art to it about um if you just generically train models, oftentimes scaling uh the behaviors, the changes
+49:5249 minutes, 52 secondsare not going to be predictable. You oftenimes have to configure models in the right way. Yes. So when you say they do work, so I guess is the check like
+50:0050 minutesyou extrapolate it into a region that you can actually contain ladies.
+50:0550 minutes, 5 secondsExactly. You extrapolate first and then actually do the the extrapolation. Yeah.
+50:1150 minutes, 11 secondsUm and there are people that are better at so like that the dream condition is exactly that and you would want to pre-register your prediction. So I'd be like I've fit my function. I'm
+50:1850 minutes, 18 secondspredicting this. I'm going to actually publicly state that. Commit it. Now I'm going to go run the experiment and see how well my prediction works. That's not always how things go. oftentimes people
+50:2650 minutes, 26 secondsjust publish a paper that says we predicted accurately but you don't actually know were they just messing with the functional extrapolation and they managed to get it correct. So yeah
+50:3650 minutes, 36 secondsum just to be clear I'm I'm very excited by this work and I'm very excited by this field but I'm just saying that like there are limitations.
+50:4450 minutes, 44 secondsUm excellent. Okay so right so we talked about do simple things that scale. Uh but the flip side is that surprises that scale will screw you. Um what do I mean
+50:5250 minutes, 52 secondsby this? What I mean by this is when you start making models bigger, you will encounter new challenges that you have never before seen. And if you go big enough, you will encounter challenges
+51:0051 minutesthat humanity has never before seen. And these pose new challenges that are very difficult to solve. So um this right
+51:0751 minutes, 7 secondshere is a blog post by Adept. So Adept I don't think exists or maybe they do nominally, but it was a bunch of people who were at Google Brain. They worked on the Transformer paper. They left to
+51:1551 minutes, 15 secondsfound a startup that eventually was acquired by Amazon. And this right here is an adventure about what happens when you try training bigger and bigger and
+51:2351 minutes, 23 secondsbigger models. And the answer is things that you would have thought not possible suddenly become possible in problematic ways.
+51:3251 minutes, 32 secondsWhat do I mean by that? So in the blog post they ask this question. They say here are three learning curves. So here's your optimizer. You know you're taking gradient steps and the y-axis is
+51:4051 minutes, 40 secondsyour loss. So initially we start out your loss is going down and then at some point something happens and your loss starts exploding. Over here you're
+51:4851 minutes, 48 secondstraining your model and at some point the model just nans out. Here you're training your model and the loss goes down. The question is which of these three scares you the most?
+51:5851 minutes, 58 secondsAnd you all know it's a trick question. So which one is it?
+52:0252 minutes, 2 secondsIt's three. Why? In this case we know something has already gone wrong with the model and we can investigate. In this case we know something has gone wrong with the model and we can
+52:1052 minutes, 10 secondsinvestigate. The problem is here it looks like nothing is wrong, but we don't actually know that. And it turns
+52:1752 minutes, 17 secondsout that that unknown can kill your model and can also if you don't have enough capital can also cause your startup to run out of runway. So I'm
+52:2652 minutes, 26 secondsgoing to tell you the story of what can happen here. But to give you just a high level intuition, what's the problem?
+52:3252 minutes, 32 secondsActually, let me just show you. They they explain it better than I can. So they say when you're training models, you write some code and you think that machines are precise, they do arithmetic
+52:4052 minutes, 40 secondscorrectly, they're going to do your matals, they're going to do your additions and everything will be correct. The problem is, and I absolutely love this, modern
+52:4852 minutes, 48 secondsaccelerators, so what do they mean by accelerators? They mean things like GPUs, TPUs, these other sorts of specialized trips for fast training.
+52:5552 minutes, 55 secondsModern accelerators have nearly 100 billion transistors, each changing states a billion times a second for years on end. Software is generally
+53:0253 minutes, 2 secondswritten assuming that nar a mistake is made. To put this in perspective, on a single training run, this level of perfection is akin to expecting 8 billion people on the planet to copy the
+53:1153 minutes, 11 secondscomplete works of Shakespeare over and over for 14 billion years without a single person making a mistake.
+53:1853 minutes, 18 secondsThis is what we expect of our models.
+53:2153 minutes, 21 secondsAnd the answer is is that even though we think of machines as perfect, they're actually very far from it. And they can fail in subtle, non-obvious and
+53:2853 minutes, 28 secondscatastrophic ways. So I'm going to tell you what they learned. Oops, I guess I actually skipped. Let me just tell you the story of what happened. The problem is they had what are called SDC's,
+53:3553 minutes, 35 secondssilent data corruptions. So often times on these accelerators, you have ways of error checking, but it turns out those error checking mechanisms can also
+53:4353 minutes, 43 secondsthemselves fail. And what happens is you might have a GPU, an accelerator that goes bad. And when it computes gradients, it's going to compute
+53:5053 minutes, 50 secondsgradients incorrectly. But gradients are small. You have a tiny step size. So what happens is you're training along, sorry, over here. you're training and
+53:5853 minutes, 58 secondsthis chip goes bad, but you don't know that it's gone bad. It just looks slightly off and nothing has told you that anything is wrong. But the
+54:0554 minutes, 5 secondsgradients it's now using to update your model are incorrect. So toxins begin building up in your model and you initially over one gradient step, it
+54:1354 minutes, 13 secondsdoesn't matter. Two gradient steps, it doesn't matter. Five, you know, a million gradient steps doesn't matter. A billion gradient steps and all of a sudden these toxins have built up so
+54:2054 minutes, 20 secondslong in the model that it just dies. It becomes unusable. it reaches a state that's unreoverable. And you might just think, well, I'm going to rewind it a
+54:2854 minutes, 28 secondslittle bit. Maybe I'll rewind it a couple thousand gradient steps. The problem is the toxins had already built up and they're going to resume and it's immediately going to die. And it turns out what you actually need to do is go
+54:3654 minutes, 36 secondsback to before when that accelerator failed, but you don't know when that accelerator failed. So, the whole run needs to be restarted. So, you just
+54:4554 minutes, 45 secondsspent $500 million training your frontier model and the thing is dead.
+54:5054 minutes, 50 secondsAnd you never knew. And the thing is is like this whole time you're happy.
+54:5454 minutes, 54 secondsyou're watching your loss go down and you don't know you're living on borrowed time.
+54:5854 minutes, 58 secondsSo this is uh something that occurs at scale. You know, if you're training on a single GPU, the probability of one of these errors happening is negligible.
+55:0655 minutes, 6 secondsIt's small. But when you go up to training on a 100,000 GPUs, the probabilities become much more likely.
+55:1155 minutes, 11 secondsYes. Why would the velocity continue going down if you're not following a proper gradient step? Because the like the the corruption is maybe for a couple of parameters. You know, I don't know if
+55:1955 minutes, 19 secondsyou have a trillion parameter model, but you're only miscalculating the gradient for 100,000 of them. Yeah. Like for example, like just to run a thought
+55:2655 minutes, 26 secondsexperiment, imagine you have a trillion parameter model, and I'm not going to talk about corrupting gradients. Just imagine that you freeze the parameters of like a very very small subset like
+55:3455 minutes, 34 seconds0001% of your model. The rest of the model will continue evolving, and the loss will keep going down. Now it will be because I'm not updating those
+55:4255 minutes, 42 secondsparameters the losses like counterfactually the losses will actually diverge but it'll be so tiny completely immeasurable.
+55:4855 minutes, 48 secondsUm yeah great question. Yeah please. Uh uh sorry just like couldn't you then like randomize which parameters are training on this individual hardware and then use that as like some stoasticity
+55:5655 minutes, 56 secondsin your process. Yeah you don't Okay, so that's great. You don't want stoasticity in your process. You want your runs to be reproducible because if you need to debug and every like I don't know if
+56:0556 minutes, 5 secondsanybody has ever tried debugging like stocastic processes or whatever. If you're doing things that are random and you're like, I get a bug and then I run it again, but I don't get the bug, then
+56:1256 minutes, 12 secondsI sit there running till I get it. And each of these runs, right? I, you know, initially you're used to running experiments that you maybe can run on collab and they take a minute. But now you're doing things that take months and
+56:2056 minutes, 20 secondsyou're like, if it's not reproducible, then I have to now pay another fivemon cost and maybe it'll fail and maybe it
+56:2856 minutes, 28 secondswon't and I don't know. So yeah, you really care about reproducibility at these scales. Um, and you pay a heavy cost for it. Um, you add error correcting. Yeah. Anyways, great question. Love it.
+56:3756 minutes, 37 secondsget solved if you know say which CPU is broken you can just shift like take your saved model even if it is after the toxicity is built up move it over and
+56:4556 minutes, 45 secondsyou're fine so um these frontier labs and I think Meta has talked about this publicly they're constantly ripping out GPUs
+56:5356 minutes, 53 secondsand they measure the failure rates and then they compare them you know Nvidia will have public numbers where they're like you expect a GPU to fail over this lifespan and then you can actually compare that to what people find
+57:0157 minutes, 1 secondempirically yeah does it match um let's move on Um I I I to be honest I I think I have an answer but I'm not entirely confident and I'd rather not.
+57:1157 minutes, 11 secondsOkay, this one I really like this one.
+57:1257 minutes, 12 secondsSo build a model the shape of your hardware. So this is not Also, let me just do a quick time check. Okay, cool.
+57:1957 minutes, 19 secondsUm this one is not one that I suggested, but I want to tell you the backstory behind how this piece of advice came to exist. So um I don't know if you people know if everybody knows who this is.
+57:2857 minutes, 28 secondsThis is a gentleman named Noom Shazir and um he's very famous partially for the Transformer paper and he's done lots of other amazing amazing work. If I had to name like the titans of deep learning
+57:3757 minutes, 37 secondsfrom the past decade and a half, he would be there. Uh probably in like top three, maybe top one. Um amazing person.
+57:4357 minutes, 43 secondsAnd when I asked this question, his answer was build like I asked him a question. What advice would you give to students? What matters? Like what would you tell them? And he said build a model the shape of your hardware.
+57:5457 minutes, 54 secondsWhat does that mean?
+57:5657 minutes, 56 secondsWhat it means is um and and there's a more general principle that I'll get to in a second, but let me just focus on the hardware aspect for a second. Back
+58:0458 minutes, 4 secondsbefore transformers, people were interested in doing sequence modeling.
+58:0758 minutes, 7 secondsAnd when they did sequence modeling at the time, people used these things called recurrent neural networks and more sophisticated variants like LSTMs and gated recurrent units. And the point
+58:1458 minutes, 14 secondsis you have some inputs, some sequence of inputs. Maybe this is your sentence.
+58:1858 minutes, 18 secondsAnd you have some outputs, some sequence of outputs. Maybe that's what you want your model to be generating. And here the neural network unfolds in time. So
+58:2658 minutes, 26 secondsthis is a sequential processing. The sequential processing means in order for me to compute the next output I first need to compute the pri prior state. So
+58:3458 minutes, 34 secondsI compute this thing then I can advance and I can compute this. GPUs are not designed for sequential computation.
+58:4058 minutes, 40 secondsThey are designed for parallel computation.
+58:4458 minutes, 44 secondsThe whole one one of the key insights there's many insights in the transformers paper like there's like 12 but one of the key insights is to treat
+58:5158 minutes, 51 secondsthe sequence probably problem as a single feed forward pass.
+58:5658 minutes, 56 secondsThat's what transformers do and that takes advantage of GPUs so you can train
+59:0259 minutes, 2 secondsthem much faster and actually um one of the things here this is in a much much later slide but let me pull it up now because it's suddenly become relevant.
+59:1059 minutes, 10 secondsLet's see if I can find it quickly. Uh I think I overshot yeah here we go. Um, one of the points that I want to make,
+59:1959 minutes, 19 secondsokay, I'm going to come to this later, but the transformer when it was originally released, its performance numbers were comparable to prior
+59:2659 minutes, 26 secondsexisting models. It wasn't like a a a model killer. It wasn't like the killer app of models. But what was amazing
+59:3459 minutes, 34 secondsabout it is if you look at how many floatingoint operations went into training a model, the previous models were on the order of 10 the 21. This is
+59:4259 minutes, 42 secondson the order of 10 to the 18 or 19. So literally a hundredth or a thousandth of the cost because the model the transformer was taking much greater advantage of the actual hardware.
+59:5359 minutes, 53 secondsSo that was a key reason for the transformer success. There's also another advantage about once you think of transformers as doing sequence
+1:00:011 hour, 1 secondmodeling but in a single forward pass as opposed to this recurrent thing. If you actually look at the computational graph,
+1:00:081 hour, 8 secondsso here one thing I want to point out, if you're having to do back prop, imagine I have an error here, you know, the model outputs some H and I wanted it
+1:00:171 hour, 17 secondsto output something else, some other different token. In order for me to back prop, it needs to go backwards through this and needs to go through the entire
+1:00:251 hour, 25 secondshidden state and then finally assign credit to this. So if you have these sorts of sequence models, you have to
+1:00:321 hour, 32 secondsworry about how gradients propagate over long time horizons. But transformers in some ways solved this problem. And so
+1:00:411 hour, 41 secondsnot only could you take better advantage of your hardware, but also the models could train more stably. So it was this in this this intersection between having
+1:00:491 hour, 49 secondsa model advantage that was advantageous not only in the forward paths not only advantageous in terms of the hardware but also advantageous in terms of the
+1:00:561 hour, 56 secondsbackward gradients stable gradients non-exloding non- vanishing much easier to trainability matters and that allows
+1:01:031 hour, 1 minute, 3 secondsfor scaling the models up. So I think that the more general principle here between behind build a model the shape of your hardware there's also more I can
+1:01:111 hour, 1 minute, 11 secondssay about the hardware aspect but um in the interest of time let me push on. I think there's a more general question or a more general statement about ML abstractions are leaky. I'll explain
+1:01:191 hour, 1 minute, 19 secondswhat I mean by that. But the point is in ML you need to know everything and you need to be comfortable debugging everywhere.
+1:01:281 hour, 1 minute, 28 secondsWhat so what is a leaky abstraction and what do I mean by this? A leaky abstraction refers to a design flaw where an abstraction that's intended to simplify and hide the underlying
+1:01:361 hour, 1 minute, 36 secondscomplexity of a system fails to completely do so.
+1:01:411 hour, 1 minute, 41 secondsSo what do I mean by that? We would like to be able to think that you can take machine learning and carve it into independent pieces. But the answer is
+1:01:491 hour, 1 minute, 49 secondsactually they all interact with each other. So hardware from a single accelerator to a data center, a model, your architecture, your choice of loss
+1:01:571 hour, 1 minute, 57 secondsfunction, gradients, how you're back propagating signals through the model, the optimizer you choose and how it interacts with everything else, data, the data loader itself. All of these
+1:02:061 hour, 2 minutes, 6 secondscomponents, and there's more, but all of these components interact. and how they interact means that there are amazing opportunities and that there are dangers
+1:02:141 hour, 2 minutes, 14 secondsof field and you can't pull them apart independently.
+1:02:201 hour, 2 minutes, 20 secondsSo um the perhaps the most famous person to have made this point is uh Andre Carpathi going back to him. So he had this blog post yes you should understand
+1:02:261 hour, 2 minutes, 26 secondsbackdrop and he was the one who said that the problem of backrop is that it's leaky abstraction. So you might think I have an auto differentiation framework,
+1:02:351 hour, 2 minutes, 35 secondsI have PyTorch, I have Jax, I have TensorFlow. Why do I need to learn how to do back prop? And the argument that he makes in this blog post is that unless you go through the calculations.
+1:02:451 hour, 2 minutes, 45 secondsSo let's just say I choose an I have to choose an activation function. So I'm going to choose this thing right here.
+1:02:491 hour, 2 minutes, 49 secondsI'm going to choose a sigmoid. And I'm feeling good. It's nonlinear. I can then compose it with the other building blocks of neural networks. Everything's going to be good. If you haven't done
+1:02:581 hour, 2 minutes, 58 secondsback prop, you won't know that this is what the gradient looks like. Why does this shape matter? Because if in the
+1:03:061 hour, 3 minutes, 6 secondsforward pass you're too far on either wing, then on the back like on the backward pass, you're going to get zero gradients. And once you get zero
+1:03:141 hour, 3 minutes, 14 secondsgradients, remember gradients are just products. So once you have a zero that gets introduced, it kills your signal.
+1:03:201 hour, 3 minutes, 20 secondsAnother thing to point out is that the the highest it can be is 0.25, 25 which means that the signal coming backwards at every single every time it
+1:03:281 hour, 3 minutes, 28 secondspasses through a sigmoid going backwards in backdrop it's going to be cut in a fourth which means if I have a deep
+1:03:361 hour, 3 minutes, 36 secondsnetwork and I have many many many layers if I'm using sigmoid for all of them at every single layer my signal my corrective errors are getting attenuated
+1:03:441 hour, 3 minutes, 44 secondsand diminishing so if you haven't done back prop and you haven't thought about this you might not understand that a modeling choice in the
+1:03:511 hour, 3 minutes, 51 secondsforward pass is now going to affect your performance due to how you optimize in the backwards pass. So optimizers are
+1:03:591 hour, 3 minutes, 59 secondsinteracting with forward passes, interacting with backward passes. None of these can be understood alone. Um okay, this one is is another story and I'm I don't know if I'm allowed to share
+1:04:071 hour, 4 minutes, 7 secondsthis but hopefully I won't get in trouble. Um this I absolutely love. So these are a bunch of different nonlinearities and people have experimented with them and somebody will be like A is better than B is better
+1:04:151 hour, 4 minutes, 15 secondsthan C is better than D and you can run and you can look at the performance. But one of the things that I once learned that absolutely blew my mind is
+1:04:241 hour, 4 minutes, 24 secondsWe typically evaluate these in terms of the performance they induce.
+1:04:291 hour, 4 minutes, 29 secondsWhat I once found out is that you can also think about these not from the perspective of performance in terms of model accuracy, loss, whatever. You can
+1:04:381 hour, 4 minutes, 38 secondsalso think about these in terms of how they interact with the hardware.
+1:04:421 hour, 4 minutes, 42 secondsHow? It turns out that GPUs often times are really hot and you need to cool them off. And it turns out that GPUs have
+1:04:501 hour, 4 minutes, 50 secondsbuilt-in protections which said if you're flipping too many transistors, I'm going to add up too much heat. So, I'm going to shunt you to slower run
+1:04:571 hour, 4 minutes, 57 secondstimes that will slow down how quickly I'm doing computation to allow this heat to dissipate. So, if you're spinning
+1:05:041 hour, 5 minutes, 4 secondsyour GPUs too fast and too much heat is accumulating, they're going to slow you down to protect the GPU. Which means
+1:05:111 hour, 5 minutes, 11 secondsthat if you choose a nonlinearity that always has values, real values, like for example, let's just be Oh, I
+1:05:191 hour, 5 minutes, 19 secondsdon't even have the Okay, whatever the point, like let's imagine this green one right here. This green one is always going to have some value. Maybe it's some negative value, maybe it's a
+1:05:271 hour, 5 minutes, 27 secondspositive value. The point is the transistors to encode this are always going to need to be flipping. So they're always building up heat. But if you
+1:05:351 hour, 5 minutes, 35 secondsinstead use relu on half the domain, the transistor can stay off. So by choosing relu or something that's like
+1:05:441 hour, 5 minutes, 44 secondszero on half the plane, you actually reduce how many times transistors need to flip. And if you do that, you actually reduce the amount of heat. And
+1:05:531 hour, 5 minutes, 53 secondsif you do that, you don't get shunted to the slower run time. So the hardware runs faster.
+1:05:581 hour, 5 minutes, 58 secondsAnd you might think to yourself like, sure, like I could buy that, but like is this really going to make a difference? like it's totally irrelevant. And the answer is actually
+1:06:051 hour, 6 minutes, 5 secondsit makes a huge difference. Um so the point of this story I like I can't tell you why it makes a huge difference. I'm sorry. But um it turns out that
+1:06:141 hour, 6 minutes, 14 secondssomething as small as your activation, not in terms of your loss, but in terms of the hardware it's running on, ensuring that your hardware is being
+1:06:211 hour, 6 minutes, 21 secondsused maximally efficiently can depend on modeling choices.
+1:06:271 hour, 6 minutes, 27 secondsSo yes, when you say it makes a huge difference, is that like in your final performance or in like the like I guess just the efficiency like how fast you
+1:06:351 hour, 6 minutes, 35 secondsget your answer? How cheaply? It's it's about how much money you put into the model. Yeah. Yeah. These models are cheap at least the ones that you know the the big ones. Yeah. Other questions?
+1:06:471 hour, 6 minutes, 47 secondsLet me also check the time. Okay, cool.
+1:06:491 hour, 6 minutes, 49 secondsUm Okay, cool. Um, I'm wondering if uh in the interest of time, maybe we should go ahead and skip. So, I have I have two
+1:06:581 hour, 6 minutes, 58 secondsmore parts of this talk. Um, let me let me just blitz through this real quick and then we'll do the next two parts.
+1:07:011 hour, 7 minutes, 1 secondDoes that sound good? Cool. Um, by the way, let me actually pause. Sorry. Do you guys normally take a break? Do you guys No, you don't. Oh. Oh, I hated
+1:07:091 hour, 7 minutes, 9 secondsthat. Okay. When I was a student, I was like, please. Uh, do you do you all want to take a break? Nope. Okay, cool. Um, do you want to hear this this backstory
+1:07:171 hour, 7 minutes, 17 secondsor should we just keep going on to the career advice and personal advice?
+1:07:221 hour, 7 minutes, 22 secondsOkay. Um I I'll skip this but we can come back to if people are interested.
+1:07:251 hour, 7 minutes, 25 secondsOther comments. Iteration velocity is the best predictor of success. This this matters both in terms of uh models training. So if you can take more gradient steps, as long as those
+1:07:341 hour, 7 minutes, 34 secondsgradients are sufficiently high quality, your model will learn faster. So this is like an optimization level thing, but it also matters for you in your personal life as a machine learning practitioner.
+1:07:421 hour, 7 minutes, 42 secondsIf one person can train one model a week, but you can train 10 models a week, you will cover 10 times as much ground. So if you can hill climb and you
+1:07:501 hour, 7 minutes, 50 secondshave the right metrics and you have everything figured out and you have enough data, you will make 10 times as much progress. So your iteration velocity is everything. Um be paranoid about everything. Things can go wrong.
+1:07:591 hour, 7 minutes, 59 secondsIf your result is too good to be true, I mentioned this earlier probably is. One of the things is when you're dealing with these complicated systems, multiple you you can have an entire data center that you're training your model on.
+1:08:091 hour, 8 minutes, 9 secondsThere's so many accelerators, so many processes, you have multiple data loaders, you have data sets that you don't know what. How can you actually go about debugging these? And one of the
+1:08:171 hour, 8 minutes, 17 secondsthings that I want to say is that one of your best debuggers, probably the best debugger is consistency.
+1:08:221 hour, 8 minutes, 22 secondsHave test whether or not a in a different context is still equal to a because even if I don't know what a is, I at least know that something should
+1:08:311 hour, 8 minutes, 31 secondsequal itself and the more consistency that I can rely on, the more confidence I can have in what I'm doing. Um, take
+1:08:381 hour, 8 minutes, 38 secondsone risk at a time. Okay. Um, oh, this one I do want to emphasize product and research live intention. So many of you might be thinking, this is more like career oriented. So this is a nice bridge. Many of you might be thinking
+1:08:461 hour, 8 minutes, 46 secondsabout should you maybe go on to academia, should you go to industry, do you want to work at sort of like a production engineering place? Do you want to work at a frontier lab? These are questions some of you are probably
+1:08:551 hour, 8 minutes, 55 secondsconsidering. And one of the points that I want to make is that at at a lot of these companies, product and research live intension. What I mean by that is
+1:09:021 hour, 9 minutes, 2 secondsresearch is about good science. It's about making sure you have the right controls, that you have a roof line and a baseline, that you know what you're comparing against, that you have control over the datas and the the data and the
+1:09:111 hour, 9 minutes, 11 secondsmodels and so forth. The problem with product is you need to get things out the door. You need to sell things to customers and there is going to be
+1:09:191 hour, 9 minutes, 19 secondspressure to move quickly. And so different organizations have been able to balance these in different amounts.
+1:09:261 hour, 9 minutes, 26 secondsAnd it's something that you should pay close attention to depending on what interests you and what you want to do with your career. Um I'm emphasizing this because this has uh I did not
+1:09:341 hour, 9 minutes, 34 secondsrealize this and this has actually proved to be very significant in my own personal life. Okay, cool. Let's talk about career advice. Um I'm going to
+1:09:411 hour, 9 minutes, 41 secondsskip over some of these. Um uh uh okay, maybe we'll also skip over these. Uh okay, I want to talk briefly about this and then I want to move on to talking
+1:09:481 hour, 9 minutes, 48 secondsabout personal stuff. One of the things you you know I wanted to take a step back. We talked about advice as being an ML practitioner. Now I want to talk
+1:09:571 hour, 9 minutes, 57 secondsabout advice for your career. And one of the things that I want to make clear is is as models become much more capable, they change assumptions about how the
+1:10:061 hour, 10 minutes, 6 secondsworld has functioned over the past like the all of humanity's prior existence.
+1:10:121 hour, 10 minutes, 12 secondsAnd one of the people who made this point that I absolutely love so this is a guy named Richard No. He used to be at OpenAI for quite a few years and recently left. and he was giving a talk
+1:10:201 hour, 10 minutes, 20 secondssaying that and maybe you don't buy the premise but his point was there's a lot of people who believe that AI agents are coming and that initially they'll be
+1:10:281 hour, 10 minutes, 28 secondsinept and wholly incompetent but over time they'll increase in capabilities maybe you'll have something like co-pilot that's helping you now you have cursor in 6 months time maybe you'll
+1:10:361 hour, 10 minutes, 36 secondshave something that you can delegate tiny tasks to two years something greater and the point that he's making is that if you buy that there are models
+1:10:441 hour, 10 minutes, 44 secondsentities agents whatever you want to call them that are capable and that you can over time delegate more and more to then all of a sudden things that
+1:10:521 hour, 10 minutes, 52 secondspreviously were completely impossible now become very realistic. So what are some of those things he talked about? A one person unicorn. So what is a
+1:11:001 hour, 11 minutesunicorn? It's a company a startup valued at over a billion dollars. Currently unthinkable, but you can imagine that if a person has a 100 cracked software engineers, all AI agents, maybe this
+1:11:081 hour, 11 minutes, 8 secondsisn't so unbelievable. Um trillion dollar companies, militaries, and superpowers. the superpowers one I'm paring his point here but his point is
+1:11:161 hour, 11 minutes, 16 secondsthat often times extremely technologically advanced civilizations can have disproportionate dominance so one of the examples he uses in this talk
+1:11:241 hour, 11 minutes, 24 secondsis that in the 1700s and 1800s Britain which is this relatively tiny island nation had very sophisticated global
+1:11:321 hour, 11 minutes, 32 secondstrade routes shipping and was disproportionately dominant in in you know the United States was founded as a Britain British colony many others were founded as British colonies and so by
+1:11:411 hour, 11 minutes, 41 secondshaving technological advanced by having an advanced technology, you can have a disproportional impact. And the point that I just wanted to make here is as
+1:11:491 hour, 11 minutes, 49 secondsyou're thinking about what the next few years are going to look like, you should be thinking about what is true in our world today that is not going to be true in 2 years and what does that unlock. So
+1:11:591 hour, 11 minutes, 59 secondsum another point that he made somewhere else is he said when you're reasoning about world historic changes, you can't just take standard concepts that we use
+1:12:061 hour, 12 minutes, 6 secondstoday, do some basic modeling and run with that. All of the hard work is in figuring out how our current concepts break when extrapolated into this new regime and what to replace them with.
+1:12:161 hour, 12 minutes, 16 secondsSo the reason I mention this is it's very easy to fall into trap of saying I'm going to have a standard job. What does what do I want that to be? Do I want to be a researcher? Do I want to be
+1:12:241 hour, 12 minutes, 24 secondsa doctor? Do I want to be a lawyer? And this is saying you need to consider whether or not those presumed categories, paths, futures, lives,
+1:12:341 hour, 12 minutes, 34 secondswhether or not they will remain feasible in the next couple of years and what will be unlocked and what you could do.
+1:12:391 hour, 12 minutes, 39 secondsSo that's a point that I really wanted to drive home um in terms of personal advice. So this is this is my favorite part of the talk and I wanted to save some time for it. It's maybe the least relevant but I really wanted to get to
+1:12:471 hour, 12 minutes, 47 secondsit. So um machine learning as you know is the general study and practice of obtaining desired behavior by learning from data.
+1:12:531 hour, 12 minutes, 53 secondsBut um despite machine being in ML um it really concerns anything that learns and this includes you and me. This includes
+1:13:001 hour, 13 minutesall of us. And so one of the things that I absolutely adore is uh when you study ML, when you practice ML, not only do
+1:13:091 hour, 13 minutes, 9 secondsyou think about how to make models better, but you can ask what insights from my day job allow me to be a better person.
+1:13:151 hour, 13 minutes, 15 secondsAnd there are insights that I think go in that direction.
+1:13:191 hour, 13 minutes, 19 secondsOkay, this one this I I have three three such examples from machine learning and then we'll go ahead and wrap up. So, one thing that seems very obvious, but I don't know if humans take it to heart is
+1:13:271 hour, 13 minutes, 27 secondsthat errors are signals to improve. So, I'm going to do a quick poll. Um, who here has seen chat GBT give up when you downvote its answer?
+1:13:381 hour, 13 minutes, 38 secondsNo one. These models will happily do the wrong thing a 100 times in a row and you will scream and you'll quit and be like, "This thing is utterly worthless. Why am
+1:13:461 hour, 13 minutes, 46 secondsI wasting my time?" But the model never once complained.
+1:13:511 hour, 13 minutes, 51 secondsIt's just going to keep trying and keep getting feedback and keep improving. And I think that that's a general lesson that a lot of us perhaps undervalue. Um, this one is is one of my personal favorites. Insights into optimization.
+1:14:011 hour, 14 minutes, 1 secondSo, you're trying to decide what to do with your life and you have a lot of options. Many of you are here at Stanford. You probably have a lot of choices and you're worried that maybe
+1:14:101 hour, 14 minutes, 10 secondswhat is going to be the optimal choice for you and you might agonize about it.
+1:14:141 hour, 14 minutes, 14 secondsOne of the fears I think is getting trapped in a local minimum that I make maybe a sub-optimal step here, a sub-optimal step there, and all of a sudden I'm in a job or a career or with
+1:14:221 hour, 14 minutes, 22 secondsa person that I don't actually want to be with. I'm now trapped in something that was undesirable. So then you start to worry about what is the optimal behavior. And one of the things that
+1:14:301 hour, 14 minutes, 30 secondsoptimization teaches us is that that fear is unfounded.
+1:14:351 hour, 14 minutes, 35 secondsWhy? In this particular case, let's think about the probability about being trapped in a local minima. This is where we get a lot of our intuition from
+1:14:431 hour, 14 minutes, 43 secondslowdimensional spaces. You can get trapped in local at minimum if both directions are pointing upward. In other
+1:14:511 hour, 14 minutes, 51 secondswords, if I try and move this way, if I try and change my life in this manner, I'm going to do worse. And if I try and change my life in this manner, I'm going to do worse. So, I'm trapped in a local
+1:14:591 hour, 14 minutes, 59 secondsminimum. But in order for that to happen, both directions need to point up. But what happens if I go to instead of one dimensional space, what if I go
+1:15:071 hour, 15 minutes, 7 secondsto two dimensional space? Now these two dimensions still need to point up as do these in order for me to be trapped.
+1:15:141 hour, 15 minutes, 14 secondsAs the number of dimensions increases, as the degrees of freedom of what you can do with your life increases, the probability that you are in a local minimum becomes exponentially unlikely
+1:15:221 hour, 15 minutes, 22 secondsin the dimensionality. So it means as long as you have choices, as long as you have actions, then you don't have to worry about local minima. There's always going to be a path forward.
+1:15:351 hour, 15 minutes, 35 secondsYes, local minima are exponentially unlikely. And if you want there's some uh references I can give you. There's this amazing paper by Bray and Dean 2007. Um local minima are exponentially unlikely in high dimensional spaces.
+1:15:461 hour, 15 minutes, 46 secondsSaddle points proliferate. Saddle points mean that some directions go down you can improve and other directions go up.
+1:15:521 hour, 15 minutes, 52 secondsBut the point is as long as you keep moving, you'll be fine. Um a path forward will always exist. So I I love this. This is saying don't worry too much about what you're going to do next.
+1:16:011 hour, 16 minutes, 1 secondJust make sure you keep doing things. Um this one right here, I think this is the last point that I'm going to to end on. I love this one. Critical batch size.
+1:16:081 hour, 16 minutes, 8 secondsSo, who here has heard about a critical batch size?
+1:16:121 hour, 16 minutes, 12 secondsOkay, this this gonna make so much intuitive sense. Cool. So, um first of all, let me give the reference. So, critical batch size, this is from some uh people who previously were at OpenAI
+1:16:201 hour, 16 minutes, 20 secondsand now have gone on to co-found anthropic. So, for example, Dario is now the CEO of Anthropic. And they were
+1:16:271 hour, 16 minutes, 27 secondsstudying um how is it optimal to train large models on lots of data. And what the challenge is is the following. Let's
+1:16:341 hour, 16 minutes, 34 secondssay that we start at a particular point and we want to reach that end state.
+1:16:381 hour, 16 minutes, 38 secondsThat's the local or that's that's the global minimum or whatever global local doesn't matter. The point is we start here, we want to get there. The problem is there's noise. So we want to do
+1:16:461 hour, 16 minutes, 46 secondsgradient descent but there's noise. So what you might do is you might collect a bunch of data points, estimate that gradient and then be able to take your
+1:16:541 hour, 16 minutes, 54 secondsstep. Now as the amount of noise increases to make sure that you're you're taking the right direction, you might need to collect more data. So to
+1:17:031 hour, 17 minutes, 3 secondsmake this very concrete, let me make this like extremely concrete. Let's say that you're considering whether or not to do a PhD or maybe you're interested in whether or not you should go work in industry. So what you might do is you
+1:17:111 hour, 17 minutes, 11 secondsmight ask one person and they'll give you a direction, a gradient. They'll say, "Here's my opinion. You should move in this direction." Okay? And I can go
+1:17:191 hour, 17 minutes, 19 secondsask five people and 10 people or I could ask a 100 people. I could keep ramping up the amount of data to then try and average over these noisy recommendations
+1:17:261 hour, 17 minutes, 26 secondsto try and figure out how I myself should be moving.
+1:17:301 hour, 17 minutes, 30 secondsAnd the question what the critical batch size is about is about how do you balance these two off having the best possible signal about which direction to
+1:17:381 hour, 17 minutes, 38 secondsmove in but not wasting time collecting too much information right because if you spend your entire life collecting information you're never going to move
+1:17:461 hour, 17 minutes, 46 secondstowards the goal. So what the critical batch size tells us is how to balance these two. So what it says is it says this is the batch size how much data
+1:17:531 hour, 17 minutes, 53 secondsyou've collected. This is the noise scale. How uh errorprone or how um misaligned uh of the information you're collecting is. And what this is is
+1:18:021 hour, 18 minutes, 2 secondssaying how good are you going to end up doing relative to what is the optimal thing. And what this shows is it says if you're down here, you want to increase
+1:18:111 hour, 18 minutes, 11 secondsyour batch size. You want to keep increasing more data, but once you hit the critical batch size, any additional data is not going to be worth it. Like
+1:18:181 hour, 18 minutes, 18 secondssure you can collect it and yes it will improve your signal but it's really not going to give you much in the way of performance. So this critical batch size is something I think about constantly
+1:18:271 hour, 18 minutes, 27 secondsfor any given task that I'm doing. I ask myself how much data do I need to collect in order to estimate the correct direction to move in. And in some cases,
+1:18:351 hour, 18 minutes, 35 secondsyou know, maybe having dinner with a friend, you don't need much data. But in other things about how to live live your life, whether or not to take a job or not, whether or not to move across the
+1:18:431 hour, 18 minutes, 43 secondscountry, you might want to collect a lot more data. And figuring out the right critical batch size per task is something that I think is really insightful. So yeah. Um uh okay. Okay.
+1:18:551 hour, 18 minutes, 55 secondsSo I I have other things about uh um cool. This is this is one of my favorites. And I'll end here. So uh who who who here can tell me who this is?
+1:19:041 hour, 19 minutes, 4 secondsHotfield. Say it again. Louder. Hotfield. Hinton. Excellent. Okay, cool.
+1:19:091 hour, 19 minutes, 9 secondsSo, why why are they especially this guy? We're going to focus on him for right now. Why is Who are they? Say it again. AI. Godfather of AI.
+1:19:181 hour, 19 minutes, 18 secondsExcellent. And And what was this? What is this about? What's going on here?
+1:19:221 hour, 19 minutes, 22 secondsNobel Prize. The Nobel Prize. So, he recently won the Nobel Prize. And one of my favorite things about him is
+1:19:311 hour, 19 minutes, 31 secondsI mean I can read it but I think it cheapens the point. Point is um he was a physicist and uh it was too hard so he gave up and then he went to I think
+1:19:391 hour, 19 minutes, 39 secondsphilosophy then gave up and went to psychology and eventually gave up. Uh and then by the time he got into AI he was just doing vibes based research and
+1:19:471 hour, 19 minutes, 47 secondsum eventually he won the Nobel Prize in physics. And one of my personal friends said that when uh Hinton was visiting his institution, I think this is like
+1:19:541 hour, 19 minutes, 54 seconds2014 2015, they were working on on um my friend is like an AI for science type guy. He works on applying AI to improve
+1:20:021 hour, 20 minutes, 2 secondsphysics. And he asked a question to Hinton about physics about how to study a particular problem. And Hinton said, "I don't know anything about physics. I failed out. Don't ask me questions." But
+1:20:101 hour, 20 minutes, 10 secondslike apparently you can fail out of the entire field and still win the Nobel Prize.
+1:20:141 hour, 20 minutes, 14 secondsSo um yeah. So uh you know I earlier I talked about all of the opportunities that exist in machine learning and the point here is that any of them are open
+1:20:221 hour, 20 minutes, 22 secondsto you. You know don't be daunted. Um yeah and uh I think that's it. I can go back and talk about any of the things I
+1:20:301 hour, 20 minutes, 30 secondspreviously glossed over but I think we're at time too. So hopefully this has been useful. You know something practical, something personal, something professional.
+1:20:391 hour, 20 minutes, 39 secondsCool.
+1:20:411 hour, 20 minutes, 41 seconds[Applause]
+1:20:421 hour, 20 minutes, 42 seconds[Music]
+1:20:471 hour, 20 minutes, 47 secondsquestions or you can all go
+1:27:371 hour, 27 minutes, 37 secondsAh, it's hard to believe we only have like uh six lectures left.
+1:27:501 hour, 27 minutes, 50 secondsUh time flies. Yeah, these these quarters go by so quickly.
+1:28:001 hour, 28 minutesWhat? Yeah.
+1:28:071 hour, 28 minutes, 7 secondsOh, the the the online version of the course. Ah, yeah. Yeah, yeah, yeah.
+1:28:141 hour, 28 minutes, 14 secondsYeah, yeah. Good, good. I'm glad you actually watched the videos. Yeah. Wow. Amazing. Excellent.
+1:28:231 hour, 28 minutes, 23 secondsOh, right. Right. Ah. Wow. That's pretty cool. Yeah.
+1:28:361 hour, 28 minutes, 36 secondsI see. I see. Huh.
+1:28:401 hour, 28 minutes, 40 secondsGood. You're motivating me to to do more of them. Maybe I'll do that. Hey, professor.
+1:28:471 hour, 28 minutes, 47 secondsHello. Hello. I had a question about the left curve group. Yeah.
+
+Sync to video time

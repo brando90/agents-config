@@ -1,7 +1,7 @@
 <!-- TLDR: Transcript of Rylan Schaeffer's CS229 lecture "ML advice, modernized to 2025" (Stanford, 02-19-2025), with every line linked to its moment in the video. -->
 # Transcript: Rylan Schaeffer, CS229 guest lecture on ML advice (02-19-2025)
 
-**TLDR:** Rylan Schaeffer's CS229 lecture on ML advice for 2025, in three parts: practitioner advice (look at your data, understand your measurements, optimize toward the right thing, don't fool yourself, and so on), career advice, and personal advice. It is the source of the [ML research practice skill](../ml-research-practice.md) in this folder.
+**TLDR:** Rylan Schaeffer's CS229 lecture on ML advice for 2025, in three parts: practitioner advice (look at your data, understand your measurements, optimize toward the right thing, don't fool yourself, and so on), career advice, and personal advice. It is the source of the [ML research practice skill](../../SKILL.md).
 
 | Field | Value |
 |---|---|
@@ -9,8 +9,8 @@
 | Speaker | Rylan Schaeffer (identifies himself at 22:48 by his work with "my adviser Sammy [Sanmi Koyejo] as well as a lab mate Brando"; the emergent-abilities metric study he presents is Schaeffer, Miranda and Koyejo, NeurIPS 2023) |
 | Date | Wednesday 02-19-2025, Stanford CS229 |
 | Coverage | 3:45 to 1:28:47. The talk ends at 1:20:39; after that come applause and informal conversation. The first 3:45 of the recording has no captions. |
-| Source of the text | YouTube's automatic captions, copied from the transcript panel by Brando on 09-29-2026 (YouTube blocks cloud-hosted agents from fetching them). The verbatim copy is `brando90/veribench` (private), `docs/research_skills/01_rs_ml_research_skill_file/transcript_youtube_panel_raw.txt`. |
-| How this file was made | `brando90/veribench` (private), `docs/research_skills/01_rs_ml_research_skill_file/make_transcript_md.py` removes only the panel's spelled-out duplicate timestamps and its interface labels, checks every timestamp, and adds links. The spoken text is unchanged. |
+| Source of the text | YouTube's automatic captions, copied from the transcript panel by Brando on 09-29-2026 (YouTube blocks cloud-hosted agents from fetching them). The verbatim copy is [`transcript_youtube_panel_raw.txt`](transcript_youtube_panel_raw.txt). |
+| How this file was made | [`make_transcript_md.py`](make_transcript_md.py) removes only the panel's spelled-out duplicate timestamps and its interface labels, checks every timestamp, and adds links. The spoken text is unchanged. |
 
 **Automatic-caption errors, left uncorrected in the text below:** "Andre Scarpathy" and "Andre Carpathi" = Andrej Karpathy; "Jason Weey" = Jason Wei; "Lillian Wang" = Lilian Weng; "Goodart's law" = Goodhart's law; "Noom Shazir" = Noam Shazeer; "Ilia Sutzk" = Ilya Sutskever; "Richard No" = Richard Ngo; "Hotfield" = Hopfield; "Sammy" and "San Me" = Sanmi (Koyejo); "Nurup's" = NeurIPS; "kernel directions" = cardinal directions. Other slips ("anacronistic", "posttos", "blavorver", "live intention" for "live in tension") are left as captured.
 
