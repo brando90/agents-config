@@ -307,6 +307,43 @@ print(json.dumps({'usage':{'input_tokens':7, 'output_tokens':3},'received':value
         with self.assertRaisesRegex(ValueError, 'Git'):
             r.private_dir(repo / 'logs', repo)
 
+    def test_every_no_approval_mode_loads_and_sandbox_off_spellings_are_rejected(self):
+        no_approval = {'claude': ['--permission-mode', 'bypassPermissions'],
+                       'cursor': ['--force', '--approve-mcps'],
+                       'grok': ['--permission-mode', 'bypassPermissions'],
+                       'agy': ['--dangerously-skip-permissions']}
+        for provider, flags in no_approval.items():
+            with self.subTest(provider=provider):
+                plan = copy.deepcopy(self.plan)
+                plan['provider'] = provider
+                plan['argv'] += flags
+                self.write_config([plan])
+                self.assertTrue(r.config(self.config)['plans'])
+        codex = self.codex_plan('first', self.base / 'home')
+        codex['argv'][codex['argv'].index('workspace-write')] = 'danger-full-access'
+        codex['argv'] += ['--ask-for-approval', 'never']
+        self.write_config([codex])
+        self.assertTrue(r.config(self.config)['plans'])
+        no_login = copy.deepcopy(codex)
+        no_login['argv'] = no_login['argv'][:no_login['argv'].index('-c')] + ['--ask-for-approval', 'never']
+        no_sandbox = copy.deepcopy(codex)
+        del no_sandbox['argv'][no_sandbox['argv'].index('--sandbox'):no_sandbox['argv'].index('--sandbox') + 2]
+        for label, plan, message in [('codex without the ChatGPT login marker', no_login, 'forced ChatGPT login'),
+                                     ('codex without a sandbox option', no_sandbox, 'forced ChatGPT login')]:
+            with self.subTest(label):
+                self.write_config([plan])
+                with self.assertRaisesRegex(ValueError, message):
+                    r.config(self.config)
+        for extra, message in [(['--sandbox=off'], 'sandbox-off'), (['--sandbox=disabled'], 'sandbox-off'),
+                               (['--sandbox', 'off'], 'supported mode'), (['--sandbox'], 'supported mode'),
+                               (['--bare'], 'bare')]:
+            with self.subTest(extra=extra):
+                plan = copy.deepcopy(self.plan)
+                plan['argv'] += extra
+                self.write_config([plan])
+                with self.assertRaisesRegex(ValueError, message):
+                    r.config(self.config)
+
     def catalog_config(self):
         self.plan['models'] = [
             {'id': name, 'label': name, 'family': family, 'effort': effort,
