@@ -80,12 +80,14 @@ def config(path):
         joined = ' '.join(p['argv'])
         if not any(arg in ('--model', '-m') and n + 1 < len(p['argv']) and p['argv'][n + 1] == p['model'] for n, arg in enumerate(p['argv'])):
             raise ValueError('argv must explicitly select the configured model')
-        if any(x in joined for x in ('danger-full-access', 'bypass-approvals', 'skip-permissions', 'bypassPermissions', '--yolo', '--force', '--sandbox=off', '--sandbox=disabled')):
-            raise ValueError('sandbox/approval bypass is not supported')
+        # 12-01-2026 (Brando: "I want yolo for all my accounts"): the provider's own no-approval modes are allowed;
+        # only the ambiguous sandbox-off spellings stay rejected. Authentication, model pins and usage gates are unchanged.
+        if any(x in joined for x in ('--sandbox=off', '--sandbox=disabled')):
+            raise ValueError('use the provider no-approval mode, not a sandbox-off flag')
         if '--sandbox' in p['argv']:
             index = p['argv'].index('--sandbox')
-            if index + 1 == len(p['argv']) or p['argv'][index + 1] not in ('read-only', 'workspace-write', 'enabled', 'workspace', 'strict'):
-                raise ValueError('sandbox must stay enabled')
+            if index + 1 == len(p['argv']) or p['argv'][index + 1] not in ('read-only', 'workspace-write', 'danger-full-access', 'enabled', 'workspace', 'strict'):
+                raise ValueError('sandbox must be a supported mode')
         if p['provider'] == 'codex' and ('forced_login_method=chatgpt' not in joined or '--sandbox' not in p['argv']):
             raise ValueError('Codex requires forced ChatGPT login and an explicit sandbox')
         if p['provider'] == 'claude' and '--bare' in p['argv']:
