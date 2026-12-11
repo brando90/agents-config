@@ -138,12 +138,28 @@ or renaming an experiment in any repo.
   Codex or Cursor session branches, or pull requests for that work, and use
   numbered experiments in place of GitHub issues. Shared files such as
   `README.md`, `AGENTS.md`, `CLAUDE.md` and the manuscript stay where they
-  belong. Merge leftover
-  branches into `main` without force-pushing, delete them, and list any other repo
-  with leftover branches. If two experiment numbers collide, keep the number already
-  on `main`, move the incoming one to the next free number, and update live internal
-  references. Preserve recorded outputs. Put this convention in both `CLAUDE.md`
-  and `AGENTS.md`.
+  belong. Put this convention in both `CLAUDE.md` and `AGENTS.md` of every repo.
+- **Land leftover branches and pull requests, and keep every tag.** When you find a
+  branch or open pull request that is not on `main` in any Brando repo, land it under
+  this rule and list what you found and did in your report.
+  1. Skip a branch with a commit in the last six hours. Its owner is still working.
+  2. Merge it into `main` with a merge commit that names the branch and its tip SHA.
+     Never force-push. To update before pushing, run `git fetch` and merge
+     `origin/main`, because `git pull --rebase` flattens your merge commit. Land a
+     chain of branches as its tip only.
+  3. If two experiment numbers collide, keep the number already on `main`, move the
+     incoming folder to the next free number, and update live internal references.
+     Preserve recorded outputs.
+  4. Merge Brando's and his agents' pull requests when checks pass. Close a pull
+     request already on `main` with one sentence naming the merge commit. List other
+     people's pull requests and leave them open.
+  5. Delete a branch only after proof that its tip is on `main`
+     (`git merge-base --is-ancestor <tip> origin/main`, an empty patch diff, or every
+     changed file identical on `main`). Record the repo, branch, tip SHA and proof in
+     a dated note before deleting. A branch you cannot prove stays.
+  6. Never delete, move or re-point a tag without Brando's yes. List each tag, the
+     commit it preserves and your recommendation.
+  7. Ask Brando before merging a change to benchmark data, golds or scored results.
 - **Keep data and code together.** Put experiment-specific source snapshots, raw and
   derived data, candidate datasets, code, prompts, configurations, manifests, logs,
   results and documents in the experiment, using subfolders or version folders.

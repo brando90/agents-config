@@ -81,7 +81,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | [36](rules/workers.md#trigger-rule-36) | Handoff or reusable prompt | Preserve schedules and separate recommendations from run facts. |
 | [37](rules/research.md#trigger-rule-37) | Long or dispatched run | Maintain live `results.md` and sync findings from launch. |
 | [38](rules/hosts.md#trigger-rule-38) | SNAP connection or launch | Check the official gateway before Cisco or Duo. Automatic reconnect is allowed. Respect the shared five-host cooldown and run health checks. |
-| [39](rules/research.md#trigger-rule-39) | Starting, continuing or finishing experiments | Use numbered folders on `main`. Preserve evidence and index the work. |
+| [39](rules/research.md#trigger-rule-39) | Starting, continuing or finishing experiments, or finding leftover branches or pull requests | Use numbered folders on `main`, never branches. Land leftovers, delete only after proof, keep every tag. Preserve evidence and index the work. |
 | [40](rules/writing.md#trigger-rule-40) | Committing slides | Verify required exports and hash manifest. |
 | [41](rules/responses.md#trigger-rule-41) | Substantive replies | Rank next steps `[p N/10]` and act on authorized 9s and 10s. |
 | [42](rules/workers.md#trigger-rule-42) | Dispatch beyond short lookups | Name and verify sessions, isolate work, monitor and clean up. |

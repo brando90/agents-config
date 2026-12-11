@@ -245,7 +245,9 @@ and any requested QA returns PASS or FIXED with no critical issues._
 3. Land without asking whether to merge, and do not park finished work on a branch or
    open pull request. If a tool created a temporary checkout branch, rebase it onto
    current `main`, push `main`, and delete the temporary branch once its commits are
-   on `origin/main`. Remove worktrees under Trigger Rule 19.
+   on `origin/main`. Land any other leftover branch or pull request under
+   [Trigger Rule 39](research.md#trigger-rule-39). Remove worktrees under Trigger
+   Rule 19.
 
 If branch protection rejects the direct push, say so and stop. Do not force-push.
 Open a pull request only in that case. Honor an explicit "don't push to main",

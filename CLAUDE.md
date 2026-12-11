@@ -67,15 +67,13 @@ High or mega QA means four independent reviewers. Hooks and project files cannot
 opt in. Keep Rule 97’s four reviewers before a non-trivial merge, research result
 or paper claim and Rule 43’s two strongest families for benchmark references.
 
-**Publish verified work.** Commit and push directly to `main`, following the
-owner's standing instruction. Inspect changes and preserve concurrent work:
-`git pull --rebase` before pushing, never force-push, and never clobber
-in-flight edits. Each piece of work lives in `experiments/<name>/` on `main`,
-never in a long-lived branch. Use
-`experiments/NN_<setup_name>_start_<DDMonYYYY>/` as the canonical record.
-Do not create branches or pull requests for that work. Follow
-[Rule 39](rules/research.md#trigger-rule-39) and
-[Rule 81](rules/maintenance.md#trigger-rule-81).
+**Publish verified work.** Commit and push directly to `main`. Preserve concurrent
+work: `git pull --rebase` before pushing, never force-push. Work lives in
+`experiments/NN_<setup_name>_start_<DDMonYYYY>/` on `main`: no branches (session
+ones too), no lingering pull requests. Merge a leftover branch into `main`
+([Rule 39](rules/research.md#trigger-rule-39)); delete it only after proof, with
+its SHA in a dated note, and list it in your report. Never delete a tag without
+Brando’s yes. Follow [Rule 81](rules/maintenance.md#trigger-rule-81).
 
 ## Report the result
 
