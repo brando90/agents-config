@@ -6,13 +6,15 @@
 
 As of **12-11-2026**, this setup is installed and tested on the MacBook Pro.
 
+**Google Doc:** <https://docs.google.com/document/d/1tRTk5PeWtaQGDN2nEIDFIgbUUOcDefjaYbC_3cPUpMU/edit> (restricted to Brando; inherits the Agent Sync folder's access).
+
 ## Open a PDF
 
 ```sh
 zed-pdf /path/to/project /path/to/project/paper.pdf
 ```
 
-The command uses [`scripts/zed_pdf.sh`](../../scripts/zed_pdf.sh), linked at `~/.local/bin/zed-pdf`. The application is `/Applications/Zed with PDF Viewer.app`. Once its project is open, selecting a PDF in the project tree opens a native PDF tab.
+The command uses [`scripts/zed_pdf.sh`](https://github.com/brando90/agents-config/blob/main/scripts/zed_pdf.sh), linked at `~/.local/bin/zed-pdf`. The application is `/Applications/Zed with PDF Viewer.app`. Once its project is open, selecting a PDF in the project tree opens a native PDF tab.
 
 **The ordinary `zed` command is unchanged.** Stock Zed remains installed at `/Applications/Zed.app`, and existing agent conversations keep running there. This task verified the existing Pi conversation; it did not test every agent integration in the PDF-enabled build.
 
@@ -66,7 +68,7 @@ The disk-image SHA-256 was:
 8369e2bbe7b592d82b54a222e09e9f29edc619da523339ac22c8033da9bdc41f
 ```
 
-Private screenshots and local test receipts are retained at `~/.local/state/zed-pdf/verification/2026-12-11/`; they are not published in this repository. Google Drive synchronization is incomplete: the available `gdrive` command reported that it was not logged in.
+Private screenshots and local test receipts are retained at `~/.local/state/zed-pdf/verification/2026-12-11/`; they are not published in this repository. Copies are saved in the [agents-config folder in Agent Sync on Google Drive](https://drive.google.com/drive/folders/1XPAjzEp9tQIuEoLI4IT2yGKmOn0sJFU1), with inherited access verified as restricted to Brando. Drive access was recovered through the existing Google Docs login.
 
 ## Reinstall the launcher
 
