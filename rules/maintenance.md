@@ -14,7 +14,8 @@
 2. Before any `git push`, run `git fetch origin && git status -sb`. If upstream advanced,
    run `git pull --rebase` or rebase onto the updated base, then rerun the relevant tests.
    If you hold an unpushed merge commit, `git fetch` and merge `origin/main` instead,
-   because a rebase flattens the merge.
+   because a rebase flattens the merge. This exception applies wherever another rule
+   says `git pull --rebase`.
    Never force-push. Never clobber someone else's in-flight edits.
 3. Check the diff for secrets, unintended changes and broken imports. Never fabricate
    unavailable source content. Mark it unresolved. Run the relevant deterministic checks and report observed
@@ -248,9 +249,9 @@ and any requested QA returns PASS or FIXED with no critical issues._
    not `main`, push that branch with the same rebase rule.
 3. Land without asking whether to merge, and do not park finished work on a branch or
    open pull request. If a tool created a temporary checkout branch with no merge
-   commits, rebase it onto current `main` (a fast-forward, so its tip lands on `main`),
-   push `main`, and delete the temporary branch once its tip is an ancestor of
-   `origin/main`. Land any other leftover branch or pull request under
+   commits, rebase it onto current `main`, fast-forward `main` to its tip with
+   `git push origin HEAD:main`, and delete the temporary branch once
+   `git merge-base --is-ancestor <tip> origin/main` holds. Land any other leftover branch or pull request under
    [Trigger Rule 39](research.md#trigger-rule-39), which merges it. Remove worktrees
    under Trigger Rule 19.
 

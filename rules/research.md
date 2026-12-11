@@ -142,12 +142,13 @@ or renaming an experiment in any repo.
 - **Land leftover branches and pull requests, and keep every tag.** When you find a
   branch or open pull request that is not on `main` in any Brando repo, land it under
   this rule and list what you found and did in your report.
-  1. Check before you touch it. Run [Rule 19](maintenance.md#trigger-rule-19)'s owner
-     checks (live processes, open worktrees, scheduled consumers). Leave a branch with
-     an active owner and record when to revisit it. List other people's pull requests
-     and leave them open. Ask Brando before merging a change to benchmark data, golds
-     or scored results, and apply [Rule 43](safety-and-models.md#trigger-rule-43) to
-     benchmark references.
+  1. Check before you touch it. Leave shared, release and integration branches, and
+     any branch with an active owner ([Rule 19](maintenance.md#trigger-rule-19): live
+     processes, open worktrees, scheduled consumers). Record when to revisit it. List
+     other people's pull requests and leave them open. Get Brando's yes before merging
+     a change to benchmark data, golds or scored results. Finish the reviews that
+     [Rule 43](safety-and-models.md#trigger-rule-43) and
+     [Rule 97](safety-and-models.md#trigger-rule-97) require before the merge.
   2. Merge it into `main` with a merge commit that names the branch and its tip SHA.
      Land a chain of branches as its tip only. If two experiment numbers collide,
      keep the number already on `main`, move the incoming folder to the next free
@@ -158,14 +159,20 @@ or renaming an experiment in any repo.
      `git pull --rebase` flattens your merge commit. Never force-push.
   5. Merge Brando's and his agents' pull requests when checks pass. Close a pull
      request already on `main` with one sentence naming the merge commit.
-  6. Delete a branch only after one proof against a freshly fetched `origin/main`: its
-     tip is an ancestor (`git merge-base --is-ancestor <tip> origin/main`),
-     `git cherry origin/main <tip>` prints only `-`, or it is the head of a merged pull
-     request (`gh api repos/<owner>/<repo>/pulls/<N>` shows `merged` and a `head.sha`
-     equal to the tip; GitHub keeps `refs/pull/<N>/head`). An empty diff or identical
-     files do not count, because they lose the branch's own commits. Record the repo,
-     branch, tip SHA, proof command and output in a dated note and push it. Delete
-     only if the remote tip still equals that SHA. A branch you cannot prove stays.
+  6. Delete a branch only after one proof against a freshly fetched `origin/main`:
+     - its tip is an ancestor (`git merge-base --is-ancestor <tip> origin/main`);
+     - it is the head of a pull request merged into the default branch:
+       `gh api repos/<owner>/<repo>/pulls/<N>` shows `merged`, `base.ref` the default
+       branch and a `head.sha` equal to the tip, `git ls-remote origin refs/pull/<N>/head`
+       returns that SHA, and `merge_commit_sha` is an ancestor of `origin/main`;
+     - `git cherry origin/main <tip>` prints only `-`, and you keep a verified
+       `git bundle` of the branch-only commits with the note, because the equivalent
+       commits are not the original objects.
+
+     An empty diff or identical files are not proof, because they lose the branch's own
+     commits. Record the repo, branch, tip SHA, proof command and output in a dated note
+     and push it. Delete only if the remote tip still equals that SHA. A branch you
+     cannot prove stays.
   7. Never delete, move or re-point a tag without Brando's yes. List each tag, the
      commit it preserves and your recommendation.
 - **Keep data and code together.** Put experiment-specific source snapshots, raw and
