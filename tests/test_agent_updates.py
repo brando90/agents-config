@@ -250,6 +250,22 @@ class UpdaterTests(unittest.TestCase):
             updates.run_command([sys.executable, '-c', 'raise SystemExit(7)'],
                                 cwd=self.home, log=io.StringIO(), timeout=5)
 
+    def test_interrupted_pi_update_restores_its_launcher(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            entry = root / updates.PI_PACKAGE_BIN
+            entry.parent.mkdir(parents=True)
+            entry.write_text("#!/usr/bin/env node\n")
+            (root / "bin").mkdir()
+            link = root / "bin/pi"
+            self.assertTrue(updates.restore_missing_launcher(link, updates.PI_PACKAGE_BIN))
+            self.assertEqual(link.resolve(), entry.resolve())
+            self.assertFalse(updates.restore_missing_launcher(link, updates.PI_PACKAGE_BIN))
+            link.unlink()
+            entry.unlink()
+            self.assertFalse(updates.restore_missing_launcher(link, updates.PI_PACKAGE_BIN))
+            self.assertFalse(os.path.lexists(link))
+
     def test_timeout_is_bounded(self):
         start = time.monotonic()
         with self.assertRaisesRegex(RuntimeError, 'timed out'):
