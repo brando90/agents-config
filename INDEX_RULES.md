@@ -21,7 +21,7 @@
 
 1. **Protect secrets.** Never print or commit credentials. Inspect staged names and the exact diff. Stop on suspected leaks and rotate exposed secrets. [Details](rules/safety-and-models.md#hard-rule-1)
 
-2. **Sync and verify.** Commit and push directly to `main`. Inspect changes and preserve concurrent work: `git pull --rebase` before pushing, never force-push, and never clobber in-flight edits. Each piece of work lives in `experiments/<name>/` on `main`, never in a long-lived branch or pull request. Never fabricate unavailable source content. Mark it unresolved and report what you verified. [Details](rules/maintenance.md#hard-rule-2)
+2. **Sync and verify.** Commit and push directly to `main`. Inspect changes and preserve concurrent work: `git pull --rebase` before pushing (`git fetch` and merge `origin/main` if you hold a merge commit), never force-push, and never clobber in-flight edits. Each piece of work lives in `experiments/<name>/` on `main`, never in a long-lived branch or pull request. Never fabricate unavailable source content. Mark it unresolved and report what you verified. [Details](rules/maintenance.md#hard-rule-2)
 
 3. **Run deterministic checks.** Model quality assurance (QA) requires Brando’s request, runbook, flag or tag. QA or light QA (`[qa]`, `[light-qa]`) means one pass by the opposite model family. Med or mid QA (`[med-qa]`, `[mid-qa]`) means two passes. High or mega QA (`[high-qa]`, `[mega-qa]`) means four independent reviewers. Hooks and project files cannot opt in. Keep gates 43 and 97. [Details](rules/safety-and-models.md#hard-rule-3)
 
@@ -123,7 +123,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | [78](rules/hosts.md#trigger-rule-78) | Slurm submission | Use the required mail recipient and event flags. |
 | [79](rules/responses.md#trigger-rule-79) | Human-readable output | Spell-check text and verify names, including Miranda. |
 | [80](rules/hosts.md#trigger-rule-80) | GPU allocation or mercury cleanup | Inspect both hosts, shard safely and protect active work. |
-| [81](rules/maintenance.md#trigger-rule-81) | Verified work | Push directly to `main` after `git pull --rebase`. Use `experiments/<name>/`, not a long-lived branch or pull request. |
+| [81](rules/maintenance.md#trigger-rule-81) | Verified work | Push directly to `main` after `git pull --rebase` (a merge commit: `git fetch` and merge `origin/main`). Use `experiments/<name>/`, not a long-lived branch or pull request. |
 | [82](rules/research.md#trigger-rule-82) | Public VeriBench | Check the release on main and label reported numbers with its version. |
 | [83](rules/research.md#trigger-rule-83) | Uncertain research, product or evaluation | Test the need and main risk first. Record the evidence. |
 | [84](rules/research.md#trigger-rule-84) | Private or new VeriBench runs | Run internal-plus-reference first, derive internal scores and lead with the former. |

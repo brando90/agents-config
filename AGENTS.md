@@ -68,12 +68,13 @@ opt in. Keep Rule 97’s four reviewers before a non-trivial merge, research res
 or paper claim and Rule 43’s two strongest families for benchmark references.
 
 **Publish verified work.** Commit and push directly to `main`. Preserve concurrent
-work: `git pull --rebase` before pushing, never force-push. Work lives in
+work: `git pull --rebase` before pushing (`git fetch` and merge `origin/main` if you
+hold a merge commit), never force-push. Work lives in
 `experiments/NN_<setup_name>_start_<DDMonYYYY>/` on `main`: no branches (session
-ones too), no lingering pull requests. Merge a leftover branch into `main`
-([Rule 39](rules/research.md#trigger-rule-39)); delete it only after proof, with
-its SHA in a dated note, and list it in your report. Never delete a tag without
-Brando’s yes. Follow [Rule 81](rules/maintenance.md#trigger-rule-81).
+ones too), no lingering pull requests. Land leftover branches under
+[Rule 39](rules/research.md#trigger-rule-39), delete them only after its proof, and
+report them. Never delete a tag without Brando’s yes. Follow
+[Rule 81](rules/maintenance.md#trigger-rule-81).
 
 ## Report the result
 

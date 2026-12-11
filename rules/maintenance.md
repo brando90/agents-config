@@ -13,6 +13,8 @@
    long-lived branch or pull request. [Trigger Rule 39](research.md#trigger-rule-39)
 2. Before any `git push`, run `git fetch origin && git status -sb`. If upstream advanced,
    run `git pull --rebase` or rebase onto the updated base, then rerun the relevant tests.
+   If you hold an unpushed merge commit, `git fetch` and merge `origin/main` instead,
+   because a rebase flattens the merge.
    Never force-push. Never clobber someone else's in-flight edits.
 3. Check the diff for secrets, unintended changes and broken imports. Never fabricate
    unavailable source content. Mark it unresolved. Run the relevant deterministic checks and report observed
@@ -118,8 +120,9 @@ completed evaluation (including abstract numbers consistent with appendix tables
 polish or sections few reviewers read closely._
 
 1. Run `git diff --stat origin/main...<branch>` and read the diffs.
-2. For changes within scope, push directly to `main` after `git pull --rebase`.
-   Do not open a pull request unless branch protection blocks that push.
+2. For changes within scope, push directly to `main` after `git pull --rebase` (or
+   after merging `origin/main` if you hold a merge commit). Do not open a pull request
+   unless branch protection blocks that push.
 3. Hold and ask if the diff changes substantive claims beyond consistency with new appendix
    numbers. This includes the abstract argument, introduction framing, method definitions
    or new headline evaluation numbers. Honor an explicit "don't push to main".
@@ -230,8 +233,9 @@ _Trigger: work in any Brando repository, by any agent or host, passes determinis
 and any requested QA returns PASS or FIXED with no critical issues._
 
 1. Commit and push directly to `main`, following the owner's standing instruction.
-   Inspect changes and preserve concurrent work: `git pull --rebase` before pushing,
-   never force-push, and never clobber someone else's in-flight edits. Do not create
+   Inspect changes and preserve concurrent work: `git pull --rebase` before pushing
+   (`git fetch` and merge `origin/main` if you hold a merge commit), never force-push,
+   and never clobber someone else's in-flight edits. Do not create
    a branch or pull request for that work. Each piece of work lives in
    `experiments/<name>/`
    on `main`, never in a long-lived branch. Use
@@ -243,11 +247,12 @@ and any requested QA returns PASS or FIXED with no critical issues._
    as `vals/main` as its upstream or force-update `main`. When the default branch is
    not `main`, push that branch with the same rebase rule.
 3. Land without asking whether to merge, and do not park finished work on a branch or
-   open pull request. If a tool created a temporary checkout branch, rebase it onto
-   current `main`, push `main`, and delete the temporary branch once its commits are
-   on `origin/main`. Land any other leftover branch or pull request under
-   [Trigger Rule 39](research.md#trigger-rule-39). Remove worktrees under Trigger
-   Rule 19.
+   open pull request. If a tool created a temporary checkout branch with no merge
+   commits, rebase it onto current `main` (a fast-forward, so its tip lands on `main`),
+   push `main`, and delete the temporary branch once its tip is an ancestor of
+   `origin/main`. Land any other leftover branch or pull request under
+   [Trigger Rule 39](research.md#trigger-rule-39), which merges it. Remove worktrees
+   under Trigger Rule 19.
 
 If branch protection rejects the direct push, say so and stop. Do not force-push.
 Open a pull request only in that case. Honor an explicit "don't push to main",
