@@ -68,7 +68,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | [23](rules/responses.md#trigger-rule-23) | Reader-facing writing | Remove internal course and lab shorthand. |
 | [24](rules/responses.md#trigger-rule-24) | Readers outside the field | Explain ambiguous terms first. |
 | [25](rules/writing.md#trigger-rule-25) | Personal blog | Use the personal writing guides and examples. |
-| [26](rules/services.md#trigger-rule-26) | Email | Identify writer and sender. BCC science only by default. Visible CC only on request. Get approval for ratings text. |
+| [26](rules/services.md#trigger-rule-26) | Email | Identify writer and sender in Brando-only mail. Use the message skill for others. BCC science only by default. Visible CC only on request. Get approval for ratings text. |
 | [27](rules/responses.md#trigger-rule-27) | Answers | Open chat without a summary label. Use the required label in explainer documents and Rule 70 completion mail. |
 | [28](rules/research.md#trigger-rule-28) | Attached images or transcripts | Preserve originals, provenance and project location. |
 | [29](rules/writing.md#trigger-rule-29) | “Q go” with screenshots | Build, verify and publish the numbered question packet. |
@@ -150,10 +150,10 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 - [17](rules/responses.md#guideline-rule-17) Anchor file paths in prose and commands.
 - [18](rules/maintenance.md#guideline-rule-18) Use `ls -la` for configuration and credential directories.
 - [19](rules/research.md#guideline-rule-19) Choose models by relevant capability and total cost.
-- [20](rules/responses.md#guideline-rule-20) Write in Brando’s voice. Send once per recipient per request. Keep only the latest draft sendable.
+- [20](rules/responses.md#guideline-rule-20) Use [on-behalf-messages](skills/on-behalf-messages/SKILL.md) for correspondence. Send once per recipient per request. Keep only the latest draft sendable.
 - [21](rules/maintenance.md#guideline-rule-21) Check `~/keys/` privately before asking for credentials.
 - [22](rules/maintenance.md#guideline-rule-22) Let the Node version manager set the path.
-- [23](rules/maintenance.md#guideline-rule-23) Use signed-in mail or the authorized fallback. Follow Rule 26.
+- [23](rules/maintenance.md#guideline-rule-23) Use signed-in mail or the authorized fallback. Follow Rule 26 and Guideline 20.
 - [24](rules/maintenance.md#guideline-rule-24) Rebuild paper PDFs under Rule 35.
 - [25](rules/research.md#guideline-rule-25) Apply VeriBench saturation thresholds and [set names](workflows/vb-sets.md).
 

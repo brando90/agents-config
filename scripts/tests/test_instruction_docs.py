@@ -145,6 +145,18 @@ class InstructionDocsTests(unittest.TestCase):
         self.assertIn('On each revision', rule)
         self.assertIn('Drafting alone never authorizes a send', rule)
 
+    def test_message_skill_distinguishes_recipient_and_channel(self):
+        skill = (checker.ROOT / 'skills/on-behalf-messages/SKILL.md').read_text()
+        instructions, closing = skill.split('```text\n')
+        self.assertIn('even if you won’t send it', ' '.join(instructions.split()))
+        self.assertLess(instructions.index('stop here'), instructions.index('Greet the recipient'))
+        self.assertIn('without a greeting or signature', instructions)
+        self.assertIn('#send-messages-in-his-name', instructions)
+        self.assertIn('SOTA AI)\n\n-----\n\nBrando Miranda', closing)
+        guide = (checker.ROOT / 'personal/email-signature.md').read_text().split('## Signature\n')[1]
+        self.assertIn('Brando (drafted with <agent>)', guide)
+        self.assertIn('Rule 70 notices end at the summary', guide)
+
     def test_active_guides_checked_but_private_files_excluded(self):
         for folder in ('workflows', 'machine', 'machine/private', 'config/pi/private-skills',
                        'config/antigravity/plugins', 'plugins/app/rules'):

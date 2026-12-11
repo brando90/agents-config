@@ -85,11 +85,11 @@ human ratings, and his consent to the meeting before offering, scheduling or acc
 time.
 
 Write to one person per email. Use the
-[current BCC and CC defaults](../../../rules/services.md#trigger-rule-26) and the
-[email signature](../../../personal/email-signature.md). Copy a Vals address only on Vals mail.
-Check names carefully. Address professors with “Dear Professor” and keep the note kind and
-short. Avoid duplicate messages. For Stanford PhD, form and deadline questions, check, cite
-and quote the relevant Stanford page.
+[current BCC and CC defaults](../../../rules/services.md#trigger-rule-26), the
+[on-behalf messages skill](../../on-behalf-messages/SKILL.md) for the greeting and close,
+and the [email signature](../../../personal/email-signature.md). Copy a Vals address only on Vals mail.
+Check names carefully. Keep the note kind and short. Avoid duplicate messages. For Stanford
+PhD, form and deadline questions, check, cite and quote the relevant Stanford page.
 
 <a id="7-repos-and-work-flow"></a>
 

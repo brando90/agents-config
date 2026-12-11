@@ -49,9 +49,9 @@ and requested collaborator copies.
 - **Identify the assistant in Brando-only mail.** Include
   `Assistant: <actual assistant name>` in the body, even in signature-free
   notices. Name the writer and sender separately when they differ.
-- **Name the assistant in the sign-off for external mail.** Use
-  `Brando (drafted with <agent>)`. Omit `Assistant:` and `TLDR-end:`
-  for collaborators, raters and other contacts.
+- **For external email**, use the greeting and closing in the
+  [on-behalf messaging skill](../skills/on-behalf-messages/SKILL.md).
+  Omit `Assistant:` and `TLDR-end:`.
 - **Get exact-text approval for VeriBench ratings email to collaborators.**
 
 Follow the [email signature and research-result guidance](../personal/email-signature.md)

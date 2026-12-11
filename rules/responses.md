@@ -84,16 +84,15 @@ sub-step result. Never open with `**TLDR-start:**` or another TLDR label
   `TLDR-end: [proj: task]` and 1–2 sentences (about 1–3 lines) on the outcome
   and any actual decision or deadline. Write it last, preserve relevant
   decision-priority notation and use plain text in email. Place it just
-  before the drafted-with sign-off and signature if present, otherwise at
+  before any sign-off and signature, otherwise at
   the end of the body. An opening status sentence is additional. Preserve
   notification and recipient rules. Do not resend old mail for this.
   Example:
 
   > TLDR-end: [ac: email summaries] Email instructions and templates now require a closing summary. The published change passed the instruction checks.
-- **Use the normal sign-off for mail to others.** End with
-  `Brando (drafted with <agent>)` and the
-  [email signature](../personal/email-signature.md). Omit `TLDR-end:` and
-  `Assistant:` from collaborator, rater and other external email.
+- **For mail to others**, follow the
+  [on-behalf messaging skill](../skills/on-behalf-messages/SKILL.md).
+  Omit `TLDR-end:` and `Assistant:`.
 
 ## Hard Rule 5
 
@@ -416,14 +415,14 @@ bare paths like `docs/agent-docs/`.
 
 ## Guideline Rule 20
 
-**Write in Brando's voice in every channel.** In email, chat, texts, social
-messages and GitHub or document comments, use his first-person, concise,
-friendly register (casual in chat, plain in mail). Reread as Brando before
-sending and remove third-person narration about him and chatbot phrasing.
-Apply to paste-ready drafts too, including weekly updates (Rule 64) and
-tweet threads (Rule 32). For email use Rule 26 routing and the signature.
-The signature's voice guidance applies across channels.
-[Email signature](../personal/email-signature.md)
+**Write in Brando's voice in every channel.** Use first person. Keep chat casual
+and email plain. Reread as Brando and cut third-person narration and chatbot phrasing.
+Apply this to paste-ready drafts, posts, weekly updates (Rule 64), tweet threads
+(Rule 32) and GitHub or document comments.
+
+For email or a message addressed to someone, use the
+[message skill](../skills/on-behalf-messages/SKILL.md). For email, follow
+[Rule 26](services.md#trigger-rule-26) and the [signature guide](../personal/email-signature.md).
 
 **Send once per recipient per request.** On each revision, update the draft
 in place or replace older drafts of that message. Keep only the latest sendable.

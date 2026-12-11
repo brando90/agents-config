@@ -316,8 +316,8 @@ a preferred sender.
 
 Follow Trigger Rule 26, including on Rule 70 run notices. Default BCC to
 `brando.science@gmail.com` only. Add other Brando inboxes or visible CC only on request.
-Preserve primary addressees and collaborator copies. Keep the
-`Brando (drafted with <agent>)` sign-off.
+Preserve primary addressees and collaborator copies. For external mail,
+use the [on-behalf messaging skill](../skills/on-behalf-messages/SKILL.md).
 [Email signature](../personal/email-signature.md) · [Contacts](../personal/contacts.md)
 
 ## Guideline Rule 24

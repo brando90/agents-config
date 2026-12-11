@@ -89,7 +89,8 @@ Do not create branches or pull requests for that work. Follow
 - **Mail.** Confirm pushes in chat. [Email verified results once](rules/services.md#trigger-rule-14)
   and verify delivery. Follow Rules 26 and 70 for recipients and job notices.
   BCC only `brando.science@gmail.com` by default. CC only on request. Get approval for
-  collaborator ratings text. Identify the writer and sender and keep the [signature](personal/email-signature.md).
+  ratings text. Brando-only mail names the writer and sender; for others use the
+  [message skill](skills/on-behalf-messages/SKILL.md).
 - **Replies.** [Check spelling](rules/responses.md#trigger-rule-79), including Miranda.
   Follow Hard Rule 4 for the opening task and Fitbit estimate over two minutes,
   copy-ready research updates and closing `**TLDR-end:** [proj: task]` after
