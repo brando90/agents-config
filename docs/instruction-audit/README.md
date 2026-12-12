@@ -142,17 +142,17 @@ These budgets apply to maintained entry points. Leave historical measurements in
 As of 12-11-2026. Each entry point ends with a `## Skill settings` section: one
 `###` block per skill that reads values (addresses, file paths, model names), so
 a skill names its setting instead of repeating the value. The section grew each
-entry point from 6,393 bytes, 767 words and 104 lines to 12,316 bytes, 1,436
-words and 249 lines. The checker budgets the core and the section separately,
-and the section's cap sits 11 to 18% above its current 5,956 bytes, 669 words
-and 144 lines, so growth needs a documented decision.
+entry point from 6,393 bytes, 767 words and 104 lines to 12,729 bytes, 1,479
+words and 254 lines. The checker budgets the core and the section separately,
+and the section's cap sits 7 to 10% above its current 6,369 bytes, 712 words
+and 149 lines, so growth needs a documented decision.
 
 | Client | Limit | This entry point |
 |---|---|---|
-| Codex | 32 KiB combined default | 12,316 bytes, leaving about 20 KB for project files |
-| Antigravity | 24,000 bytes per file, imports included | 12,316 bytes |
-| Claude Code | Under 200 lines per file (guidance, not a cutoff) | 249 lines; the always-on core stays 104 |
-| Cursor | Focused rules under 500 lines | 249 lines |
+| Codex | 32 KiB combined default | 12,729 bytes, leaving about 20 KB for project files |
+| Antigravity | 24,000 bytes per file, imports included | 12,729 bytes |
+| Claude Code | Under 200 lines per file (guidance, not a cutoff) | 254 lines; the always-on core is 105 |
+| Cursor | Focused rules under 500 lines | 254 lines |
 
 A host that reaches the file twice, through `~/CLAUDE.md` and through the
 `~/.claude/CLAUDE.md` import, loads it twice. A project `AGENTS.md` above about
