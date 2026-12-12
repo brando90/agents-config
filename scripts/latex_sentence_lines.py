@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reformat LaTeX prose to one sentence per line.
 
-Rule: writing/ml_research/ml_research_writing.md § "LaTeX Source Layout".
+Rule: skills/ml-research-writing/SKILL.md § "LaTeX Source Layout".
 
 The rewrite is whitespace-only: it splits prose lines at sentence ends and
 joins hard-wrapped lines inside a paragraph, so the typeset PDF is unchanged.

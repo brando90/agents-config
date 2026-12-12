@@ -18,7 +18,7 @@ Use this workflow when the user says anything like:
 - "Create the full launch stack."
 - "Make a project page like HourVideo / Grafting / GPIC."
 
-For the X thread, follow Trigger Rule 32 (`~/agents-config/writing/ml_research/write-tweet-thread.md`, voice reference `~/agents-config/workflows/tweprints.md`); for LinkedIn, Trigger Rule 33. Load `~/agents-config/workflows/blog-posts.md` for a SAIL/lab-style post, or `~/agents-config/writing/blog/` for Brando's personal blog.
+For the X thread, follow Trigger Rule 32 (`~/agents-config/skills/write-tweet-thread/SKILL.md`, voice reference `~/agents-config/workflows/tweprints.md`); for LinkedIn, Trigger Rule 33. Load `~/agents-config/workflows/blog-posts.md` for a SAIL/lab-style post, or `~/agents-config/writing/blog/` for Brando's personal blog.
 
 ---
 

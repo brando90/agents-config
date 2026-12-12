@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/machine/sherlock.md>
 
-**TLDR:** Stanford's shared Slurm cluster, run by Stanford Research Computing (SRCC): Duo login reused through one SSH ControlMaster socket, every computation through Slurm, `$SCRATCH` purged after 90 days, no Anaconda, sponsored research only. For unattended agent commands and the distinction between fresh Duo login and existing authenticated access, start with [reusable agent access](sherlock-agent-access.md); for Slurm mail follow [Trigger Rule 78](../rules/hosts.md#trigger-rule-78).
+**TLDR:** Stanford's shared Slurm cluster, run by Stanford Research Computing (SRCC): Duo login reused through one SSH ControlMaster socket, every computation through Slurm, `$SCRATCH` purged after 90 days, no Anaconda, sponsored research only. For unattended agent commands and the distinction between fresh Duo login and existing authenticated access, start with [reusable agent access](sherlock-agent-access.md); for Slurm mail follow [Trigger Rule 78](../skills/snap-access/references/snap.md#trigger-rule-78).
 
 Load-balanced login nodes, Slurm for all compute, Lustre (parallel filesystem) `$SCRATCH`, NFS (Network File System) `$HOME`/`$GROUP_HOME`. Account: `brando9`, PI (principal investigator) group: Sanmi Koyejo. Account created 10-15-2026. **Shell: bash** (`~/.bashrc`).
 
@@ -265,7 +265,7 @@ uv pip install -r requirements.txt
 
 | Situation | Pick |
 |:--|:--|
-| Need a GPU now and SNAP's Koyejo nodes are busy | Sherlock `gpu` (16 GPUs/user cap) or `dev` for a quick test; also [Rule 75](../rules/workers.md#trigger-rule-75): try every reachable cluster |
+| Need a GPU now and SNAP's Koyejo nodes are busy | Sherlock `gpu` (16 GPUs/user cap) or `dev` for a quick test; also [Rule 75](../skills/compute-launch/references/compute.md#trigger-rule-75): try every reachable cluster |
 | Long-running agent sessions, tmux, Vals/Claude CLI profiles already set up | SNAP (see [snap.md](snap.md)) |
 | Many independent CPU jobs (sweeps, evals at $0) | Sherlock `normal` (thousands of cores, 2-day jobs, 7 with `--qos=long`) |
 | Jobs needing > 256 GB RAM | Sherlock `bigmem` |

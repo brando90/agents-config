@@ -330,7 +330,7 @@ ls -lt ~/dfs/job_queue/watchers/
 
 ## Keep the editor checkout current
 
-**Follow [Rule 46](../rules/hosts.md#trigger-rule-46) for local catch-up.**
+**Follow [Rule 46](../skills/repo-publish-remote/references/remote-workers.md#trigger-rule-46) for local catch-up.**
 Remote workers finish and publish independently while the laptop sleeps.
 
 1. **Use one dispatcher catch-up schedule**, normally every 30 minutes. Verify the

@@ -32,4 +32,6 @@ in the paper. Mark missing evidence explicitly in working drafts.
 Revise the existing introduction when given a project directory. Treat a
 single manuscript file as context for a fresh draft. Report the paragraph
 mapping, unresolved citations, changed files and build status under the
-[paper build rule](../../rules/writing.md#trigger-rule-35).
+[paper build rule](../../skills/paper-build/references/paper-build.md#trigger-rule-35).
+
+**Rule aliases:** [Trigger Rule 21](../../skills/write-intro/references/intro-trigger.md#trigger-rule-21).

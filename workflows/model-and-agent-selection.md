@@ -4,7 +4,7 @@
 
 **TLDR:** For new, unpinned model-calling workloads, select the evaluated system by relevant measured quality and total task cost. Use existing evidence first, validate judges for their actual role, and spend only on the smallest authorized comparison that informs the next decision. Preserve frozen experiments, required acceptance models and funding limits.
 
-Brando requested this guidance on 10-22-2026 for artificial-intelligence judges, evaluations and other foundation-model (FM) calls. It concerns selecting and evaluating existing systems, not assuming that model training is feasible or needed. Read with [Hard Rule 8](../rules/safety-and-models.md#hard-rule-8), [Guideline 19](../rules/research.md#guideline-rule-19) and the project's scientific protocol.
+Brando requested this guidance on 10-22-2026 for artificial-intelligence judges, evaluations and other foundation-model (FM) calls. It concerns selecting and evaluating existing systems, not assuming that model training is feasible or needed. Read with [Hard Rule 8](../skills/model-budget/references/model-and-budget.md#hard-rule-8), [Guideline 19](../skills/model-budget/references/model-and-budget.md#guideline-rule-19) and the project's scientific protocol.
 
 ## Select for the decision and capability
 

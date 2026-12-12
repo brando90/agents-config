@@ -32,4 +32,4 @@
 
 - When starting or reframing a paper (Trigger Rule 13), state which template(s) the paper follows in its planning doc or `README.md`, and keep the abstract/introduction (Trigger Rules 21-22) consistent with that choice.
 - Mixed contributions: name the primary template and treat the others as supporting evidence rather than co-equal claims.
-- Open follow-ups: discuss the templates as a group and decide which fit current projects; consider folding template guidance into [`ml_research_writing.md`](ml_research_writing.md) once the lab has tried it on a draft.
+- Open follow-ups: discuss the templates as a group and decide which fit current projects; consider folding template guidance into [`ml_research_writing.md`](../../skills/ml-research-writing/SKILL.md) once the lab has tried it on a draft.

@@ -24,3 +24,5 @@ Save the draft beside the paper's other launch materials. Flag uncertain
 credits and missing links. Keep any [companion thread](../../skills/write-tweet-thread/SKILL.md)
 with the same paper for review. Send only when authorized. Leave posting
 to the authors.
+
+**Rule aliases:** [Trigger Rule 33](../../skills/write-linkedin-post/references/linkedin.md#trigger-rule-33).

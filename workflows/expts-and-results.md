@@ -6,26 +6,26 @@
 experiment. Use one dated folder for its code, evidence and reports.
 
 - Name active folders `experiments/<NN>_<descriptive_setup>_start_<DDMonYYYY>/`.
-  Add an end date when [archiving](../rules/research.md#trigger-rule-88).
+  Add an end date when [archiving](../skills/experiment-dates/references/lifecycle.md#trigger-rule-88).
 - Start `cc.md` with `**TLDR:**` and `PROTOCOL.md` with `## Scientific question (locked)`.
 - Keep the README, versioned sub-experiments and Markdown reports together.
   Use Weights & Biases (W&B) reports only when requested.
 - Follow the allocation and notification sections below. Apply current
-  [result](../rules/services.md#trigger-rule-14) and [run](../rules/services.md#trigger-rule-70)
+  [result](../skills/mail/references/mail.md#trigger-rule-14) and [run](../skills/mail/references/mail.md#trigger-rule-70)
   rules even when older examples cover narrower cases.
 
 ## Requirements Checklist (quick reference)
 
 Every **active experiment** must have the following; deferred proposals use the lightweight [ideas convention](#optional-research-ideas) instead:
 
-- [ ] **Numbered dated directory** — `experiments/<NN>_<descriptive_setup>_start_<DDMonYYYY>/` while active/paused, appending `_end_<DDMonYYYY>` when completed ([Rule 88](../rules/research.md#trigger-rule-88), [`skills/experiment-dates`](../skills/experiment-dates/SKILL.md)); unstarted `experiments/ideas/<descriptive_setup>/` proposals omit `_start_`/`_end_` until started
+- [ ] **Numbered dated directory** — `experiments/<NN>_<descriptive_setup>_start_<DDMonYYYY>/` while active/paused, appending `_end_<DDMonYYYY>` when completed ([Rule 88](../skills/experiment-dates/references/lifecycle.md#trigger-rule-88), [`skills/experiment-dates`](../skills/experiment-dates/SKILL.md)); unstarted `experiments/ideas/<descriptive_setup>/` proposals omit `_start_`/`_end_` until started
 - [ ] **Data and code together** — all experiment-specific material under its canonical home; shared-code/external-storage exceptions linked in its README ([details](#keep-data-and-code-together))
 - [ ] **Experiment-index row** — canonical home, setup/goal and current status in the project's existing index (normally `experiments/README.md`; ideas use their own index)
 - [ ] **README.md at root** — goal/hypothesis, decision criterion, structure tree, method, dependencies, status table
 - [ ] **Versioned sub-experiments** — `expt_v1/`, `expt_v2/`, … each self-contained with own agent prompt, scripts, and `results/` dir
 - [ ] **Full-set evaluation contract (solver/agent evaluations)** — frozen model × task × seed/repetition manifest, bounded completion/continuation procedure, durable execution, per-cell receipts and full-denominator reporting ([details](#uninterrupted-evaluation-of-the-full-declared-set))
 - [ ] **Agent prompt per version** — `cc.md` or `agents_vN.md` (paste-into-agent runnable prompt)
-- [ ] **Experiment-folder Markdown report** — the canonical reproducible record, with substantial findings also mirrored to Google under [Rule 16](../rules/responses.md#trigger-rule-16); save a `.md` report in the canonical experiment folder, normally `expt_vN/results/results_summary_<MM-DD-YYYY__HH-MM-SS>.md`, with findings, config, metrics, limitations, and relevant local artifact links
+- [ ] **Experiment-folder Markdown report** — the canonical reproducible record, with substantial findings also mirrored to Google under [Rule 16](../skills/doc-conventions/references/documents.md#trigger-rule-16); save a `.md` report in the canonical experiment folder, normally `expt_vN/results/results_summary_<MM-DD-YYYY__HH-MM-SS>.md`, with findings, config, metrics, limitations, and relevant local artifact links
 - [ ] **Stable `results.md` at experiment root** — created at launch, updated as meaningful evidence arrives, latest outcome + TLDRs and links to timestamped summaries (see § Results Storage)
 - [ ] **Dated resumable checkpoint for qualifying runs** — `CKPT_<task>.md` (CKPT means checkpoint), with real creation/update timestamps and the next resume step; apply [Trigger Rule 44](../INDEX_RULES.md) for long or dispatched runs
 - [ ] **QA review** — cross-agent correctness review before committing results (per `qa-correctness.md`)
@@ -92,7 +92,7 @@ Exceptions need a concrete reason and a pointer in the experiment README:
 
 This is a location rule, not a publication rule. Keep private/gold material ignored or access-controlled as required, and credentials in their existing secret store. Honor user moves and existing canonical homes; coordinate other owners before relocation, update live imports/configurations/links, and verify preserved contents. Frozen result paths and running checkouts remain unchanged until an appropriate coordinated move. This preference does not authorize a broad repository reorganization.
 
-**Results tables go in git (10-15-2026).** Commit every per-item results table an analysis or reported number reads, even for cluster runs; keep only bulky raw outputs external, withhold only rows a binding rule makes private (say which, why and until when), and never make a committed number depend on cluster access. See [Trigger Rule 39](../rules/research.md#trigger-rule-39).
+**Results tables go in git (10-15-2026).** Commit every per-item results table an analysis or reported number reads, even for cluster runs; keep only bulky raw outputs external, withhold only rows a binding rule makes private (say which, why and until when), and never make a committed number depend on cluster access. See [Trigger Rule 39](../skills/expt-folders/references/experiment-folders.md#trigger-rule-39).
 
 ## Optional Research Ideas
 
@@ -298,7 +298,7 @@ Rules:
 - Mark it `% Status: DRAFT` at the top so no one accidentally `\input{}`s it.
 - Reference the experiment's prompts, proposal, and data files in `%` comments.
 - When the draft is finalized, copy/adapt it into `paper_latex/` — the experiment dir keeps the historical draft.
-- Follow `~/agents-config/writing/ml_research/ml_research_writing.md` for writing style.
+- Follow `~/agents-config/skills/ml-research-writing/SKILL.md` for writing style.
 
 ---
 
@@ -334,7 +334,7 @@ Preserve the protocol's aggregation formula. The geometric mean of dataset-level
 
 Once a blocked stage becomes available, resume only the missing stages on the preserved inputs; do not rerun valid earlier stages. If an earlier result is invalidated, record the reason and rerun only the affected stages and dependents. Preserve task selection, model and judge settings, rubric, seeds, inputs, and other frozen scientific choices. The checkpoint under Rule 44 records the exact missing stage and resume command; the live results file records measured values, denominators, and blockers.
 
-Experiment-folder Markdown reports preserve partial progress and completed results; mirror meaningful human-facing findings to the relevant Google document or deck under [Rule 16](../rules/responses.md#trigger-rule-16). Use Weights & Biases (W&B) logging, dashboards, or Reports only when the user explicitly requests them. A configured account, available key, old helper, or historical URL is not a request. Dashboard credentials, availability, and external publication must not delay ordinary progress, completion, notifications, or handoff. Preserve existing report links and immutable publication receipts as historical evidence. This reporting rule does not waive compilation, provenance, correctness, reference-data, quality-assurance, acceptance, resource, permission, or spending requirements.
+Experiment-folder Markdown reports preserve partial progress and completed results; mirror meaningful human-facing findings to the relevant Google document or deck under [Rule 16](../skills/doc-conventions/references/documents.md#trigger-rule-16). Use Weights & Biases (W&B) logging, dashboards, or Reports only when the user explicitly requests them. A configured account, available key, old helper, or historical URL is not a request. Dashboard credentials, availability, and external publication must not delay ordinary progress, completion, notifications, or handoff. Preserve existing report links and immutable publication receipts as historical evidence. This reporting rule does not waive compilation, provenance, correctness, reference-data, quality-assurance, acceptance, resource, permission, or spending requirements.
 
 ---
 
@@ -350,7 +350,7 @@ Experiment-folder Markdown reports preserve partial progress and completed resul
 
 ## Local Experiment Reports
 
-**Experiment-folder Markdown (`.md`) reports are the canonical reproducible record**. Also mirror substantial findings to the relevant Google document or deck under [Rule 16](../rules/responses.md#trigger-rule-16) (Brando, 10-16-2026). Every reported research result also gets one dated, specifically titled Google Doc, with its link and the commit link in the message ([Rule 92](../rules/research.md#trigger-rule-92), Brando, 11-24-2026), and one `.tex` per result in the repo's LaTeX folder, built into the chronological mega tech report ([Rule 93](../rules/research.md#trigger-rule-93), [skill](../skills/mega-tech-report/SKILL.md), Brando, 11-24-2026). Save the report in the canonical experiment folder, normally the active version's `results/` folder (for example, `expt_v2/results/`). Use the experiment-root `results_summary/` folder only for cross-version rollups.
+**Experiment-folder Markdown (`.md`) reports are the canonical reproducible record**. Also mirror substantial findings to the relevant Google document or deck under [Rule 16](../skills/doc-conventions/references/documents.md#trigger-rule-16) (Brando, 10-16-2026). Every reported research result also gets one dated, specifically titled Google Doc, with its link and the commit link in the message ([Rule 92](../skills/expt-results/references/live-results.md#trigger-rule-92), Brando, 11-24-2026), and one `.tex` per result in the repo's LaTeX folder, built into the chronological mega tech report ([Rule 93](../skills/mega-tech-report/references/technical-report.md#trigger-rule-93), [skill](../skills/mega-tech-report/SKILL.md), Brando, 11-24-2026). Save the report in the canonical experiment folder, normally the active version's `results/` folder (for example, `expt_v2/results/`). Use the experiment-root `results_summary/` folder only for cross-version rollups.
 
 The local report must include:
 
@@ -549,7 +549,7 @@ TLDR-end: [<project>: <task>] <Verified outcome in 1–2 sentences; include a re
 ### Rules
 
 1. **Send only when Trigger Rule 14 fires.** Default QA, ordinary edits, routine experiment runs, and exploratory reads do not email by default.
-2. **Follow [Rule 26](../rules/services.md#trigger-rule-26).** Send to `brando.science@gmail.com`. Use only that address for BCC by default. Add other copies only on request.
+2. **Follow [Rule 26](../skills/mail/references/mail.md#trigger-rule-26).** Send to `brando.science@gmail.com`. Use only that address for BCC by default. Add other copies only on request.
 3. **Subject line** must include the experiment number, name, pass rate, and a short takeaway. Keep it scannable from a phone notification.
 4. **[PASS]/[FAIL] tags** on every individual item — Brando skims these first.
 5. **Exact model IDs** in the Config section — never "Claude" or "GPT", always the full ID.
@@ -616,7 +616,7 @@ TLDR-end: [<project>: <task>] <Verified outcome in 1–2 sentences; include a re
 ### Rules (explicitly tracked-task emails)
 
 1. **Send only for explicitly tracked significant tasks** — after the final commit/push/QA, not before.
-2. **Follow [Rule 26](../rules/services.md#trigger-rule-26).** Send to `brando.science@gmail.com`. Use only that address for BCC by default. Add other copies only on request.
+2. **Follow [Rule 26](../skills/mail/references/mail.md#trigger-rule-26).** Send to `brando.science@gmail.com`. Use only that address for BCC by default. Add other copies only on request.
 3. **Subject line** must be scannable from a phone lock screen — task in 5-8 words, outcome tag (DONE / PARTIAL / BLOCKED).
 4. **List every touched file** under WHAT CHANGED with a one-liner. No walls of prose.
 5. **Include commit SHAs and push status** so Brando can pull/verify from any machine.

@@ -33,4 +33,4 @@ Rules of use:
 - TinyVeriBench-256 and Tiny96 contain no IndustrySet tasks; they say nothing about IndustrySet. A TinyVeriBench-256 result does not establish a full-set result.
 - IRT (item response theory) was compared against stratified sampling in experiment 116; neither VB256 nor TinyVeriBench-256 was selected by IRT, and no learned selector tested there beat a random sample at both ends of the score (some were closer at the floor end and further at the high end).
 - For new API-served runs use VB256 first (VeriBench Rule, experiment 116); all 896 on an API model need Brando's explicit go. Free local open-weight runs may use either.
-- Saturation and bucket reporting: [Guideline 25](../rules/research.md#guideline-rule-25).
+- Saturation and bucket reporting: [Guideline 25](../skills/veribench-runs/references/veribench.md#guideline-rule-25).

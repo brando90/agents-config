@@ -28,4 +28,6 @@ for uncertainty and [use one term per concept](../../skills/scientific-terminolo
 
 Preserve the project's macros, citation keys and file structure. Keep one
 sentence per source line. After a substantive edit, follow the
-[build and verification steps](../../rules/writing.md#trigger-rule-35).
+[build and verification steps](../../skills/paper-build/references/paper-build.md#trigger-rule-35).
+
+**Rule aliases:** [Trigger Rule 13](../../skills/ml-research-writing/references/paper-work.md#trigger-rule-13).

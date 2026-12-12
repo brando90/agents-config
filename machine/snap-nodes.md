@@ -4,7 +4,7 @@
 
 **Google companion:** <https://docs.google.com/document/d/1wNmYbPQp-HlfaAonAcyjyPQ4oscSMp638isJQ1yO_8o/edit>
 
-**TLDR:** Five nodes are open to Brando with no Slurm: `skampere1-3` and `mercury1-2` (start jobs with `nohup` or `tmux`, only on idle GPUs). The other 17 GPU nodes and the CPU servers (`rambo`, `trinity`, `furiosa`, `madmax2-4,6,7`) are closed behind a Slurm account he lacks; `ilc.stanford.edu` accepts his login, so Slurm is one approval away. Proposal (10-22-2026): build our own GPU-claiming queue on the five open nodes now, and ask CS IT for the Slurm account only when he says so. When a run is blocked on one cluster, [Trigger Rule 75](../rules/workers.md#trigger-rule-75) still applies: try every reachable cluster yourself.
+**TLDR:** Five nodes are open to Brando with no Slurm: `skampere1-3` and `mercury1-2` (start jobs with `nohup` or `tmux`, only on idle GPUs). The other 17 GPU nodes and the CPU servers (`rambo`, `trinity`, `furiosa`, `madmax2-4,6,7`) are closed behind a Slurm account he lacks; `ilc.stanford.edu` accepts his login, so Slurm is one approval away. Proposal (10-22-2026): build our own GPU-claiming queue on the five open nodes now, and ask CS IT for the Slurm account only when he says so. When a run is blocked on one cluster, [Trigger Rule 75](../skills/compute-launch/references/compute.md#trigger-rule-75) still applies: try every reachable cluster yourself.
 
 Server list: <https://ilwiki.stanford.edu/doku.php?id=snap-servers:snap-servers> (it refused the assistant's connection on 10-22, so the node names come from the overview text Brando pasted).
 

@@ -76,7 +76,7 @@ The project's `CLAUDE.md` and `AGENTS.md` should still contain the standing publ
 > Do not create branches or pull requests for that work. Shared files such as
 > `README.md`, `AGENTS.md`, `CLAUDE.md` and the manuscript stay where they belong.
 
-The detailed procedure is [Trigger Rule 81](../rules/maintenance.md#trigger-rule-81). Do not replace it with a feature branch or a pull request.
+The detailed procedure is [Trigger Rule 81](../skills/repo-publish/references/publish-to-main.md#trigger-rule-81). Do not replace it with a feature branch or a pull request.
 
 The project's `CLAUDE.md` should still contain:
 - Project overview and architecture

@@ -16,18 +16,18 @@ By [Brando Miranda](https://brando90.github.io/brandomiranda/). [Contributions w
 3. Use [CATALOG.md](CATALOG.md) for task-specific references. When editing any
    instructions, follow the [writing guide](docs/instruction-audit/README.md#write-agent-instructions).
 
-For research, [sync findings](rules/responses.md#trigger-rule-16), keep
-[daily decks](workflows/daily-research-slides.md) separate and
-[notify Brando once](rules/services.md#trigger-rule-14).
+For research, [sync findings](skills/doc-conventions/references/documents.md#trigger-rule-16), keep
+[daily decks](skills/daily-research-slides/SKILL.md) separate and
+[notify Brando once](skills/mail/references/mail.md#trigger-rule-14).
 
 ## agent-sync (`brando90/agent-sync`)
 
 | What | Where |
 |---|---|
 | Reusable instructions, skills and dotfiles | This public repository |
-| Priorities, project state, requests and the task log | Private [agent-sync](https://github.com/brando90/agent-sync) under [Rule 71](rules/services.md#trigger-rule-71) |
+| Priorities, project state, requests and the task log | Private [agent-sync](https://github.com/brando90/agent-sync) under [Rule 71](skills/shared-state/references/agent-sync.md#trigger-rule-71) |
 | Source files, compiled papers and project `SYNC.md` | The project repository |
-| Human-readable copies | [Agent Sync on Drive](https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6) under [Rule 95](rules/services.md#trigger-rule-95) |
+| Human-readable copies | [Agent Sync on Drive](https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6) under [Rule 95](skills/google-workspace/references/google.md#trigger-rule-95) |
 
 Log the Drive link in the private repository. Keep unpublished work out of
 this public one. See the [shared state workflow](workflows/agent-sync.md)

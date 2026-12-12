@@ -3,13 +3,13 @@
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/workflows/reliable-agent-dispatch.md>
 
 **TLDR:** Before dispatch, name an owner, budget through verification and
-test the recovery path. Follow [Rule 48](../rules/workers.md#trigger-rule-48)
+test the recovery path. Follow [Rule 48](../skills/worker-recovery/references/limits-and-recovery.md#trigger-rule-48)
 for all providers, local and remote.
 
 - **Every launch.** Set and verify full access and routine approval bypass
   on the actual host. Use `codex exec --dangerously-bypass-approvals-and-sandbox`,
   verified `clauded` wrappers or a documented equivalent. Include this in
-  each brief. For SNAP, include [Rule 51’s exact line](../rules/hosts.md#trigger-rule-51).
+  each brief. For SNAP, include [Rule 51’s exact line](../skills/worker-dispatch/references/dispatch.md#trigger-rule-51).
   Recover stalled workers with a checkpoint and one writer. Preserve platform
   limits, user scope, spending caps and secrets.
 - **Measured evaluations.** Follow [Rule 61](expts-and-results.md#uninterrupted-evaluation-of-the-full-declared-set).
@@ -59,7 +59,7 @@ and funding before use. Never create or borrow accounts under this authorization
 3. If evidence is missing, mark it unknown and use another verified route or
    report the specific gap. Never buy credits, enable automatic top-ups or
    uncapped overages, change plans or raise limits. This credit authorization
-   does not cover direct provider keys. Apply [Hard Rule 9](../rules/safety-and-models.md#hard-rule-9)
+   does not cover direct provider keys. Apply [Hard Rule 9](../skills/model-budget/references/model-and-budget.md#hard-rule-9)
    separately. Reviews remain [subscription-only](qa-correctness.md#hard-rule-cli-only-no-api-keys).
 
 Estimate the next bounded phase from a small representative run or recent comparable work. Include prompt/context size, number of model calls, concurrency, expected retries, review, repair and publication. Record an interval or unknown estimate, not an invented completion percentage. Reserve room for the master, required reviewers and final integration. A read-only usage check is preferable to repeated token-spending probes; the first useful bounded unit can verify runtime entitlement.
@@ -159,11 +159,11 @@ At a real blocker, continue independent authorized deterministic work, preserve 
 
 ## 6. Notify once per meaningful change and verify landing
 
-For an unattended dispatch, maintain a durable repository event and use the task's authorized master/user notification channels. Existing Rule 48 notification authorization applies unless the task restricts it; an explicit no-email instruction wins, and account handoff adds no new notification authorization. For authorized email, follow [Rule 26](../rules/services.md#trigger-rule-26). A switch notice can cover its preceding warning; deduplicate by job/incident/state and do not notify on unchanged polls. Include what stopped, actual old/new account/provider/model/effort, verified replacement state, completed/remaining work, checkpoint link and any required human action. A queued master message alone is not user delivery while the master sleeps.
+For an unattended dispatch, maintain a durable repository event and use the task's authorized master/user notification channels. Existing Rule 48 notification authorization applies unless the task restricts it; an explicit no-email instruction wins, and account handoff adds no new notification authorization. For authorized email, follow [Rule 26](../skills/mail/references/mail.md#trigger-rule-26). A switch notice can cover its preceding warning; deduplicate by job/incident/state and do not notify on unchanged polls. Include what stopped, actual old/new account/provider/model/effort, verified replacement state, completed/remaining work, checkpoint link and any required human action. A queued master message alone is not user delivery while the master sleeps.
 
 Validate only the authorized delivery path before launch; record actual delivery success or failure. If it is unavailable, use another already-authorized user channel or keep a pending receipt; never add email to a task that forbids it. A failed notification never erases an otherwise verified landing. No collaborator messages are authorized here. Completion notices still follow Rule 46; do not send a second completion email for the documentation-only landing record.
 
-`DONE` requires the requested outputs, relevant deterministic checks, required review, verified merge/publication to `main`, its durable completion record, and temporary-checkout cleanup under [Rule 19](../rules/maintenance.md#trigger-rule-19). Record any retained active or unresolved checkout and its owner explicitly; hiding or archiving a full copy is not completed cleanup. Report notification delivery separately. A completed agent turn, a submitted pull request, a launch receipt, a quota reset or a provider switch is not task completion. The master reconciles every strand and reports what finished, what continues and what is blocked, with evidence and freshness.
+`DONE` requires the requested outputs, relevant deterministic checks, required review, verified merge/publication to `main`, its durable completion record, and temporary-checkout cleanup under [Rule 19](../skills/repo-leftovers/references/leftovers.md#trigger-rule-19). Record any retained active or unresolved checkout and its owner explicitly; hiding or archiving a full copy is not completed cleanup. Report notification delivery separately. A completed agent turn, a submitted pull request, a launch receipt, a quota reset or a provider switch is not task completion. The master reconciles every strand and reports what finished, what continues and what is blocked, with evidence and freshness.
 
 ## Dispatch manifest fields
 

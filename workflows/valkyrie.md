@@ -38,7 +38,7 @@ Before admitting work, verify host/client revision, Tracker, organization, provi
 
 ## One large paid experiment at a time
 
-Before starting, resuming or retrying a run, follow [Trigger Rule 72](../rules/services.md#trigger-rule-72): the shared `valk` wrappers refuse a large launch while another experiment has unfinished work, and only Brando approves running two at once.
+Before starting, resuming or retrying a run, follow [Trigger Rule 72](../skills/eval-runs/references/evaluation-runs.md#trigger-rule-72): the shared `valk` wrappers refuse a large launch while another experiment has unfinished work, and only Brando approves running two at once.
 
 ## Official sources by task
 

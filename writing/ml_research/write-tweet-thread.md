@@ -26,3 +26,5 @@ over 280 characters. Recount after edits and return the counts.
 Save a review draft with the alternate hooks. Flag anonymous submissions
 and missing public links. Send for review only when authorized and leave
 publication to the authors.
+
+**Rule aliases:** [Trigger Rule 32](../../skills/write-tweet-thread/references/thread.md#trigger-rule-32).

@@ -2,7 +2,7 @@
 
 **TLDR:** Rylan Schaeffer (author of the Stanford-LaTeX-Poster-Template) names the three essential parts of a high-quality ML poster — motivation, clear intuitive results, takeaway — and the governing audience model: people walk past posters exhausted, so make the poster "so stupidly obvious," carrying content in figures rather than text.
 
-**Provenance:** Screenshot of a WhatsApp conversation between Brando Miranda and Rylan Schaeffer, 2026-07-03 (6:41–6:44 PM). Original image: [`whatsapp_rylan_poster_advice.png`](whatsapp_rylan_poster_advice.png) (upload path at save time: `~/.claude/uploads/53f73d66-501a-470c-a3c6-442528f62200/48b8a9f4-27634.png`). An unrelated personal exchange at the top of the thread is intentionally omitted. Consumed by [`../write-poster.md`](../write-poster.md).
+**Provenance:** Screenshot of a WhatsApp conversation between Brando Miranda and Rylan Schaeffer, 2026-07-03 (6:41–6:44 PM). Original image: [`whatsapp_rylan_poster_advice.png`](whatsapp_rylan_poster_advice.png) (upload path at save time: `~/.claude/uploads/53f73d66-501a-470c-a3c6-442528f62200/48b8a9f4-27634.png`). An unrelated personal exchange at the top of the thread is intentionally omitted. Consumed by [`../write-poster.md`](../../../skills/write-poster/SKILL.md).
 
 ## Transcript (poster-relevant portion)
 

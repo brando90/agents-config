@@ -27,3 +27,5 @@ Check each image, document and relative link. Open the GitHub issue from
 `issue.md`, commit only this packet's files, push to `main` and verify
 `origin/main`. Put the verified issue link in both the packet and the
 question index.
+
+**Rule aliases:** [Trigger Rule 29](../skills/question-screenshot-ingest/references/q-go.md#trigger-rule-29).

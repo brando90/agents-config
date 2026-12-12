@@ -1,5 +1,5 @@
 # Brando Personal Blog Writing Guide
-**TLDR:** Voice, structure, and editing guide for turning Brando's rough ideas into sharp personal blog posts. Use this with `~/agents-config/writing/blog/rules.md`; use `~/agents-config/writing/blog/write-blog-post.md` when executing a full draft or edit.
+**TLDR:** Voice, structure, and editing guide for turning Brando's rough ideas into sharp personal blog posts. Use this with `~/agents-config/writing/blog/rules.md`; use `~/agents-config/skills/write-blog-post/SKILL.md` when executing a full draft or edit.
 
 ---
 
@@ -230,6 +230,6 @@ Before publishing or handing back a file:
 ## Relationship To Other Writing Docs
 
 - Use `~/agents-config/writing/blog/rules.md` as the compact checklist.
-- Use `~/agents-config/writing/blog/write-blog-post.md` for full execution from rough ideas to draft.
+- Use `~/agents-config/skills/write-blog-post/SKILL.md` for full execution from rough ideas to draft.
 - Use `~/agents-config/workflows/blog-posts.md` only for SAIL-style research lab blog posts; it has different structure and artifact expectations.
-- Use `~/agents-config/writing/ml_research/ml_research_writing.md` when the work becomes a top-venue paper, not a personal blog post.
+- Use `~/agents-config/skills/ml-research-writing/SKILL.md` when the work becomes a top-venue paper, not a personal blog post.

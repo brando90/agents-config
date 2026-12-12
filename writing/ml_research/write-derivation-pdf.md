@@ -22,5 +22,7 @@ empirical advantage that still needs a comparison.
 
 Compile twice and render every page. Verify the notation, line breaks
 and margins. Check the Markdown rendering and follow the
-[delivery rule](../../rules/writing.md#trigger-rule-91) for the dated
+[delivery rule](../../skills/write-derivation-pdf/references/math-delivery.md#trigger-rule-91) for the dated
 source, Markdown and PDF. Lead with the verified PDF link.
+
+**Rule aliases:** [Trigger Rule 91](../../skills/write-derivation-pdf/references/math-delivery.md#trigger-rule-91).

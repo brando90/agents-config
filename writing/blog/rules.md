@@ -1,5 +1,5 @@
 # Brando Blog Rules
-**TLDR:** Mandatory checklist for drafting or revising Brando's personal blog posts. Load this with `~/agents-config/writing/blog/blog_writing.md` and `~/agents-config/writing/blog/write-blog-post.md` whenever rough ideas need to become a polished post for `~/brandomiranda/`.
+**TLDR:** Mandatory checklist for drafting or revising Brando's personal blog posts. Load this with `~/agents-config/writing/blog/blog_writing.md` and `~/agents-config/skills/write-blog-post/SKILL.md` whenever rough ideas need to become a polished post for `~/brandomiranda/`.
 
 ---
 

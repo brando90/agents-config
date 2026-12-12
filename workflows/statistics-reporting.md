@@ -51,7 +51,7 @@ Never treat correlated items as independent, present model-generated labels as h
 
 ## Keep papers and experiment records consistent
 
-The experiment's committed receipts and Markdown report (`results.md`, `RESULTS_<topic>.md`) are the source of truth. The paper reports the same numbers and cites their source in a `% Provenance:` comment beside them. When a receipt changes or is superseded, update the paper in the same change, and the other way round; the two must never disagree. See the [ML research writing guide](../writing/ml_research/ml_research_writing.md) § Scientific Rigor, items 1, 10 and 11.
+The experiment's committed receipts and Markdown report (`results.md`, `RESULTS_<topic>.md`) are the source of truth. The paper reports the same numbers and cites their source in a `% Provenance:` comment beside them. When a receipt changes or is superseded, update the paper in the same change, and the other way round; the two must never disagree. See the [ML research writing guide](../skills/ml-research-writing/SKILL.md) § Scientific Rigor, items 1, 10 and 11.
 
 ## Worked example: VeriBench's formal-specification-coverage judge (09-30-2026)
 
@@ -83,10 +83,10 @@ limitation, consequence or next test. Include both verified links when available
 - Keep the decisive caveat in the summary. Put full tables, 95% intervals,
   resampling units, p-values or `p-val=n/a`, bias, repeat variability,
   source conditions and methods in the reports.
-- Reuse [existing reports and Google companions](../rules/responses.md#trigger-rule-16).
+- Reuse [existing reports and Google companions](../skills/doc-conventions/references/documents.md#trigger-rule-16).
   Preserve access restrictions. Identify missing links. On slides, show the
   conclusion and caveats. Put calculations in notes or an appendix.
-- Include a [copy-ready draft](../rules/responses.md#hard-rule-4) for the collaborator
+- Include a [copy-ready draft](../skills/reply-format/references/reply-format.md#hard-rule-4) for the collaborator
   in Brando’s voice. Use one or two sentences with the finding and key caveat.
   Get authorization before sending.
 

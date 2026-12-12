@@ -3,12 +3,12 @@
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/workflows/agent-sync.md>
 
 **TLDR:** Put shared state in private `brando90/agent-sync`, project facts in
-`SYNC.md` and human-readable copies in Drive. Follow [Rule 71](../rules/services.md#trigger-rule-71)
+`SYNC.md` and human-readable copies in Drive. Follow [Rule 71](../skills/shared-state/references/agent-sync.md#trigger-rule-71)
 at task start and finish.
 
 ## Human-readable artifacts (Google Drive)
 
-When saving or looking for a file, follow [Rule 95](../rules/services.md#trigger-rule-95).
+When saving or looking for a file, follow [Rule 95](../skills/google-workspace/references/google.md#trigger-rule-95).
 Keep the project original in Git and save the reader’s copy in
 [Drive](https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6).
 Record its link in the log. Before reporting a missing artifact, check the

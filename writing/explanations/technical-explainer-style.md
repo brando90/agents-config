@@ -23,3 +23,5 @@ reveals the idea, consider an [interactive explanation](../../skills/interactive
 For a mathematical walkthrough, follow the [derivation workflow](../../skills/write-derivation-pdf/SKILL.md).
 Switch to the [paper conventions](../../skills/ml-research-writing/SKILL.md) when
 the destination is a manuscript.
+
+**Rule aliases:** [Trigger Rule 60](../../skills/technical-explainer-style/references/teaching.md#trigger-rule-60).

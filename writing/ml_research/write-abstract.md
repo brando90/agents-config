@@ -67,4 +67,6 @@ Voice is how you sound on the page. Imagine a colleague asking, “What did you 
 
 Aim for one paragraph of about 150 words, subject to venue limits. Keep the move labels in the [LaTeX comments](../../skills/write-abstract/references/latex.md). In plain text, omit the labels. Offer two or three alternate openings separately unless the author wants only the abstract.
 
-Revise in place for a project directory. Treat a single manuscript as context unless the author asks for edits. Follow its terminology and [rebuild after substantive LaTeX edits](../../rules/writing.md#trigger-rule-35).
+Revise in place for a project directory. Treat a single manuscript as context unless the author asks for edits. Follow its terminology and [rebuild after substantive LaTeX edits](../../skills/paper-build/references/paper-build.md#trigger-rule-35).
+
+**Rule aliases:** [Trigger Rule 22](../../skills/write-abstract/references/abstract-trigger.md#trigger-rule-22).

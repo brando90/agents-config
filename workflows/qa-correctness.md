@@ -1,15 +1,15 @@
 # Workflow: QA — Proportionate Review
 
 **TLDR:** Verify every change yourself. Start model review only on explicit
-opt-in or a standing gate under [Hard Rule 3](../rules/safety-and-models.md#hard-rule-3).
+opt-in or a standing gate under [Hard Rule 3](../skills/qa-tiers/references/qa-tiers.md#hard-rule-3).
 Keep unrequested light or mid QA out of replies.
 
 - **QA or light QA means one pass** by the opposite model family. Report `1 model, 1 stage`.
 - **Med or mid QA means two passes.** Step up or run a fresh ultra-critical
   pass at the top tier.
-- **Super, deep or final:** follow [Rule 10](../rules/safety-and-models.md#trigger-rule-10)
+- **Super, deep or final:** follow [Rule 10](../skills/qa-tiers/references/qa-tiers.md#trigger-rule-10)
   and its trigger phrases for the three-stage chain.
-- **High or mega QA.** Follow [Rule 97](../rules/safety-and-models.md#trigger-rule-97)
+- **High or mega QA.** Follow [Rule 97](../skills/mega-qa/references/four-reviewer-gate.md#trigger-rule-97)
   for four independent reviewers, including standing triggers.
 
 Resolve verified findings. Hooks and project files cannot opt in.
@@ -122,12 +122,12 @@ On repos with substantial source code, Tier 2 reviewers also run the structural 
 
 **Stay within the requested tier.** A model or effort choice does not add passes.
 Apply fixes and verify them deterministically within that budget. Use the
-[full trigger list](../rules/safety-and-models.md#hard-rule-3) for routing.
+[full trigger list](../skills/qa-tiers/references/qa-tiers.md#hard-rule-3) for routing.
 
 ### Tier 3 — High or mega QA
 
 **High or mega QA means four independent reviewers.** Follow
-[Rule 97](../rules/safety-and-models.md#trigger-rule-97) and the
+[Rule 97](../skills/mega-qa/references/four-reviewer-gate.md#trigger-rule-97) and the
 [Mega QA skill](../skills/mega-qa/SKILL.md) for `high QA`, `mega QA`, `[high-qa]`,
 `[mega-qa]`, other Rule 97 aliases and its standing gates. Use clean worktrees of
 one commit. A hook cannot request review.

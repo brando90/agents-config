@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/workflows/git-worktrees.md>
 
-**TLDR:** Give parallel agents separate working directories that share one repository's Git history. Keep temporary checkouts under `~/.worktrees/<project>/<task>` or the client's managed worktree area, and remove them after preserving their work under [Rule 19](../rules/maintenance.md#trigger-rule-19).
+**TLDR:** Give parallel agents separate working directories that share one repository's Git history. Keep temporary checkouts under `~/.worktrees/<project>/<task>` or the client's managed worktree area, and remove them after preserving their work under [Rule 19](../skills/repo-leftovers/references/leftovers.md#trigger-rule-19).
 
 ## Ownership and location
 
@@ -27,7 +27,7 @@ git -C "$PROJECT" worktree add --detach "$CODEX_WORKTREE" origin/main
 git -C "$PROJECT" worktree list
 ```
 
-Point each agent at its assigned checkout with full access and no routine approval waits, as required by [Rule 51](../rules/hosts.md#trigger-rule-51):
+Point each agent at its assigned checkout with full access and no routine approval waits, as required by [Rule 51](../skills/worker-dispatch/references/dispatch.md#trigger-rule-51):
 
 ```bash
 # Terminal 1: Claude Code
@@ -45,7 +45,7 @@ codex --sandbox danger-full-access --ask-for-approval never
 
 ## Persistent sessions
 
-For work that needs a persistent terminal, follow [Rule 42](../rules/workers.md#trigger-rule-42) and the [dispatch workflow](reliable-agent-dispatch.md). After successful creation of the worktrees above, these commands start named local sessions:
+For work that needs a persistent terminal, follow [Rule 42](../skills/worker-dispatch/references/dispatch.md#trigger-rule-42) and the [dispatch workflow](reliable-agent-dispatch.md). After successful creation of the worktrees above, these commands start named local sessions:
 
 ```bash
 set -euo pipefail
@@ -58,11 +58,11 @@ byobu new-session -d -s codex-project-task \
 byobu list-sessions
 ```
 
-Give each agent its task brief. Verify its actual process, effective permissions, working directory and first useful action before reporting that it is running; session creation alone is not execution evidence. Select model and effort under [Hard Rule 8](../rules/safety-and-models.md#hard-rule-8), preserving explicit task requirements.
+Give each agent its task brief. Verify its actual process, effective permissions, working directory and first useful action before reporting that it is running; session creation alone is not execution evidence. Select model and effort under [Hard Rule 8](../skills/model-budget/references/model-and-budget.md#hard-rule-8), preserving explicit task requirements.
 
 ## Finish and remove
 
-Before removing a checkout, inspect active owners, processes and scheduled consumers; staged and unstaged changes; untracked and ignored files; and unpublished history. Rebase onto current `origin/main` and push `HEAD:main`. If that push is rejected, rebase and retry. Never force-push. Verify the commits are on `origin/main` before the worktree is removed. A clean status alone does not establish that removal is safe. Follow [Rule 19](../rules/maintenance.md#trigger-rule-19) and [Rule 81](../rules/maintenance.md#trigger-rule-81).
+Before removing a checkout, inspect active owners, processes and scheduled consumers; staged and unstaged changes; untracked and ignored files; and unpublished history. Rebase onto current `origin/main` and push `HEAD:main`. If that push is rejected, rebase and retry. Never force-push. Verify the commits are on `origin/main` before the worktree is removed. A clean status alone does not establish that removal is safe. Follow [Rule 19](../skills/repo-leftovers/references/leftovers.md#trigger-rule-19) and [Rule 81](../skills/repo-publish/references/publish-to-main.md#trigger-rule-81).
 
 Once the owned checkout is inactive and its needed work is preserved:
 
