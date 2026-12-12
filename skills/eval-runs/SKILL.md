@@ -42,20 +42,19 @@ starting, resuming or retrying:
    validated task subset), scale only if the answer warrants it and say what a large
    launch teaches beyond it. Never start paid runs on your own to fill a matrix or repeat
    a finished measurement, saturated benchmarks included.
-2. **Above the project threshold** (VeriBench: $1,000 or 1,000 tasks per run), get the
-   user's explicit OK in chat. Stay well inside Vals's hard $10k limit with dashboard
+2. **Above the project spend threshold in your `eval-runs` settings,** get the user's
+   explicit OK in chat. Stay well inside the hard spend limit there, with dashboard
    visibility; temporary spend pauses and other Vals budgets also apply. For a large run,
-   estimate cost in the protocol or checkpoint from the latest per-task costs
-   (VeriBench's spend audits) and record actual charges afterward.
-3. **Pass every `valk`/`valkyrie` launch on SNAP or the user's Mac through the gate,**
-   VeriBench's `experiments/71_E2_valkyrie_harbor_vals_ai_eval_code/scripts/valk_legacy_compat.py`.
-   It reads the live run list across all hosts and projects on the account, groups
-   unfinished tasks by experiment and refuses a large launch (exit 75) while too many
-   other experiments run. A launch is large when proposed plus same-experiment unfinished
-   tasks exceed `LARGE_RUN_TASKS` (50); runs naming no tasks, resumes and retries always
-   count as large. An experiment is running at `OVERLAP_BUSY_TASKS` (25) unfinished
-   tasks, and `MAX_OTHER_EXPERIMENTS` (0) may run alongside. The gate's settings
-   directories are in your `eval-runs` settings.
+   estimate cost in the protocol or checkpoint from the latest per-task costs (the source
+   in your settings) and record actual charges afterward.
+3. **Pass every `valk`/`valkyrie` launch on SNAP or the user's Mac through the gate
+   script in your `eval-runs` settings.** It reads the live run list across all hosts and
+   projects on the account, groups unfinished tasks by experiment and refuses a large
+   launch (exit 75) while too many other experiments run. A launch is large when proposed
+   plus same-experiment unfinished tasks exceed `LARGE_RUN_TASKS`; runs naming no tasks,
+   resumes and retries always count as large. An experiment is running at
+   `OVERLAP_BUSY_TASKS` unfinished tasks, and `MAX_OTHER_EXPERIMENTS` may run alongside.
+   The gate limits and the gate's settings directories are in your `eval-runs` settings.
 4. **On refusal, queue.** Watch `valk run list --status in_progress` and launch after
    the other experiment finishes. Sequence complete experiments without shrinking the
    manifest, sampling tasks or dropping models. Never split a run or call the hosted

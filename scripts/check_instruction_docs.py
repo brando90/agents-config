@@ -185,6 +185,8 @@ def index_routes(index, root, errors):
         number, name = int(match[1]), match[2]
         if not (root / 'skills' / name / 'SKILL.md').is_file():
             errors.append(f'Index routes {kind} rule {number} to missing skill {name}')
+        if (kind, number) in routes:
+            errors.append(f'Index routes {kind} rule {number} more than once')
         routes[(kind, number)] = name
     return routes
 
@@ -260,7 +262,8 @@ def check_settings(root, section, errors):
     table = settings_table(root)
     expected = [(name, setting) for name, settings in blocks.items() for setting in settings]
     if table is None:
-        errors.append('skills/README.md has no Settings section')
+        if expected:
+            errors.append('skills/README.md has no Settings section')
     else:
         errors += [f'skills/README.md Settings table lacks {name}: {setting}' for name, setting in expected if (name, setting) not in table]
         errors += [f'skills/README.md Settings table lists {name}: {setting}, which CLAUDE.md lacks' for name, setting in table if (name, setting) not in expected]
@@ -303,12 +306,17 @@ def check_rules(root, routes, errors):
     for kind, expected in EXPECTED.items():
         if seen[kind] != expected:
             errors.append(f'{kind} coverage mismatch: missing={sorted(expected-seen[kind])}, extra={sorted(seen[kind]-expected)}')
+    definitions = {}
     for folder in skill_dirs(root):
         for reference in sorted((folder / 'references').glob('*.md')):
             for heading in RULE_HEADING.finditer(prose(reference.read_text())):
                 kind, number = heading[1].lower(), int(heading[2])
+                definitions.setdefault((kind, number), []).append(f'skills/{folder.name}/references/{reference.name}')
                 if number not in seen[kind]:
                     errors.append(f'skills/{folder.name}/references/{reference.name}: {kind} rule {number} has no rules/ alias')
+    for (kind, number), places in sorted(definitions.items()):
+        if len(places) > 1:
+            errors.append(f'{kind.title()} rule {number} is defined {len(places)} times: {", ".join(places)}')
     return rule_files, sum(map(len, seen.values()))
 
 
@@ -343,9 +351,8 @@ def check(root=ROOT):
     if not index_path.is_file():
         return errors, counts, 0, 0
     errors += check_skills(root) + check_skill_listing(root)
-    settings = sections.get('CLAUDE.md') or sections.get('AGENTS.md')
-    if settings:
-        counts['settings blocks'] = check_settings(root, settings, errors) + (0,)
+    settings = sections.get('CLAUDE.md') or sections.get('AGENTS.md') or ''
+    counts['settings blocks'] = check_settings(root, settings, errors) + (0,)
     routes = index_routes(prose(index_path.read_text()), root, errors)
     rule_files, rules = check_rules(root, routes, errors)
     paths = entries + [root / 'INDEX_RULES.md', root / 'CATALOG.md'] + rule_files

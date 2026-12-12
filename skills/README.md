@@ -123,6 +123,11 @@ A skill reads the block that its steps name (“your `mail` settings”); a valu
 | `devices` | Own contact name | None |
 | `doc-conventions` | Daily-deck time | None |
 | `eval-runs` | Gate settings directories | None |
+| `eval-runs` | Launch gate script | None, so ask before each launch |
+| `eval-runs` | Gate limits | None, so use the gate script's own defaults |
+| `eval-runs` | Project spend threshold | None, so ask before each Vals-paid run |
+| `eval-runs` | Hard spend limit | None, so ask |
+| `eval-runs` | Per-task cost source | None, so use the latest run records |
 | `google-workspace` | Agent Sync Drive folder | None |
 | `google-workspace` | Guest addresses | None |
 | `mail` | Sender | None |

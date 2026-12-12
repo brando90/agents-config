@@ -168,6 +168,17 @@ class InstructionDocsTests(unittest.TestCase):
         self.assertIn('Index routes hard rule 1 to missing skill ghost', errors)
         self.assertIn('Index does not route hard rule 1 to the alpha skill', errors)
 
+    def test_duplicate_index_route_is_detected(self):
+        self.replace_in('INDEX_RULES.md', '| 51 | When | `beta`: Action. |',
+                        '| 51 | When | `alpha`: Action. |\n| 51 | When | `beta`: Action. |')
+        self.assertIn('Index routes trigger rule 51 more than once', self.errors())
+
+    def test_duplicate_canonical_definition_under_another_skill_is_detected(self):
+        reference = self.root / 'skills/beta/references/contract.md'
+        reference.write_text(reference.read_text() + '\n## Hard Rule 1\n\nA second, contradictory definition.\n')
+        self.assertIn('Hard rule 1 is defined 2 times: skills/alpha/references/contract.md, '
+                      'skills/beta/references/contract.md', self.errors())
+
     def test_empty_rule_and_fenced_out_route_do_not_pass(self):
         reference = self.root / 'skills/alpha/references/contract.md'
         reference.write_text(reference.read_text().replace('Required action.', '', 1))
@@ -456,6 +467,13 @@ class InstructionDocsTests(unittest.TestCase):
         errors = self.errors()
         self.assertIn('beta reads your gamma settings, but CLAUDE.md has no `### gamma` block', errors)
         self.assertIn('CLAUDE.md: settings block beta is not read by any skill', errors)
+
+    def test_missing_settings_sections_do_not_hide_skill_pointers_or_readme_rows(self):
+        self.add_settings()
+        self.write_entries('# Entry\n', '')
+        errors = self.errors()
+        self.assertIn('alpha reads your alpha settings, but CLAUDE.md has no `### alpha` block', errors)
+        self.assertIn('skills/README.md Settings table lists alpha: Mail, which CLAUDE.md lacks', errors)
 
     def test_unresolved_settings_text_is_detected(self):
         self.add_settings()

@@ -42,9 +42,10 @@ Keep routine changes, quick edits, short commands, light reviews and pushes in c
 whatever their duration; email a push receipt only on request.
 
 **When launching a training or evaluation run, a `nohup`, `tmux`, `sbatch` or Modal
-job, or a task over about 15 minutes (15 if unsure),** email To and BCC the notification address in
-your `mail` settings, filling every field [Rule 70](references/mail.md#trigger-rule-70) lists;
-inline it in prompts for clients without repo access:
+job, or a task expected to take more than roughly 15–30 minutes (use 15 if uncertain),**
+email To and BCC the notification address in your `mail` settings, filling every field
+[Rule 70](references/mail.md#trigger-rule-70) lists; inline it in prompts for clients
+without repo access:
 - **At launch:** subject `[RUN START] <short run name>`; 2-5 plain lines;
   `account-unverified` for an unverified launcher, `unavailable` for unmeasured cost.
 - **At completion:** after reading final metrics, verifying outputs and pushing, send

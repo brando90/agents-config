@@ -134,6 +134,11 @@ Each skill reads its own block. A skill with no block needs no settings.
 ### eval-runs
 
 - **Gate settings directories:** `~/.config/valkyrie-hosted/` on Mac, `/dfs/scratch0/brando9/.config/valkyrie-hosted/` on SNAP.
+- **Launch gate script:** VeriBench's `experiments/71_E2_valkyrie_harbor_vals_ai_eval_code/scripts/valk_legacy_compat.py`.
+- **Gate limits:** `LARGE_RUN_TASKS` 50, `OVERLAP_BUSY_TASKS` 25, `MAX_OTHER_EXPERIMENTS` 0.
+- **Project spend threshold:** VeriBench, $1,000 or 1,000 tasks per run.
+- **Hard spend limit:** Vals's $10k limit, with dashboard visibility.
+- **Per-task cost source:** VeriBench's spend audits.
 
 ### google-workspace
 
