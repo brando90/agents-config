@@ -25,3 +25,5 @@ Preserve files pinned by a freeze manifest and historical receipts.
 Move the folder with Git, update live paths and verify the manifest hashes.
 Run the project checks and search for old paths again. Explain each
 reference that intentionally retains the old name.
+
+**Rule aliases:** [Trigger Rule 88](references/lifecycle.md#trigger-rule-88).

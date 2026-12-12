@@ -5,7 +5,7 @@
 
 Use the folder name to tell a reader when work began and whether the study is archived.
 Check `results.md` and live dependencies before choosing the name.
-[Experiment lifecycle](../../../rules/research.md#trigger-rule-88)
+[Experiment lifecycle](lifecycle.md#trigger-rule-88)
 
 <a id="1-classify-each-folder-and-verify-dates-zero-guessing"></a>
 
@@ -21,7 +21,7 @@ For live creation or closure, use today’s date in `America/Los_Angeles` unless
 source pins another date. Write a two-digit day, a title-case English month abbreviation and
 a four-digit year. For example, a one-day study takes `_start_09Nov2026_end_09Nov2026`, and
 a two-day study `_start_10Nov2026_end_11Nov2026`. Inside the folder, keep prose and file
-dates in `MM-DD-YYYY`. [Date formats](../../../rules/responses.md#trigger-rule-53)
+dates in `MM-DD-YYYY`. [Date formats](../../doc-conventions/references/documents.md#trigger-rule-53)
 
 For an existing folder,
 [trace its dates to the original study](historical-dates.md). An imported study
@@ -47,7 +47,7 @@ completion.
 If local main has unpushed private commits, perform the public rename in a detached worktree
 at `origin/main`. Remove the temporary worktree immediately after pushing and reconcile the
 local checkout without publishing the private commits.
-[Worktree cleanup](../../../rules/maintenance.md#trigger-rule-19)
+[Worktree cleanup](../../repo-leftovers/references/leftovers.md#trigger-rule-19)
 
 <a id="3-execute-rename-update-live-consumers-and-verify"></a>
 

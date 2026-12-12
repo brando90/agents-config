@@ -1,12 +1,12 @@
 # Daily research slides for Vals and Sanmi
 
-**Doc link:** <https://github.com/brando90/agents-config/blob/main/workflows/daily-research-slides.md>
+**Doc link:** <https://github.com/brando90/agents-config/blob/main/skills/daily-research-slides/references/guide.md>
 
 **TLDR:** Keep the Vals/Nikil and Sanmi decks separate, preserving each deck’s original title and two template slides plus about 2–3 dated research slides per audience per day and a weekday 5:30 p.m. Pacific refresh. Update the day’s existing slides from verified evidence; preserve detailed reasoning in notes or an archive and keep material caveats visible.
 
 ## Destinations and priority
 
-User decision: 10-18-2026, in lead chat `01a14659-06c8-7670-a8f0-d0ca378b4607`. This workflow extends [Rule 16](../../../rules/responses.md#trigger-rule-16); it does not change scientific protocols, budgets, access permissions or experiment ownership.
+User decision: 10-18-2026, in lead chat `01a14659-06c8-7670-a8f0-d0ca378b4607`. This workflow extends [Rule 16](../../doc-conventions/references/documents.md#trigger-rule-16); it does not change scientific protocols, budgets, access permissions or experiment ownership.
 
 | Audience | Existing deck | Scope |
 |---|---|---|
@@ -37,4 +37,4 @@ Selection effects, incomplete reviews, uncertainty that changes the conclusion, 
 
 After editing, read back the affected slide text, order, dates and notes, and inspect rendered slides when available. Verify the audience, links, unchanged original title and two templates at the front, 2–3-research-slide daily grouping, missing-result markings and preservation of unique historical details. Keep the linked Markdown report as the reproducible record and cross-link the Google destination.
 
-For a material research update, provide the verified deck/report links and the [1–2 sentence copy-ready collaborator message](../../../rules/responses.md#hard-rule-4) in Brando’s scientific, readable voice. Drafting slides or a message does not authorize sending a message to a person.
+For a material research update, provide the verified deck/report links and the [1–2 sentence copy-ready collaborator message](../../reply-format/references/reply-format.md#hard-rule-4) in Brando’s scientific, readable voice. Drafting slides or a message does not authorize sending a message to a person.

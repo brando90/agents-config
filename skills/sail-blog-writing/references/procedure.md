@@ -6,12 +6,12 @@ Give a machine learning reader outside the subfield a reason to care, one
 figure that makes the result visible, and a link to the evidence. Draft for
 coauthor review. A pitch asks the editors about fit. Sharing the full draft
 with editors or opening an upstream pull request requires coauthor sign-off.
-[Lab blog workflow](../../../rules/writing.md#trigger-rule-31)
+[Lab blog workflow](lab-blog.md#trigger-rule-31)
 
-Use the [paper-to-draft guide](../../../writing/ml_research/write-sail-blog-post.md)
+Use the [paper-to-draft guide](../SKILL.md)
 and [SAIL format guide](../../../workflows/blog-posts.md). For Brando’s personal
 site, use the [personal blog skill](../../write-blog-post/SKILL.md)
-and [its routing rule](../../../rules/writing.md#trigger-rule-25).
+and [its routing rule](../../write-blog-post/references/personal-blog.md#trigger-rule-25).
 
 <a id="eligibility-and-timing-check"></a>
 <a id="six-step-workflow"></a>
@@ -78,9 +78,9 @@ context. SAIL prohibits attacks on other researchers or organizations.
 Expand acronyms and explain unfamiliar language at first use. If the paper
 uses two terms for one quantity, note the equivalence once in parentheses,
 then use one term in the post and captions. Use the [terminology skill](../../scientific-terminology/SKILL.md),
-[terminology rule](../../../rules/writing.md#trigger-rule-85),
-[acronym rule](../../../rules/responses.md#hard-rule-10) and
-[audience guidance](../../../rules/responses.md#trigger-rule-24).
+[terminology rule](../../scientific-terminology/references/ml-terms.md#trigger-rule-85),
+[acronym rule](../../reader-clarity/references/reader-clarity.md#hard-rule-10) and
+[audience guidance](../../reader-clarity/references/reader-clarity.md#trigger-rule-24).
 
 Keep “bit flip,” “north star” and “killer demo” in private planning notes.
 If you need scaffolding, use `<!-- move N: ... -->` comments. Cut “leverage,”
@@ -88,7 +88,7 @@ If you need scaffolding, use `<!-- move N: ... -->` comments. Cut “leverage,�
 section we will,” “smoke test” and tutorial scaffolding. For the title and
 prose, use [paper-title-writing](../../paper-title-writing/SKILL.md),
 [the research writing skill](../../ml-research-writing/SKILL.md)
-and [the planning-jargon rule](../../../rules/responses.md#trigger-rule-23).
+and [the planning-jargon rule](../../reader-clarity/references/reader-clarity.md#trigger-rule-23).
 
 Prepare the Jekyll Markdown draft with front matter, figure embeds, Bigfoot
 citations and a BibTeX footer. Delimit the **Pitch / Roundup Blurb** and
@@ -104,7 +104,7 @@ conversion. [Jekyll template and examples](sail-format-and-examples.md)
 
 Stage the draft in the paper repository under
 `blog/<yyyy-mm>-<venue-slug>-<paper-slug>-sail-draft.md` with its `assets/`.
-Follow the [repository workflow](../../../rules/research.md#trigger-rule-39).
+Follow the [repository workflow](../../expt-folders/references/experiment-folders.md#trigger-rule-39).
 If the paper repository is unavailable locally, use the
 [local and Drive fallback](sail-format-and-examples.md#stage-a-draft-without-the-paper-repository).
 
@@ -123,11 +123,11 @@ Check the names (including Brando Miranda), every number and caveat against
 the source, paragraph and social-blurb limits, banned wording, each figure’s
 labels and margins, and the one-to-one correspondence between footnotes and
 citations. Include artifact links in both the explainer’s TL;DR and conclusion.
-[Spelling rule](../../../rules/responses.md#trigger-rule-79)
+[Spelling rule](../../reader-clarity/references/reader-clarity.md#trigger-rule-79)
 
 Drafting a post does not itself call for a model review. When a requested tier
-or standing Mega QA occasion applies, follow the [tier definitions](../../../rules/safety-and-models.md#hard-rule-3)
-and [Mega QA rule](../../../rules/safety-and-models.md#trigger-rule-97). Omit
+or standing Mega QA occasion applies, follow the [tier definitions](../../qa-tiers/references/qa-tiers.md#hard-rule-3)
+and [Mega QA rule](../../mega-qa/references/four-reviewer-gate.md#trigger-rule-97). Omit
 review commentary when none was requested.
 
 [Skill source](https://github.com/brando90/agents-config/blob/main/skills/sail-blog-writing/SKILL.md)

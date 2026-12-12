@@ -5,7 +5,7 @@
 Give each result a LaTeX fragment. The builder collects the fragments into
 one PDF and orders them by when the results first reached `main`. The first
 repository to use this layout was `brando90/trustworthy-theorem-judges` on
-11-24-2026, for experiments 16, 22, 25 and 27. [Rule 93](../../../rules/research.md#trigger-rule-93)
+11-24-2026, for experiments 16, 22, 25 and 27. [Rule 93](technical-report.md#trigger-rule-93)
 
 <a id="layout-in-a-research-repo"></a>
 <a id="steps"></a>
@@ -15,7 +15,7 @@ repository to use this layout was `brando90/trustworthy-theorem-judges` on
 Keep the report in `mega_tech_report/` inside the repository's paper folder,
 `paper_latex_and_notes/` or an existing `paper_latex/`. Never create a root `latex/`.
 If the repository has one, move it into the paper folder with `git mv` before the
-next build, under [Rule 49](../../../rules/research.md#trigger-rule-49).
+next build, under [Rule 49](../../expt-folders/references/repo-layout.md#trigger-rule-49).
 From the repository root, initialize the folder once with the [report builder](../scripts/build_mega_report.py).
 The builder finds the folder itself. Pass `--latex-dir <folder>` only to override it.
 
@@ -42,7 +42,7 @@ paper_latex_and_notes/mega_tech_report/
 
 Copy `results/_TEMPLATE.tex` to `results/NN_<slug>.tex` inside the report
 directory. Use the experiment’s existing number, or assign the next unused
-number under [Rule 88](../../../rules/research.md#trigger-rule-88). A different
+number under [Rule 88](../../experiment-dates/references/lifecycle.md#trigger-rule-88). A different
 result from the same experiment gets its own slug. A re-run of the same
 result gets a dated “Update” subsection in the existing fragment.
 
@@ -65,7 +65,7 @@ cross-entropy (CE) and total variation distance (TVD) first. Put Spearman and
 Pearson correlations in secondary columns at the end. Wrap wide tables in
 `\FitWidth{...}`. Copy and check every reported number against `results.md`.
 Omit rater names, emails and rater-level rows from public repositories.
-[Result layout](../../../rules/research.md#trigger-rule-92)
+[Result layout](../../expt-results/references/live-results.md#trigger-rule-92)
 
 ## Build and read the PDF
 

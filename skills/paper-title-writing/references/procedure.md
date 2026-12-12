@@ -50,7 +50,7 @@ Give a short diagnosis on each of these five questions.
    title. For a question that challenges a field-wide assumption in nine
    words, see the [Schaeffer, Miranda and Koyejo example](examples.md#structural-exemplar-arxiv230415004).
    Borrow the structure. Reserve *Mirage* and *Emergent* for papers about
-   those concepts. [Reader-facing terminology](../../../rules/responses.md#trigger-rule-23)
+   those concepts. [Reader-facing terminology](../../reader-clarity/references/reader-clarity.md#trigger-rule-23)
 5. **Which result invites an objection?** State the precise objection a
    reviewer could raise. Check the subject, object and downstream claims
    against the paper’s boundary conditions before drafting alternatives.
@@ -119,8 +119,8 @@ the recorded caveats and match the terms to the abstract. Use
 
 Propose titles in chat by default. Edit the title, abstract or slides only
 when asked. For a LaTeX title change, carry terminology changes through the
-paper and [recompile the PDF](../../../rules/writing.md#trigger-rule-35).
+paper and [recompile the PDF](../../paper-build/references/paper-build.md#trigger-rule-35).
 Start a model review only at Brando’s requested tier under
-[the review rule](../../../rules/safety-and-models.md#hard-rule-3).
+[the review rule](../../qa-tiers/references/qa-tiers.md#hard-rule-3).
 
 [Skill source](https://github.com/brando90/agents-config/blob/main/skills/paper-title-writing/SKILL.md)

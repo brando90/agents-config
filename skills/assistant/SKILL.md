@@ -28,3 +28,5 @@ and the next command.
 
 Put the short summary at the end of a substantive reply. Open with
 the answer in plain language. Keep TLDR labels out of the opening.
+
+**Rule aliases:** [Trigger Rule 87](references/brandos-name.md#trigger-rule-87).

@@ -10,7 +10,7 @@ worktree. Ask for a concrete counterexample to the proposed change.
 
 ## Keep the reviews independent
 
-Apply [Rule 97](../../rules/safety-and-models.md#trigger-rule-97) and the
+Apply [Rule 97](references/four-reviewer-gate.md#trigger-rule-97) and the
 [reviewer selection and launch instructions](references/procedure.md).
 Use Gemini, Claude, Codex and one of Cursor or Grok at their strongest
 available settings. Record the actual model and effort for each.
@@ -32,3 +32,5 @@ Combine duplicates and keep the supporting evidence. Fix each confirmed
 issue or explain why the evidence rules it out. A blocking verdict stays
 open until every blocker is resolved. Recheck the diff and tests, save
 the reports and remove the review worktrees before merging.
+
+**Rule aliases:** [Trigger Rule 97](references/four-reviewer-gate.md#trigger-rule-97).

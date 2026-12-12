@@ -103,18 +103,18 @@ voice. Blind carbon copy only `brando.science@gmail.com` and add a visible
 copy only on request. Use the greeting and closing block in the
 [on-behalf messages skill](../../on-behalf-messages/SKILL.md).
 Omit `TLDR-end:` and `Assistant:` lines.
-[Email signature](../../../personal/email-signature.md) · [Mail rule](../../../rules/services.md#trigger-rule-26)
+[Email signature](../../../personal/email-signature.md) · [Mail rule](../../mail/references/mail.md#trigger-rule-26)
 
 ## Stage a draft without the paper repository
 
 Stage the Markdown, HTML and images together in
 `~/Documents/agent-reports/<MM-DD-YYYY>-<slug>-sail-blog/`. This avoids
 creating a duplicate checkout or temporary files in the home directory.
-[Checkout rule](../../../rules/maintenance.md#trigger-rule-19)
+[Checkout rule](../../repo-leftovers/references/leftovers.md#trigger-rule-19)
 
 Mirror the packet to Google Drive in `Agent Sync (human-readable)/<slug>-sail-blog/`.
 Share by link when the Drive API is available. Append a single line with
 the Drive link to your side’s `log.md` in `brando90/agent-sync`. Keep the
 artifacts in Drive. Attach the draft in an email to the lead author for early
 feedback, and request the GitHub repository URL and access if it is private.
-[Drive delivery](../../../rules/services.md#trigger-rule-95) · [Link access](../../../rules/services.md#trigger-rule-68)
+[Drive delivery](../../google-workspace/references/google.md#trigger-rule-95) · [Link access](../../google-workspace/references/google.md#trigger-rule-68)

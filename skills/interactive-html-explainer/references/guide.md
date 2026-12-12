@@ -1,6 +1,6 @@
 # Interactive HTML Explainer Skill
 
-**Doc link:** <https://github.com/brando90/agents-config/blob/main/writing/explanations/interactive-html-explainer.md>
+**Doc link:** <https://github.com/brando90/agents-config/blob/main/skills/interactive-html-explainer/references/guide.md>
 
 **TLDR:** Reusable skill for building a single-file interactive HTML explainer with Mermaid diagrams, KaTeX equations and D3 visualizations. Use it when Brando asks for a polished teaching artifact, not paper prose or a publication-ready web app.
 
@@ -20,7 +20,7 @@ Typical prompts:
 
 > Make a visual concept demo with a diagram, equations, and a slider chart.
 
-Do not use this as the default for research-paper prose, posters, slide decks, or production websites. For teaching style, compose with `~/agents-config/writing/explanations/technical-explainer-style.md`.
+Do not use this as the default for research-paper prose, posters, slide decks, or production websites. For teaching style, compose with `~/agents-config/skills/technical-explainer-style/SKILL.md`.
 
 ## Deliverable
 

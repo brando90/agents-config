@@ -25,3 +25,5 @@ short summary and ending together. They should make the same promise.
 Edit an existing draft in place. For a new site draft, use the workflow's
 filename and frontmatter. Return the path, argument and open facts, or
 give the full draft when working inline. Leave publication to Brando.
+
+**Rule aliases:** [Trigger Rule 25](references/personal-blog.md#trigger-rule-25).

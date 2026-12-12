@@ -48,7 +48,7 @@ A good heuristic for structuring an impactful contribution:
 >
 > Identify the assumption in prior work → flip it → that's your contribution. The bit flip is the atom of your paper's narrative.
 
-**Keep planning language in source comments.** Follow [Rule 23](../../../rules/responses.md#trigger-rule-23).
+**Keep planning language in source comments.** Follow [Rule 23](../../reader-clarity/references/reader-clarity.md#trigger-rule-23).
 Use “bit flip”, “the bit”, “flip the bit”, “vectoring”, “research velocity”,
 “north star” and “killer demo” only in planning or `%` comments. In headings,
 abstracts, introductions, captions, slides and other published text, state the

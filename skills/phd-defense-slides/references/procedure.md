@@ -25,7 +25,7 @@ from later follow-up results.
 
 For a Stanford computer science defense spanning several papers, use the
 [Stanford defense storyboard and timing](../../phd-defense-stanford/SKILL.md).
-For Vals or Sanmi daily updates, use the [daily deck workflow](../../../workflows/daily-research-slides.md).
+For Vals or Sanmi daily updates, use the [daily deck workflow](../../daily-research-slides/SKILL.md).
 
 Render the template as a contact sheet (a grid of slide thumbnails). Choose a
 role and matching layout for each claim. Before locking the outline, check the
@@ -91,9 +91,9 @@ documented search. Label interpretations and show the evidence for them.
 
 Inspect each rendered slide again. Fix defects, validate the package,
 re-render and record what you removed or tightened. A model review requires
-Brando’s explicit tier under [Hard Rule 3](../../../rules/safety-and-models.md#hard-rule-3).
+Brando’s explicit tier under [Hard Rule 3](../../qa-tiers/references/qa-tiers.md#hard-rule-3).
 If requested, use the [tier procedure](../../../workflows/qa-correctness.md#qa-tiers),
-including [Rule 97](../../../rules/safety-and-models.md#trigger-rule-97) for Mega QA.
+including [Rule 97](../../mega-qa/references/four-reviewer-gate.md#trigger-rule-97) for Mega QA.
 
 <a id="delivery"></a>
 <a id="boundaries"></a>

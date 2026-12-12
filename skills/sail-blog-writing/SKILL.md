@@ -26,3 +26,5 @@ coauthor review and deadlines. A pitch asks about fit. Get coauthor
 sign-off before sharing the full draft with editors or opening an
 upstream pull request. Preview the approved post before submitting
 against the blog’s `source` branch.
+
+**Rule aliases:** [Trigger Rule 31](references/lab-blog.md#trigger-rule-31).

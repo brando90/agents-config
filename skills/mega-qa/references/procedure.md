@@ -3,7 +3,7 @@
 # Run four independent reviews before merging
 
 Give four reviewers the same commit and prompt. Collect their reports before deciding
-whether to merge. [Rule 97](../../../rules/safety-and-models.md#trigger-rule-97)
+whether to merge. [Rule 97](four-reviewer-gate.md#trigger-rule-97)
 
 <a id="when"></a>
 
@@ -17,7 +17,7 @@ formatting changes alone, deterministic checks suffice unless he requests review
 
 Light and mid quality assurance (QA) require their own request. Leave them out of replies
 unless requested. The
-[three-stage review chain](../../../rules/safety-and-models.md#trigger-rule-10) has its own
+[three-stage review chain](../../qa-tiers/references/qa-tiers.md#trigger-rule-10) has its own
 trigger phrases.
 
 <a id="reviewers"></a>
@@ -75,7 +75,7 @@ VERDICT: DO-NOT-MERGE
    as a missing seat. A second review from a provider already represented cannot fill it.
    Only Brando can waive a missing seat.
 2. Save the reports, then
-   [remove the review worktrees](../../../rules/maintenance.md#trigger-rule-19). Deduplicate
+   [remove the review worktrees](../../repo-leftovers/references/leftovers.md#trigger-rule-19). Deduplicate
    findings, drop those already fixed and name the reviewers who found each remaining issue.
 3. Fix valid issues on the branch under review. Reject a finding only with evidence. A
    `VERDICT: DO-NOT-MERGE` blocks the merge until its blockers have been fixed or rejected

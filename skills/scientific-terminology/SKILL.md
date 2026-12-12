@@ -34,3 +34,5 @@ Keep quotations, citations and code identifiers intact. Consult the
 
 Search again for the old wording. Inspect the rendered result to catch
 labels embedded in figures.
+
+**Rule aliases:** [Trigger Rule 85](references/ml-terms.md#trigger-rule-85).

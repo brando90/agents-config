@@ -19,7 +19,7 @@ mirror synchronized.
 ## Establish what passed
 
 A “prover” or “entailment check” means a
-[Lean proof that compiles](../../../rules/research.md#trigger-rule-20). Report a model
+[Lean proof that compiles](../../proof-lean-numeric/references/lean-toolchain.md#trigger-rule-20). Report a model
 reading as a pre-screen. Check that the agent’s specification is satisfiable. Count vacuous
 passes separately and exclude them from the pass rate. Preserve the gold specification.
 Allow only `propext`, `Classical.choice` and `Quot.sound`: no added axioms, `sorry` or
@@ -47,7 +47,7 @@ beneath the table.
   significant figures for the rate. Put totals with the metrics (`harsh 7/614`,
   `smooth X/614`), without a separate tasks column. For higher-is-better scores, Brando’s
   benchmark-difficulty heuristic calls >0.98 saturated, <0.9 good, <0.5 great and 0 best.
-  [Guideline 25](../../../rules/research.md#guideline-rule-25)
+  [Guideline 25](../../veribench-runs/references/veribench.md#guideline-rule-25)
 - **Per-task agreement.** Give each solver its own short ASCII table. Use only the task
   filename and one column per checker (`U` for ub9sc, `G` for Gemini). Each checker entry is
   `0` or `1`.
@@ -56,4 +56,4 @@ For a derivation, put the limits of the metric or loss at the top and typeset th
 derivation in LaTeX. Save the `.tex`, `.md` and `.pdf` together in the project’s GitHub
 experiment folder on main and in Drive, comment access by link if possible, otherwise view.
 Read the rendered pages before sending the PDF.
-[Derivation delivery](../../../rules/writing.md#trigger-rule-91)
+[Derivation delivery](../../write-derivation-pdf/references/math-delivery.md#trigger-rule-91)

@@ -32,7 +32,7 @@ third-party links in `links.md` and keep source and permission notes in the
 asset manifest. Copying third-party wording, HTML, CSS, screenshots or media
 is outside this workflow. Raw downloads need explicit permission to commit.
 
-Use the [thread skill](../../write-tweet-thread/SKILL.md) ([plain Markdown guide](../../../writing/ml_research/write-tweet-thread.md)) for the
+Use the [thread skill](../../write-tweet-thread/SKILL.md) ([plain Markdown guide](../../write-tweet-thread/SKILL.md)) for the
 tweprint. Keep the thread, site and optional blog consistent with the launch
 brief. Follow the [verification checklist](kesh-style-launch.md#verification-checklist)
 before committing. Prepare drafts for review. Posting to X, deploying the site

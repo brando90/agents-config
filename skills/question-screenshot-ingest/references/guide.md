@@ -1,6 +1,6 @@
 # Workflow: Q Go Screenshot Question Ingest
 
-**Doc link:** <https://github.com/brando90/agents-config/blob/main/workflows/question-screenshot-ingest.md>
+**Doc link:** <https://github.com/brando90/agents-config/blob/main/skills/question-screenshot-ingest/references/guide.md>
 
 **TLDR:** When the user sends screenshots with the exact trigger phrase `Q go`, preserve the images, transcribe the handwritten question, create a numbered root-level `questions/<NN>_<slug>/` packet, open a GitHub issue, run an explicitly requested review tier, commit, push to `main`, and verify the remote ref. This workflow turns rough screenshot questions into durable experiment-ready research prompts without touching unrelated dirty files.
 

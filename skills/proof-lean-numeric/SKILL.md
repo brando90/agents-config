@@ -27,7 +27,7 @@ report. Report the outcome (passed, failed, inconclusive) separately.
 1. State the claim as a Lean `theorem` before proving anything. Name every
    hypothesis you added and every definition you chose.
 2. Compile the exact file with the project's pinned toolchain, following
-   [Trigger Rule 20](../../rules/research.md#trigger-rule-20). A green
+   [Trigger Rule 20](references/lean-toolchain.md#trigger-rule-20). A green
    `lake build` does not count unless it built the module holding the theorem.
    Run [`scripts/lean_check.py`](scripts/lean_check.py), which compiles that
    file, runs `#print axioms` on each declaration and fails on an error, a
@@ -69,3 +69,5 @@ what the check does not cover. Name the harness and model that ran it. If
 neither Lean nor a numerical run was possible, say so and keep the label
 Reading only. Check both scripts with `python3 scripts/test_scripts.py`
 after editing them.
+
+**Rule aliases:** [Trigger Rule 20](references/lean-toolchain.md#trigger-rule-20).

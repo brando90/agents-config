@@ -26,3 +26,5 @@ Use the [agreement checklist](../../workflows/statistics-reporting.md)
 to report ranking, absolute agreement and bias. A judge can rank every
 answer correctly and still give every answer an extra point. State which
 property the intended use requires. Recheck it when the population changes.
+
+**Rule aliases:** [Trigger Rule 77](references/judge-trigger.md#trigger-rule-77).

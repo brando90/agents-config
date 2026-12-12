@@ -7,7 +7,7 @@ link the user will open.
 
 Keep the verified deck under the repository's existing convention, usually
 `slides/<slug>/`. Run the following from the project root, substituting the
-actual deck path. [Slide sync contract](../../../rules/writing.md#trigger-rule-40)
+actual deck path. [Slide sync contract](../../slides-commit/references/slides.md#trigger-rule-40)
 
 ```sh
 deck=slides/defense/defense.pptx
@@ -22,7 +22,7 @@ Regenerate the derivatives after every deck edit. Keep existing `.txt` and
 
 Record the paper and results revisions, source and destination deck links and
 build time in notes or supplemental provenance. Date the title or filename
-and the opening slide, and date updates in the notes. [Rule 90](../../../rules/responses.md#trigger-rule-90)
+and the opening slide, and date updates in the notes. [Rule 90](../../doc-conventions/references/documents.md#trigger-rule-90)
 
 ## Verify the file the audience will open
 
@@ -37,8 +37,8 @@ At creation or copy, set “Anyone with the link” to Viewer, or Editor when
 readers need to fill in the deck. Keep private or sealed material restricted.
 Preserve existing-file permissions. File human-readable copies in the
 project’s Agent Sync Drive folder, inherit its authorized access and report
-the verified link and access level. [Rule 68](../../../rules/services.md#trigger-rule-68)
-and [Rule 95](../../../rules/services.md#trigger-rule-95)
+the verified link and access level. [Rule 68](../../google-workspace/references/google.md#trigger-rule-68)
+and [Rule 95](../../google-workspace/references/google.md#trigger-rule-95)
 
 ## Commit the synchronized set when authorized
 

@@ -10,7 +10,7 @@ if you won’t send it. Keep only the latest sendable.
 
 - **Only to Brando?** Follow [his notification rules](../../personal/email-signature.md#assistant-attribution) and stop here.
 - **Public post, thread, weekly update or code review?** Use
-  [Brando’s voice](../../rules/responses.md#guideline-rule-20) without a greeting or signature. Stop here.
+  [Brando’s voice](references/voice-and-send-once.md#guideline-rule-20) without a greeting or signature. Stop here.
 
 Use the steps below for correspondence, including messages addressed to someone
 in GitHub or document comments.
@@ -22,8 +22,8 @@ in GitHub or document comments.
    closing unchanged, including blank lines around `-----` in Markdown.
    SOTA means state of the art.
 3. **Send only when [authorized](../assistant/references/procedure.md#send-messages-in-his-name).**
-   Follow [email routing](../../rules/services.md#trigger-rule-26),
-   [send once](../../rules/responses.md#guideline-rule-20) and
+   Follow [email routing](../mail/references/mail.md#trigger-rule-26),
+   [send once](references/voice-and-send-once.md#guideline-rule-20) and
    [verify delivery](../assistant/SKILL.md#close-the-loop).
 
 ```text
@@ -38,3 +38,5 @@ EDGE Scholar, Stanford University
 brando9@stanford.edu
 website: https://brando90.github.io/brandomiranda/
 ```
+
+**Rule aliases:** [Guideline Rule 20](references/voice-and-send-once.md#guideline-rule-20).

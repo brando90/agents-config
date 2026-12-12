@@ -58,5 +58,5 @@ tweets/<MM_DD_YYYY>/
   X/oEmbed responses and videos.
 - If the website changed, render it locally at desktop and mobile sizes.
 - Run `git diff --check` and the repo's deterministic checks before commit or
-  push. Model review requires an explicit request under [Hard Rule 3](../../../rules/safety-and-models.md#hard-rule-3).
+  push. Model review requires an explicit request under [Hard Rule 3](../../qa-tiers/references/qa-tiers.md#hard-rule-3).
   Obtain final authorization before posting, publishing or deploying.

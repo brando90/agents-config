@@ -1,0 +1,16 @@
+---
+name: worker-prompt
+description: Use when writing a prompt, runbook or handoff for another coding agent, or setting limits in worker instructions.
+---
+
+# Write a worker prompt
+
+1. **Before you write the prompt,** match model and effort to the task's size and risk ([Hard Rule 8](../model-budget/references/model-and-budget.md#hard-rule-8)), using the default and bulk-experiment tiers in your `worker-prompt` settings and, for reasoning-critical work, the master models in your `model-budget` settings.
+2. **When you reply with the prompt,** give a one-line reason first, then the model, effort and why that level fits, outside the prompt block or file, in every channel (chat, WhatsApp, Slack, email) and even for a one-line prompt. Skip it for a self-dispatched call such as `codex exec ...` or a Claude Code `-p` call (follow Hard Rule 8, explain any departure from its defaults) and for scheduled-task prompts.
+3. **In a remote runbook or its adjacent verified dispatch manifest,** put the selected provider, model and effort, exact launch command, eligible fallback order, immutable experiment pins and recovery and notification instructions ([Rule 48](../worker-recovery/references/limits-and-recovery.md#trigger-rule-48)).
+4. **Before you hand off a prompt or save one for reuse,** end it with `TL;DR:`, 1-2 sentences on what it does, its models and tools, and its output. A prompt file also keeps the opening `# Title` and `**TLDR:**` ([Rule 16](../doc-conventions/references/documents.md#trigger-rule-16)); in a `cc.md`-style file that opening is 2-6 sentences (action, success criterion, deliverable, essential constraint), even when the ending fits one line. See the [Agent Prompt format](../../workflows/expts-and-results.md).
+5. **For a saved automation, scheduled-task or heartbeat prompt (including edits to one),** use the end-only format instead of step 4: open with a descriptive `# Title` and put exactly one closing `**TLDR-end:**` inside the prompt, with the [Hard Rule 4](../reply-format/references/reply-format.md#hard-rule-4) project and task tags, the purpose, action, update destination and existing stopping condition (say if it is ongoing or none is specified). Use 1-2 sentences by default and keep any longer specialized summary. Omit `**TLDR-start:**` and `**TLDR:**` at the top. The body governs any conflict with the summary. For a readability edit, keep the operational instructions, target, cadence, model, notifications and enabled or paused state.
+6. **Before you write a limit into a brief, runbook, prompt or handoff,** check any limit you are unsure of. Give the worker full access and let it choose methods: approved model routes, subagents, scripts and commits from its own checkout. State each actual rule, person or task limit once, with its reason. Protect secrets, sealed or private data, budgets, approvals, scientific pins and other owners' work. Omit precautionary limits ("no model calls", "read-only", "no subprocesses") unless required.
+7. **When you explain permissions to the user,** skip safeguards offered as reassurance.
+
+**Rule aliases:** [Trigger Rule 36](references/prompts-and-limits.md#trigger-rule-36), [Trigger Rule 67](references/prompts-and-limits.md#trigger-rule-67)

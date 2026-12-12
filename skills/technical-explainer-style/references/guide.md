@@ -1,6 +1,6 @@
 # Technical Explainer Style
 
-**Doc link:** <https://github.com/brando90/agents-config/blob/main/writing/explanations/technical-explainer-style.md>
+**Doc link:** <https://github.com/brando90/agents-config/blob/main/skills/technical-explainer-style/references/guide.md>
 
 **TLDR:** House style for teaching documents — explainers, notation references, derivation walkthroughs, onboarding notes. Bolded claim-sentences carry the argument, `\boxed{}` marks definitions and results, and `\underbrace{}_{\text{plain English}}` annotates terms in place. Explicitly **not** for paper prose: Trigger Rule 13 governs there, and several rules below directly conflict with it.
 
@@ -22,8 +22,8 @@ Do **not** apply this style to:
 
 | Artifact | Governing rule instead |
 |---|---|
-| `.tex` paper prose, abstracts, captions | Trigger Rule 13 → [`writing/ml_research/ml_research_writing.md`](../../../writing/ml_research/ml_research_writing.md) |
-| Posters | Trigger Rule 30 → [`write-poster.md`](../../../writing/ml_research/write-poster.md) |
+| `.tex` paper prose, abstracts, captions | Trigger Rule 13 → [`skills/ml-research-writing/SKILL.md`](../../ml-research-writing/SKILL.md) |
+| Posters | Trigger Rule 30 → [`write-poster.md`](../../write-poster/SKILL.md) |
 | SAIL / lab blog posts | Trigger Rule 31 |
 | Tweet threads, LinkedIn posts | Trigger Rules 32, 33 |
 | Commit messages, PR descriptions | Trigger Rule 7 |

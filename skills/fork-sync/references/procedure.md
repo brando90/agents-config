@@ -79,7 +79,7 @@ record the exact reason and last synced commit in the commit message and reply.
 
 On research forks, put new work in
 `experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/` on the default branch.
-Use [Rule 39](../../../rules/research.md#trigger-rule-39) and
+Use [Rule 39](../../expt-folders/references/experiment-folders.md#trigger-rule-39) and
 [experiment-dates](../../experiment-dates/SKILL.md) for the folder convention.
 
 Inspect `git diff <DEFAULT_BRANCH>..<branch>` for each other local or
@@ -105,7 +105,7 @@ the merged fork branch with `git branch -d <branch>` and
   `ruff check .` if Python files changed. Check `git diff --check` and
   confirm any `.gitignore` edit was requested.
 - **Model reviews.** Light and mid quality assurance require explicit
-  opt-in under [Hard Rule 3](../../../rules/safety-and-models.md#hard-rule-3).
-  Apply [Rule 97](../../../rules/safety-and-models.md#trigger-rule-97) for Mega QA.
+  opt-in under [Hard Rule 3](../../qa-tiers/references/qa-tiers.md#hard-rule-3).
+  Apply [Rule 97](../../mega-qa/references/four-reviewer-gate.md#trigger-rule-97) for Mega QA.
 
 [Canonical fork-sync skill](https://github.com/brando90/agents-config/blob/main/skills/fork-sync/SKILL.md)

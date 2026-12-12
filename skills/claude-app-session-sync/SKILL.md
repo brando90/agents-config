@@ -29,3 +29,5 @@ before applying changes, then quit and reopen Claude.
 
 Repeat the preview. It should find nothing left to add. Check the
 signed-in account before resuming work because it determines billing.
+
+**Rule aliases:** [Trigger Rule 73](references/pins-and-projects.md#trigger-rule-73), [Trigger Rule 86](references/pins-and-projects.md#trigger-rule-86).

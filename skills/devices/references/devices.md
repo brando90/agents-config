@@ -1,0 +1,53 @@
+# Phone, editor, Mac and shell
+
+**Doc link:** <https://github.com/brando90/agents-config/blob/main/skills/devices/references/devices.md>
+
+**TLDR:** Full rule text for the `devices` skill, moved from `rules/` on 12-11-2026; the rule headings stay as anchors.
+
+## Trigger Rule 63
+
+**Text Brando on WhatsApp first.** Apply when he asks you to text,
+message or ping him or himself, or when the task needs to reach his phone. If he
+says email is enough, skip the text. Use WhatsApp's “Message yourself”
+chat (his own phone contact is “Brando Yo”) and verify the sent state.
+
+1. Try already-linked WhatsApp Web in the agent's own browser, the Claude
+   desktop app's built-in pane.
+2. Try the desktop app (`net.whatsapp.WhatsApp`) with background
+   computer-use `app_*` tools that keep its window out of the foreground.
+3. Use WhatsApp Web in Brando's real Chrome only if already linked there
+   and the first two routes fail.
+
+Bring an app forward or take over the screen while he works only if no
+background route exists and he approves. If linking needs a phone QR scan,
+report the human-only step as the blocker. Use SMS/RCS through Google
+Messages for web, or iMessage, only if WhatsApp is unreachable. Name the
+channel used and surface any linking blocker before switching.
+
+## Trigger Rule 65
+
+**Open files in one new project window.** When opening files for Brando to
+read, rate or edit, run `cursor -n <project root> <file> …` once with every
+file needed and verify the window. Avoid `cursor -r` and a bare
+`cursor <root> <files>`, which can target the wrong multi-root workspace.
+Skip the desktop per-file route that prompts for each file.
+
+## Trigger Rule 59
+
+**Diagnose Mac stalls and Chrome zombies before repair.** When a frozen
+Cursor terminal, overheating, load in the hundreds, Chrome `<defunct>`
+processes or an unusable Mac is reported, read the
+[Mac Chrome playbook](../../../machine/macos-chrome-zombie-leak.md) and run
+`python3 ~/agents-config/scripts/chrome_zombie_watch.py --check`.
+Try Cmd-Q or `SIGTERM` on the responsible Chrome parent, then SIGKILL
+that parent if it ignores them. Skip `kill -9` on a zombie PID. For
+recurrence, use `bash ~/agents-config/scripts/install_chrome_zombie_watch.sh`
+as a tripwire. Do not schedule kills of healthy Chrome.
+
+## Guideline Rule 22
+
+**Let nvm select Node in `.bashrc`.** Source `nvm.sh` to put the active Node bin
+first. Remove hardcoded version prepends such as
+`export PATH=".../.nvm/versions/node/v24.14.0/bin:$PATH"` so
+`npm install -g <tool>` updates the binary the shell runs after `nvm install`.
+See the "npm globals — update loop gotcha" section. [SNAP guide](../../../machine/snap.md)

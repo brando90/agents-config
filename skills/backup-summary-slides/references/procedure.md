@@ -21,7 +21,7 @@ Use the [defense visual style](../../phd-defense-slides/references/procedure.md#
 and read [scientific-terminology](../../scientific-terminology/SKILL.md) before
 drafting. Use the [full talk workflow](../../phd-defense-slides/SKILL.md) first if
 the request includes the main talk. For Vals and Sanmi updates, use the
-[daily deck workflow](../../../workflows/daily-research-slides.md).
+[daily deck workflow](../../daily-research-slides/SKILL.md).
 
 <a id="pipeline"></a>
 <a id="1-storyboard"></a>
@@ -80,7 +80,7 @@ the entire deck. Confirm the original slides kept their text, order, notes
 and rendered appearance. Apply the [source checks](../../phd-defense-slides/references/procedure.md#verify-every-claim-against-its-source),
 including every slide 5 citation and year. Keep unknowns off the slides after
 a documented search. Fix, validate and re-render before delivery. Model review
-requires an explicit tier under [Hard Rule 3](../../../rules/safety-and-models.md#hard-rule-3).
+requires an explicit tier under [Hard Rule 3](../../qa-tiers/references/qa-tiers.md#hard-rule-3).
 
 <a id="delivery"></a>
 <a id="boundaries"></a>

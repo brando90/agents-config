@@ -1,0 +1,25 @@
+---
+name: repo-leftovers
+description: Use when you find a leftover branch, pull request, temporary checkout or home-directory copy, or before deleting any branch or tag.
+---
+
+# Clean up leftovers
+
+1. **When you create a worktree or temporary clone,** reuse a suitable owned checkout first. Otherwise use the app's managed location or `~/.worktrees/<project>/<task>`, never sibling paths such as `~/project-wt-*`, and keep it out of the project list. Record the canonical path, temporary path and cleanup owner in the task checkpoint. The worker cleans up before completion; the dispatcher takes over if it exits.
+2. **At task start,** run `python3 ~/agents-config/scripts/home_clutter_audit.py --snapshot <scratch>/home.json`. If the task creates a worktree, run `python3 ~/agents-config/scripts/stale_checkout_sweep.py --conservative --json` at its start and end, and whenever you find leftover checkouts. Reconcile each result under the [cleanup workflow](../../workflows/checkout-cleanup.md); never override a KEEP because of age.
+3. **Never create entries directly in `~`, `~/Documents` or `~/Desktop`** (dated task folders, smoke or evidence folders, copies such as `<project>-dt`, loose logs, notes, configs). Use the canonical project, `~/.agent-tasks/<MM-DD-YYYY>-<task>/` for scratch (remove it at task end), the tool's own dot folder for logs and configs, and the evidence folder in your `repo-leftovers` settings for durable non-repository evidence, with its Google companion ([Rule 16](../doc-conventions/references/documents.md#trigger-rule-16)).
+4. **Before removing any checkout, branch or copy,** inspect registered worktrees, processes and their working directories, scheduled consumers and active owners, plus staged, unstaged, untracked and ignored files and every local ref and unpublished commit (detached ones too). A clean `git status` or merged branch is not enough. Keep active or shared work and locked worktrees; never stop another owner's process or delete unique work because of age.
+5. **Verify preservation, then remove:** confirm the changes landed and needed results, checkpoints and ignored artifacts reached the canonical project, and keep and verify a recovery package for canceled or unfinished work ([contents](references/leftovers.md#trigger-rule-19)). Run `git worktree remove <path>` from a surviving checkout, prune only confirmed stale registrations, and check the old folder is gone and the canonical project works. A rename, hidden folder, full-copy archive or symlink is not removal.
+6. **Before reporting completion,** run `home_clutter_audit.py --diff` on the snapshot. Move or remove each new entry, or record its reason, owner and removal condition in the checkpoint. List items of unclear ownership or uniqueness for the owner and leave the owner's own folders alone.
+7. **For a merged task branch,** run `git branch -d <name>` and `git push origin --delete <name>`, keeping active, shared, release and integration branches. If squash or rebase makes `-d` refuse, inspect `git log <branch> --not main` and verify the landing and recoverable history before any deliberate forced deletion.
+8. **For any other leftover branch or pull request, and before deleting or moving a branch or tag,** follow [Rule 39](../expt-folders/references/experiment-folders.md#trigger-rule-39): land it, delete a branch only after its proof, and never delete, move or re-point a tag without the owner's yes.
+9. **For a leftover branch limited to appendices, numeric refreshes from a completed evaluation or small polish,** run `git diff --stat origin/main...<branch>`, read the diffs, and push in-scope changes to `main` after `git pull --rebase` (or after merging `origin/main` if you hold a merge commit); open a pull request only if branch protection blocks it. Hold and ask if the diff changes substantive claims beyond new appendix numbers (the abstract argument, introduction framing, method definitions, new headline evaluation numbers). Honor an explicit "don't push to main".
+10. **Never add `--new-project` to `agy -p`:** it leaves permanent ghost projects. The backstop is `python3 ~/agents-config/scripts/prune_agy_ghost_projects.py --apply`. For the daily backstop and the conservative-removal criteria, read [the full rule](references/leftovers.md#trigger-rule-19).
+
+## Rules of engagement
+
+- **Authorized:** removing your own finished worktrees, temporary clones and merged task branches once preservation is verified, and landing in-scope appendix, numeric and polish branches on `main`.
+- **Ask only when:** a diff changes substantive claims beyond new appendix numbers, ownership or uniqueness of an item is unclear (list it for the owner), or a tag would be deleted, moved or re-pointed.
+- **Ends when:** the old folder is gone, remaining registrations resolve, the canonical project works and `home_clutter_audit.py --diff` shows no unexplained new entry.
+
+**Rule aliases:** [Trigger Rule 19](references/leftovers.md#trigger-rule-19), [Trigger Rule 18](references/leftovers.md#trigger-rule-18)

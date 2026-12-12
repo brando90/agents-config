@@ -12,7 +12,7 @@ Trigger when the user asks to make, draft, or revise a **poster** for a paper, c
 > Poster spec (optional): `<size + orientation, e.g. 36×24 in landscape>`
 > Output dir (optional): `<where the poster project should live>`
 
-Siblings: [`write-abstract.md`](../../../writing/ml_research/write-abstract.md), [`write-intro.md`](../../../writing/ml_research/write-intro.md), and the umbrella guide [`ml_research_writing.md`](../../../writing/ml_research/ml_research_writing.md) (GitHub fallback: <https://github.com/brando90/agents-config/tree/main/writing/ml_research>). Trigger Rules 23–24 (jargon boundary, audience translation) apply in full — a poster is maximally reader-facing.
+Siblings: [`write-abstract.md`](../../write-abstract/SKILL.md), [`write-intro.md`](../../write-intro/SKILL.md), and the umbrella guide [`ml_research_writing.md`](../../ml-research-writing/SKILL.md) (GitHub fallback: <https://github.com/brando90/agents-config/tree/main/writing/ml_research>). Trigger Rules 23–24 (jargon boundary, audience translation) apply in full — a poster is maximally reader-facing.
 
 ## ⚠ Non-negotiables
 
@@ -138,4 +138,4 @@ Check, fix, recompile, re-look until clean:
 1b. **Collaborator delivery: one email per poster/paper.** When posters for multiple papers ship in the same session, send a separate email per paper to that paper's author group (author sets differ even when they overlap) — never batch two papers' posters into one email. Attach that paper's Draft A + Draft B PDFs and link its PR.
 2. A summary in the reply: how the paper mapped to the six moves/blocks, which figures were reused vs. rebuilt, poster size + color used (and whether the size was venue-verified or assumed), any `[TODO: ...]` flags (QR URLs, missing numbers), and `git diff --stat` if committed.
 3. Remind the user to proof at 100% zoom before printing — colors and figure DPI on screen lie.
-4. Always inspect the rendered poster. Use a second agent to review `main.tex` and the preview only when requested under [Hard Rule 3](../../../rules/safety-and-models.md#hard-rule-3).
+4. Always inspect the rendered poster. Use a second agent to review `main.tex` and the preview only when requested under [Hard Rule 3](../../qa-tiers/references/qa-tiers.md#hard-rule-3).

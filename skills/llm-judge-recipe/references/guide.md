@@ -16,8 +16,8 @@ it can approach human performance on training labels before tuning further.
   - `research_archive/experiments/101_neurips_te1_judge_validation_audit/` (the NeurIPS-era judge);
   - earlier negative studies 75, 76, 83, 92 and 92c.
 - Request: Brando asked for this skill on 09-29-2026: "a similar skill file too using https://karpathy.github.io/2019/04/25/recipe/ karpathy but using my search for llm judge as an example. I can't believe I didn't do a sanity check when searching the llm judge (which I still not convinced why our corrs on the train set is not 100% for the 'validated' judge)."
-- Sibling skill: [`ml-research-practice.md`](../../../workflows/ml-research-practice.md) (expect-then-verify; Rylan Schaeffer's CS229 lessons).
-- Sibling skill: [`ml-training-recipe.md`](../../../workflows/ml-training-recipe.md) (the same recipe for training and fine-tuning runs).
+- Sibling skill: [`ml-research-practice.md`](../../ml-research-practice/SKILL.md) (expect-then-verify; Rylan Schaeffer's CS229 lessons).
+- Sibling skill: [`ml-training-recipe.md`](../../ml-training-recipe/SKILL.md) (the same recipe for training and fine-tuning runs).
 
 ## When to use this skill
 

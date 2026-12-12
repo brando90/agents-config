@@ -26,3 +26,5 @@ clipping and repeat the check after each layout change.
 Return both PDFs, previews and editable sources. Flag unverified links,
 assumed dimensions and anything that needs a full-size print check.
 Keep each paper's review materials separate and send only when authorized.
+
+**Rule aliases:** [Trigger Rule 30](references/poster.md#trigger-rule-30).

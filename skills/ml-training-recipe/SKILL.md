@@ -45,3 +45,5 @@ Label single-seed runs.
 Adapted from [Karpathy’s training recipe](https://karpathy.github.io/2019/04/25/recipe/).
 For deeper debugging, see the [detailed checks](references/checklist.md),
 [language-model examples](references/llm-era.md) and [optional full log](assets/check-log.md).
+
+**Rule aliases:** [Trigger Rule 98](references/training-trigger.md#trigger-rule-98).
