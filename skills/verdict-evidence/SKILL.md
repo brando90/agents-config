@@ -39,7 +39,7 @@ description: Use when reporting a verdict, comparison or result with numbers, or
    `unavailable` otherwise. Repeated-scoring rules (SDs, repetition counts,
    raw repeats versus aggregate) are in
    [Hard Rule 11](references/verdicts.md#hard-rule-11).
-5. **Follow the [statistics workflow](../../workflows/statistics-reporting.md)**
+5. **Follow the [statistics workflow](references/statistics-reporting.md)**
    for judge or proxy validation against human labels (both tiers of its
    checklist), full reports (its Detailed report example) and short entries
    (its Compact results entry): decisive values plus denominator or scope in

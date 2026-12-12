@@ -34,7 +34,7 @@ keep their usual format:
 2. Part 1 is the copy-ready Slack post: start `Update <Mon D, YYYY>:`; one numbered item
    per project (the defaults in your settings unless he names another audience), each with
    the hypothesis being de-risked, result and decisive numbers in plain sub-bullets, no
-   tables, in the [compact-results format](../../workflows/statistics-reporting.md). End
+   tables, in the [compact-results format](../verdict-evidence/references/statistics-reporting.md). End
    with `TLDR:` (one clause per project), then `full update: <GitHub URL of the file>` as
    the last line. Repeat the first update's "Hi team" and three-project recap only if the
    audience changes.

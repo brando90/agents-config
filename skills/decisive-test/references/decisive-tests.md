@@ -24,7 +24,7 @@ at which you reduce that uncertainty.
    Count decisive negative findings as progress. Update the next test as evidence
    changes. Record deviations and new iterations without rewriting locked protocols
    or frozen results. Follow the `PROTOCOL.md` contract in the
-   [experiment workflow](../../../workflows/expts-and-results.md).
+   [experiment workflow](../../expt-results/references/expts-and-results.md).
 
 Speed leaves correctness, measurement validity, safety, review, permission and
 budget requirements in force. Use plain language with readers under Rules 23–24.

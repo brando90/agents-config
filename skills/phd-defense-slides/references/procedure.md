@@ -52,7 +52,7 @@ Inherit the existing deck’s layouts. A new deck uses these template defaults.
 - **Evidence on screen.** Give the decisive values, denominators, scope and any
   caveat that changes the conclusion. Add a short cue to the paper or results
   path and commit. Put full source links, methods and remaining detail in the
-  notes. Follow [statistics reporting](../../../workflows/statistics-reporting.md).
+  notes. Follow [statistics reporting](../../verdict-evidence/references/statistics-reporting.md).
 - **Terms.** Read [scientific-terminology](../../scientific-terminology/SKILL.md)
   before drafting. Define acronyms and metric symbols when they first appear,
   including in a standalone backup slide.
@@ -92,7 +92,7 @@ documented search. Label interpretations and show the evidence for them.
 Inspect each rendered slide again. Fix defects, validate the package,
 re-render and record what you removed or tightened. A model review requires
 Brando’s explicit tier under [Hard Rule 3](../../qa-tiers/references/qa-tiers.md#hard-rule-3).
-If requested, use the [tier procedure](../../../workflows/qa-correctness.md#qa-tiers),
+If requested, use the [tier procedure](../../qa-tiers/references/qa-correctness.md#qa-tiers),
 including [Rule 97](../../mega-qa/references/four-reviewer-gate.md#trigger-rule-97) for Mega QA.
 
 <a id="delivery"></a>

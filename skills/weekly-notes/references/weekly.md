@@ -50,7 +50,7 @@ team”. Ordinary status replies follow their usual format.
    Use one numbered item per project. For the Vals team, default to public VeriBench
    (vbv1), private VeriBench (vbv2) and Scalable-Cert-Judge unless Brando names another
    audience. State the hypothesis being de-risked, result and decisive numbers. Use
-   plain sub-bullets, no tables, and the [compact-results format](../../../workflows/statistics-reporting.md#compact-results-entry)
+   plain sub-bullets, no tables, and the [compact-results format](../../verdict-evidence/references/statistics-reporting.md#compact-results-entry)
    of 1–2 sentences and verified `.md` and `gdoc` links per result. End with
    `TLDR:` (one clause per project), then `full update: <GitHub URL of the file>`
    as the last line. Repeat the first update's “Hi team” and three-project recap only

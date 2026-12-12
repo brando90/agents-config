@@ -16,9 +16,13 @@ Each skill is a folder here with a `SKILL.md`. **Adapted from** names the number
 | [`authorized-work`](authorized-work/SKILL.md) | Trigger Rules 17, 57; Guideline 14 | Finishes authorized work instead of asking again or adding limits |
 | [`automatic-jobs`](automatic-jobs/SKILL.md) |  | Registers, logs and bounds every unattended Claude or Codex job |
 | [`backup-summary-slides`](backup-summary-slides/SKILL.md) |  | Adds five backup slides to a talk or writes a five-slide summary |
+| [`broad-investigation`](broad-investigation/SKILL.md) |  | Finds the cause of a failure from primary sources before declaring a blocker or asking the user |
 | [`claude-app-session-sync`](claude-app-session-sync/SKILL.md) | Trigger Rules 73, 86 | Syncs Claude profiles, skills and hooks, and lists sessions in the desktop app |
+| [`cli-accounts`](cli-accounts/SKILL.md) |  | Adds a Claude Code or Codex account profile and shows which account a session bills |
 | [`collaborators`](collaborators/SKILL.md) |  | Resolves a person’s name, email and GitHub handle from the roster |
 | [`compute-launch`](compute-launch/SKILL.md) | Trigger Rules 9, 55, 75, 80 | Launches GPU work on free devices and releases the hardware after |
+| [`connector-tandem`](connector-tandem/SKILL.md) |  | Verifies connectors in each desktop, web or cloud task and bridges data when tools are missing |
+| [`cross-machine-projects`](cross-machine-projects/SKILL.md) |  | Plans shared task views and remote project access for a project that runs on several computers |
 | [`daily-research-slides`](daily-research-slides/SKILL.md) |  | Updates the Vals and Sanmi daily research decks |
 | [`decisive-test`](decisive-test/SKILL.md) | Trigger Rules 50, 83 | Picks the cheapest test that settles an uncertain choice, then runs it |
 | [`devices`](devices/SKILL.md) | Trigger Rules 59, 63, 65; Guideline 22 | Reaches Brando’s phone, editor, Mac and shell, and unfreezes a stuck Mac |
@@ -52,9 +56,11 @@ Each skill is a folder here with a `SKILL.md`. **Adapted from** names the number
 | [`question-screenshot-ingest`](question-screenshot-ingest/SKILL.md) | Trigger Rule 29 | Turns a “Q go” screenshot into a numbered research question packet |
 | [`reader-clarity`](reader-clarity/SKILL.md) | Hard Rule 10; Trigger Rules 23, 24, 79; Guideline 17 | Writes so a cold reader follows: no shorthand, checked names and spelling |
 | [`reply-format`](reply-format/SKILL.md) | Hard Rules 4, 5; Trigger Rules 15, 27, 41, 74 | Opens once, answers directly and closes with graded next steps |
+| [`repo-init`](repo-init/SKILL.md) |  | Onboards a repository to agents-config and checks that it loads the shared rules |
 | [`repo-leftovers`](repo-leftovers/SKILL.md) | Trigger Rules 18, 19 | Lands or removes leftover branches, pull requests and temporary copies |
 | [`repo-publish`](repo-publish/SKILL.md) | Hard Rule 2; Trigger Rules 7, 8, 81 | Commits, pushes and merges verified work straight to main |
 | [`repo-publish-remote`](repo-publish-remote/SKILL.md) | Trigger Rule 46 | Lands a remote worker’s finished result on main |
+| [`repo-worktrees`](repo-worktrees/SKILL.md) |  | Gives each parallel agent its own git worktree and removes it once its work is preserved |
 | [`research-launch-stack`](research-launch-stack/SKILL.md) |  | Prepares a paper launch: project page, thread, blog draft and assets |
 | [`review-paper`](review-paper/SKILL.md) |  | Reviews a machine learning submission in Brando’s words |
 | [`sail-blog-writing`](sail-blog-writing/SKILL.md) | Trigger Rule 31 | Turns a paper into a Stanford AI Lab blog post or teaser |
@@ -67,8 +73,10 @@ Each skill is a folder here with a `SKILL.md`. **Adapted from** names the number
 | [`slides-commit`](slides-commit/SKILL.md) | Trigger Rule 40 | Commits each slide deck with regenerated PDF and Markdown siblings |
 | [`snap-access`](snap-access/SKILL.md) | Trigger Rules 38, 78 | Reaches SNAP hosts and submits Slurm jobs |
 | [`technical-explainer-style`](technical-explainer-style/SKILL.md) | Trigger Rule 60 | Explains a technical idea through claims, definitions and examples |
+| [`valkyrie`](valkyrie/SKILL.md) |  | Sets up and diagnoses Vals Valkyrie, its benchmark services and its model gateway |
 | [`verdict-evidence`](verdict-evidence/SKILL.md) | Hard Rule 11; Trigger Rule 47 | Shows the measurements behind every verdict, comparison or result |
 | [`veribench-runs`](veribench-runs/SKILL.md) | Trigger Rules 82, 84; Guideline 25 | Labels every VeriBench number with its release |
+| [`verified-host-bootstrap`](verified-host-bootstrap/SKILL.md) |  | Rebuilds an integration on a new machine from a host where it already works |
 | [`web-access`](web-access/SKILL.md) | Trigger Rules 34, 62, 96 | Reaches a site by the first route that finishes |
 | [`weekly-notes`](weekly-notes/SKILL.md) | Trigger Rules 56, 64 | Reads the weekly notes before planning, then files the weekly update |
 | [`worker-board`](worker-board/SKILL.md) | Trigger Rules 45, 52 | Keeps the master checkpoint and agent board current |
@@ -208,8 +216,8 @@ and the [Stanford defense example](phd-defense-stanford/SKILL.md).
    ✅ `Write Markdown that people can scan. Use when writing or revising docs, READMEs, PR descriptions, or skills.`
 3. Give `SKILL.md` one task heading. State the required steps and their checks
    there. Link specialized procedures and examples in `references/` where needed.
-4. Update any paired writing or workflow guide with the same text. Rebase its
-   relative links. Run `python3 scripts/check_instruction_docs.py` from the root.
+4. Run `python3 scripts/check_instruction_docs.py` from the root. Do not add
+   files to `workflows/` or `writing/`: they hold only redirects to skills.
 
 ## Share skills with every client
 

@@ -27,4 +27,4 @@ prompt from it.
    header. Mark screenshots of third-party papers or figures as such.
 5. Commit the image and the transcription, prompt or issue file in the normal workflow.
    Keep this convention discoverable in the
-   [experiment workflow](../../../workflows/expts-and-results.md).
+   [experiment workflow](../../expt-results/references/expts-and-results.md).

@@ -48,4 +48,4 @@ archived READMEs. Check three failure modes.
 
 Leave the dated old-to-new map in the repo's `LAYOUT.md`, keeping it out of rules
 files and project `CLAUDE.md`. Follow the full
-[research repo layout procedure](../../../workflows/research-repo-layout.md).
+[research repo layout procedure](research-repo-layout.md).

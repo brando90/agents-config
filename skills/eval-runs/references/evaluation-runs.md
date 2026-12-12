@@ -8,14 +8,14 @@
 
 **Execute and account for the full declared solver evaluation.** When planning,
 dispatching, continuing or reporting any solver or agent evaluation, read and enforce
-the [uninterrupted evaluation contract](../../../workflows/expts-and-results.md#uninterrupted-evaluation-of-the-full-declared-set).
+the [uninterrupted evaluation contract](../../expt-results/references/expts-and-results.md#uninterrupted-evaluation-of-the-full-declared-set).
 It applies across models, providers, harnesses and projects.
 
 1. **Freeze the inputs and matrix.** Declare every file, task and question, and
    every model × task × seed or repetition cell before measurement.
 2. **Preflight the whole set.** Check nested timeouts, resources and finalization.
    Make execution and monitoring persistent. Put the strict
-   [solver completion reminder](../../../workflows/expts-and-results.md#solver-completion-reminder)
+   [solver completion reminder](../../expt-results/references/expts-and-results.md#solver-completion-reminder)
    in every initial and continuation prompt.
 3. **Let healthy work reach its declared terminal condition.** Honor the fixed
    bounds, explicit cancellation and genuine limits. Verify final artifacts, logs,

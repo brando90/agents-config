@@ -24,6 +24,11 @@ unreachable; name the channel used and surface any linking blocker before switch
 Avoid `cursor -r` and a bare `cursor <root> <files>`, which can target the wrong
 multi-root workspace. Skip the desktop per-file route that prompts for each file.
 
+**When he asks for Markdown that is edited while it looks formatted,** keep the real
+file and path as the source of truth, with Save and Copy Path intact, and follow the
+[editing preference and editor findings](references/markdown-editing.md). A read-only
+preview, a source-plus-preview pair or an exported copy does not complete the request.
+
 **When a frozen Cursor terminal, overheating, load in the hundreds, Chrome `<defunct>`
 processes or an unusable Mac is reported,** read the
 [Mac Chrome playbook](../../machine/macos-chrome-zombie-leak.md) and run

@@ -60,7 +60,7 @@ work with a project `SYNC.md` or report a shared count, gate or status.
   Rewrite only your own section in the same push as your work. Report a
   `CONFLICT` to Brando and the inbox with both values and their sources.
   Never silently choose one.
-  [Setup and details](../../../workflows/agent-sync.md)
+  [Setup and details](agent-sync-workflow.md)
 - **Leave routine push pings to GitHub.** `.github/workflows/agent-sync-ping.yml`
   posts `[PUSH]` with commits, the `SYNC.md` diff and conflicts to the inbox
   on every push to `codex/*` or `claude/*`. Its Brando mention wakes the

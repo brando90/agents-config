@@ -5,7 +5,7 @@
 Start in the working repository. Choose the launcher that matches the task's
 model and budget. A switch from Gemini to local inference takes an explicit
 handoff. Use this skill for the installed Pi and Herdr setup. For unrelated
-remote-job scheduling, use the [remote dispatch workflow](../../../workflows/remote-job-dispatch.md).
+remote-job scheduling, use the [remote dispatch workflow](../../snap-access/references/remote-job-dispatch.md).
 
 <a id="gemini-for-veribench"></a>
 

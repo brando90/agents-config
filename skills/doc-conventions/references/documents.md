@@ -14,7 +14,7 @@ A one-line summary is enough below about 20 lines. Use an artifact's own
 format when specified, such as the 2–6 sentence `cc.md` prompt summary
 covering task, success criterion, deliverable and load-bearing constraints.
 A chat response containing a document also follows Hard Rule 4.
-[Agent Prompt format](../../../workflows/expts-and-results.md)
+[Agent Prompt format](../../expt-results/references/expts-and-results.md)
 
 - **Show the actual repository address, including on spot edits.** In
   repository-hosted Markdown meant to be read or shared, put

@@ -27,11 +27,11 @@ It overrides [Rule 16](../doc-conventions/references/documents.md#trigger-rule-1
    publication never gate progress, completion, notifications or handoff.
 3. **Stream multi-stage metrics:** publish each example's available components, its
    combined score once defined and complete, running aggregates with row counts and the
-   blocked stage ([format](../../workflows/expts-and-results.md#streaming-multi-stage-metrics)).
+   blocked stage ([format](references/expts-and-results.md#streaming-multi-stage-metrics)).
 4. **Name readable reports** `RESULTS_<concise_topic>.md` (short lowercase words joined
    by underscores) in the experiment or phase folder, linked from the README and the
    live `results.md`; keep the live ledger and raw data names distinct. For versioned
-   snapshots, provenance and safe renames, see [Results Storage](../../workflows/expts-and-results.md#results-storage).
+   snapshots, provenance and safe renames, see [Results Storage](references/expts-and-results.md#results-storage).
 
 ## When reporting a result
 

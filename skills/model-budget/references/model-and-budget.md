@@ -9,7 +9,7 @@
 **Pin the strongest master models and choose workers by phase.** Use the configured
 top models for masters and reasoning-critical work. Keep global defaults when
 dispatching a worker. Before dispatch or recovery, read Rule 48 and the
-[reliable dispatch workflow](../../../workflows/reliable-agent-dispatch.md) for budgets,
+[reliable dispatch workflow](../../worker-dispatch/references/reliable-agent-dispatch.md) for budgets,
 verified handoff and cross-provider recovery.
 
 - **Codex.** Pin `gpt-6-astra` with `model_reasoning_effort = "ultra"` in
@@ -41,7 +41,7 @@ defaulting every remote worker to the master's maximum effort. Record the
 selected and actual settings, role, rationale and eligible substitutes under Rule 48.
 
 **Follow the bounded review order.** Apply the canonical
-[review fallback and acceptance procedure](../../../workflows/qa-correctness.md#review-fallback-and-acceptance)
+[review fallback and acceptance procedure](../../qa-tiers/references/qa-correctness.md#review-fallback-and-acceptance)
 to every dispatch, including its attempt budget and reporting fields. Prefer the
 strongest opposite-company reviewer. For ordinary changes, try one suitable smaller
 reasoning model from that company if the strongest model cannot run and the failure
@@ -63,7 +63,7 @@ pending and reconcile reviewer findings with requirements and deterministic chec
 
 **Select experiments by measured quality and total cost.** For new, unpinned
 evaluation models, agents under test, judges and bulk generation, read the
-[model-and-agent selection workflow](../../../workflows/model-and-agent-selection.md).
+[model-and-agent selection workflow](model-and-agent-selection.md).
 Start with regular reasoning models. Use stronger or costlier systems when the role,
 evidence or user warrants it. Record selected and actual model, effort, harness and
 fallback policy. Validate judges on their role. Reference edits follow Rule 43.
@@ -89,7 +89,7 @@ or weaken review to continue. If the bounded review attempts run out, report com
 checks and the outstanding acceptance requirement.
 
 **Synchronize changed defaults.** Update this rule, `~/agents-config/CLAUDE.md`,
-`~/agents-config/AGENTS.md`, the [QA workflow](../../../workflows/qa-correctness.md),
+`~/agents-config/AGENTS.md`, the [QA workflow](../../qa-tiers/references/qa-correctness.md),
 [Mac setup](../../../machine/macos-ai-apps/ai_agent_automatable_setup_codex_clauded.md),
 [Claude settings template](../../../claude-code-settings.json), and `~/.codex/config.toml`
 together. Summarize and link here from agent entry points.
@@ -122,7 +122,7 @@ calls, and run scripts that load keys.
 
 **Choose experiment systems by relevant capability and total cost.** Before selecting an
 unpinned model, agent harness or artificial intelligence judge, read the
-[model-and-agent selection workflow](../../../workflows/model-and-agent-selection.md).
+[model-and-agent selection workflow](model-and-agent-selection.md).
 
 1. Compare full configurations using current primary evidence and task-level
    receipts. Prefer an affordable system that meets the justified quality bar.

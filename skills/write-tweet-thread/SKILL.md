@@ -12,7 +12,7 @@ three versions.
 ## Give each post one job
 
 Use the [thread guide](references/guide.md),
-[tweprint workflow](../../workflows/tweprints.md) and [example](../../writing/ml_research/assets/codapo_example_x_thread.md).
+[tweprint workflow](references/tweprints.md) and [example](assets/codapo-example-x-thread.md).
 Plan six to nine numbered posts. Move from the problem to the insight and
 mechanism. Give each result family its own post with the metric, comparison
 and caveat. Finish with verified public links. Omit handles unless supplied.

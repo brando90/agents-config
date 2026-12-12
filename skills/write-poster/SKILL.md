@@ -7,7 +7,9 @@ description: Use when turning a paper into a conference poster, adapting a Stanf
 
 What should a passerby understand from the title, the main figure and a
 single takeaway? Select the figure that answers that question. Check its
-axes, caption and numbers against the paper.
+axes, caption and numbers against the paper. Carry the motivation, clear
+intuitive results and the takeaway in figures rather than text, as in
+[Rylan Schaeffer's poster advice](assets/whatsapp-rylan-poster-advice.md).
 
 ## Build both layouts
 

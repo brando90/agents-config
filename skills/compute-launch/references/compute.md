@@ -8,7 +8,7 @@
 
 **Size, verify and release graphics processing unit (GPU) allocations.** Before launching
 an experiment on a GPU, read the Allocation Rules and Post-Experiment Cleanup sections
-of the [experiment workflow](../../../workflows/expts-and-results.md).
+of the [experiment workflow](../../expt-results/references/expts-and-results.md).
 
 1. **Start with one device.** Run or reason from a one-device baseline when practical.
    Report estimated GPU memory (VRAM), expected utilization, and estimated duration

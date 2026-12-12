@@ -12,7 +12,7 @@ Trigger when the user asks for a SAIL / lab blog post about a paper, or when the
 > Target: `<explainer post | roundup blurb | both (default)>`
 > Links: `<available arXiv, GitHub, dataset, experiment-folder Markdown reports; existing external report URLs are optional>`
 
-Siblings: [`write-poster.md`](../../write-poster/SKILL.md) (same ingestion pipeline), [`write-abstract.md`](../../write-abstract/SKILL.md), umbrella guide [`ml_research_writing.md`](../../ml-research-writing/SKILL.md). The SAIL structure/voice reference is [`../../workflows/blog-posts.md`](../../../workflows/blog-posts.md) — read it before drafting; this skill is the paper→draft *procedure*, that doc is the format spec. For Brando's personal site use `writing/blog/` instead (Trigger Rule 25).
+Siblings: [`write-poster.md`](../../write-poster/SKILL.md) (same ingestion pipeline), [`write-abstract.md`](../../write-abstract/SKILL.md), umbrella guide [`ml_research_writing.md`](../../ml-research-writing/SKILL.md). The SAIL structure/voice reference is [`blog-posts.md`](blog-posts.md) — read it before drafting; this skill is the paper→draft *procedure*, that doc is the format spec. For Brando's personal site use the [`write-blog-post`](../../write-blog-post/SKILL.md) skill instead (Trigger Rule 25).
 
 ## ⚠ Non-negotiables
 
@@ -33,13 +33,13 @@ Same order as `write-poster.md`: arXiv source tarball (best: original figures) �
 
 ## Step 2 — The two deliverables
 
-### A. Explainer-post draft (SAIL format — full spec in `workflows/blog-posts.md`)
+### A. Explainer-post draft (SAIL format — full spec in `skills/sail-blog-writing/references/blog-posts.md`)
 
 Structure: memorable title (playful allowed) → author line → date → **TL;DR** (2–3 sentences + `[Paper] [Code] [Data]` links) → Introduction (~3–5 short paragraphs, motivating Figure 1 early) → Method (diagram-level, "see the paper for details") → Results (one takeaway-first paragraph per result, figures inline) → Conclusion (1 paragraph, future directions) → tags. Rules: ≥2–3 figures; no paragraph over 5 sentences; conversational but every number exact; artifact links in TL;DR *and* conclusion.
 
 ### B. Roundup blurb (for "SAIL at <VENUE>" compilation forms)
 
-A self-contained block at the top of the same file, clearly delimited, containing exactly what roundup forms ask for: paper title; full author list; venue/workshop + status; links (arXiv, GitHub, project page); 2–3-sentence TL;DR (a compressed CS197 six-move: problem → what we built → headline number → why it matters); one hero image (repo-relative path + suggested caption); contact author + email; optional 280-char tweet-length summary (compose with `workflows/tweprints.md` if a full thread is requested).
+A self-contained block at the top of the same file, clearly delimited, containing exactly what roundup forms ask for: paper title; full author list; venue/workshop + status; links (arXiv, GitHub, project page); 2–3-sentence TL;DR (a compressed CS197 six-move: problem → what we built → headline number → why it matters); one hero image (repo-relative path + suggested caption); contact author + email; optional 280-char tweet-length summary (compose with `skills/write-tweet-thread/references/tweprints.md` if a full thread is requested).
 
 ## Step 3 — Deliver for review
 

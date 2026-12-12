@@ -22,7 +22,7 @@ of the [machine learning writing guide](../SKILL.md).
   `00_abstract.tex` through `990_appendix_*.tex`. Put the preamble and
   `\input` list in `main.tex` so parallel editors can work in separate files.
 - **Pick and name the template** when starting or reframing the paper.
-  [Neel Guha's eight paper archetypes](../../../writing/ml_research/paper-archetypes.md)
+  [Neel Guha's eight paper archetypes](paper-archetypes.md)
 - **Load the terminology skill too.** Define one term per concept and
   reuse it exactly (Rule 85).
   [Scientific terminology skill](../../scientific-terminology/SKILL.md)

@@ -6,14 +6,14 @@ description: Use when planning, dispatching or reporting a solver or agent evalu
 # Run the whole declared evaluation
 
 **When planning, dispatching, continuing or reporting a solver or agent evaluation,**
-enforce the [uninterrupted evaluation contract](../../workflows/expts-and-results.md#uninterrupted-evaluation-of-the-full-declared-set)
+enforce the [uninterrupted evaluation contract](../expt-results/references/expts-and-results.md#uninterrupted-evaluation-of-the-full-declared-set)
 across every model, provider, harness and project:
 
 1. **Freeze the inputs and matrix before measuring:** every file, task and question,
    and every model x task x seed or repetition cell.
 2. **Preflight the whole set** (nested timeouts, resources, finalization). Make execution
    and monitoring persistent. Put the strict
-   [solver completion reminder](../../workflows/expts-and-results.md#solver-completion-reminder)
+   [solver completion reminder](../expt-results/references/expts-and-results.md#solver-completion-reminder)
    in every initial and continuation prompt.
 3. **Let healthy work reach its declared terminal condition,** honoring fixed bounds,
    explicit cancellation and genuine limits. Verify final artifacts, logs, compilation

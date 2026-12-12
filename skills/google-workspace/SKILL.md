@@ -30,7 +30,7 @@ reviewer feedback, result write-ups, slides, PDFs, notes)
    prose as `MM-DD-YYYY` ([Rule 53](../doc-conventions/references/documents.md#trigger-rule-53)).
 2. Append `MM-DD-YYYY | agent | what | <Drive link>` to your side's `log.md` in the state
    repo in your `shared-state` settings. Update `STATE.md` only if active work changes. Keep files and
-   [project facts in `SYNC.md`](../../workflows/agent-sync.md) out of that repo.
+   [project facts in `SYNC.md`](../shared-state/references/agent-sync-workflow.md) out of that repo.
 3. Keep required project files in Git. Rules
    [28](../attachment-intake/references/attachments.md#trigger-rule-28),
    [35](../paper-build/references/paper-build.md#trigger-rule-35),

@@ -66,7 +66,7 @@ sub-step result. Never open with `**TLDR-start:**` or another TLDR label
   `Table:` and verified links labeled `.md` and `gdoc`. Report any missing
   requested link. Put full methods, uncertainty, factor tables and execution
   history in the reports.
-  [Exact format](../../../workflows/statistics-reporting.md#compact-results-entry)
+  [Exact format](../../verdict-evidence/references/statistics-reporting.md#compact-results-entry)
 - **Give Brando one copy-ready collaborator message with research results.**
   In 1–2 sentences, use Brando's natural voice, first person where appropriate,
   and address the collaborator implied by the conversation (Sanmi where

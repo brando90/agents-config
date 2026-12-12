@@ -88,7 +88,7 @@ at their next safe boundary. Report which session or host actually refreshed.
 **Investigate tools and services before declaring a blocker.** Apply when a
 tool, service, integration or command is unfamiliar, failing or uncertain,
 or when the user supplies relevant documentation. Read the
-[broad-investigation workflow](../../../workflows/broad-investigation.md).
+[broad-investigation workflow](../../broad-investigation/references/broad-investigation.md).
 
 - **Use complementary evidence.** Check local help, configuration and
   implementation, current official docs and upstream source, useful web
@@ -102,9 +102,9 @@ or when the user supplies relevant documentation. Read the
   finish, state why and use the least disruptive computer-use fallback,
   preserving active input and required confirmations.
 - **Read the applicable host workflow.** For Vals, load
-  [Valkyrie documentation and diagnosis](../../../workflows/valkyrie.md).
+  [Valkyrie documentation and diagnosis](../../valkyrie/references/valkyrie.md).
   When another authorized host works, follow
-  [verified-host bootstrap](../../../workflows/verified-host-bootstrap.md).
+  [verified-host bootstrap](../../verified-host-bootstrap/references/verified-host-bootstrap.md).
   Prefer SNAP for private distribution, compare source, packet and
   destination freshness, retain verified laptop replicas, and install
   and verify each host independently.

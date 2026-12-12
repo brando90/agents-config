@@ -22,7 +22,7 @@ Measure how well one rater agrees with the others. Compare simple baselines
 on the same split. Tune on training data, select on validation data and
 freeze the rubric, prompt, parser and model before testing once.
 
-Use the [agreement checklist](../../workflows/statistics-reporting.md)
+Use the [agreement checklist](../verdict-evidence/references/statistics-reporting.md)
 to report ranking, absolute agreement and bias. A judge can rank every
 answer correctly and still give every answer an extra point. State which
 property the intended use requires. Recheck it when the population changes.

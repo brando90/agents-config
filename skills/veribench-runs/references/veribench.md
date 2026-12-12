@@ -46,7 +46,7 @@ metric. Above 0.98 is saturated and excluded from the unsolved count. At most 0.
 is good, at most 0.5 is great, and exactly 0 is best (no frontier model solved it).
 
 - **Report counts and denominators.** Give all four buckets, name the set and frontier
-  models behind the scores, and use the names in [VeriBench sets](../../../workflows/vb-sets.md),
+  models behind the scores, and use the names in [VeriBench sets](vb-sets.md),
   such as VeriBench 896, VB256, TinyVeriBench-256 and VB private. Use all 896 tasks for
   VeriBench numbers or name which split was not run. VeriBench has no `Core` split or
   614-task view.

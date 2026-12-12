@@ -28,7 +28,7 @@ hypothesis, experiment, issue or prompt from it, work in this order.
 5. **Commit** the image and the transcription, prompt or issue file in the
    normal workflow (the `repo-publish` skill covers landing work on `main`).
    Keep this convention discoverable in the
-   [experiment workflow](../../workflows/expts-and-results.md).
+   [experiment workflow](../expt-results/references/expts-and-results.md).
 
 ## Rules of engagement
 

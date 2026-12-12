@@ -32,14 +32,14 @@ The end-only format overrides Rule 16's opening summary.
   progress, completion, notifications or handoff. Preserve historical links and receipts.
 - **Stream multi-stage metrics.** Publish each example's available components, its
   combined score once defined and complete, running aggregates with row counts, and
-  the blocked stage. Follow [Streaming multi-stage metrics](../../../workflows/expts-and-results.md#streaming-multi-stage-metrics).
+  the blocked stage. Follow [Streaming multi-stage metrics](expts-and-results.md#streaming-multi-stage-metrics).
 - **Name readable reports `RESULTS_<concise_topic>.md`.** Use short lowercase words
   separated by underscores, as in `RESULTS_judge_validation.md` or
   `RESULTS_theorem_coverage.md`. Keep the report in the experiment or phase folder
   and link it from the README and live `results.md`. Keep the live ledger name and
   raw data names distinct from this report convention. Follow the
-  [experiment workflow](../../../workflows/expts-and-results.md) and
-  [Results Storage](../../../workflows/expts-and-results.md#results-storage) for versioned
+  [experiment workflow](expts-and-results.md) and
+  [Results Storage](expts-and-results.md#results-storage) for versioned
   snapshots, provenance and safe renames.
 
 ## Trigger Rule 92

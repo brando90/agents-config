@@ -14,14 +14,14 @@
   separate from Valkyrie experiment funding.
 - **ccs** = Claude Code Stanford University enterprise account
   (`claude-su` / `clauded-su`, profile `~/.claude-su`). See
-  `workflows/multi-account-agent-clis.md`.
+  `skills/cli-accounts/references/multi-account-agent-clis.md`.
 - **ccdp / ccdv / ccds / codexdp / codexdv** = full-access launchers
   `clauded`, `clauded-vals`, `clauded-su`, `codexd` and `codexd-vals`,
   respectively (mandatory for SNAP work under Rule 51).
 - **codexp** = personal Codex account and credits. **cxd** is the Codex
   agent-board label. Verify the billing account separately.
 - **cxv** = Codex Vals AI ChatGPT workspace (`codex-vals` / `codexd-vals`,
-  profile `~/.codex-vals`). See `workflows/multi-account-agent-clis.md`. The board
+  profile `~/.codex-vals`). See `skills/cli-accounts/references/multi-account-agent-clis.md`. The board
   shows `cxd` for live Codex processes until it learns `CODEX_HOME`.
 - **Verify the actual account and allowance before dispatch.** Profile names
   alone establish neither executable commands nor independent budgets.

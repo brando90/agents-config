@@ -18,7 +18,7 @@ Review the diff and run `git diff --check` and the relevant tests, compiles, ren
 
 ## Run the reviewers
 
-Dispatch through approved, locally logged-in command-line clients on cached subscription or OAuth credentials; prefer Claude and Codex. Never use `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` or the deprecated Gemini CLI for a review. Follow the [QA workflow](../../workflows/qa-correctness.md) and its [structural checks](../../workflows/qa-structural.md).
+Dispatch through approved, locally logged-in command-line clients on cached subscription or OAuth credentials; prefer Claude and Codex. Never use `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY` or the deprecated Gemini CLI for a review. Follow the [QA workflow](references/qa-correctness.md) and its [structural checks](references/qa-structural.md).
 
 **When a stage's reviewer cannot run,** follow [Hard Rule 8](../model-budget/references/model-and-budget.md#hard-rule-8), [Rule 48](../worker-recovery/references/limits-and-recovery.md#trigger-rule-48) (it also allows other verified subscription clients) and the workflow's review fallback. Keep required strongest-model stages and cross-company checks; advisory passes cannot fill them. If no eligible reviewer can run, stop and report the incomplete stage. Verify acceptance from the actual review.
 

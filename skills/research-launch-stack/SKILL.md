@@ -23,3 +23,9 @@ and any requested blog post.
 Check the [bundle and release procedure](references/procedure.md).
 Record rights and sources in the asset manifest. Flag missing public
 links and stop at review drafts unless the user authorizes publication.
+
+For a full launch stack (project page, thread, blog prose, saved links, figures
+and media), follow the [output bundle](references/research-launch-stack.md#output-bundle),
+the [end-to-end procedure](references/research-launch-stack.md#end-to-end-procedure)
+and the [safety and attribution rules](references/research-launch-stack.md#safety-and-attribution):
+copy the structure and craft of public examples, never their wording, code or media.

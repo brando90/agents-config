@@ -34,7 +34,7 @@ This guide is loaded for ML papers aimed at top venues (NeurIPS, ICML, ICLR) and
     alias across all `.tex` files. Reconcile every match in the same edit.
     Check the abstract, introduction, tables, captions, appendices and
     reproducibility checklists against the source and each other.
-11. **Paper and experiment records agree.** The experiment's committed receipts and Markdown report are the source of truth. Each paper number cites its source in a `% Provenance:` comment, and a change on either side updates the other in the same change. Report statistics as [`workflows/statistics-reporting.md`](../../../workflows/statistics-reporting.md) asks, including absolute agreement whenever a judge's level is interpreted.
+11. **Paper and experiment records agree.** The experiment's committed receipts and Markdown report are the source of truth. Each paper number cites its source in a `% Provenance:` comment, and a change on either side updates the other in the same change. Report statistics as [`skills/verdict-evidence/references/statistics-reporting.md`](../../verdict-evidence/references/statistics-reporting.md) asks, including absolute agreement whenever a judge's level is interpreted.
 
 **Why:** Top-venue / award-aiming papers are read closely by adversarial reviewers and re-read by future researchers for years. One unsourced number, one unverified proof, or one over-extrapolated claim can sink the paper — and it embarrasses Brando and the lab. **Cheap test:** every assertion you place in the paper, you should be willing to defend in a rebuttal. If you wouldn't, it doesn't belong.
 

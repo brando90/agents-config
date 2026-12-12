@@ -10,7 +10,7 @@
 revising, polishing or publishing posts, including rough ideas intended for
 the site and requests referencing `~/brandomiranda/`, his scalable oversight
 post, agents-config post or recent blog style. Read
-[blog rules](../../../writing/blog/rules.md), [blog voice](../../../writing/blog/blog_writing.md)
+[blog rules](blog-rules.md), [blog voice](blog-voice.md)
 and the [post guide](../SKILL.md) before acting.
 If the site is local, skim the recent anchor posts named in the blog rules.
 
@@ -20,4 +20,4 @@ honestly, follow the Jekyll mechanics and apply Rules 23–24. For a Stanford
 AI Lab (SAIL) or other lab research blog, use its workflow. For a requested
 personal adaptation of a SAIL-style post, read both routes and state which
 format you are writing in.
-[Lab blog workflow](../../../workflows/blog-posts.md)
+[Lab blog workflow](../../sail-blog-writing/references/blog-posts.md)

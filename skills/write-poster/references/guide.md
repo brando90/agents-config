@@ -12,11 +12,11 @@ Trigger when the user asks to make, draft, or revise a **poster** for a paper, c
 > Poster spec (optional): `<size + orientation, e.g. 36×24 in landscape>`
 > Output dir (optional): `<where the poster project should live>`
 
-Siblings: [`write-abstract.md`](../../write-abstract/SKILL.md), [`write-intro.md`](../../write-intro/SKILL.md), and the umbrella guide [`ml_research_writing.md`](../../ml-research-writing/SKILL.md) (GitHub fallback: <https://github.com/brando90/agents-config/tree/main/writing/ml_research>). Trigger Rules 23–24 (jargon boundary, audience translation) apply in full — a poster is maximally reader-facing.
+Siblings: [`write-abstract.md`](../../write-abstract/SKILL.md), [`write-intro.md`](../../write-intro/SKILL.md), and the umbrella guide [`ml_research_writing.md`](../../ml-research-writing/SKILL.md) (GitHub fallback: <https://github.com/brando90/agents-config/tree/main/skills/ml-research-writing>). Trigger Rules 23–24 (jargon boundary, audience translation) apply in full — a poster is maximally reader-facing.
 
 ## ⚠ Non-negotiables
 
-Governing design philosophy from Rylan Schaeffer (the template's author), WhatsApp 2026-07-03 — full transcript and provenance in [`assets/whatsapp_rylan_poster_advice.md`](../../../writing/ml_research/assets/whatsapp_rylan_poster_advice.md):
+Governing design philosophy from Rylan Schaeffer (the template's author), WhatsApp 2026-07-03 — full transcript and provenance in [`assets/whatsapp_rylan_poster_advice.md`](../assets/whatsapp-rylan-poster-advice.md):
 
 > "Motivation, clear intuitive results, takeaway. People are going to be exhausted when they walk past the poster. Make it so stupidly obvious."
 

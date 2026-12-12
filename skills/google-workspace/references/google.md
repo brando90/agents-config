@@ -43,7 +43,7 @@ reporting it on the calendar.
   Name files `YYYY-MM-DD_<source>_<what>.<ext>`. Use `MM-DD-YYYY` in prose (Rule 53).
 - **Log the link.** Append `MM-DD-YYYY | agent | what | <Drive link>` to your
   side’s `log.md` in `brando90/agent-sync`. Update `STATE.md` only if active work
-  changes. Keep files out of that repo and [project facts in `SYNC.md`](../../../workflows/agent-sync.md).
+  changes. Keep files out of that repo and [project facts in `SYNC.md`](../../shared-state/references/agent-sync-workflow.md).
 - **Before reporting a file missing**, search the project folder, its parent,
   then `log.md` and `STATE.md` on your side and the other side.
 - **Keep required project files in Git.** Rules 28, 35, 39 and 40 still govern

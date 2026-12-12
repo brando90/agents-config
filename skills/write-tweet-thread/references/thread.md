@@ -15,5 +15,5 @@ review email per paper. Offer the accompanying LinkedIn post (Rule 33).
 For a full launch bundle with a project page, thread, blog and links, also
 read the launch workflow.
 [Thread guide](../SKILL.md) ·
-[Format and voice](../../../workflows/tweprints.md) ·
-[Launch workflow](../../../workflows/research-launch-stack.md)
+[Format and voice](tweprints.md) ·
+[Launch workflow](../../research-launch-stack/references/research-launch-stack.md)

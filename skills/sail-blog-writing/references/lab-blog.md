@@ -19,4 +19,4 @@ and submit pull requests to `StanfordVL/sail-blog` on the `source` branch.
 Never publish directly. Use Rules 23–24 and 85, plus
 `ml_research_writing.md` antipattern #15 on AI-tell phrasing. For Brando's
 personal site use `writing/blog/` and Rule 25.
-[SAIL format spec](../../../workflows/blog-posts.md)
+[SAIL format spec](blog-posts.md)

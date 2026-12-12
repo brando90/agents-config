@@ -474,7 +474,7 @@ number you report, repeat the chosen setting with more than one seed when
 the budget allows. Report the mean, the spread, and a 95% interval from
 resampling seeds or the independent examples. Name the unit and the
 method, and follow the
-[statistics guide](../../../workflows/statistics-reporting.md).
+[statistics guide](../../verdict-evidence/references/statistics-reporting.md).
 A single seed is labeled "single seed," and the interval is marked
 unavailable.
 

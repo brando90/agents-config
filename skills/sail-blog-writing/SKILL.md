@@ -19,6 +19,12 @@ Introduce the problem in everyday language. Explain the mechanism with
 the figure, then give the comparison that supports the claim. Check
 names, numbers, captions and caveats against the source.
 
+Draft the body to the [SAIL structure, style rules and publish process](references/blog-posts.md):
+the TL;DR comes first and links the existing artifacts, and the post and its
+tweprint launch together, each linking the other. For Brando's personal site
+use the `write-blog-post` skill instead, and import none of the lab's figure,
+co-author review or launch requirements unless he asks for a lab-style post.
+
 ## Get the draft reviewed
 
 Use the [paper-to-draft checklist](references/guide.md) for credits,

@@ -37,12 +37,12 @@ scoring and results intact.
 
 **Read the statistics workflow.** For judge or proxy validation against
 human labels, follow both tiers of the
-[judge-human agreement checklist](../../../workflows/statistics-reporting.md#judge-human-agreement-checklist)
-and their rationale in the [statistics workflow](../../../workflows/statistics-reporting.md).
+[judge-human agreement checklist](statistics-reporting.md#judge-human-agreement-checklist)
+and their rationale in the [statistics workflow](statistics-reporting.md).
 For a full report, use the hypothesis as a question plus the metric, the
 instrument with train/val/test agreement, per-system results, a verdict
 against the pre-declared threshold and a next step.
-[Detailed report example](../../../workflows/statistics-reporting.md#detailed-report-example-brando-10-02-2026)
+[Detailed report example](statistics-reporting.md#detailed-report-example-brando-10-02-2026)
 
 **Use the compact format for short entries.** Give decisive values and
 denominator or scope in 1–2 sentences. Include any uncertainty that changes

@@ -44,8 +44,8 @@ command-line interfaces such as `codex` and `clauded`, with cached subscription 
 OAuth credentials. Prefer Claude and Codex. Rule 48 permits other verified subscription
 clients where the canonical review procedure allows them. Never use
 `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, or the deprecated Gemini CLI
-to run a review. Follow the [QA tier procedure](../../../workflows/qa-correctness.md) and
-[structural checks](../../../workflows/qa-structural.md).
+to run a review. Follow the [QA tier procedure](qa-correctness.md) and
+[structural checks](qa-structural.md).
 
 ## Trigger Rule 10
 
@@ -61,9 +61,9 @@ Follow [Hard Rule 3](#hard-rule-3) for plain, light and med QA.
    requests more rounds.
 2. **Hand off improved code at each stage.** Each reviewer checks correctness and
    structure with authority to fix, then passes its work to the next reviewer. Follow
-   the Rule 10 chain in the [QA workflow](../../../workflows/qa-correctness.md).
+   the Rule 10 chain in the [QA workflow](qa-correctness.md).
 3. **Apply fallback per stage.** Follow Hard Rule 8, Rule 48 and the canonical
-   [review fallback procedure](../../../workflows/qa-correctness.md#review-fallback-and-acceptance).
+   [review fallback procedure](qa-correctness.md#review-fallback-and-acceptance).
    Keep required strongest-model stages and cross-company checks, including Rule 43.
    Advisory passes cannot fill strongest-model stages. If no eligible reviewer can
    run, stop and report the incomplete stage. Verify acceptance from the actual review.

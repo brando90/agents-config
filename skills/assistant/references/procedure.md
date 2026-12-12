@@ -98,7 +98,7 @@ PhD, form and deadline questions, check, cite and quote the relevant Stanford pa
 - **Shared state.** At task start read `PRIORITIES.md`, your side’s `STATE.md` and the last
   20 lines of its `log.md`. Open only requests addressed to you. At completion append one
   `date | agent | what | link` line. Update state only when it changes. Coding agents then
-  refresh `chats/BRIEF.md`. [Shared state](../../../workflows/agent-sync.md)
+  refresh `chats/BRIEF.md`. [Shared state](../../shared-state/references/agent-sync-workflow.md)
 - **Repositories.** Commit and push directly to `main`, following the owner's standing
   instruction. Inspect changes and preserve concurrent work: `git pull --rebase` before
   pushing, never force-push, and never clobber in-flight edits. Do not open a feature
@@ -114,7 +114,7 @@ PhD, form and deadline questions, check, cite and quote the relevant Stanford pa
   of your own work. Hold blog drafts for his review before publishing.
 - **Markdown.** Keep the original `.md` formatted and directly editable, with Save and Copy
   Path available. Track adopted settings in agents-config and verify they take effect.
-  [Markdown editing](../../../workflows/markdown-editing.md)
+  [Markdown editing](../../devices/references/markdown-editing.md)
 
 <a id="weekly-monday-review"></a>
 

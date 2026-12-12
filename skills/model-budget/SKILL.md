@@ -7,16 +7,20 @@ description: Use when choosing a model, effort or agent harness for a job, loadi
 
 ## Before dispatching a worker
 
-Read [Rule 48](../worker-recovery/references/limits-and-recovery.md#trigger-rule-48) and the [dispatch workflow](../../workflows/reliable-agent-dispatch.md).
+Read [Rule 48](../worker-recovery/references/limits-and-recovery.md#trigger-rule-48) and the [dispatch workflow](../worker-dispatch/references/reliable-agent-dispatch.md).
 
 1. **Pin masters.** Masters and reasoning-critical work use the models and efforts in your `model-budget` settings; a worker keeps the global defaults. Dispatch with `codex exec --dangerously-bypass-approvals-and-sandbox -m <model> -c 'model_reasoning_effort="<effort>"' "$QA_PROMPT"` or `claude -p --dangerously-skip-permissions --model <model> --effort <effort>`. Put a read-only constraint in the brief and keep full launch access (Rules 51 and 42, `worker-dispatch` skill). `--full-auto` is removed.
 2. **Match the worker to the phase** (planning, routine execution, model under test, acceptance review). Use direct commands for deterministic work. For bounded work with clear inputs and tests, use a capable regular reasoning model at a supported effort, not the master's maximum; escalate when evidence warrants. Record selected and actual settings, role, rationale and eligible substitutes under Rule 48.
-3. **Review within bounds.** Apply the [review fallback and acceptance procedure](../../workflows/qa-correctness.md) to every dispatch ([order, critical scope, Mega QA seats](references/model-and-budget.md#hard-rule-8)). Critical changes need strongest-model acceptance, smaller critiques are advisory, and a same-company review never fills a cross-company check (Rule 43, `qa-tiers` skill). Report any capability reduction; leave unmet gates pending.
+3. **Review within bounds.** Apply the [review fallback and acceptance procedure](../qa-tiers/references/qa-correctness.md) to every dispatch ([order, critical scope, Mega QA seats](references/model-and-budget.md#hard-rule-8)). Critical changes need strongest-model acceptance, smaller critiques are advisory, and a same-company review never fills a cross-company check (Rule 43, `qa-tiers` skill). Report any capability reduction; leave unmet gates pending.
 4. **Hand off and recover.** In a human handoff, put the model and effort recommendation outside the prompt (Rule 36, `worker-prompt` skill) and report any blocked required model. To recover, follow Rule 48 and keep the pinned model under test, judge, effort, dataset and scoring protocol.
 
 ## Before selecting an experiment model
 
-For an unpinned evaluation model, harness, agent under test, judge or bulk generator, read the [selection workflow](../../workflows/model-and-agent-selection.md): start with regular reasoning models, compare full configurations on current evidence, validate judges on their role and reuse evidence before any authorized, bounded pilot. Record selected and delivered model, version, effort, harness, prompts and fallback policy ([Guideline 19](references/model-and-budget.md#guideline-rule-19)). Never silently substitute a model or shrink a frozen manifest.
+For an unpinned evaluation model, harness, agent under test, judge or bulk generator, read the [selection workflow](references/model-and-agent-selection.md): start with regular reasoning models, compare full configurations on current evidence, validate judges on their role and reuse evidence before any authorized, bounded pilot. Record selected and delivered model, version, effort, harness, prompts and fallback policy ([Guideline 19](references/model-and-budget.md#guideline-rule-19)). Never silently substitute a model or shrink a frozen manifest.
+
+## Before sending a token-heavy job to a subscription
+
+For bulk reading, drafting, code analysis, document comparison or experiment analysis that can consume substantial context, run the job through an eligible existing subscription with the [plan router](references/subscription-plan-routing.md). Give it its inputs, acceptance checks, permitted outputs and a workspace; refresh the shared allowance meter first; keep one writer per workspace; and run the acceptance checks on the returned artifact before using it. Explicit research models, frozen configurations and frontier-only requirements override the router's generic defaults: a pinned research job keeps its plan and model.
 
 ## Before loading or wiring a key
 

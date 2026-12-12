@@ -19,7 +19,7 @@ description: Use when a research, design, product or evaluation choice is uncert
    results explicit, count decisive negative findings as progress and update the next
    test. Record deviations and new iterations without rewriting locked protocols or
    frozen results; follow the `PROTOCOL.md` contract in the
-   [experiment workflow](../../workflows/expts-and-results.md).
+   [experiment workflow](../expt-results/references/expts-and-results.md).
 
 **When the outcome or need is unknown** in research, an experiment, an evaluation or
 startup work, also test whether the thing should exist:

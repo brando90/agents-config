@@ -41,7 +41,7 @@ the substitution.
 ## Pin the commit and isolate the reviewers
 
 Set `QA_SHA` once. For each reviewer, create a separate clean, detached
-[worktree](../../../workflows/git-worktrees.md) at that commit:
+[worktree](../../repo-worktrees/references/git-worktrees.md) at that commit:
 
 ```bash
 WT="$HOME/.worktrees/<project>/<reviewer>"

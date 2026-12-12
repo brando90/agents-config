@@ -18,7 +18,7 @@ Typical prompts:
 
 > Revise this draft so it sounds like my recent blog posts.
 
-This skill is for Brando's personal site. For Stanford AI Lab / SAIL project blog posts, use `~/agents-config/workflows/blog-posts.md` instead. If Brando explicitly wants a personal adaptation of a SAIL-style post, load both and keep the target format explicit.
+This skill is for Brando's personal site. For Stanford AI Lab / SAIL project blog posts, use `~/agents-config/skills/sail-blog-writing/references/blog-posts.md` instead. If Brando explicitly wants a personal adaptation of a SAIL-style post, load both and keep the target format explicit.
 
 ---
 
@@ -39,8 +39,8 @@ If critical factual information is missing, write with `[TODO: ...]` markers rat
 
 ## Read Before Writing
 
-1. `~/agents-config/writing/blog/rules.md`
-2. `~/agents-config/writing/blog/blog_writing.md`
+1. `~/agents-config/skills/write-blog-post/references/blog-rules.md`
+2. `~/agents-config/skills/write-blog-post/references/blog-voice.md`
 3. Existing target draft, if any.
 4. Recent anchor posts if local:
    - `~/brandomiranda/_posts/2026-04-22-formal-methods-scalable-oversight.md`

@@ -11,7 +11,7 @@ follow the [lab blog skill](../sail-blog-writing/SKILL.md).
 
 ## Find the voice
 
-Read the [blog rules](../../writing/blog/rules.md), [voice guide](../../writing/blog/blog_writing.md)
+Read the [blog rules](references/blog-rules.md), [voice guide](references/blog-voice.md)
 and [drafting workflow](references/guide.md). Compare
 the existing draft with the recent posts named there. Choose an opening
 that puts an actual puzzle, decision or disagreement in front of the reader.

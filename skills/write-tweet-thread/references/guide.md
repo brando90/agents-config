@@ -9,7 +9,7 @@ Trigger when the user asks for a tweet thread / X thread / tweprint announcing a
 > Use the write-tweet-thread skill.
 > Paper: `<link | repo path | PDF>` · Venue/status: `<accepted at ...>` · Links: `<arXiv, GitHub>`
 
-Siblings: [`write-linkedin-post.md`](../../write-linkedin-post/SKILL.md) (announcements usually launch together — offer to produce both), [`write-sail-blog-post.md`](../../sail-blog-writing/SKILL.md), [`write-poster.md`](../../write-poster/SKILL.md). Format/voice reference: [`../../workflows/tweprints.md`](../../../workflows/tweprints.md) — where the two disagree (thread length: this skill says 6–9, tweprints says 4–8; tagging: this skill omits handles by default, tweprints tags in the final tweet), **this skill wins for paper announcements**. Gold-standard example: [`assets/codapo_example_x_thread.md`](../../../writing/ml_research/assets/codapo_example_x_thread.md) (structure mirrored below).
+Siblings: [`write-linkedin-post.md`](../../write-linkedin-post/SKILL.md) (announcements usually launch together — offer to produce both), [`write-sail-blog-post.md`](../../sail-blog-writing/SKILL.md), [`write-poster.md`](../../write-poster/SKILL.md). Format/voice reference: [`tweprints.md`](tweprints.md) — where the two disagree (thread length: this skill says 6–9, tweprints says 4–8; tagging: this skill omits handles by default, tweprints tags in the final tweet), **this skill wins for paper announcements**. Gold-standard example: [`assets/codapo-example-x-thread.md`](../assets/codapo-example-x-thread.md) (structure mirrored below).
 
 ## ⚠ Non-negotiables
 
@@ -19,7 +19,7 @@ Siblings: [`write-linkedin-post.md`](../../write-linkedin-post/SKILL.md) (announ
 4. **Numbers only from the paper**, hedges preserved (a "candidate bottleneck" does not become "the bottleneck" in a tweet). CS197 jargon and AI-tell words stay out (Trigger Rules 23–24, antipattern #15).
 5. **Author @-handles omitted by default** (per the CoDaPO template) unless the user supplies them — leave a `> Author @-handles intentionally omitted for now.` header line.
 
-## Structure (CoDaPO template, composed with `workflows/tweprints.md`)
+## Structure (CoDaPO template, composed with `skills/write-tweet-thread/references/tweprints.md`)
 
 File header: title line `# <Paper> — EN Twitter / X Thread`, then blockquote requirements (≤280 chars; links status; handles omitted). Then `n/N:` tweets separated by `---`:
 

@@ -99,5 +99,5 @@ See "Slurm migration and node access" for the recipe and inventory. [SNAP guide]
 - `~/dfs` → `/dfs/scratch0/<user>` (required by the DFS job queue watcher and tooling
   that uses `~/dfs/...`). A plain local directory sends
   `cp file ~/dfs/job_queue/pending/` to local storage, invisible to the queue. See
-  `workflows/remote-job-dispatch.md` § "Is any job of mine running?"
+  `skills/snap-access/references/remote-job-dispatch.md` § "Is any job of mine running?"
 - Every project directory such as `~/veribench` → `/dfs/scratch0/<user>/<project>`.

@@ -75,7 +75,7 @@ Leave Brando's own folders alone.
 **Sweep for abandoned checkouts.** Start and end any task that creates a worktree, and
 investigate any leftover checkouts, with
 `python3 ~/agents-config/scripts/stale_checkout_sweep.py --conservative --json`.
-Reconcile each result under the [cleanup workflow](../../../workflows/checkout-cleanup.md).
+Reconcile each result under the [cleanup workflow](checkout-cleanup.md).
 The sweep covers `~/.worktrees`, `~/.codex/worktrees`, `~/.cursor/worktrees` and
 worktrees registered by repos in `~`. Conservative removal requires an inactive, unlocked
 checkout untouched for 24 hours, no local or ignored files or hidden index changes, a HEAD
@@ -86,7 +86,7 @@ on age. If a limit stops the owner, list its worktrees in the checkpoint and hav
 continuation agent finish and remove them. [Rule 44](../../worker-recovery/references/limits-and-recovery.md#trigger-rule-44)
 
 **Run the daily backstop as well as task cleanup.** Follow the
-[daily checkout-cleanup workflow](../../../workflows/checkout-cleanup.md). Verify the recurring
+[daily checkout-cleanup workflow](checkout-cleanup.md). Verify the recurring
 job is active in the Codex app. For unattended runs, use `--conservative`, check active
 owners and scheduled consumers, then apply only explicit `--only` paths after a successful
 fetch. Keep unresolved work with its reason. Never force removal, delete task branches in

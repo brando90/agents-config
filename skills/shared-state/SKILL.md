@@ -19,7 +19,7 @@ description: Use when starting a session or task, reading or writing agent-sync 
 ## When you finish
 
 1. **Log once.** Pull, then push straight to `main`: no branches, no scheduled polling. Append one `date | agent | what | link` line to your side's `log.md`. Update `STATE.md` only when state changes. Coding agents refresh `chats/BRIEF.md` when `PRIORITIES.md` or `STATE.md` changes. Keep each state or brief under one page and move old items to `archive/`. Keep keys, passwords and private notes out. Put Brando's human-readable files in Drive and log the link ([Rule 95](../google-workspace/references/google.md#trigger-rule-95)).
-2. **Update `SYNC.md`.** In the same push as your work, rewrite only your own `## <agent>` section: `- updated:` (ISO 8601), `- commit:` and one `- key: value` line per shared fact. Report a `CONFLICT` to Brando and the inbox with both values and their sources; never choose one silently ([details](../../workflows/agent-sync.md)).
+2. **Update `SYNC.md`.** In the same push as your work, rewrite only your own `## <agent>` section: `- updated:` (ISO 8601), `- commit:` and one `- key: value` line per shared fact. Report a `CONFLICT` to Brando and the inbox with both values and their sources; never choose one silently ([details](references/agent-sync-workflow.md)).
 
 ## When you need the assistant, or it asks you
 

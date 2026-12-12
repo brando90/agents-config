@@ -52,7 +52,7 @@ description: Use when running, scoring or reporting VeriBench, naming a VeriBenc
    and leaves the unsolved count; at most 0.9 is good, at most 0.5 is great, exactly 0
    is best (no frontier model solved it). Report counts for all four buckets and name the
    set and frontier models behind them, using the names in
-   [VeriBench sets](../../workflows/vb-sets.md). Use all 896 tasks for VeriBench numbers or
+   [VeriBench sets](references/vb-sets.md). Use all 896 tasks for VeriBench numbers or
    name the split not run; VeriBench has no `Core` split or 614-task view. For another set
    where higher is better, call a best frontier score near 0.98 to 0.99 or above "solved"
    only as a rule of thumb that names the set, metric and models.

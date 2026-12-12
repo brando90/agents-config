@@ -25,7 +25,7 @@ or renaming an experiment in any repo.
 - **Start with the repo's experiment records.** Give the goal or hypothesis and the
   decision criterion, capture inputs and the protocol or runbook, keep `results.md`
   live from launch, and give qualifying runs a dated resumable checkpoint (Rules 37
-  and 44). Follow [Starting or Continuing an Experiment](../../../workflows/expts-and-results.md#starting-or-continuing-an-experiment).
+  and 44). Follow [Starting or Continuing an Experiment](../../expt-results/references/expts-and-results.md#starting-or-continuing-an-experiment).
 - **Commit and push directly to `main`.** Follow
   [Trigger Rule 81](../../repo-publish/references/publish-to-main.md#trigger-rule-81). Inspect changes and preserve
   concurrent work: `git pull --rebase` before pushing, never force-push, and never
@@ -89,7 +89,7 @@ or renaming an experiment in any repo.
   Honor user moves and canonical homes. Coordinate concurrent owners, update live
   path consumers and verify content. Preserve frozen evidence, recorded paths and
   running private checkouts.
-  [Keep data and code together](../../../workflows/expts-and-results.md#keep-data-and-code-together)
+  [Keep data and code together](../../expt-results/references/expts-and-results.md#keep-data-and-code-together)
 - **Commit per-item results tables.** Include every table an analysis or reported
   number reads, including per-task, system or cell scores, pass/fail checks and costs
   from cluster runs. Only bulky raw outputs (generated files, logs, trajectories,
@@ -120,4 +120,4 @@ or renaming an experiment in any repo.
   provenance, update indexes and live links, and leave running private checkouts in
   place. Keep completed optional work while inclusion remains a live decision,
   then follow the project archive convention.
-  [Optional research ideas](../../../workflows/expts-and-results.md#optional-research-ideas)
+  [Optional research ideas](../../expt-results/references/expts-and-results.md#optional-research-ideas)

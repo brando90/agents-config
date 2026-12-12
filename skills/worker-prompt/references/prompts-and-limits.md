@@ -36,7 +36,7 @@ files, also keep Rule 16's opening `# Title` and `**TLDR:**`. The opening summar
 for a `cc.md`-style file takes 2–6 sentences on the action, success criterion,
 deliverable and any essential constraint. Keep that fuller opening even when the ending
 fits in one line. Rule 16's ordinary-document default stays 1–2 sentences.
-[Agent Prompt format](../../../workflows/expts-and-results.md)
+[Agent Prompt format](../../expt-results/references/expts-and-results.md)
 
 **For saved automation, scheduled-task and heartbeat prompts, use the end-only format.**
 Open with a descriptive `# Title`. Put exactly one closing `**TLDR-end:**` inside the

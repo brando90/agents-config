@@ -28,6 +28,6 @@ Inspect raw examples across the score range, including failures and
 missing outputs. Trace discrepancies back to the stage where they first
 appear. Keep the original predictions beside the observations and
 document any protocol change before rerunning. Report the distribution
-and uncertainty using the [statistics guide](../../workflows/statistics-reporting.md).
+and uncertainty using the [statistics guide](../verdict-evidence/references/statistics-reporting.md).
 
 **Rule aliases:** [Trigger Rule 76](references/practice-trigger.md#trigger-rule-76).

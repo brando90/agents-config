@@ -11,7 +11,7 @@ for Scientific Rigor, Sentence-Level Prose Discipline and the LaTeX source rules
 
 ## Choose the argument
 
-If the contribution is unclear, compare the [paper archetypes](../../writing/ml_research/paper-archetypes.md).
+If the contribution is unclear, compare the [paper archetypes](references/paper-archetypes.md).
 A new benchmark needs evidence that it measures what it claims to measure.
 A comparison needs a common protocol and a reason to trust the baseline.
 
@@ -23,7 +23,7 @@ instructions. Keep planning labels in source comments.
 
 Match the claim to the actual split, metric, denominator and baseline.
 Trace values to the run or source table and retain counterexamples that
-narrow the conclusion. Follow the [statistics guide](../../workflows/statistics-reporting.md)
+narrow the conclusion. Follow the [statistics guide](../verdict-evidence/references/statistics-reporting.md)
 for uncertainty and [use one term per concept](../scientific-terminology/SKILL.md).
 
 Preserve the project's macros, citation keys and file structure. Keep one

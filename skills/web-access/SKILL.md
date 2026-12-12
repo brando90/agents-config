@@ -21,10 +21,10 @@ using his Mac, take the first route that can finish:
 
 **When a tool, service or command is unfamiliar, failing or uncertain, or Brando gives
 documentation,** investigate before declaring a blocker with the
-[broad-investigation workflow](../../workflows/broad-investigation.md): open every link
+[broad-investigation workflow](../broad-investigation/references/broad-investigation.md): open every link
 given, resolve discoverable facts yourself, never fabricate missing content. For Vals use
-the [Valkyrie workflow](../../workflows/valkyrie.md); on another authorized host,
-[verified-host bootstrap](../../workflows/verified-host-bootstrap.md). Keep private data
+the [Valkyrie workflow](../valkyrie/references/valkyrie.md); on another authorized host,
+[verified-host bootstrap](../verified-host-bootstrap/references/verified-host-bootstrap.md). Keep private data
 out of searches and published evidence; honor spending, access, experiment-setting and
 ownership limits.
 

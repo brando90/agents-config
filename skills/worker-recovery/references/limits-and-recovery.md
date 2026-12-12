@@ -68,14 +68,14 @@ analogous Claude accounts and other supported clients across Macs and SNAP are a
 without asking again (10-09-2026). The text `master agent:` designates the coordinator.
 Infer ongoing coordination under Rule 45 without asking. Read the canonical classification,
 inventory and bounded handoff procedure.
-[Reliable agent dispatch](../../../workflows/reliable-agent-dispatch.md)
+[Reliable agent dispatch](../../worker-dispatch/references/reliable-agent-dispatch.md)
 
 **Choose the model and budget by phase.** Keep the master capable, normally at the
 strongest tier and maximum effort. Use direct commands or regular workers for specified
 execution and select model and effort explicitly. For heavy generic jobs, use tested
 native clients, difficulty-based selection and shared quota meters while preserving
 scientific pins. Get personal account status from agent-sync.
-[Subscription routing](../../../workflows/subscription-plan-routing.md)
+[Subscription routing](../../model-budget/references/subscription-plan-routing.md)
 
 - Record shared-account usage/reset evidence or unknown, a conservative next-phase
   estimate, finishing and review reserve, concurrency and a short verified fallback order.
@@ -103,7 +103,7 @@ healthy child jobs and never clone active refresh credentials across machines.
 Verify target login and the next useful bounded action. Ask only for a required human
 step or materially new access. Never bypass passwords or verification. Treat a sleeping
 Mac or inaccessible browser as a recovery dependency.
-[Authentication recovery](../../../workflows/reliable-agent-dispatch.md#authentication-recovery)
+[Authentication recovery](../../worker-dispatch/references/reliable-agent-dispatch.md#authentication-recovery)
 
 **Inventory actual routes.** Use nonsecret account/profile, client and usage evidence and
 deduplicate shared allowance and aliases. Rank first by role, intelligence and funding

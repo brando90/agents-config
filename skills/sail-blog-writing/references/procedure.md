@@ -9,7 +9,7 @@ with editors or opening an upstream pull request requires coauthor sign-off.
 [Lab blog workflow](lab-blog.md#trigger-rule-31)
 
 Use the [paper-to-draft guide](../SKILL.md)
-and [SAIL format guide](../../../workflows/blog-posts.md). For Brando’s personal
+and [SAIL format guide](blog-posts.md). For Brando’s personal
 site, use the [personal blog skill](../../write-blog-post/SKILL.md)
 and [its routing rule](../../write-blog-post/references/personal-blog.md#trigger-rule-25).
 
