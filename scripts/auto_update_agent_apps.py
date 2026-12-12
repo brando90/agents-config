@@ -187,6 +187,24 @@ def due(record, now, max_age, force=False):
     return now - record.get("attempted_at", 0) >= interval
 
 
+PI_SELF_UPDATE_TIMEOUT = 600
+PI_PACKAGE_BIN = "lib/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js"
+
+
+def restore_missing_launcher(executable, package_bin):
+    """Re-create a launcher link that an interrupted npm global install removed.
+
+    Only acts when the link is absent and the installed package's entry file exists,
+    and never replaces an existing file or link. Returns True when it restored one.
+    """
+    link = Path(executable)
+    entry = link.parent.parent / package_bin
+    if os.path.lexists(link) or not entry.is_file():
+        return False
+    link.symlink_to(os.path.relpath(entry, link.parent))
+    return True
+
+
 def run_command(argv, *, cwd, log, timeout=300, env=None):
     """Bound the whole child process group, not just the npm/native parent."""
     log.write("\n$ " + shlex.join(map(str, argv)) + "\n")
@@ -495,6 +513,14 @@ class Updater:
                     else:
                         raise Deferred("Stakpak is newer than the official stable release; no downgrade")
                     self.log.write(detail + "\n")
+            elif target.name == "pi":
+                # Pi self-updates through `npm install -g`, which retires the old launcher
+                # link before re-creating it. A timeout between those steps (12-09-2026)
+                # left a working package with no `pi` command, so always repair the link.
+                try:
+                    self.run(target.command, timeout=PI_SELF_UPDATE_TIMEOUT)
+                finally:
+                    restore_missing_launcher(target.executable, PI_PACKAGE_BIN)
             else:
                 self.run(target.command)
         after = self.version(target)
