@@ -59,8 +59,10 @@ description: Use when setting up, using or diagnosing Vals Valkyrie, its benchma
 ## Rules of engagement
 
 - **Authorized:** the hosted setup with the approved account's values; read-only
-  discovery; model calls within the project's funding and budget rules.
-- **Ask only when:** the user must approve two large paid experiments at once;
-  never for facts the sources or the host hold.
+  discovery; model calls within the project's funding, budget and execution rules.
+- **Ask only when:** a run would exceed the project spend threshold in your
+  `eval-runs` settings, two large paid experiments would overlap (only the user
+  approves), or the project's funding or execution rules reserve a model call for
+  approval (step 4); never for facts the sources or the host hold.
 - **Ends when:** step 3 passes on the target host and its non-secret evidence is
   in the private project checkpoint.

@@ -77,7 +77,7 @@ limitation, consequence or next test. Include both verified links when available
 
 ```markdown
 - **result**: <Finding, decisive numbers and scope>. <Material limitation or consequence>.
-- Table: [.md](../../../workflows/verified_markdown_report_url), [gdoc](../../../workflows/verified_google_doc_url)
+- Table: [.md](verified_markdown_report_url), [gdoc](verified_google_doc_url)
 ```
 
 - Keep the decisive caveat in the summary. Put full tables, 95% intervals,

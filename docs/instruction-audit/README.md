@@ -171,8 +171,10 @@ git diff --check
 ```
 
 The checker compares the shared entries, enforces size budgets, checks rule
-coverage and routes, checks that `workflows/` and `writing/` hold only redirect
-stubs and two kept templates, and resolves relative links and heading anchors.
+coverage and routes, checks that `workflows/` and `writing/` hold only the paths
+listed in `redirects.tsv`, and resolves relative links and heading anchors in
+every Markdown file except installed packages, local profiles, hidden folders,
+`archive/`, `experiments/` and the archived board design.
 Run the migration script only against the original migration revision. It
 compares historical text byte for byte. It already fails at Hard Rule 3 on
 `9726b66`. Preserve the historical record.
@@ -181,16 +183,29 @@ compares historical text byte for byte. It already fails at Hard Rule 3 on
 
 As of 12-12-2026. Every guide that lived in `workflows/` or `writing/` now
 belongs to the skill that uses it, under `skills/<name>/references/` or
-`assets/`. The old path keeps a stub of one line, `Moved to the <skill> skill:`
-with a link, so a link from a chat, another repository or an older checkout
-still lands on the new text. The checker fails when a Markdown file in those two
-folders is neither a stub of at most 1,200 bytes nor one of the kept files
-(`workflows/smart-job-agent-prompt.md` and `workflows/agent-board-design/`).
-A stub must point at an existing file that its skill names, and a live file must
-link the skill, not the stub. `workflows/agent-sync-ping.yml` is a template, not
-a guide, and stays. Delete a stub only after no link to it remains; links outside
-this repository cannot be searched. [`inventory.tsv`](inventory.tsv) records the
-10-04-2026 audit and still lists the old paths.
+`assets/`. [`redirects.tsv`](redirects.tsv) lists each old path that stays, with
+the skill file it points to, and the checker allows no other file of any type or
+depth in those two folders. A row has one of three kinds:
+
+- **stub:** exactly a title ending in `(moved)`, the Doc link, a TLDR and one
+  `Moved to the <skill> skill:` line with a link to a file inside that skill, and
+  nothing else. A link from a chat, another repository or an older checkout still
+  lands on the new text, and no stub carries guidance that could pass for current.
+  The skill's `SKILL.md` must name the file the stub points to.
+- **copy:** a byte-identical copy of a skill asset, so an old image URL still
+  loads (`writing/ml_research/assets/whatsapp_rylan_poster_advice.png`). Git stores
+  the identical bytes once.
+- **kept:** a real file that stays. `workflows/smart-job-agent-prompt.md` is a
+  template that scripts read, `workflows/agent-sync-ping.yml` is a GitHub Actions
+  template and `workflows/agent-board-design/` is an archived design.
+
+A stub that differs from its template, a copy that differs from its asset, a
+listed path that is missing and a row that points outside its skill all fail, and
+so does a live Markdown file that links a stub or copy, inline or reference
+style. Delete a stub only after no link to it remains, and remove its row in the
+same commit; links outside this repository cannot be searched.
+[`inventory.tsv`](inventory.tsv) records the 10-04-2026 audit and still lists the
+old paths.
 
 For a rewrite, compare each rule with its old text and index row. Account for
 changes to commands, quoted triggers, links, addresses, quantities, exceptions

@@ -26,43 +26,85 @@ EXPECTED = {'hard': set(range(1, 12)), 'trigger': set(range(6, 99)),
 LINK = re.compile(r'\]\((?:<([^>]+)>|([^\s)]+))(?:\s+"[^"]*")?\)')
 
 
-# Documents that moved into a skill leave a stub at the old path so inbound links keep working.
+# Old paths of moved documents: redirects.tsv lists every file allowed here (stub, copy or kept).
 STUB_FOLDERS = ('workflows', 'writing')
-STUB_KEPT = ('workflows/smart-job-agent-prompt.md', 'workflows/agent-board-design')
-STUB_LINE = re.compile(r'^Moved to the `([a-z0-9-]+)` skill: \[[^\]]+\]\(((?:\.\./)+skills/([a-z0-9-]+)/([^)#\s]+))\)\.$', re.M)
-STUB_MAX_BYTES = 1200
+REDIRECTS = 'docs/instruction-audit/redirects.tsv'
+DOC_BASE = 'https://github.com/brando90/agents-config/blob/main/'
+STUB_TITLE = re.compile(r'# ([^\[\]`<>\n]{1,90}) \(moved\)')
+PART = r'[A-Za-z0-9_-][A-Za-z0-9._-]*'
+OLD_PATH = re.compile(rf'(?:{"|".join(STUB_FOLDERS)})(?:/{PART})+')
+TARGET_PATH = re.compile(rf'skills/([a-z0-9-]+)/({PART}(?:/{PART})*)')
+
+
+def stub_text(old, title, target):
+    """The only content a stub may have."""
+    skill = target.split('/')[1]
+    return (f'# {title} (moved)\n\n**Doc link:** <{DOC_BASE}{old}>\n\n'
+            f'**TLDR:** This file moved into the `{skill}` skill and stays only so old links keep working.\n\n'
+            f'Moved to the `{skill}` skill: [{target}]({"../" * old.count("/")}{target}).\n')
+
+
+def read_redirects(root):
+    rows, errors = {}, []
+    path = root / REDIRECTS
+    if not path.is_file():
+        return rows, errors
+    lines = path.read_text().splitlines()
+    if lines[:1] != ['old\tkind\ttarget']:
+        errors.append(f'{REDIRECTS}: the first line must be the header old, kind, target separated by tabs')
+    for number, line in enumerate(lines[1:], 2):
+        fields = line.split('\t')
+        where = f'{REDIRECTS}:{number}'
+        if len(fields) != 3 or not OLD_PATH.fullmatch(fields[0]):
+            errors.append(f'{where}: a row is a path under {" or ".join(STUB_FOLDERS)}, a kind and a target, separated by tabs')
+        elif fields[0] in rows:
+            errors.append(f'{where}: {fields[0]} is listed twice')
+        elif fields[1] == 'kept' and fields[2] == '-':
+            rows[fields[0]] = ('kept', '-')
+        elif fields[1] in ('stub', 'copy') and TARGET_PATH.fullmatch(fields[2]):
+            rows[fields[0]] = (fields[1], fields[2])
+        else:
+            errors.append(f'{where}: {fields[0]} needs kind kept with target -, or kind stub or copy with a target skills/<skill>/<file>')
+    return rows, errors
 
 
 def check_stubs(root):
-    """Every Markdown file in the stub folders, except the kept ones, is a short pointer to a skill file."""
-    errors, stubs = [], set()
+    """Every file in the stub folders is listed; stubs and copies must match their row exactly."""
+    rows, errors = read_redirects(root)
+    redirected = {}
     for folder in STUB_FOLDERS:
-        if not (root / folder).is_dir():
-            continue
-        for path in sorted((root / folder).rglob('*.md')):
+        base = root / folder
+        for path in sorted(base.rglob('*')) if base.is_dir() else []:
             relative = path.relative_to(root).as_posix()
-            if any(relative == kept or relative.startswith(kept + '/') for kept in STUB_KEPT):
+            if (path.is_dir() and not path.is_symlink()) or path.name == '.DS_Store' or relative in rows:
                 continue
-            text = path.read_text()
-            matches = STUB_LINE.findall(text)
-            if len(matches) != 1:
-                errors.append(f'{relative}: neither a kept file nor a stub (one "Moved to the `skill` skill" line)')
-                continue
-            skill, link, skill_folder, inside = matches[0]
-            stubs.add(path.resolve())
-            if len(text.encode()) > STUB_MAX_BYTES:
-                errors.append(f'{relative}: stub is longer than {STUB_MAX_BYTES} bytes')
-            if skill != skill_folder:
-                errors.append(f'{relative}: stub names skill {skill} but links skill {skill_folder}')
-            target = (path.parent / link).resolve()
-            skill_file = root / 'skills' / skill_folder / 'SKILL.md'
-            if not target.is_file():
-                continue  # the link check reports the missing target
+            errors.append(f'{relative}: not listed in {REDIRECTS}; a guide belongs in its skill, a compatibility path needs a row')
+    for old, (kind, target) in sorted(rows.items()):
+        path = root / old
+        if path.is_symlink() or not path.is_file():
+            errors.append(f'{old}: listed in {REDIRECTS} but {"a symlink, not a real file" if path.is_symlink() else "missing"}')
+            continue
+        if kind == 'kept':
+            continue
+        redirected[path.resolve()] = kind
+        skill, inside = TARGET_PATH.fullmatch(target).groups()
+        skill_dir, target_path = (root / 'skills' / skill).resolve(), (root / target).resolve()
+        if skill_dir not in target_path.parents or not target_path.is_file():
+            errors.append(f'{old}: target {target} is not a file inside skills/{skill}/')
+        elif kind == 'copy':
+            if path.read_bytes() != target_path.read_bytes():
+                errors.append(f'{old}: differs from {target}; a copy keeps an old URL working and must be byte-identical')
+        else:
+            text = path.read_text(errors='replace')
+            title = STUB_TITLE.fullmatch(text.split('\n', 1)[0])
+            if not title or text != stub_text(old, title[1], target):
+                errors.append(f'{old}: not the stub for {target}: title, Doc link, TLDR and one "Moved to" line, nothing else')
+            skill_file = skill_dir / 'SKILL.md'
             if not skill_file.is_file():
-                errors.append(f'{relative}: stub names missing skill {skill_folder}')
+                errors.append(f'{old}: stub names missing skill {skill}')
             elif inside != 'SKILL.md' and inside not in skill_file.read_text():
-                errors.append(f'skills/{skill_folder}/SKILL.md does not name {inside}, which {relative} points to')
-    return errors, stubs
+                errors.append(f'skills/{skill}/SKILL.md does not name {inside}, which {old} points to')
+    return errors, redirected
 
 
 RULE_HEADING = re.compile(r'^## (Hard|Trigger|Guideline) Rule (\d+)$', re.M)
@@ -77,10 +119,11 @@ INDEX_ROUTE = {
     'trigger': re.compile(r'^\| (\d+) \| .*? \| `([a-z0-9-]+)`: '),
     'guideline': re.compile(r'^- (\d+) `([a-z0-9-]+)`: '),
 }
-# Folders whose Markdown is checked for broken links and for links into the rules/ aliases.
-LINK_FOLDERS = ('docs/instruction-audit', 'skills', 'writing', 'workflows',
-                'machine', 'config', 'plugins', 'personal', 'automation')
+# Markdown in these folders is not link-checked: packages, local profiles, archived designs and records.
+LINK_SKIPPED = {'node_modules', 'private', 'private-skills', 'agent-board-design', 'archive', 'experiments'}
+# Live documents in these folders must not link the rules/ aliases (docs/ and the entry files may).
 LIVE_FOLDERS = ('skills', 'writing', 'workflows', 'machine', 'plugins', 'personal', 'automation')
+LINK_DEFINITION = re.compile(r'^ {0,3}\[(?!\^)[^\]]+\]:[ \t]*(?:<([^>]+)>|(\S+))', re.M)
 
 
 def prose(text):
@@ -98,6 +141,18 @@ def prose(text):
         if fence is None:
             result.append(line)
     return '\n'.join(result)
+
+
+def link_targets(text):
+    """Targets of inline links and of reference-style definitions outside fenced examples."""
+    text = prose(text)
+    return [m[1] or m[2] for pattern in (LINK, LINK_DEFINITION) for m in pattern.finditer(text)]
+
+
+def markdown_files(root):
+    for directory, subdirs, filenames in os.walk(root):
+        subdirs[:] = sorted(name for name in subdirs if name not in LINK_SKIPPED and not name.startswith('.'))
+        yield from (Path(directory) / name for name in sorted(filenames) if name.endswith('.md'))
 
 
 def anchors(text):
@@ -342,24 +397,15 @@ def check(root=ROOT):
     index_path = root / 'INDEX_RULES.md'
     if not index_path.is_file():
         return errors, counts, 0, 0
-    stub_errors, stubs = check_stubs(root)
+    stub_errors, redirected = check_stubs(root)
     errors += check_skills(root) + check_skill_listing(root) + stub_errors
     settings = sections.get('CLAUDE.md') or sections.get('AGENTS.md') or ''
     counts['settings blocks'] = check_settings(root, settings, errors) + (0,)
     routes = index_routes(prose(index_path.read_text()), root, errors)
     rule_files, rules = check_rules(root, routes, errors)
     paths = entries + [root / 'INDEX_RULES.md', root / 'CATALOG.md'] + rule_files
-    # Include task instructions even when no startup document links to them.
-    for name in ('README.md', 'docs/setup-reference.md', 'docs/reference/background.md',
-                 'tools/plan-router/README.md', 'jobs-inbox/README.md'):
-        if (root / name).is_file():
-            paths.append(root / name)
-    for folder in LINK_FOLDERS:
-        for directory, subdirs, filenames in os.walk(root / folder):
-            # Installed packages, local profiles and archived design notes are out of scope.
-            excluded = {'node_modules', '.venv', 'private', 'private-skills', 'agent-board-design'}
-            subdirs[:] = sorted(name for name in subdirs if name not in excluded)
-            paths.extend(Path(directory) / name for name in sorted(filenames) if name.endswith('.md'))
+    listed = {path.resolve() for path in paths}
+    paths += [path for path in markdown_files(root) if path.resolve() not in listed]
     live = tuple((root / folder).resolve() for folder in LIVE_FOLDERS)
     aliases = (root / 'rules').resolve()
     audit = (root / 'docs/instruction-audit').resolve()
@@ -368,20 +414,21 @@ def check(root=ROOT):
         if not path.is_file():
             errors.append(f'Missing routed document: {path.relative_to(root)}')
             continue
-        for match in LINK.finditer(prose(path.read_text())):
-            target = match[1] or match[2]
+        if path.resolve() in redirected:
+            continue  # check_stubs holds a stub to its exact text, so its one link is right by construction
+        for target in link_targets(path.read_text()):
             parts = urlsplit(target)
             if parts.scheme or target.startswith(('/', '~')):
                 continue
             dest = (path.parent / unquote(parts.path)).resolve() if parts.path else path
             if not dest.exists():
                 errors.append(f'{path.relative_to(root)}: missing link {target}')
+            elif dest in redirected and audit not in path.resolve().parents:
+                errors.append(f'{path.relative_to(root)}: links the old {redirected[dest]} {target}; link the skill instead')
             elif parts.fragment and dest.suffix == '.md' and unquote(parts.fragment) not in anchors(dest.read_text()):
                 errors.append(f'{path.relative_to(root)}: missing anchor {target}')
             elif aliases in dest.parents and any(base in path.resolve().parents for base in live):
                 errors.append(f'{path.relative_to(root)}: links the rules/ alias {target}; link the skill instead')
-            elif dest in stubs and path.resolve() not in stubs and audit not in path.resolve().parents:
-                errors.append(f'{path.relative_to(root)}: links the stub {target}; link the skill instead')
             link_count += 1
     return errors, counts, rules, link_count
 

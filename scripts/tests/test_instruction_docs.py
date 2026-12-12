@@ -124,12 +124,25 @@ class InstructionDocsTests(unittest.TestCase):
         self.assertTrue(any('missing link' in e for e in errors))
         self.assertTrue(any('missing anchor' in e for e in errors))
 
-    def write_stub(self, relative, skill, inside):
+    def add_redirect(self, old, kind, target='-'):
+        inventory = self.root / checker.REDIRECTS
+        inventory.parent.mkdir(parents=True, exist_ok=True)
+        if not inventory.exists():
+            inventory.write_text('old\tkind\ttarget\n')
+        with inventory.open('a') as handle:
+            handle.write(f'{old}\t{kind}\t{target}\n')
+
+    def write_stub(self, relative, skill, inside, title='Title'):
+        """A redirect stub in the exact four-part form, with its row in the inventory."""
         path = self.root / relative
         path.parent.mkdir(parents=True, exist_ok=True)
-        depth = '../' * len(Path(relative).parent.parts)
-        path.write_text(f'# Title (moved)\n\n**TLDR:** Moved.\n\n'
-                        f'Moved to the `{skill}` skill: [{inside}]({depth}skills/{skill}/{inside}).\n')
+        target = f'skills/{skill}/{inside}'
+        path.write_text(
+            f'# {title} (moved)\n\n'
+            f'**Doc link:** <https://github.com/brando90/agents-config/blob/main/{relative}>\n\n'
+            f'**TLDR:** This file moved into the `{skill}` skill and stays only so old links keep working.\n\n'
+            f'Moved to the `{skill}` skill: [{target}]({"../" * relative.count("/")}{target}).\n')
+        self.add_redirect(relative, 'stub', target)
         return path
 
     def add_demo_skill(self):
@@ -145,42 +158,162 @@ class InstructionDocsTests(unittest.TestCase):
         stub = self.write_stub('workflows/guide.md', 'demo', 'references/guide.md')
         self.assertEqual(self.errors(), [])
         stub.write_text('# Guide\n\nThe full guide text stays here.\n')
-        self.assertIn('workflows/guide.md: neither a kept file nor a stub (one "Moved to the `skill` skill" line)',
-                      self.errors())
+        self.assertEqual(self.errors(), [
+            'workflows/guide.md: not the stub for skills/demo/references/guide.md: '
+            'title, Doc link, TLDR and one "Moved to" line, nothing else'])
 
-    def test_stub_target_skill_and_size_are_checked(self):
+    def test_stub_with_extra_guidance_is_rejected(self):
+        self.add_demo_skill()
+        stub = self.write_stub('workflows/guide.md', 'demo', 'references/guide.md')
+        stub.write_text(stub.read_text() + '\nAlways delete the worktree before checking for uncommitted changes.\n')
+        self.assertEqual(self.errors(), [
+            'workflows/guide.md: not the stub for skills/demo/references/guide.md: '
+            'title, Doc link, TLDR and one "Moved to" line, nothing else'])
+
+    def test_stub_target_and_skill_are_checked(self):
         self.add_demo_skill()
         self.write_stub('workflows/gone.md', 'demo', 'references/gone.md')
         self.write_stub('workflows/nameless.md', 'alpha', 'references/extra.md')
         (self.root / 'skills/alpha/references/extra.md').write_text('# Extra\n')
         self.write_stub('workflows/ghost.md', 'ghost', 'SKILL.md')
-        long_stub = self.write_stub('workflows/long.md', 'demo', 'SKILL.md')
-        long_stub.write_text(long_stub.read_text() + 'x' * checker.STUB_MAX_BYTES)
         self.assertCountEqual(self.errors(), [
-            'workflows/gone.md: missing link ../skills/demo/references/gone.md',
+            'workflows/gone.md: target skills/demo/references/gone.md is not a file inside skills/demo/',
             'skills/alpha/SKILL.md does not name references/extra.md, which workflows/nameless.md points to',
-            'workflows/ghost.md: missing link ../skills/ghost/SKILL.md',
-            f'workflows/long.md: stub is longer than {checker.STUB_MAX_BYTES} bytes',
+            'workflows/ghost.md: target skills/ghost/SKILL.md is not a file inside skills/ghost/',
         ])
 
-    def test_kept_templates_stay_real_documents(self):
+    def test_stub_pointer_in_a_fence_to_a_missing_target_is_rejected(self):
+        self.add_demo_skill()
+        stub = self.write_stub('workflows/guide.md', 'demo', 'references/guide.md')
+        stub.write_text('# Guide (moved)\n\n```\nMoved to the `demo` skill: '
+                        '[x](../skills/demo/references/missing.md).\n```\n')
+        self.assertEqual(self.errors(), [
+            'workflows/guide.md: not the stub for skills/demo/references/guide.md: '
+            'title, Doc link, TLDR and one "Moved to" line, nothing else'])
+
+    def test_stub_must_resolve_inside_the_skill_its_row_names(self):
+        self.add_demo_skill()
+        # The old path is registered for demo, but its text points at another skill that exists.
+        stub = self.write_stub('workflows/valkyrie.md', 'demo', 'references/guide.md')
+        stub.write_text(stub.read_text().replace('skills/demo/references/guide.md', 'skills/beta/SKILL.md')
+                        .replace('`demo`', '`beta`'))
+        self.assertTrue(any(e.startswith('workflows/valkyrie.md: not the stub for skills/demo/references/guide.md')
+                            for e in self.errors()))
+        # A row that climbs out of its skill folder is not a valid row, and the stub for it is not accepted.
+        self.add_redirect('workflows/climb.md', 'stub', 'skills/demo/../beta/SKILL.md')
+        (self.root / 'workflows/climb.md').write_text('# Climb (moved)\n')
+        errors = self.errors()
+        self.assertIn(f'{checker.REDIRECTS}:3: workflows/climb.md needs kind kept with target -, '
+                      'or kind stub or copy with a target skills/<skill>/<file>', errors)
+        self.assertIn(f'workflows/climb.md: not listed in {checker.REDIRECTS}; a guide belongs in its skill, '
+                      'a compatibility path needs a row', errors)
+
+    def test_symlink_out_of_the_skill_is_not_a_valid_target(self):
+        self.add_demo_skill()
+        (self.root / 'skills/demo/references/escape.md').symlink_to('../../beta/SKILL.md')
+        self.write_stub('workflows/escape.md', 'demo', 'references/escape.md')
+        self.assertIn('workflows/escape.md: target skills/demo/references/escape.md is not a file inside skills/demo/',
+                      self.errors())
+
+    def test_every_file_type_and_depth_in_the_stub_folders_needs_a_row(self):
+        for relative in ('workflows/new-subfolder/new-guide.txt', 'writing/notes/deep/guide.md', 'workflows/tool.sh'):
+            path = self.root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('Always run this before you merge.\n')
+        self.assertCountEqual(self.errors(), [
+            f'{relative}: not listed in {checker.REDIRECTS}; a guide belongs in its skill, a compatibility path needs a row'
+            for relative in ('workflows/new-subfolder/new-guide.txt', 'writing/notes/deep/guide.md', 'workflows/tool.sh')])
+        for relative in ('workflows/new-subfolder/new-guide.txt', 'writing/notes/deep/guide.md', 'workflows/tool.sh'):
+            self.add_redirect(relative, 'kept')
+        self.assertEqual(self.errors(), [])
+
+    def test_listed_path_that_disappears_is_detected(self):
+        self.add_demo_skill()
+        self.write_stub('workflows/guide.md', 'demo', 'references/guide.md').unlink()
+        self.add_redirect('writing/ml_research/assets/pic.png', 'copy', 'skills/demo/assets/pic.png')
+        self.assertCountEqual(self.errors(), [
+            f'workflows/guide.md: listed in {checker.REDIRECTS} but missing',
+            f'writing/ml_research/assets/pic.png: listed in {checker.REDIRECTS} but missing'])
+
+    def test_copy_row_keeps_an_old_asset_url_byte_identical(self):
+        skill = self.add_demo_skill()
+        (skill / 'assets').mkdir()
+        (skill / 'assets/pic.png').write_bytes(b'\x89PNG image bytes')
+        old = self.root / 'writing/ml_research/assets/pic.png'
+        old.parent.mkdir(parents=True)
+        old.write_bytes(b'\x89PNG other bytes')
+        self.add_redirect('writing/ml_research/assets/pic.png', 'copy', 'skills/demo/assets/pic.png')
+        self.assertEqual(self.errors(), [
+            'writing/ml_research/assets/pic.png: differs from skills/demo/assets/pic.png; '
+            'a copy keeps an old URL working and must be byte-identical'])
+        old.write_bytes(b'\x89PNG image bytes')
+        self.assertEqual(self.errors(), [])
+        (self.root / 'CATALOG.md').write_text('# Catalog\n![pic](writing/ml_research/assets/pic.png)\n')
+        self.assertEqual(self.errors(), ['CATALOG.md: links the old copy writing/ml_research/assets/pic.png; link the skill instead'])
+
+    def test_malformed_inventory_rows_are_detected(self):
+        self.add_demo_skill()
+        (self.root / checker.REDIRECTS).parent.mkdir(parents=True)
+        (self.root / checker.REDIRECTS).write_text(
+            'old,kind,target\n'
+            'workflows/a.md\tstub\n'
+            'workflows/b.md\tmystery\tskills/demo/SKILL.md\n'
+            'elsewhere/c.md\tkept\t-\n'
+            'workflows/d.md\tstub\t../skills/demo/SKILL.md\n'
+            'workflows/e.md\tkept\t-\n'
+            'workflows/e.md\tkept\t-\n')
+        errors = self.errors()
+        self.assertIn(f'{checker.REDIRECTS}: the first line must be the header old, kind, target separated by tabs', errors)
+        self.assertIn(f'{checker.REDIRECTS}:7: workflows/e.md is listed twice', errors)
+        self.assertEqual(sum('needs kind kept' in e or 'a row is a path' in e for e in errors), 4)
+
+    def test_kept_files_stay_real_documents(self):
         for relative in ('workflows/smart-job-agent-prompt.md', 'workflows/agent-board-design/design.md'):
             path = self.root / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text('# Real document\n\n[missing](nowhere.md)\n' if 'smart' in relative else '# Archive\n')
+            self.add_redirect(relative, 'kept')
         self.assertEqual(self.errors(), ['workflows/smart-job-agent-prompt.md: missing link nowhere.md'])
 
     def test_live_documents_link_the_skill_not_a_stub(self):
         self.add_demo_skill()
         self.write_stub('workflows/guide.md', 'demo', 'references/guide.md')
-        (self.root / 'CATALOG.md').write_text('# Catalog\n[guide](workflows/guide.md)\n')
+        (self.root / 'CATALOG.md').write_text('# Catalog\n[guide](workflows/guide.md#an-old-section)\n')
         (self.root / 'skills/demo/references/more.md').write_text('[old](../../../workflows/guide.md)\n')
         audit = self.root / 'docs/instruction-audit/note.md'
-        audit.parent.mkdir(parents=True)
         audit.write_text('[history](../../workflows/guide.md)\n')
         self.assertCountEqual(self.errors(), [
-            'CATALOG.md: links the stub workflows/guide.md; link the skill instead',
-            'skills/demo/references/more.md: links the stub ../../../workflows/guide.md; link the skill instead',
+            'CATALOG.md: links the old stub workflows/guide.md#an-old-section; link the skill instead',
+            'skills/demo/references/more.md: links the old stub ../../../workflows/guide.md; link the skill instead',
+        ])
+
+    def test_documents_anywhere_in_the_repository_are_link_checked(self):
+        self.add_demo_skill()
+        self.write_stub('workflows/guide.md', 'demo', 'references/guide.md')
+        for relative, body in {'docs/new-guide.md': '[old](../workflows/guide.md) [gone](nowhere.md)\n',
+                               'tools/helper/README.md': '[old](../../workflows/guide.md#title-moved)\n',
+                               'archive/old/note.md': '[old](../../workflows/guide.md) [gone](nowhere.md)\n',
+                               'experiments/01_x/results.md': '[gone](nowhere.md)\n',
+                               '.hidden/note.md': '[gone](nowhere.md)\n'}.items():
+            (self.root / relative).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / relative).write_text(body)
+        self.assertCountEqual(self.errors(), [
+            'docs/new-guide.md: links the old stub ../workflows/guide.md; link the skill instead',
+            'docs/new-guide.md: missing link nowhere.md',
+            'tools/helper/README.md: links the old stub ../../workflows/guide.md#title-moved; link the skill instead',
+        ])
+
+    def test_reference_style_links_are_resolved(self):
+        self.add_demo_skill()
+        self.write_stub('workflows/guide.md', 'demo', 'references/guide.md')
+        (self.root / 'CATALOG.md').write_text(
+            '# Catalog\n[Guide][old] and [shortcut] and a note[^1].\n\n'
+            '[old]: workflows/guide.md\n[shortcut]: <workflows/guide.md#title-moved>\n[gone]: nowhere.md "Title"\n'
+            '[remote]: https://example.org/page\n[^1]: A footnote, not a link.\n')
+        self.assertCountEqual(self.errors(), [
+            'CATALOG.md: links the old stub workflows/guide.md; link the skill instead',
+            'CATALOG.md: links the old stub workflows/guide.md#title-moved; link the skill instead',
+            'CATALOG.md: missing link nowhere.md',
         ])
 
     def test_skill_references_and_cross_directory_anchors(self):

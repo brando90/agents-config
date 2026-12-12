@@ -44,7 +44,7 @@ Refresh the shared rules at the start of a task. If the checkout is missing, run
 Run `git -C ~/agents-config pull --ff-only` when it already exists.
 Offline, use the local copy. Read `~/agents-config/INDEX_RULES.md` and its matching rules.
 
-When writing agent rules, follow the [pcattori authoring guide](../../../workflows/URL).
+When writing agent rules, follow the [pcattori authoring guide](URL).
 ```
 
 Replace `PROJECT` with the repository name and `URL` with
