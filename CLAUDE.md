@@ -49,7 +49,7 @@ Use Codex `--sandbox danger-full-access --ask-for-approval never` or Claude
 
 - **Dispatch.** Read Hard Rule 8 and Rules 48, 51 and 67. Keep master defaults
   `gpt-6-astra` / `ultra` and `claude-fable-5-1` / `max`. Preserve scientific pins,
-  [selection criteria](workflows/model-and-agent-selection.md) and acceptance gates.
+  [selection criteria](skills/model-budget/SKILL.md) and acceptance gates.
   On limits, checkpoint and verify continuation with an eligible owned account
   (44/48/58). All eligible owned accounts are authorized. Try others after a failure.
   Verify hashes. Keep one writer and healthy jobs. Never reset frozen budgets.
@@ -80,7 +80,7 @@ report them. Never delete a tag without Brando’s yes. Follow
 
 - **Evidence.** Never fabricate. Verify settings and numbers at the source. Name the
   paths searched for unknowns. Use existing data, denominators, uncertainty and threshold sources
-  ([statistics](workflows/statistics-reporting.md)). Distinguish activity, schedules and results.
+  ([statistics](skills/verdict-evidence/SKILL.md)). Distinguish activity, schedules and results.
 - **Delivery.** [Sync documents](skills/doc-conventions/SKILL.md). Use `MM-DD-YYYY`
   and [date each update](skills/doc-conventions/SKILL.md). Deliver [derivations](skills/write-derivation-pdf/SKILL.md)
   in GitHub and Drive. Link [research results and the dated Google Doc](skills/expt-results/SKILL.md)

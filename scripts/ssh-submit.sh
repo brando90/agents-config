@@ -38,7 +38,7 @@
 # To list active jobs on a node:    `ssh <node> "tmux ls | grep <prefix>_"`
 #
 # See also:
-#   - ~/agents-config/workflows/remote-job-dispatch.md — full comparison of
+#   - ~/agents-config/skills/snap-access/references/remote-job-dispatch.md — full comparison of
 #     SSH vs watcher vs phone dispatch, pros/cons, when to use which.
 #   - ~/agents-config/workflows/smart-job-agent-prompt.md — the agent prompt.
 

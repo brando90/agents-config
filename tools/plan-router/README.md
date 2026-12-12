@@ -4,7 +4,7 @@ Run one bounded job through an existing native subscription client. Python 3.9+ 
 
 The adapters are argument arrays, never shell commands. Prompts go to standard input unless an argument contains `{prompt}`; `{workspace}` expands to the canonical workspace path. Native account wrappers/profiles retain their own credentials. This program never reads a credential file.
 
-Google plan (`personal-agy`), 11-25-2026: any job may use it, real experiment runs included (Brando 09:45: "I think any job can run in it, we just need to make sure it looks like I am personally guiding it (which we are). Clear?"). Plain precise prompts only; no timing tricks or anything meant to disguise automated use; the account risk is Brando's (see the [workflow](../../workflows/subscription-plan-routing.md)). Disabled routes make no native refresh or inference calls.
+Google plan (`personal-agy`), 11-25-2026: any job may use it, real experiment runs included (Brando 09:45: "I think any job can run in it, we just need to make sure it looks like I am personally guiding it (which we are). Clear?"). Plain precise prompts only; no timing tricks or anything meant to disguise automated use; the account risk is Brando's (see the [workflow](../../skills/model-budget/references/subscription-plan-routing.md)). Disabled routes make no native refresh or inference calls.
 
 ## Quick start
 
@@ -97,7 +97,7 @@ Those example timestamps expire: replace them with real current evidence. Do not
 
 `run --model ID` selects an exact entry; a family name selects its medium variant unless `--effort` is given. An effort-only override selects that variant of the pinned family. Unsupported, disabled, unverified or ambiguous choices are rejected before dispatch. `--frontier-only` rejects nonfrontier selections; frontier tags are explicit local metadata and must reflect the project's requirements.
 
-Generic jobs without an explicit plan use `difficulty_defaults` (or `frontier_difficulty_defaults`) mapping `easy`, `medium`, `hard`, `multistep` to exact IDs. `--difficulty auto` uses a transparent keyword heuristic; an explicit difficulty overrides it. Research runs and explicit plans stay model-pinned unless a model/effort override is explicitly given. No capability comparison is inferred from the heuristic. See the [routing workflow](../../workflows/subscription-plan-routing.md).
+Generic jobs without an explicit plan use `difficulty_defaults` (or `frontier_difficulty_defaults`) mapping `easy`, `medium`, `hard`, `multistep` to exact IDs. `--difficulty auto` uses a transparent keyword heuristic; an explicit difficulty overrides it. Research runs and explicit plans stay model-pinned unless a model/effort override is explicitly given. No capability comparison is inferred from the heuristic. See the [routing workflow](../../skills/model-budget/references/subscription-plan-routing.md).
 
 Model copies share the account's credentials and their configured native quota pool. `status` keeps one account row and adds local per-model token/job counts plus the corresponding shared-pool windows. It does not treat multiple variants as independent allowances. Receipts record selected effort, difficulty and selection reason.
 

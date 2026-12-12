@@ -15,9 +15,9 @@ machine remain in scope. Check authorization and sign-in separately.
 
 ## Behavioral Constraints
 
-- **Shared agent access policy:** apply [routine authentication recovery and per-host client verification](../workflows/reliable-agent-dispatch.md#authentication-recovery) to Codex, Claude Code, Cursor Agent and Antigravity on both Macs. Restore authorized sign-ins through the existing browser when possible; verify each remote client independently and keep credentials out of agents-config.
+- **Shared agent access policy:** apply [routine authentication recovery and per-host client verification](../skills/worker-dispatch/references/reliable-agent-dispatch.md#authentication-recovery) to Codex, Claude Code, Cursor Agent and Antigravity on both Macs. Restore authorized sign-ins through the existing browser when possible; verify each remote client independently and keep credentials out of agents-config.
 
-- **Reuse working setup:** follow [verified-host bootstrap](../workflows/verified-host-bootstrap.md) before rebuilding an integration on a laptop. Retrieve approved portable settings from the private hub or a verified replica, compare freshness, and install a native runtime; derive the actual local home and verify global instruction files.
+- **Reuse working setup:** follow [verified-host bootstrap](../skills/verified-host-bootstrap/references/verified-host-bootstrap.md) before rebuilding an integration on a laptop. Retrieve approved portable settings from the private hub or a verified replica, compare freshness, and install a native runtime; derive the actual local home and verify global instruction files.
 
 - **Verification codes and SMS:** when an authorized service (like Stanford Duo) prompts for an SMS passcode, inspect the paired Google Messages web tab (`messages.google.com/web/conversations`) in Chrome on this Mac before asking Brando to consult his phone.
 - **No CUDA.** Do not attempt vllm, sglang, or bitsandbytes — Linux-only. Run those on cluster.

@@ -14,7 +14,7 @@ Cluster wiki:
 
 ## Connection
 
-Apply [routine authentication recovery and per-host client verification](../workflows/reliable-agent-dispatch.md#authentication-recovery) before treating a failed model login as a user task. A reachable cluster and a signed-in desktop app do not prove target CLI access. Use a single recovery owner, supported remote sign-in, protected host/job credential stores and verified continuation; preserve healthy child jobs and distinguish authentication from spending limits. Browser-dependent recovery still needs an available authorized Mac.
+Apply [routine authentication recovery and per-host client verification](../skills/worker-dispatch/references/reliable-agent-dispatch.md#authentication-recovery) before treating a failed model login as a user task. A reachable cluster and a signed-in desktop app do not prove target CLI access. Use a single recovery owner, supported remote sign-in, protected host/job credential stores and verified continuation; preserve healthy child jobs and distinguish authentication from spending limits. Browser-dependent recovery still needs an available authorized Mac.
 
 ```bash
 # Use a permitted direct-SSH node, or obtain a Slurm allocation on gated nodes.
@@ -75,7 +75,7 @@ After route setup, run the ordinary health preflight and obey failures relevant 
 
    Bound the whole operation in the calling tool as well. Use the task's intended node; a successful gateway login alone does not prove that node is reachable. Existing institutional authentication is still required. If a ticket expired, follow the existing protected renewal setup before escalating; do not read or copy credential contents.
 3. If the configured route omits the gateway, save a private backup, restore the scoped route (`python3 ~/agents-config/scripts/setup_snap_gateway.py --no-test` restores every node without connecting), and verify with `ssh -G`. Install the five-host reconnect guard as documented below before enabling automatic retries. Keep `whale` outside its own proxy stanza, preserve other routes, and retain host-key checks and node allocation requirements. Re-test the ordinary command only when the shared cooldown permits, then perform the task's smallest missing read or action; reuse a working connection.
-4. If the gateway fails, retain its exact sanitized failure and distinguish network reachability, gateway authentication, host-key verification and target-node access. Follow [bounded authentication recovery](../workflows/reliable-agent-dispatch.md#authentication-recovery). Ask for a human step only when the remaining supported route actually requires it. Do not send repeated Duo pushes or restart healthy remote work to repair laptop access.
+4. If the gateway fails, retain its exact sanitized failure and distinguish network reachability, gateway authentication, host-key verification and target-node access. Follow [bounded authentication recovery](../skills/worker-dispatch/references/reliable-agent-dispatch.md#authentication-recovery). Ask for a human step only when the remaining supported route actually requires it. Do not send repeated Duo pushes or restart healthy remote work to repair laptop access.
 5. Record the route and verification time in the task checkpoint. Withdraw any obsolete Cisco/Duo request when gateway access succeeds. Repository instructions help future sessions discover the route; they do not install local SSH settings or prove that already-running agents reread them.
 
 **Observed 10-13-2026:** a Mac's effective SSH settings omitted `ProxyJump` despite the 10-07-2026 setup record. Explicit gateway access succeeded; restoring the affected host stanzas made the ordinary command work with Cisco disconnected. The cause of the missing stanza was not established. Check actual configuration before requesting VPN authentication. Institutional access can still need renewal.
@@ -212,7 +212,7 @@ remote-tracking branch.
 - `~/.bash_profile` is a symlink to `/dfs/scratch0/<user>/.bash_profile` — makes explicit Bash login shells source that shared `.bashrc`.
 - **Clone repos to DFS** (`/dfs/scratch0/<user>/`), then symlink from LFS home. Never clone directly to LFS — it's node-local and not backed up.
 - **LFS project paths are always symlinks to DFS.** Every project directory under `~/` (LFS) must be a symlink to its canonical location on `/dfs/scratch0/<user>/`. For example, `~/veribench` → `/dfs/scratch0/<user>/veribench`. This ensures all servers see the same repo state and avoids stale or divergent copies. The `snap_setup.sh` and new-node setup scripts create these symlinks automatically.
-- **`~/dfs` must be a symlink to `/dfs/scratch0/<user>`.** Required by the DFS job queue watcher (`workflows/remote-job-dispatch.md`) and any tooling that references `~/dfs/...`. Create with `ln -sfn /dfs/scratch0/<user> ~/dfs`. `snap_setup.sh` creates this automatically.
+- **`~/dfs` must be a symlink to `/dfs/scratch0/<user>`.** Required by the DFS job queue watcher (`skills/snap-access/references/remote-job-dispatch.md`) and any tooling that references `~/dfs/...`. Create with `ln -sfn /dfs/scratch0/<user> ~/dfs`. `snap_setup.sh` creates this automatically.
 - **Run Docker/Harbor from LFS**, not AFS/DFS. NFS/AFS has root-squash that blocks Docker writes.
 - If a `/dfs/` mount is missing, `cd /dfs/scratch0` triggers AutoFS. If still missing, check https://ilwiki.stanford.edu/doku.php?id=hints:storefiles.
 
@@ -418,7 +418,7 @@ Never print it or put it in a command argument, repository, log, or message.
 
 Example bounded one-shot check: `clauded-vals --model claude-sonnet-5 --effort low -p "Reply OK"`.
 Long jobs still require a private checkout, named persistent terminal session, resource/budget
-checks, and a recovery plan under [reliable dispatch](../workflows/reliable-agent-dispatch.md).
+checks, and a recovery plan under [reliable dispatch](../skills/worker-dispatch/references/reliable-agent-dispatch.md).
 This installer provides a working client, not automatic renewal or provider failover.
 
 #### Vals AI Codex profile — `codex-vals` / `codexd-vals`
@@ -434,11 +434,11 @@ bash ~/agents-config/scripts/push_codex_vals_snap.sh
 
 Verified 09-20-2026: `codex-vals login status` is `Logged in using ChatGPT` on this Mac and all five
 canonical SNAP nodes. Do not export `OPENAI_API_KEY`. Recipe:
-[`../workflows/multi-account-agent-clis.md`](../workflows/multi-account-agent-clis.md).
+[`../skills/cli-accounts/references/multi-account-agent-clis.md`](../skills/cli-accounts/references/multi-account-agent-clis.md).
 
 ### Valkyrie (Vals evaluation platform CLI)
 
-**Current hosted setup (10-14-2026):** Follow [Valkyrie's hosted-cloud migration](../workflows/valkyrie.md#hosted-cloud-migration-10-14-2026): update the client, use `valkyrie login --no-browser`, confirm `whoami`, and verify organization secrets and the Daytona provider mapping/default. Current hosted clients save sessions under `~/.config/valkyrie/sessions`; old YAML/AWS bootstrap packets and `config init` are not the current login path. Preserve shared-runtime users and historical receipts; verify every target host independently. [Verified-host bootstrap](../workflows/verified-host-bootstrap.md) still applies to compatible packages and private host evidence.
+**Current hosted setup (10-14-2026):** Follow [Valkyrie's hosted-cloud migration](../skills/valkyrie/references/valkyrie.md#hosted-cloud-migration-10-14-2026): update the client, use `valkyrie login --no-browser`, confirm `whoami`, and verify organization secrets and the Daytona provider mapping/default. Current hosted clients save sessions under `~/.config/valkyrie/sessions`; old YAML/AWS bootstrap packets and `config init` are not the current login path. Preserve shared-runtime users and historical receipts; verify every target host independently. [Verified-host bootstrap](../skills/verified-host-bootstrap/references/verified-host-bootstrap.md) still applies to compatible packages and private host evidence.
 
 **Shared installation since 10-14-2026:** the shared `valk`/`valkyrie` wrappers in `/dfs/scratch0/<user>/bin` (and the AFS `bin/` mirrors) run the hosted CLI from a separate DFS tool venv, `/dfs/scratch0/<user>/uv/tools-hosted/valkyrie`. They use the signed-in session in `~/.config/valkyrie/sessions`, which is the DFS-shared config folder, so one `valkyrie login --no-browser` serves every skampere node; without a session they fall back to an access key file. `run start`, `benchmark tasks` and `agent push` pass through a project compatibility layer for pre-migration drivers, and `valk-legacy` keeps the old client for reading old runs. The previous wrappers are kept beside them with a `.legacy-wrapper-10-14-2026` suffix. The wrappers pick a build by glibc: 2.33 or newer uses `uv/tools-hosted`, older glibc uses `uv/tools-hosted-glibc<version>` (mercury has a 2.31 build); a node without a matching build gets a one-line message naming the project build script to run on it. Project details: `~/veribench/experiments/71_E2_valkyrie_harbor_vals_ai_eval_code/docs/04_valkyrie_setup.md#migration-record-10-14-2026`.
 
@@ -551,7 +551,7 @@ The step-6 script is idempotent. After cloning or migrating a new repo into `/df
 bash ~/agents-config/scripts/relink-dfs-projects.sh
 ```
 
-Without this step, `~/<newrepo>` silently doesn't exist on that node, which breaks any tooling that assumes `~/<newrepo>/...` paths (this is what happened to `~/veribench-dt` between 2026-04-10 and 2026-04-20). The migration checklist in [`workflows/repo-init.md`](../workflows/repo-init.md) includes this as a required step.
+Without this step, `~/<newrepo>` silently doesn't exist on that node, which breaks any tooling that assumes `~/<newrepo>/...` paths (this is what happened to `~/veribench-dt` between 2026-04-10 and 2026-04-20). The migration checklist in [`skills/repo-init/references/repo-init.md`](../skills/repo-init/references/repo-init.md) includes this as a required step.
 
 For **first-time-ever cluster setup** (fresh user, no DFS yet), see `~/veribench/snap_setup.sh`. It:
 1. Creates DFS/LFS directories and symlinks `.bashrc` (AFS → DFS, LFS → DFS)

@@ -7,7 +7,7 @@
 #   bash ~/agents-config/scripts/setup_valkyrie_snap.sh [--force]
 #
 # Hosted-cloud migration (10-14-2026): this installs the shared runtime, not account access.
-# Follow ~/agents-config/workflows/valkyrie.md; finish with `valkyrie login --no-browser`,
+# Follow ~/agents-config/skills/valkyrie/references/valkyrie.md; finish with `valkyrie login --no-browser`,
 # `valkyrie whoami` and organization provider/secret setup. Legacy YAML presence is not readiness.
 set -euo pipefail
 
@@ -148,5 +148,5 @@ else
 fi
 log "  cloud:    verify current CLI help has login, secret and provider commands"
 log "  access:   run valkyrie login --no-browser, then valkyrie whoami and valkyrie provider list"
-log "  setup:    follow ~/agents-config/workflows/valkyrie.md; legacy YAML presence is not readiness"
+log "  setup:    follow ~/agents-config/skills/valkyrie/references/valkyrie.md; legacy YAML presence is not readiness"
 log "  repos:    $(ls -d "$DFS_ROOT"/Valkyrie "$DFS_ROOT"/vals-* 2>/dev/null | tr '\n' ' ')"

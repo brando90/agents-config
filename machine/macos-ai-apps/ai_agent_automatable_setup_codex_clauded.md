@@ -185,7 +185,7 @@ Claude Code config:
 - Preserve unrelated Claude settings.
 - Keep these strongest-master defaults; select regular execution workers with explicit model/effort under Trigger Rule 48 rather than inheriting the master's maximum. Keep global settings unchanged when one review uses a temporary
   fallback. Reviewer selection follows ~/agents-config/INDEX_RULES.md Hard Rule 8
-  and ~/agents-config/workflows/qa-correctness.md, "Review fallback and acceptance";
+  and ~/agents-config/skills/qa-tiers/references/qa-correctness.md, "Review fallback and acceptance";
   a fallback is an explicit invocation, not a global settings change.
 
 Open macOS Privacy & Security panes:

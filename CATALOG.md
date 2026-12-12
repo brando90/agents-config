@@ -23,19 +23,19 @@ Choose the host you are using. Inspect current hardware with `uname -m` or `nvid
 
 | Task | Read |
 |---|---|
-| Investigate a failed operation | [Diagnosis and recovery](workflows/broad-investigation.md) · [Desktop and cloud connectors](workflows/codex-connector-tandem.md) · [Reuse a working host](workflows/verified-host-bootstrap.md) |
-| Configure accounts | [Separate client profiles](workflows/multi-account-agent-clis.md) · [Subscription choice](workflows/subscription-plan-routing.md) · [Valkyrie](workflows/valkyrie.md) |
-| Share state and recover sessions | [Agent sync and Drive](workflows/agent-sync.md) · [Claude profiles](skills/claude-app-session-sync/SKILL.md) · [Cross-machine proposal](workflows/cross-machine-projects.md) |
-| Set up a repository | [Project instructions](workflows/repo-init.md) · [Skills every client loads](skills/README.md#share-skills-with-every-client) · [Fork and upstream](skills/fork-sync/SKILL.md) · [Research layout](workflows/research-repo-layout.md) |
-| Isolate parallel work | [Worktrees](workflows/git-worktrees.md) · [Cleanup](workflows/checkout-cleanup.md) |
-| Dispatch agents | [Budget, handoff and recovery](workflows/reliable-agent-dispatch.md) · [Local and remote launchers](workflows/remote-job-dispatch.md) · [Legacy wrapper](workflows/smart-job-agent-prompt.md) · [Required SNAP paths](skills/snap-access/references/snap.md#snap-required-symlinks-every-node) |
-| Check changes | [Review tiers and acceptance](workflows/qa-correctness.md) · [Rule 97](skills/mega-qa/references/four-reviewer-gate.md#trigger-rule-97) · [Mega QA](skills/mega-qa/SKILL.md) · [Structural checks](workflows/qa-structural.md) |
-| Start or continue research | [Experiment and result requirements](workflows/expts-and-results.md) · [Folder dates](skills/experiment-dates/SKILL.md) · [Model and judge selection](workflows/model-and-agent-selection.md) |
-| Design an evaluation | [Research practice](skills/ml-research-practice/SKILL.md) · [Source material](skills/ml-research-practice/references/source-cs229/README.md) · [VeriBench sets](workflows/vb-sets.md) |
+| Investigate a failed operation | [Diagnosis and recovery](skills/broad-investigation/references/broad-investigation.md) · [Desktop and cloud connectors](skills/connector-tandem/references/codex-connector-tandem.md) · [Reuse a working host](skills/verified-host-bootstrap/references/verified-host-bootstrap.md) |
+| Configure accounts | [Separate client profiles](skills/cli-accounts/references/multi-account-agent-clis.md) · [Subscription choice](skills/model-budget/references/subscription-plan-routing.md) · [Valkyrie](skills/valkyrie/references/valkyrie.md) |
+| Share state and recover sessions | [Agent sync and Drive](skills/shared-state/references/agent-sync-workflow.md) · [Claude profiles](skills/claude-app-session-sync/SKILL.md) · [Cross-machine proposal](skills/cross-machine-projects/references/cross-machine-projects.md) |
+| Set up a repository | [Project instructions](skills/repo-init/references/repo-init.md) · [Skills every client loads](skills/README.md#share-skills-with-every-client) · [Fork and upstream](skills/fork-sync/SKILL.md) · [Research layout](skills/expt-folders/references/research-repo-layout.md) |
+| Isolate parallel work | [Worktrees](skills/repo-worktrees/references/git-worktrees.md) · [Cleanup](skills/repo-leftovers/references/checkout-cleanup.md) |
+| Dispatch agents | [Budget, handoff and recovery](skills/worker-dispatch/references/reliable-agent-dispatch.md) · [Local and remote launchers](skills/snap-access/references/remote-job-dispatch.md) · [Legacy wrapper](workflows/smart-job-agent-prompt.md) · [Required SNAP paths](skills/snap-access/references/snap.md#snap-required-symlinks-every-node) |
+| Check changes | [Review tiers and acceptance](skills/qa-tiers/references/qa-correctness.md) · [Rule 97](skills/mega-qa/references/four-reviewer-gate.md#trigger-rule-97) · [Mega QA](skills/mega-qa/SKILL.md) · [Structural checks](skills/qa-tiers/references/qa-structural.md) |
+| Start or continue research | [Experiment and result requirements](skills/expt-results/references/expts-and-results.md) · [Folder dates](skills/experiment-dates/SKILL.md) · [Model and judge selection](skills/model-budget/references/model-and-agent-selection.md) |
+| Design an evaluation | [Research practice](skills/ml-research-practice/SKILL.md) · [Source material](skills/ml-research-practice/references/source-cs229/README.md) · [VeriBench sets](skills/veribench-runs/references/vb-sets.md) |
 | Train a model or assess a judge | [Training recipe](skills/ml-training-recipe/SKILL.md) · [Judge recipe](skills/llm-judge-recipe/SKILL.md) |
-| Report a result | [Statistics and uncertainty](workflows/statistics-reporting.md) · [Separate daily decks](skills/daily-research-slides/SKILL.md) |
+| Report a result | [Statistics and uncertainty](skills/verdict-evidence/references/statistics-reporting.md) · [Separate daily decks](skills/daily-research-slides/SKILL.md) |
 | Capture “Q go” screenshots | [Question packet](skills/question-screenshot-ingest/SKILL.md) |
-| Launch a paper or dataset | [Launch workflow](workflows/research-launch-stack.md) · [Launch skill](skills/research-launch-stack/SKILL.md) |
+| Launch a paper or dataset | [Launch workflow](skills/research-launch-stack/references/research-launch-stack.md) · [Launch skill](skills/research-launch-stack/SKILL.md) |
 | Find music | [Jazz play-alongs](archive/non-agent/jazz-playalongs/README.md) |
 
 **Before dispatch**, verify `~/dfs` on every SNAP node and follow Rule 48.
@@ -49,7 +49,7 @@ When changing smart mode, edit the [legacy prompt](workflows/smart-job-agent-pro
 | Task | Read |
 |---|---|
 | Write for Brando | [Evidence, voice and handoffs](skills/assistant/SKILL.md) |
-| Plan a paper | [Research writing](skills/ml-research-writing/SKILL.md) · [Eight paper structures](writing/ml_research/paper-archetypes.md) |
+| Plan a paper | [Research writing](skills/ml-research-writing/SKILL.md) · [Eight paper structures](skills/ml-research-writing/references/paper-archetypes.md) |
 | Name a contribution | [Paper titles](skills/paper-title-writing/SKILL.md) · [Examples](skills/paper-title-writing/references/examples.md) · [Terminology](skills/scientific-terminology/SKILL.md) · [Abstract](skills/write-abstract/SKILL.md) |
 | Draft the opening | [Abstract](skills/write-abstract/SKILL.md) · [Introduction](skills/write-intro/SKILL.md) |
 | Review a paper or its terms | [Paper review](skills/review-paper/SKILL.md) · [Scientific terminology](skills/scientific-terminology/SKILL.md) |
@@ -59,9 +59,9 @@ When changing smart mode, edit the [legacy prompt](workflows/smart-job-agent-pro
 | Design a poster | [Conference posters](skills/write-poster/SKILL.md) |
 | Show a derivation | [Typeset proof or derivation](skills/write-derivation-pdf/SKILL.md) |
 | Teach a method | [Explanation style](skills/technical-explainer-style/SKILL.md) · [Interactive lesson](skills/interactive-html-explainer/SKILL.md) |
-| Draft a Stanford AI Lab post | [Lab blog](skills/sail-blog-writing/SKILL.md) · [Examples](skills/sail-blog-writing/references/sail-format-and-examples.md) · [Lab format](workflows/blog-posts.md) |
-| Write a personal post | [Checklist](writing/blog/rules.md) · [Voice](writing/blog/blog_writing.md) · [Personal blog](skills/write-blog-post/SKILL.md) |
-| Announce a paper | [Thread on X](skills/write-tweet-thread/SKILL.md) · [Format](workflows/tweprints.md) · [LinkedIn](skills/write-linkedin-post/SKILL.md) |
+| Draft a Stanford AI Lab post | [Lab blog](skills/sail-blog-writing/SKILL.md) · [Examples](skills/sail-blog-writing/references/sail-format-and-examples.md) · [Lab format](skills/sail-blog-writing/references/blog-posts.md) |
+| Write a personal post | [Checklist](skills/write-blog-post/references/blog-rules.md) · [Voice](skills/write-blog-post/references/blog-voice.md) · [Personal blog](skills/write-blog-post/SKILL.md) |
+| Announce a paper | [Thread on X](skills/write-tweet-thread/SKILL.md) · [Format](skills/write-tweet-thread/references/tweprints.md) · [LinkedIn](skills/write-linkedin-post/SKILL.md) |
 
 Keep each project or event’s scripts, images, documents and publicity together
 in its canonical folder, such as `events/<event-name>/`. Avoid separate top-level

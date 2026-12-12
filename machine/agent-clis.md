@@ -127,4 +127,4 @@ unverified; paid usage is not authorized.
 - Cursor auth: https://cursor.com/docs/cli/reference/authentication
 - Grok Build: https://docs.x.ai/build/overview
 - Antigravity install/auth: https://antigravity.google/docs/cli/install/
-- Claude/Codex multi-account wrappers: [`~/agents-config/workflows/multi-account-agent-clis.md`](../workflows/multi-account-agent-clis.md)
+- Claude/Codex multi-account wrappers: [`~/agents-config/skills/cli-accounts/references/multi-account-agent-clis.md`](../skills/cli-accounts/references/multi-account-agent-clis.md)

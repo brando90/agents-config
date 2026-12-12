@@ -124,21 +124,64 @@ class InstructionDocsTests(unittest.TestCase):
         self.assertTrue(any('missing link' in e for e in errors))
         self.assertTrue(any('missing anchor' in e for e in errors))
 
-    def test_original_skill_url_keeps_the_same_text_and_link_target(self):
-        skill = self.write_skill('write-intro', '[Details](references/guide.md#guide)\n')
+    def write_stub(self, relative, skill, inside):
+        path = self.root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        depth = '../' * len(Path(relative).parent.parts)
+        path.write_text(f'# Title (moved)\n\n**TLDR:** Moved.\n\n'
+                        f'Moved to the `{skill}` skill: [{inside}]({depth}skills/{skill}/{inside}).\n')
+        return path
+
+    def add_demo_skill(self):
+        skill = self.write_skill('demo', '[Details](references/guide.md#guide)\n')
         (skill / 'references').mkdir()
         (skill / 'references/guide.md').write_text('# Guide\n')
-        self.replace_in('skills/README.md', '| [`beta`]', '| [`write-intro`](write-intro/SKILL.md) | I |\n| [`beta`]')
-        guide = self.root / 'writing/ml_research/write-intro.md'
-        self.assertIn('Missing skill or original guide: write-intro / writing/ml_research/write-intro.md',
-                      self.errors())
-        guide.parent.mkdir(parents=True)
-        guide.write_text((skill / 'SKILL.md').read_text().replace(
-            '](references/guide.md#guide)', '](../../skills/write-intro/references/guide.md#guide)'))
+        self.replace_in('skills/README.md', '| [`beta`]', '| [`demo`](demo/SKILL.md) | D |\n| [`beta`]')
+        return skill
+
+    def test_old_document_paths_are_stubs_into_their_skill(self):
+        self.add_demo_skill()
+        self.write_stub('writing/ml_research/demo.md', 'demo', 'SKILL.md')
+        stub = self.write_stub('workflows/guide.md', 'demo', 'references/guide.md')
         self.assertEqual(self.errors(), [])
-        guide.write_text('# Stale intro\n')
-        self.assertIn('writing/ml_research/write-intro.md differs from skills/write-intro/SKILL.md',
+        stub.write_text('# Guide\n\nThe full guide text stays here.\n')
+        self.assertIn('workflows/guide.md: neither a kept file nor a stub (one "Moved to the `skill` skill" line)',
                       self.errors())
+
+    def test_stub_target_skill_and_size_are_checked(self):
+        self.add_demo_skill()
+        self.write_stub('workflows/gone.md', 'demo', 'references/gone.md')
+        self.write_stub('workflows/nameless.md', 'alpha', 'references/extra.md')
+        (self.root / 'skills/alpha/references/extra.md').write_text('# Extra\n')
+        self.write_stub('workflows/ghost.md', 'ghost', 'SKILL.md')
+        long_stub = self.write_stub('workflows/long.md', 'demo', 'SKILL.md')
+        long_stub.write_text(long_stub.read_text() + 'x' * checker.STUB_MAX_BYTES)
+        self.assertCountEqual(self.errors(), [
+            'workflows/gone.md: missing link ../skills/demo/references/gone.md',
+            'skills/alpha/SKILL.md does not name references/extra.md, which workflows/nameless.md points to',
+            'workflows/ghost.md: missing link ../skills/ghost/SKILL.md',
+            f'workflows/long.md: stub is longer than {checker.STUB_MAX_BYTES} bytes',
+        ])
+
+    def test_kept_templates_stay_real_documents(self):
+        for relative in ('workflows/smart-job-agent-prompt.md', 'workflows/agent-board-design/design.md'):
+            path = self.root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('# Real document\n\n[missing](nowhere.md)\n' if 'smart' in relative else '# Archive\n')
+        self.assertEqual(self.errors(), ['workflows/smart-job-agent-prompt.md: missing link nowhere.md'])
+
+    def test_live_documents_link_the_skill_not_a_stub(self):
+        self.add_demo_skill()
+        self.write_stub('workflows/guide.md', 'demo', 'references/guide.md')
+        (self.root / 'CATALOG.md').write_text('# Catalog\n[guide](workflows/guide.md)\n')
+        (self.root / 'skills/demo/references/more.md').write_text('[old](../../../workflows/guide.md)\n')
+        audit = self.root / 'docs/instruction-audit/note.md'
+        audit.parent.mkdir(parents=True)
+        audit.write_text('[history](../../workflows/guide.md)\n')
+        self.assertCountEqual(self.errors(), [
+            'CATALOG.md: links the stub workflows/guide.md; link the skill instead',
+            'skills/demo/references/more.md: links the stub ../../../workflows/guide.md; link the skill instead',
+        ])
 
     def test_skill_references_and_cross_directory_anchors(self):
         skill = self.write_skill(
@@ -209,14 +252,14 @@ class InstructionDocsTests(unittest.TestCase):
         self.assertIn('contract.md: hard rule 4 does not point to its skill reference', errors)
 
     def test_rules_aliases_are_for_old_links_not_for_live_documents(self):
-        for relative, link in (('workflows/guide.md', '../rules/contract.md#hard-rule-1'),
+        for relative, link in (('machine/guide.md', '../rules/contract.md#hard-rule-1'),
                                ('skills/alpha/references/guide.md', '../../../rules/contract.md#hard-rule-1'),
                                ('docs/instruction-audit/note.md', '../../rules/contract.md#hard-rule-1')):
             path = self.root / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(f'[old]({link})')
         self.assertCountEqual(self.errors(), [
-            'workflows/guide.md: links the rules/ alias ../rules/contract.md#hard-rule-1; link the skill instead',
+            'machine/guide.md: links the rules/ alias ../rules/contract.md#hard-rule-1; link the skill instead',
             'skills/alpha/references/guide.md: links the rules/ alias ../../../rules/contract.md#hard-rule-1; link the skill instead',
         ])
 
@@ -252,7 +295,8 @@ class InstructionDocsTests(unittest.TestCase):
         for name in ('skills/reply-format/references/reply-format.md',
                      'skills/worker-recovery/references/limits-and-recovery.md',
                      'skills/automatic-jobs/references/automatic-jobs.md',
-                     'workflows/reliable-agent-dispatch.md', 'workflows/expts-and-results.md',
+                     'skills/worker-dispatch/references/reliable-agent-dispatch.md',
+                     'skills/expt-results/references/expts-and-results.md',
                      'skills/assistant/references/procedure.md', 'automation/manifest.md'):
             text = (checker.ROOT / name).read_text()
             if name == 'automation/manifest.md':
@@ -264,7 +308,7 @@ class InstructionDocsTests(unittest.TestCase):
                 self.assertNotIn('brandojazz@gmail.com', text, name)
 
     def test_internal_email_examples_identify_the_assistant(self):
-        source = (checker.ROOT / 'workflows/expts-and-results.md').read_text()
+        source = (checker.ROOT / 'skills/expt-results/references/expts-and-results.md').read_text()
         notices = re.findall(r'^```\n(To: brando\.science@gmail\.com.*?)(?=^```)', source, re.M | re.S)
         self.assertEqual(len(notices), 2)
         for notice in notices:
@@ -297,14 +341,14 @@ class InstructionDocsTests(unittest.TestCase):
         self.assertIn('Rule 70 notices end at the summary', guide)
 
     def test_active_guides_checked_but_private_files_excluded(self):
-        for folder in ('workflows', 'machine', 'machine/private', 'config/pi/private-skills',
+        for folder in ('automation', 'machine', 'machine/private', 'config/pi/private-skills',
                        'config/antigravity/plugins', 'plugins/app/rules'):
             path = self.root / folder / 'guide.md'
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text('[missing](other.md)')
         self.assertCountEqual(self.errors(), [
             f'{folder}/guide.md: missing link other.md'
-            for folder in ('workflows', 'machine', 'config/antigravity/plugins', 'plugins/app/rules')
+            for folder in ('automation', 'machine', 'config/antigravity/plugins', 'plugins/app/rules')
         ])
 
     def test_installed_dependency_docs_do_not_affect_local_results(self):
@@ -331,14 +375,14 @@ class InstructionDocsTests(unittest.TestCase):
 
     def test_qa_tiers_keep_plain_qa_with_light_and_opposite_family(self):
         for name in ('AGENTS.md', 'CLAUDE.md', 'INDEX_RULES.md',
-                     'skills/qa-tiers/references/qa-tiers.md', 'workflows/qa-correctness.md'):
+                     'skills/qa-tiers/references/qa-tiers.md', 'skills/qa-tiers/references/qa-correctness.md'):
             text = ' '.join((checker.ROOT / name).read_text().replace('**', '').split())
             with self.subTest(name=name):
                 self.assertRegex(text, r'QA or light QA[^.]*one pass')
                 self.assertIn('opposite model family', text)
                 self.assertRegex(text, r'Med or mid QA[^.]*two passes')
                 self.assertRegex(text, r'High or mega QA[^.]*four independent reviewers')
-        for name in ('skills/qa-tiers/references/qa-tiers.md', 'workflows/qa-correctness.md'):
+        for name in ('skills/qa-tiers/references/qa-tiers.md', 'skills/qa-tiers/references/qa-correctness.md'):
             text = (checker.ROOT / name).read_text()
             light, rest = text.split('- **QA or light QA means one pass.**', 1)[1].split(
                 '- **Med or mid QA means two passes.**', 1)

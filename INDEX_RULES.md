@@ -43,7 +43,7 @@
 
 10. **Explain terms.** Expand acronyms, symbols and project shorthand on first use in each response. Skill: `reader-clarity`.
 
-11. **Support verdicts.** Give measured values, denominators, uncertainty and threshold sources. Verify definitions and settings. Read the [statistics workflow](workflows/statistics-reporting.md) before reporting. Use existing data only. Skill: `verdict-evidence`.
+11. **Support verdicts.** Give measured values, denominators, uncertainty and threshold sources. Verify definitions and settings. Read the [statistics workflow](skills/verdict-evidence/references/statistics-reporting.md) before reporting. Use existing data only. Skill: `verdict-evidence`.
 
 ## Trigger Rules (mandatory when triggered)
 
@@ -94,7 +94,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 45 | Coordinating workers | `worker-board`: Maintain one master checkpoint with owners, watches and commands. |
 | 46 | Remote publication | `repo-publish-remote`: Push the verified commit directly to `main`, record it and sync. |
 | 47 | Another agent’s progress | `verdict-evidence`: Check the task. Separate activity, schedule and results. |
-| 48 | Dispatch, limits or “ac-scheduler” | `worker-recovery`: Check capacity, bound recovery and keep one writer. Use [subscription routing](workflows/subscription-plan-routing.md) for heavy jobs. |
+| 48 | Dispatch, limits or “ac-scheduler” | `worker-recovery`: Check capacity, bound recovery and keep one writer. Use [subscription routing](skills/model-budget/references/subscription-plan-routing.md) for heavy jobs. |
 | 49 | Research repo layout | `expt-folders`: Keep one LaTeX folder. Check consumers before reorganizing the four content areas. |
 | 50 | Uncertain research or design | `decisive-test`: Choose a decisive test and state the criterion first. |
 | 51 | Launching, resuming or supervising agents | `worker-dispatch`: Verify full access, approval bypass and first useful action. Include exact SNAP pre-approval. |
@@ -159,7 +159,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 - 22 `devices`: Let the Node version manager set the path.
 - 23 `mail`: Use signed-in mail or the authorized fallback. Follow Rule 26 and Guideline 20.
 - 24 `paper-build`: Rebuild paper PDFs under Rule 35.
-- 25 `veribench-runs`: Apply VeriBench saturation thresholds and [set names](workflows/vb-sets.md).
+- 25 `veribench-runs`: Apply VeriBench saturation thresholds and [set names](skills/veribench-runs/references/vb-sets.md).
 
 ## Authorized sign-in and verification codes
 

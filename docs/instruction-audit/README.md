@@ -139,18 +139,18 @@ These budgets apply to maintained entry points. Leave historical measurements in
 
 ### Effect of the Skill settings section on loading
 
-As of 12-11-2026. Each entry point ends with a `## Skill settings` section: one
+As of 12-12-2026. Each entry point ends with a `## Skill settings` section: one
 `###` block per skill that reads values (addresses, file paths, model names), so
 a skill names its setting instead of repeating the value. The section grew each
-entry point from 6,393 bytes, 767 words and 104 lines to 12,729 bytes, 1,479
+entry point from 6,393 bytes, 767 words and 104 lines to 12,718 bytes, 1,479
 words and 254 lines. The checker budgets the core and the section separately,
 and the section's cap sits 7 to 10% above its current 6,369 bytes, 712 words
 and 149 lines, so growth needs a documented decision.
 
 | Client | Limit | This entry point |
 |---|---|---|
-| Codex | 32 KiB combined default | 12,729 bytes, leaving about 20 KB for project files |
-| Antigravity | 24,000 bytes per file, imports included | 12,729 bytes |
+| Codex | 32 KiB combined default | 12,718 bytes, leaving about 20 KB for project files |
+| Antigravity | 24,000 bytes per file, imports included | 12,718 bytes |
 | Claude Code | Under 200 lines per file (guidance, not a cutoff) | 254 lines; the always-on core is 105 |
 | Cursor | Focused rules under 500 lines | 254 lines |
 
@@ -171,10 +171,26 @@ git diff --check
 ```
 
 The checker compares the shared entries, enforces size budgets, checks rule
-coverage and routes, verifies paired skill guides, and resolves relative links
-and heading anchors. Run the migration script only against the original
-migration revision. It compares historical text byte for byte. It already fails
-at Hard Rule 3 on `9726b66`. Preserve the historical record.
+coverage and routes, checks that `workflows/` and `writing/` hold only redirect
+stubs and two kept templates, and resolves relative links and heading anchors.
+Run the migration script only against the original migration revision. It
+compares historical text byte for byte. It already fails at Hard Rule 3 on
+`9726b66`. Preserve the historical record.
+
+### Old workflow and writing paths
+
+As of 12-12-2026. Every guide that lived in `workflows/` or `writing/` now
+belongs to the skill that uses it, under `skills/<name>/references/` or
+`assets/`. The old path keeps a stub of one line, `Moved to the <skill> skill:`
+with a link, so a link from a chat, another repository or an older checkout
+still lands on the new text. The checker fails when a Markdown file in those two
+folders is neither a stub of at most 1,200 bytes nor one of the kept files
+(`workflows/smart-job-agent-prompt.md` and `workflows/agent-board-design/`).
+A stub must point at an existing file that its skill names, and a live file must
+link the skill, not the stub. `workflows/agent-sync-ping.yml` is a template, not
+a guide, and stays. Delete a stub only after no link to it remains; links outside
+this repository cannot be searched. [`inventory.tsv`](inventory.tsv) records the
+10-04-2026 audit and still lists the old paths.
 
 For a rewrite, compare each rule with its old text and index row. Account for
 changes to commands, quoted triggers, links, addresses, quantities, exceptions

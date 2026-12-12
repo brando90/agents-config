@@ -37,7 +37,7 @@ Use one canonical checkout at `~/agents-config`. If absent, clone its public HTT
 | Homebrew | Check `brew --version` and `brew --prefix` first. Install only if missing, using [brew.sh](https://brew.sh/). Respect an existing working prefix; do not migrate it as an incidental setup step. |
 | Cursor, Ghostty, Zed | Confirm current casks with `brew info --cask cursor ghostty zed`, then install missing apps. Use a user-writable application directory when appropriate. Official sites: [Cursor](https://cursor.com/), [Ghostty](https://ghostty.org/), [Zed](https://zed.dev/). |
 | herdr | Confirm [herdr.dev](https://herdr.dev/) and the current Homebrew formula. Herdr runs inside a terminal; it is not a separate desktop editor. Install with the supported package manager and verify `herdr --version`. |
-| Codex and Claude Code | Inspect existing installations, then use their supported package manager or current official native install instructions: [Codex](https://developers.openai.com/codex/cli), [Claude Code](https://code.claude.com/docs/en/setup). Follow [client/profile routing](../workflows/multi-account-agent-clis.md) for authorized accounts. |
+| Codex and Claude Code | Inspect existing installations, then use their supported package manager or current official native install instructions: [Codex](https://developers.openai.com/codex/cli), [Claude Code](https://code.claude.com/docs/en/setup). Follow [client/profile routing](../skills/cli-accounts/references/multi-account-agent-clis.md) for authorized accounts. |
 | Pi | Use the official [Pi repository](https://github.com/earendil-works/pi) and [shared Pi configuration guide](../config/pi/README.md). Verify the currently supported package and runtime instead of copying a dated installation command. |
 
 Use the installed Node version manager where present. Install dependencies only when a selected tool needs them. Package registration, process startup, sign-in and successful model use are separate observations.
@@ -77,7 +77,7 @@ Required Zed layout values, merged into existing JSON-with-comments:
 
 Cmd+B is `workspace::ToggleLeftDock` in the shared Workspace, Editor and Terminal contexts. It changes visibility immediately. `project_panel::Toggle` and `project_panel::ToggleFocus` introduce focus-dependent behavior and do not match Cursor's Cmd+B. Keep Cmd+Shift+E for focusing the project tree. If Zed's separate Threads column is already visible, hide it once with Cmd+E; disabling automatic opening does not close an existing column.
 
-Keep credentials in their authorized private stores. For migration, use [verified-host bootstrap](../workflows/verified-host-bootstrap.md) to select portable configuration and verify the receiving host; host-specific paths, runtimes and sign-ins need destination-specific treatment. Check account status through supported non-secret output. Existing budget and credential-owner scopes apply to any model request. Record model access as untested unless actually verified.
+Keep credentials in their authorized private stores. For migration, use [verified-host bootstrap](../skills/verified-host-bootstrap/references/verified-host-bootstrap.md) to select portable configuration and verify the receiving host; host-specific paths, runtimes and sign-ins need destination-specific treatment. Check account status through supported non-secret output. Existing budget and credential-owner scopes apply to any model request. Record model access as untested unless actually verified.
 
 ## 4. Launch and verify real behavior
 

@@ -26,51 +26,43 @@ EXPECTED = {'hard': set(range(1, 12)), 'trigger': set(range(6, 99)),
 LINK = re.compile(r'\]\((?:<([^>]+)>|([^\s)]+))(?:\s+"[^"]*")?\)')
 
 
-SKILL_GUIDES = {
-    'daily-research-slides': 'workflows/daily-research-slides.md',
-    'interactive-html-explainer': 'writing/explanations/interactive-html-explainer.md',
-    'llm-judge-recipe': 'workflows/llm-judge-recipe.md',
-    'ml-research-practice': 'workflows/ml-research-practice.md',
-    'ml-training-recipe': 'workflows/ml-training-recipe.md',
-    'ml-research-writing': 'writing/ml_research/ml_research_writing.md',
-    'question-screenshot-ingest': 'workflows/question-screenshot-ingest.md',
-    'sail-blog-writing': 'writing/ml_research/write-sail-blog-post.md',
-    'technical-explainer-style': 'writing/explanations/technical-explainer-style.md',
-    'write-abstract': 'writing/ml_research/write-abstract.md',
-    'write-blog-post': 'writing/blog/write-blog-post.md',
-    'write-derivation-pdf': 'writing/ml_research/write-derivation-pdf.md',
-    'write-intro': 'writing/ml_research/write-intro.md',
-    'write-linkedin-post': 'writing/ml_research/write-linkedin-post.md',
-    'write-poster': 'writing/ml_research/write-poster.md',
-    'write-tweet-thread': 'writing/ml_research/write-tweet-thread.md',
-}
+# Documents that moved into a skill leave a stub at the old path so inbound links keep working.
+STUB_FOLDERS = ('workflows', 'writing')
+STUB_KEPT = ('workflows/smart-job-agent-prompt.md', 'workflows/agent-board-design')
+STUB_LINE = re.compile(r'^Moved to the `([a-z0-9-]+)` skill: \[[^\]]+\]\(((?:\.\./)+skills/([a-z0-9-]+)/([^)#\s]+))\)\.$', re.M)
+STUB_MAX_BYTES = 1200
 
 
-def guide_copy(source, guide):
-    """Keep the same skill text at its original URL, adjusting only local links."""
-    def relocate(match):
-        target = match[1]
-        parts = urlsplit(target)
-        if parts.scheme or not parts.path or target.startswith(('/', '~')):
-            return match[0]
-        dest = os.path.normpath(source.parent / parts.path)
-        path = os.path.relpath(dest, guide.parent)
-        return '](' + parts._replace(path=path).geturl() + ')'
-    return re.sub(r'\]\(([^\s)]+)\)', relocate, source.read_text())
-
-
-def check_skill_guides(root):
-    errors = []
-    for name, relative in SKILL_GUIDES.items():
-        source = root / 'skills' / name / 'SKILL.md'
-        guide = root / relative
-        if not source.exists() and not guide.exists():
-            continue  # A small instruction test fixture may omit the pair.
-        if not source.is_file() or not guide.is_file():
-            errors.append(f'Missing skill or original guide: {name} / {relative}')
-        elif guide.read_text() != guide_copy(source, guide):
-            errors.append(f'{relative} differs from skills/{name}/SKILL.md')
-    return errors
+def check_stubs(root):
+    """Every Markdown file in the stub folders, except the kept ones, is a short pointer to a skill file."""
+    errors, stubs = [], set()
+    for folder in STUB_FOLDERS:
+        if not (root / folder).is_dir():
+            continue
+        for path in sorted((root / folder).rglob('*.md')):
+            relative = path.relative_to(root).as_posix()
+            if any(relative == kept or relative.startswith(kept + '/') for kept in STUB_KEPT):
+                continue
+            text = path.read_text()
+            matches = STUB_LINE.findall(text)
+            if len(matches) != 1:
+                errors.append(f'{relative}: neither a kept file nor a stub (one "Moved to the `skill` skill" line)')
+                continue
+            skill, link, skill_folder, inside = matches[0]
+            stubs.add(path.resolve())
+            if len(text.encode()) > STUB_MAX_BYTES:
+                errors.append(f'{relative}: stub is longer than {STUB_MAX_BYTES} bytes')
+            if skill != skill_folder:
+                errors.append(f'{relative}: stub names skill {skill} but links skill {skill_folder}')
+            target = (path.parent / link).resolve()
+            skill_file = root / 'skills' / skill_folder / 'SKILL.md'
+            if not target.is_file():
+                continue  # the link check reports the missing target
+            if not skill_file.is_file():
+                errors.append(f'{relative}: stub names missing skill {skill_folder}')
+            elif inside != 'SKILL.md' and inside not in skill_file.read_text():
+                errors.append(f'skills/{skill_folder}/SKILL.md does not name {inside}, which {relative} points to')
+    return errors, stubs
 
 
 RULE_HEADING = re.compile(r'^## (Hard|Trigger|Guideline) Rule (\d+)$', re.M)
@@ -327,7 +319,7 @@ def check_budget(label, measured, caps, errors):
 
 
 def check(root=ROOT):
-    errors, counts, sections = check_skill_guides(root), {}, {}
+    errors, counts, sections = [], {}, {}
     for name, caps in BUDGETS.items():
         path = root / name
         if not path.is_file():
@@ -350,7 +342,8 @@ def check(root=ROOT):
     index_path = root / 'INDEX_RULES.md'
     if not index_path.is_file():
         return errors, counts, 0, 0
-    errors += check_skills(root) + check_skill_listing(root)
+    stub_errors, stubs = check_stubs(root)
+    errors += check_skills(root) + check_skill_listing(root) + stub_errors
     settings = sections.get('CLAUDE.md') or sections.get('AGENTS.md') or ''
     counts['settings blocks'] = check_settings(root, settings, errors) + (0,)
     routes = index_routes(prose(index_path.read_text()), root, errors)
@@ -369,6 +362,7 @@ def check(root=ROOT):
             paths.extend(Path(directory) / name for name in sorted(filenames) if name.endswith('.md'))
     live = tuple((root / folder).resolve() for folder in LIVE_FOLDERS)
     aliases = (root / 'rules').resolve()
+    audit = (root / 'docs/instruction-audit').resolve()
     link_count = 0
     for path in paths:
         if not path.is_file():
@@ -386,6 +380,8 @@ def check(root=ROOT):
                 errors.append(f'{path.relative_to(root)}: missing anchor {target}')
             elif aliases in dest.parents and any(base in path.resolve().parents for base in live):
                 errors.append(f'{path.relative_to(root)}: links the rules/ alias {target}; link the skill instead')
+            elif dest in stubs and path.resolve() not in stubs and audit not in path.resolve().parents:
+                errors.append(f'{path.relative_to(root)}: links the stub {target}; link the skill instead')
             link_count += 1
     return errors, counts, rules, link_count
 

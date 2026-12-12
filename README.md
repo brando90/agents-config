@@ -30,7 +30,7 @@ For research, [sync findings](skills/doc-conventions/references/documents.md#tri
 | Human-readable copies | [Agent Sync on Drive](https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6) under [Rule 95](skills/google-workspace/references/google.md#trigger-rule-95) |
 
 Log the Drive link in the private repository. Keep unpublished work out of
-this public one. See the [shared state workflow](workflows/agent-sync.md)
+this public one. See the [shared state workflow](skills/shared-state/references/agent-sync-workflow.md)
 for setup, verification and copy-ready instructions for other assistants.
 
 ## Dotfiles and shared app shortcuts
@@ -85,7 +85,7 @@ An orientation map; the linked files are authoritative. `Kind` separates what ag
 | [`CATALOG.md`](CATALOG.md) | Index | Where every guide lives |
 | [`rules/`](rules/) | Executable policy | Detailed shared rules by topic |
 | [`skills/`](skills/README.md) | Executable workflows | On-demand skills, one folder each (the Pi installer reaches them through the `config/pi/skills` link) |
-| [`workflows/`](workflows/), [`writing/`](writing/) | Guides | Focused procedures loaded when relevant |
+| [`workflows/`](workflows/), [`writing/`](writing/) | Redirects | One-line stubs that send old links to the skill now holding each guide, plus two kept templates (`workflows/smart-job-agent-prompt.md`, `workflows/agent-board-design/`) |
 | [`machine/`](machine/) | Host notes | Live per-host and cluster notes and setup guides |
 | [`config/`](config/pi/README.md) | Runtime config | Pi installer, accounts, sync |
 | [`dotfiles/`](dotfiles/README.md) | Runtime config | Shared app shortcuts and safe installer |
@@ -101,11 +101,11 @@ Keep useful task-scoped references intact. Add procedures to their topic and rou
 
 ## Selecting experiment models and judges
 
-Use [model-and-agent selection](workflows/model-and-agent-selection.md) for new, unpinned model-calling workloads: compare relevant quality and total task cost, validate judges for their role, and preserve frozen settings and required reference acceptance.
+Use [model-and-agent selection](skills/model-budget/references/model-and-agent-selection.md) for new, unpinned model-calling workloads: compare relevant quality and total task cost, validate judges for their role, and preserve frozen settings and required reference acceptance.
 
 ## Investigating problems and using Valkyrie
 
-Use [broad investigation](workflows/broad-investigation.md), [Valkyrie diagnosis](workflows/valkyrie.md), and [verified-host bootstrap](workflows/verified-host-bootstrap.md) for their respective tasks. Public procedures stay here; credentials and private configuration stay in authorized private storage.
+Use [broad investigation](skills/broad-investigation/references/broad-investigation.md), [Valkyrie diagnosis](skills/valkyrie/references/valkyrie.md), and [verified-host bootstrap](skills/verified-host-bootstrap/references/verified-host-bootstrap.md) for their respective tasks. Public procedures stay here; credentials and private configuration stay in authorized private storage.
 
 ## Reusable macOS AI App Setup
 
@@ -117,11 +117,11 @@ See [server setup reference](docs/setup-reference.md#new-server-setup) and the m
 
 ## Remote Access (Claude Remote Control & Codex)
 
-Use [maintained remote dispatch](workflows/remote-job-dispatch.md). Earlier setup recipes remain in the [operator reference](docs/setup-reference.md#remote-access-claude-remote-control--codex).
+Use [maintained remote dispatch](skills/snap-access/references/remote-job-dispatch.md). Earlier setup recipes remain in the [operator reference](docs/setup-reference.md#remote-access-claude-remote-control--codex).
 
 ## DFS Job Queue (Running Experiments Across SNAP Nodes)
 
-For the distributed filesystem (DFS) queue on Stanford Network Analysis Project (SNAP) hosts, see [remote job dispatch](workflows/remote-job-dispatch.md) and the [setup reference](docs/setup-reference.md#dfs-job-queue-running-experiments-across-snap-nodes).
+For the distributed filesystem (DFS) queue on Stanford Network Analysis Project (SNAP) hosts, see [remote job dispatch](skills/snap-access/references/remote-job-dispatch.md) and the [setup reference](docs/setup-reference.md#dfs-job-queue-running-experiments-across-snap-nodes).
 
 ### Keeping watchers alive: keytab + cron (no password prompt, ever)
 
@@ -129,7 +129,7 @@ See the [watcher persistence recipe](docs/setup-reference.md#keeping-watchers-al
 
 ## How to Integrate with Your Project Repos
 
-Use [repo initialization](workflows/repo-init.md). Keep project-specific instructions alongside the project and shared policy here.
+Use [repo initialization](skills/repo-init/references/repo-init.md). Keep project-specific instructions alongside the project and shared policy here.
 
 ## Migrating from a Monolithic CLAUDE.md
 

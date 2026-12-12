@@ -2,7 +2,7 @@
 """TLDR: Shared state between Brando's agents (Codex, Claude Code, ultimate_brando9): check a project's SYNC.md
 across every branch and name conflicts, watch codex/* and claude/* branch heads, and build the [PUSH] inbox comment.
 
-Rule: Trigger Rule 71 (rules/services.md); procedure: workflows/agent-sync.md. Python 3.9+ and git only.
+Rule: Trigger Rule 71 (rules/services.md); procedure: skills/shared-state/references/agent-sync-workflow.md. Python 3.9+ and git only.
 
   check   python3 ~/agents-config/scripts/agent_sync.py check [--repo .] [--file experiments/vb-priv/SYNC.md]
           Reads the SYNC.md at the head of every branch (and the working tree), keeps each agent's newest section,

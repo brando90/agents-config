@@ -55,7 +55,7 @@ ls  ~/dfs/job_queue/completed/      # your job ends up here on success
 ls  ~/dfs/job_queue/failed/         # …or here on failure
 ```
 
-If `last_heartbeat` in the JSON is older than ~3× the interval, restart the poller — see [`../workflows/remote-job-dispatch.md`](../workflows/remote-job-dispatch.md) § Phone dispatch (git-inbox).
+If `last_heartbeat` in the JSON is older than ~3× the interval, restart the poller — see [`../skills/snap-access/references/remote-job-dispatch.md`](../skills/snap-access/references/remote-job-dispatch.md) § Phone dispatch (git-inbox).
 
 ---
 

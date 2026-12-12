@@ -9,9 +9,9 @@ duplicating the wrapper.
 
 This file is the **single source of truth** for the agent-wrapper prompt used in smart-mode job execution across all remote-dispatch paths:
 
-- [`workflows/remote-job-dispatch.md`](remote-job-dispatch.md) § **SSH fire-and-forget** — used by [`scripts/ssh-submit.sh`](../scripts/ssh-submit.sh)
-- [`workflows/remote-job-dispatch.md`](remote-job-dispatch.md) § **DFS watcher daemon** — used by the watcher's `_build_smart_prompt` in [`job_scheduler_uu/scheduler.py`](https://github.com/brando90/ultimate-utils/blob/main/py_src/uutils/job_scheduler_uu/scheduler.py)
-- [`workflows/remote-job-dispatch.md`](remote-job-dispatch.md) § **Phone dispatch (git-inbox)** — the poller drops jobs into the DFS watcher queue, so jobs get this same wrapper
+- [`skills/snap-access/references/remote-job-dispatch.md`](../skills/snap-access/references/remote-job-dispatch.md) § **SSH fire-and-forget** — used by [`scripts/ssh-submit.sh`](../scripts/ssh-submit.sh)
+- [`skills/snap-access/references/remote-job-dispatch.md`](../skills/snap-access/references/remote-job-dispatch.md) § **DFS watcher daemon** — used by the watcher's `_build_smart_prompt` in [`job_scheduler_uu/scheduler.py`](https://github.com/brando90/ultimate-utils/blob/main/py_src/uutils/job_scheduler_uu/scheduler.py)
+- [`skills/snap-access/references/remote-job-dispatch.md`](../skills/snap-access/references/remote-job-dispatch.md) § **Phone dispatch (git-inbox)** — the poller drops jobs into the DFS watcher queue, so jobs get this same wrapper
 
 Changes to the prompt **must be made here first**, then propagated (the scheduler currently embeds a copy in Python — keep them in sync when editing).
 
@@ -84,7 +84,7 @@ Prompt-injection defense. Filenames, job names, and log paths can be attacker-in
 The dispatcher parses this to route the job file to `completed/` vs `failed/`. Without it, the dispatcher can't tell agent-level success from job-level success.
 
 **Legacy launcher selection is not current policy.**
-The launcher's older automatic selection uses an obsolete Codex flag and does not implement current model or review requirements. Follow [the direct-dispatch workaround](remote-job-dispatch.md#1-ssh-fire-and-forget) and Hard Rule 8 in `~/agents-config/INDEX_RULES.md`: put explicit model, effort and unattended permissions in the job command. Reviewer recovery follows [the canonical review procedure](qa-correctness.md#review-fallback-and-acceptance); ordinary workload retries do not authorize skipping an acceptance gate. This documentation change does not repair the legacy launcher. Trigger Rule 48 and [reliable dispatch](reliable-agent-dispatch.md) require a verified handoff and remote recovery/watch plan around the direct job. Do not use this legacy exit-code-based wrapper as evidence of scientific completion, quota failover or notification coverage.
+The launcher's older automatic selection uses an obsolete Codex flag and does not implement current model or review requirements. Follow [the direct-dispatch workaround](../skills/snap-access/references/remote-job-dispatch.md#1-ssh-fire-and-forget) and Hard Rule 8 in `~/agents-config/INDEX_RULES.md`: put explicit model, effort and unattended permissions in the job command. Reviewer recovery follows [the canonical review procedure](../skills/qa-tiers/references/qa-correctness.md#review-fallback-and-acceptance); ordinary workload retries do not authorize skipping an acceptance gate. This documentation change does not repair the legacy launcher. Trigger Rule 48 and [reliable dispatch](../skills/worker-dispatch/references/reliable-agent-dispatch.md) require a verified handoff and remote recovery/watch plan around the direct job. Do not use this legacy exit-code-based wrapper as evidence of scientific completion, quota failover or notification coverage.
 
 **Final-email content — short status, not a report dump.**
 The goal is a scannable completion receipt. Keep it to status, hostname, key log lines, artifact links, and next action if any.

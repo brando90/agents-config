@@ -225,14 +225,14 @@ claude remote-control
 The earlier claim that Codex has no Remote Control equivalent is retired;
 see [official Codex Remote documentation](https://learn.chatgpt.com/docs/remote).
 For current host setup, use [the maintained Mac guide](../machine/mac.md) and
-[remote dispatch workflow](../workflows/remote-job-dispatch.md). Inspect the actual
+[remote dispatch workflow](../skills/snap-access/references/remote-job-dispatch.md). Inspect the actual
 client's supported tools and current official documentation before selecting
 remote interaction. A persistent terminal session remains an execution option,
 not a statement about which remote interfaces the client supports.
 
 ### Other providers and the deprecated Gemini CLI
 
-Do not revive the deprecated Gemini CLI as an untested fallback. The master may select Google models through a working supported subscription client, or Cursor-hosted models, Grok and other providers, after verifying the target client, exact model/effort, tools and subscription-only billing under [Rule 48](../workflows/reliable-agent-dispatch.md). Codex and Claude remain the preferred reviewers; the [acceptance policy](../workflows/qa-correctness.md#review-fallback-and-acceptance) preserves mandatory families and capability. A provider name alone neither establishes access nor authorizes API keys or paid credits.
+Do not revive the deprecated Gemini CLI as an untested fallback. The master may select Google models through a working supported subscription client, or Cursor-hosted models, Grok and other providers, after verifying the target client, exact model/effort, tools and subscription-only billing under [Rule 48](../skills/worker-dispatch/references/reliable-agent-dispatch.md). Codex and Claude remain the preferred reviewers; the [acceptance policy](../skills/qa-tiers/references/qa-correctness.md#review-fallback-and-acceptance) preserves mandatory families and capability. A provider name alone neither establishes access nor authorizes API keys or paid credits.
 
 ### Server rollout checklist
 
@@ -331,7 +331,7 @@ On SNAP's direct-SSH nodes, the DFS job queue lets you submit experiment scripts
 ```
 
 **Code:** [`ultimate-utils/py_src/uutils/job_scheduler_uu/`](https://github.com/brando90/ultimate-utils/tree/master/py_src/uutils/job_scheduler_uu) (scheduler, submitter, tmux launcher).
-**Full usage guide:** [`workflows/remote-job-dispatch.md`](../workflows/remote-job-dispatch.md) (covers the DFS watcher alongside SSH fire-and-forget and phone git-inbox dispatch — start/stop commands, submit examples, atomic claim details).
+**Full usage guide:** [`skills/snap-access/references/remote-job-dispatch.md`](../skills/snap-access/references/remote-job-dispatch.md) (covers the DFS watcher alongside SSH fire-and-forget and phone git-inbox dispatch — start/stop commands, submit examples, atomic claim details).
 
 ### Keeping watchers alive: keytab + cron (no password prompt, ever)
 
@@ -497,7 +497,7 @@ rm ~/my-project/CLAUDE.md.bak
 ### Handling common patterns in old CLAUDE.md files
 
 **`@/path/to/other/CLAUDE.md` references** (e.g., `@/dfs/scratch0/brando9/CLAUDE.md`):
-These were used to pull in shared context from a cluster-level CLAUDE.md. Agent-config replaces this — the shared context now lives in `~/agents-config/machine/` and `~/agents-config/workflows/`. Drop the `@` reference.
+These were used to pull in shared context from a cluster-level CLAUDE.md. Agent-config replaces this — the shared context now lives in `~/agents-config/machine/` and `~/agents-config/skills/`. Drop the `@` reference.
 
 **Machine-specific sections** (GPU setup, cluster paths, Docker auth):
 These belong in `~/agents-config/machine/*.md`, not in individual projects. If a machine doc doesn't exist yet, create one in agent-config.
@@ -506,7 +506,7 @@ These belong in `~/agents-config/machine/*.md`, not in individual projects. If a
 These are project-specific and should go into `~/my-project/docs/agent-docs/`. For large experiment sections, give them their own file (e.g., `~/my-project/docs/agent-docs/experiment-35.md`).
 
 **SOTA model ID lookups** (e.g., "web-search for current models before each run"):
-This is a workflow convention. If it applies across projects, add it to `~/agents-config/workflows/`. If project-specific, keep it in `~/my-project/docs/agent-docs/conventions.md`.
+This is a workflow convention. If it applies across projects, add it as a skill in `~/agents-config/skills/`. If project-specific, keep it in `~/my-project/docs/agent-docs/conventions.md`.
 
 ### Migration checklist
 

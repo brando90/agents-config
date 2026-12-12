@@ -15,7 +15,7 @@ HOSTS=("$@"); [ ${#HOSTS[@]} -eq 0 ] && HOSTS=(skampere1 skampere2)
 die() { printf '[su-finish] FATAL: %s\n' "$*" >&2; exit 1; }
 log() { printf '[su-finish] %s\n' "$*"; }
 
-[ -d "$PROFILE" ] || die "profile $PROFILE missing — run the mac setup first (workflows/multi-account-agent-clis.md)"
+[ -d "$PROFILE" ] || die "profile $PROFILE missing — run the mac setup first (skills/cli-accounts/references/multi-account-agent-clis.md)"
 ACCT=$(python3 -c '
 import json,sys
 try: print((json.load(open(sys.argv[1])).get("oauthAccount") or {}).get("emailAddress") or "")
