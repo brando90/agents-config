@@ -1,28 +1,7 @@
----
-name: write-derivation-pdf
-description: Use when preparing a typeset mathematical derivation for Brando, explaining a proof step by step, or deriving a metric or loss for a research note.
----
+# Show the derivation and its limits (moved)
 
-# Show the derivation and its limits
+**Doc link:** <https://github.com/brando90/agents-config/blob/main/writing/ml_research/write-derivation-pdf.md>
 
-Start page one with what follows from the assumptions and what the result
-leaves open. Give a counterexample when it helps the reader see a limit.
+**TLDR:** This file moved into the `write-derivation-pdf` skill and stays only so old links keep working.
 
-## Make each step checkable
-
-Follow the [derivation guide](../../skills/write-derivation-pdf/references/guide.md).
-Define every symbol in a table and at first use. Put one equation on each
-line, justify the transition beside it and box the result. For a sum of
-terms, explain what each term measures and which changes it misses.
-
-Check a simple numerical case. Distinguish an algebraic property from an
-empirical advantage that still needs a comparison.
-
-## Inspect the output
-
-Compile twice and render every page. Verify the notation, line breaks
-and margins. Check the Markdown rendering and follow the
-[delivery rule](../../skills/write-derivation-pdf/references/math-delivery.md#trigger-rule-91) for the dated
-source, Markdown and PDF. Lead with the verified PDF link.
-
-**Rule aliases:** [Trigger Rule 91](../../skills/write-derivation-pdf/references/math-delivery.md#trigger-rule-91).
+Moved to the `write-derivation-pdf` skill: [skills/write-derivation-pdf/SKILL.md](../../skills/write-derivation-pdf/SKILL.md).
