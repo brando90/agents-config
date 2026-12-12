@@ -37,7 +37,7 @@ and [readable Markdown](https://github.com/pcattori/skills/blob/b8d862b7719f9983
    an exception and a failure. Verify the route, linked headings and any text a
    script extracts. Preserve historical evidence and verbatim prompts.
 
-For example, [Rule 95](../../rules/services.md#trigger-rule-95) owns the Drive
+For example, [Rule 95](../../skills/google-workspace/references/google.md#trigger-rule-95) owns the Drive
 copy procedure. A paper edit still updates the PDF in the project repository.
 The private agent log gets the Drive link. A question about the draft neither
 creates a new copy nor changes who can read it.
@@ -128,13 +128,38 @@ These are repository-chosen growth guardrails, not vendor guarantees:
 
 | File | Bytes at most | Whitespace words at most | Lines at most |
 |---|---:|---:|---:|
-| Each entry point | 6,400 | 770 | 140 |
+| Each entry point, without its `## Skill settings` section | 6,400 | 770 | 140 |
+| The `## Skill settings` section of each entry point | 7,000 | 780 | 160 |
 | Index | 22,000 | 2,750 | 240 |
 
 Read the index explicitly. Never import all the detail pages into a startup file.
 Add the trigger to the index and keep the procedure in one place. If a safeguard
 requires more space, document the size change and its effect on loading.
 These budgets apply to maintained entry points. Leave historical measurements intact.
+
+### Effect of the Skill settings section on loading
+
+As of 12-11-2026. Each entry point ends with a `## Skill settings` section: one
+`###` block per skill that reads values (addresses, file paths, model names), so
+a skill names its setting instead of repeating the value. The section grew each
+entry point from 6,393 bytes, 767 words and 104 lines to 12,316 bytes, 1,436
+words and 249 lines. The checker budgets the core and the section separately,
+and the section's cap sits 11 to 18% above its current 5,956 bytes, 669 words
+and 144 lines, so growth needs a documented decision.
+
+| Client | Limit | This entry point |
+|---|---|---|
+| Codex | 32 KiB combined default | 12,316 bytes, leaving about 20 KB for project files |
+| Antigravity | 24,000 bytes per file, imports included | 12,316 bytes |
+| Claude Code | Under 200 lines per file (guidance, not a cutoff) | 249 lines; the always-on core stays 104 |
+| Cursor | Focused rules under 500 lines | 249 lines |
+
+A host that reaches the file twice, through `~/CLAUDE.md` and through the
+`~/.claude/CLAUDE.md` import, loads it twice. A project `AGENTS.md` above about
+20 KB no longer fits beside it under Codex's default cap; raising
+`project_doc_max_bytes` is a host setting this repository does not change.
+Keep only the blocks for the skills you use when you copy the section to
+another setup.
 
 ```bash
 python3 scripts/check_instruction_docs.py

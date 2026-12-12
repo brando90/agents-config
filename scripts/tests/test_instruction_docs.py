@@ -20,14 +20,70 @@ class InstructionDocsTests(unittest.TestCase):
         (self.root / 'rules').mkdir()
         for name in ('AGENTS.md', 'CLAUDE.md'):
             (self.root / name).write_text(f'# Entry\n**Doc link:** https://example.org/{name}\nRead INDEX_RULES.md.\n')
-        detail, routes = [], []
-        for kind, numbers in checker.EXPECTED.items():
-            for number in sorted(numbers):
-                detail.append(f'## {kind.title()} Rule {number}\n\nRequired action.\n')
-                routes.append(f'[{kind} {number}](rules/contract.md#{kind}-rule-{number})')
-        (self.root / 'rules/contract.md').write_text('\n'.join(detail))
-        (self.root / 'INDEX_RULES.md').write_text('\n'.join(routes))
+        # Skill alpha holds every rule except trigger 51, which skill beta holds.
+        rules = [(kind, number) for kind, numbers in checker.EXPECTED.items() for number in sorted(numbers)]
+        self.skill_of = {rule: 'beta' if rule == ('trigger', 51) else 'alpha' for rule in rules}
+        for skill in ('alpha', 'beta'):
+            mine = [rule for rule in rules if self.skill_of[rule] == skill]
+            folder = self.root / 'skills' / skill
+            (folder / 'references').mkdir(parents=True)
+            aliases = ', '.join(f'[{kind.title()} Rule {n}](references/contract.md#{kind}-rule-{n})' for kind, n in mine)
+            self.write_skill(skill, f'**Rule aliases:** {aliases}.\n')
+            (folder / 'references/contract.md').write_text(
+                '\n'.join(f'## {kind.title()} Rule {n}\n\nRequired action.\n' for kind, n in mine))
+        (self.root / 'rules/contract.md').write_text('\n'.join(
+            f'## {kind.title()} Rule {n}\n\nMoved to the `{self.skill_of[(kind, n)]}` skill: '
+            f'[contract](../skills/{self.skill_of[(kind, n)]}/references/contract.md#{kind}-rule-{n}).\n'
+            for kind, n in rules))
+        self.write_index(self.skill_of)
         (self.root / 'CATALOG.md').write_text('# Catalog\n')
+        (self.root / 'skills/README.md').write_text(
+            '# Skills\n\n| Skill | What it does |\n|---|---|\n'
+            '| [`alpha`](alpha/SKILL.md) | A |\n| [`beta`](beta/SKILL.md) | B |\n')
+
+    def write_skill(self, name, body='', description=None):
+        folder = self.root / 'skills' / name
+        folder.mkdir(parents=True, exist_ok=True)
+        description = f'Use when testing {name}.' if description is None else description
+        (folder / 'SKILL.md').write_text(
+            f'---\nname: {name}\ndescription: {description}\n---\n\n# {name}\n\n{body}')
+        return folder
+
+    def write_index(self, skill_of):
+        """An index that routes each numbered rule to a skill by name."""
+        lines = ['## Hard Rules (every response, never skip)', '']
+        lines += [f'{n}. **Rule {n}.** Text. Skill: `{skill_of[("hard", n)]}`.' for n in sorted(checker.EXPECTED['hard'])]
+        lines += ['', '## Trigger Rules (mandatory when triggered)', '', '| Rule | When | Skill and action |', '|---|---|---|']
+        lines += [f'| {n} | When | `{skill_of[("trigger", n)]}`: Action. |' for n in sorted(checker.EXPECTED['trigger'])]
+        lines += ['', '## Guidelines (best practices)', '']
+        lines += [f'- {n} `{skill_of[("guideline", n)]}`: Text.' for n in sorted(checker.EXPECTED['guideline'])]
+        (self.root / 'INDEX_RULES.md').write_text('\n'.join(lines) + '\n')
+
+    SETTINGS = ('## Skill settings\n\nEach skill reads its own block.\n\n'
+                '### alpha\n\n- **Mail:** a@example.org.\n- **Folder:** ~/x.\n\n'
+                '### beta\n\n- **Mode:** fast.\n')
+
+    def write_entries(self, core, section):
+        for name in ('AGENTS.md', 'CLAUDE.md'):
+            (self.root / name).write_text(core + '\n' + section)
+
+    def add_settings(self):
+        """Give the fixture a settings section, the skills that read it and the README table."""
+        for name in ('AGENTS.md', 'CLAUDE.md'):
+            path = self.root / name
+            path.write_text(path.read_text() + '\n' + self.SETTINGS)
+        for skill in ('alpha', 'beta'):
+            path = self.root / 'skills' / skill / 'SKILL.md'
+            path.write_text(path.read_text() + '\nRead your settings.\n')
+        readme = self.root / 'skills/README.md'
+        readme.write_text(readme.read_text() + '\n## Settings\n\n| Skill | Setting | Default |\n|---|---|---|\n'
+                          '| `alpha` | Mail | None |\n| `alpha` | Folder | None |\n| `beta` | Mode | None |\n')
+
+    def replace_in(self, relative, old, new, count=-1):
+        path = self.root / relative
+        text = path.read_text()
+        self.assertIn(old, text, relative)
+        path.write_text(text.replace(old, new, count))
 
     def errors(self):
         return checker.check(self.root)[0]
@@ -58,8 +114,8 @@ class InstructionDocsTests(unittest.TestCase):
 
     def test_unrouted_rule_is_detected(self):
         p = self.root / 'INDEX_RULES.md'
-        p.write_text('\n'.join(line for line in p.read_text().splitlines() if '#trigger-rule-43)' not in line))
-        self.assertTrue(any('does not route' in e and '43' in e for e in self.errors()))
+        p.write_text('\n'.join(line for line in p.read_text().splitlines() if not line.startswith('| 43 |')))
+        self.assertIn('Index does not route trigger rule 43 to the alpha skill', self.errors())
 
     def test_missing_file_and_fragment_are_detected(self):
         p = self.root / 'CATALOG.md'
@@ -69,24 +125,27 @@ class InstructionDocsTests(unittest.TestCase):
         self.assertTrue(any('missing anchor' in e for e in errors))
 
     def test_original_skill_url_keeps_the_same_text_and_link_target(self):
-        skill = self.root / 'skills/write-intro'
-        (skill / 'references').mkdir(parents=True)
+        skill = self.write_skill('write-intro', '[Details](references/guide.md#guide)\n')
+        (skill / 'references').mkdir()
         (skill / 'references/guide.md').write_text('# Guide\n')
-        (skill / 'SKILL.md').write_text('# Intro\n[Details](references/guide.md#guide)\n')
+        self.replace_in('skills/README.md', '| [`beta`]', '| [`write-intro`](write-intro/SKILL.md) | I |\n| [`beta`]')
         guide = self.root / 'writing/ml_research/write-intro.md'
+        self.assertIn('Missing skill or original guide: write-intro / writing/ml_research/write-intro.md',
+                      self.errors())
         guide.parent.mkdir(parents=True)
-        guide.write_text('# Intro\n[Details](../../skills/write-intro/references/guide.md#guide)\n')
+        guide.write_text((skill / 'SKILL.md').read_text().replace(
+            '](references/guide.md#guide)', '](../../skills/write-intro/references/guide.md#guide)'))
         self.assertEqual(self.errors(), [])
         guide.write_text('# Stale intro\n')
         self.assertIn('writing/ml_research/write-intro.md differs from skills/write-intro/SKILL.md',
                       self.errors())
 
     def test_skill_references_and_cross_directory_anchors(self):
-        skill = self.root / 'skills/demo'
+        skill = self.write_skill(
+            'demo', '[guide](references/guide.md) [policy](../alpha/references/contract.md#trigger-rule-22)\n')
         refs = skill / 'references'
-        refs.mkdir(parents=True)
-        (skill / 'SKILL.md').write_text(
-            '[guide](references/guide.md) [policy](../../rules/contract.md#trigger-rule-22)\n')
+        refs.mkdir()
+        self.replace_in('skills/README.md', '| [`beta`]', '| [`demo`](demo/SKILL.md) | D |\n| [`beta`]')
         (refs / 'guide.md').write_text('[back](../SKILL.md#missing) [source](missing.md)\n')
         self.assertEqual(self.errors(), [
             'skills/demo/references/guide.md: missing anchor ../SKILL.md#missing',
@@ -94,27 +153,94 @@ class InstructionDocsTests(unittest.TestCase):
         ])
 
     def test_swapped_numbered_routes_are_detected(self):
-        p = self.root / 'INDEX_RULES.md'
-        text = p.read_text().replace('[trigger 46]', '[46]').replace('[trigger 51]', '[51]')
-        text = text.replace('#trigger-rule-46)', '#trigger-rule-TEMP)').replace('#trigger-rule-51)', '#trigger-rule-46)').replace('#trigger-rule-TEMP)', '#trigger-rule-51)')
-        p.write_text(text)
+        swapped = dict(self.skill_of)
+        swapped[('trigger', 46)], swapped[('trigger', 51)] = 'beta', 'alpha'
+        self.write_index(swapped)
         errors = self.errors()
-        self.assertIn('Index label 46 points to trigger rule 51', errors)
-        self.assertIn('Index label 51 points to trigger rule 46', errors)
+        self.assertIn('Index does not route trigger rule 46 to the alpha skill', errors)
+        self.assertIn('Index does not route trigger rule 51 to the beta skill', errors)
+
+    def test_index_route_to_a_missing_skill_is_detected(self):
+        missing = dict(self.skill_of)
+        missing[('hard', 1)] = 'ghost'
+        self.write_index(missing)
+        errors = self.errors()
+        self.assertIn('Index routes hard rule 1 to missing skill ghost', errors)
+        self.assertIn('Index does not route hard rule 1 to the alpha skill', errors)
 
     def test_empty_rule_and_fenced_out_route_do_not_pass(self):
-        rule = self.root / 'rules/contract.md'
-        rule.write_text(rule.read_text().replace('Required action.', '', 1))
+        reference = self.root / 'skills/alpha/references/contract.md'
+        reference.write_text(reference.read_text().replace('Required action.', '', 1))
+        stub = self.root / 'rules/contract.md'
+        stub.write_text(re.sub(r'(## Trigger Rule 6\n\n).*', r'\1', stub.read_text(), count=1))
         index = self.root / 'INDEX_RULES.md'
-        first, rest = index.read_text().split('\n', 1)
-        index.write_text(f'```md\n{first}\n```\n{rest}')
+        lines = index.read_text().split('\n')
+        first = next(i for i, line in enumerate(lines) if line.startswith('1. '))
+        lines[first:first + 1] = ['```md', lines[first], '```']
+        index.write_text('\n'.join(lines))
         errors = self.errors()
         self.assertIn('contract.md: empty hard rule 1', errors)
-        self.assertIn('Index does not route to rules/contract.md#hard-rule-1', errors)
+        self.assertIn('contract.md: empty trigger rule 6', errors)
+        self.assertIn('Index does not route hard rule 1 to the alpha skill', errors)
+
+    def test_rule_stubs_and_skill_aliases_must_agree(self):
+        reference = self.root / 'skills/alpha/references/contract.md'
+        self.replace_in('skills/alpha/references/contract.md', '## Hard Rule 2\n', '## Hard Rule 2 (renamed)\n')
+        self.replace_in('skills/alpha/SKILL.md', '[Hard Rule 3](references/contract.md#hard-rule-3), ', '')
+        reference.write_text(reference.read_text() + '\n## Guideline Rule 99\n\nExtra.\n')
+        self.replace_in('rules/contract.md',
+                        'Moved to the `alpha` skill: [contract](../skills/alpha/references/contract.md#hard-rule-4).',
+                        'Text left behind.')
+        errors = self.errors()
+        self.assertIn('skills/alpha/references/contract.md: missing hard rule 2', errors)
+        self.assertIn('skills/alpha/SKILL.md lacks the alias for hard rule 3', errors)
+        self.assertIn('skills/alpha/references/contract.md: guideline rule 99 has no rules/ alias', errors)
+        self.assertIn('contract.md: hard rule 4 does not point to its skill reference', errors)
+
+    def test_rules_aliases_are_for_old_links_not_for_live_documents(self):
+        for relative, link in (('workflows/guide.md', '../rules/contract.md#hard-rule-1'),
+                               ('skills/alpha/references/guide.md', '../../../rules/contract.md#hard-rule-1'),
+                               ('docs/instruction-audit/note.md', '../../rules/contract.md#hard-rule-1')):
+            path = self.root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(f'[old]({link})')
+        self.assertCountEqual(self.errors(), [
+            'workflows/guide.md: links the rules/ alias ../rules/contract.md#hard-rule-1; link the skill instead',
+            'skills/alpha/references/guide.md: links the rules/ alias ../../../rules/contract.md#hard-rule-1; link the skill instead',
+        ])
+
+    def test_skill_frontmatter_is_checked(self):
+        long_description = 'Use when ' + 'x' * 1100
+        skills = {
+            'nofront': '# nofront\n',
+            'renamed': '---\nname: other\ndescription: Use when testing.\n---\n',
+            'unwhen': '---\nname: unwhen\ndescription: Tests things.\n---\n',
+            'long': f'---\nname: long\ndescription: {long_description}\n---\n',
+        }
+        for name, text in skills.items():
+            (self.root / 'skills' / name).mkdir()
+            (self.root / 'skills' / name / 'SKILL.md').write_text(text)
+            self.replace_in('skills/README.md', '| [`beta`]', f'| [`{name}`]({name}/SKILL.md) | X |\n| [`beta`]')
+        self.assertCountEqual(self.errors(), [
+            'skills/nofront/SKILL.md: missing frontmatter',
+            "skills/renamed/SKILL.md: name 'other' does not match folder",
+            'skills/unwhen/SKILL.md: description lacks "Use when"',
+            f'skills/long/SKILL.md: description is {len(long_description)} characters (limit 1024)',
+        ])
+
+    def test_skills_index_lists_exactly_the_skill_folders(self):
+        self.write_skill('gamma')
+        self.replace_in('skills/README.md', '| [`beta`](beta/SKILL.md) | B |', '| [`ghost`](ghost/SKILL.md) | G |')
+        errors = self.errors()
+        self.assertIn('skills/README.md does not list skill beta', errors)
+        self.assertIn('skills/README.md does not list skill gamma', errors)
+        self.assertIn('skills/README.md lists missing skill ghost', errors)
 
     def test_notification_guides_use_current_routing(self):
         # Historical manifest rows are evidence. Only its preamble sets defaults.
-        for name in ('rules/responses.md', 'rules/workers.md', 'rules/automation.md',
+        for name in ('skills/reply-format/references/reply-format.md',
+                     'skills/worker-recovery/references/limits-and-recovery.md',
+                     'skills/automatic-jobs/references/automatic-jobs.md',
                      'workflows/reliable-agent-dispatch.md', 'workflows/expts-and-results.md',
                      'skills/assistant/references/procedure.md', 'automation/manifest.md'):
             text = (checker.ROOT / name).read_text()
@@ -122,7 +248,8 @@ class InstructionDocsTests(unittest.TestCase):
                 text = text.split('## Columns', 1)[0]
             self.assertIn('#trigger-rule-26)', text, name)
             self.assertNotRegex(' '.join(text.lower().split()), r'(all four inboxes|email both inboxes)', name)
-            if name in ('rules/automation.md', 'skills/assistant/references/procedure.md', 'automation/manifest.md'):
+            if name in ('skills/automatic-jobs/references/automatic-jobs.md',
+                        'skills/assistant/references/procedure.md', 'automation/manifest.md'):
                 self.assertNotIn('brandojazz@gmail.com', text, name)
 
     def test_internal_email_examples_identify_the_assistant(self):
@@ -139,9 +266,10 @@ class InstructionDocsTests(unittest.TestCase):
 
     def test_draft_revisions_do_not_depend_on_sending(self):
         index = (checker.ROOT / 'INDEX_RULES.md').read_text()
-        route = next(line for line in index.splitlines() if '#guideline-rule-20)' in line)
+        route = next(line for line in index.splitlines() if line.startswith('- 20 '))
         self.assertIn('Keep only the latest draft sendable', route)
-        rule = (checker.ROOT / 'rules/responses.md').read_text().split('## Guideline Rule 20\n')[1]
+        reference = checker.ROOT / 'skills/on-behalf-messages/references/voice-and-send-once.md'
+        rule = reference.read_text().split('## Guideline Rule 20\n')[1]
         self.assertIn('On each revision', rule)
         self.assertIn('Drafting alone never authorizes a send', rule)
 
@@ -192,14 +320,14 @@ class InstructionDocsTests(unittest.TestCase):
 
     def test_qa_tiers_keep_plain_qa_with_light_and_opposite_family(self):
         for name in ('AGENTS.md', 'CLAUDE.md', 'INDEX_RULES.md',
-                     'rules/safety-and-models.md', 'workflows/qa-correctness.md'):
+                     'skills/qa-tiers/references/qa-tiers.md', 'workflows/qa-correctness.md'):
             text = ' '.join((checker.ROOT / name).read_text().replace('**', '').split())
             with self.subTest(name=name):
                 self.assertRegex(text, r'QA or light QA[^.]*one pass')
                 self.assertIn('opposite model family', text)
                 self.assertRegex(text, r'Med or mid QA[^.]*two passes')
                 self.assertRegex(text, r'High or mega QA[^.]*four independent reviewers')
-        for name in ('rules/safety-and-models.md', 'workflows/qa-correctness.md'):
+        for name in ('skills/qa-tiers/references/qa-tiers.md', 'workflows/qa-correctness.md'):
             text = (checker.ROOT / name).read_text()
             light, rest = text.split('- **QA or light QA means one pass.**', 1)[1].split(
                 '- **Med or mid QA means two passes.**', 1)
@@ -211,8 +339,13 @@ class InstructionDocsTests(unittest.TestCase):
                 self.assertIn(tag, rest)
 
     def test_current_rules_have_scannable_leads_and_short_prose_lines(self):
-        for path in sorted((checker.ROOT / 'rules').glob('*.md')):
+        references = sorted((checker.ROOT / 'skills').glob('*/references/*.md'))
+        checked = 0
+        for path in references:
             text = checker.prose(path.read_text())
+            if not checker.RULE_HEADING.search(text):
+                continue
+            checked += 1
             for section in re.split(r'^## ', text, flags=re.M)[1:]:
                 title, _, body = section.partition('\n')
                 if re.fullmatch(r'(Hard|Trigger|Guideline) Rule \d+', title):
@@ -292,6 +425,74 @@ class InstructionDocsTests(unittest.TestCase):
     def test_example_links_and_remote_links_are_not_local_files(self):
         (self.root / 'CATALOG.md').write_text('# Catalog\n```md\n[example](not-here.md)\n```\n[web](https://example.org/x)\n')
         self.assertEqual(self.errors(), [])
+
+    def test_settings_blocks_skill_pointers_and_readme_table_agree(self):
+        self.add_settings()
+        errors, counts, _, _ = checker.check(self.root)
+        self.assertEqual(errors, [])
+        self.assertEqual(counts['settings blocks'], (2, 3, 0))
+
+    def test_settings_block_naming_no_skill_or_repeated_is_detected(self):
+        self.add_settings()
+        for name in ('AGENTS.md', 'CLAUDE.md'):
+            path = self.root / name
+            path.write_text(path.read_text() + '\n### ghost\n\n- **Key:** value.\n\n### alpha\n\n- **Again:** twice.\n')
+        errors = self.errors()
+        self.assertIn('CLAUDE.md: settings block ghost names no skill', errors)
+        self.assertIn('CLAUDE.md: settings block ghost is not read by any skill', errors)
+        self.assertIn('CLAUDE.md: duplicate settings block alpha', errors)
+
+    def test_settings_block_without_a_bullet_is_detected(self):
+        self.add_settings()
+        for name in ('AGENTS.md', 'CLAUDE.md'):
+            self.replace_in(name, '- **Mode:** fast.', 'Text only.')
+        errors = self.errors()
+        self.assertIn('CLAUDE.md: settings block beta has no `- **Setting:** value` bullet', errors)
+        self.assertIn('skills/README.md Settings table lists beta: Mode, which CLAUDE.md lacks', errors)
+
+    def test_skill_that_reads_a_missing_settings_block_is_detected(self):
+        self.add_settings()
+        self.replace_in('skills/beta/SKILL.md', 'Read your settings.', 'Read your `gamma` settings.')
+        errors = self.errors()
+        self.assertIn('beta reads your gamma settings, but CLAUDE.md has no `### gamma` block', errors)
+        self.assertIn('CLAUDE.md: settings block beta is not read by any skill', errors)
+
+    def test_unresolved_settings_text_is_detected(self):
+        self.add_settings()
+        for name in ('AGENTS.md', 'CLAUDE.md'):
+            self.replace_in(name, '- **Mode:** fast.', '- **Mode:** TODO.')
+        self.assertIn('CLAUDE.md: unresolved settings text: - **Mode:** TODO.', self.errors())
+
+    def test_readme_settings_table_must_match_the_blocks(self):
+        self.add_settings()
+        self.replace_in('skills/README.md', '| `alpha` | Folder | None |\n',
+                        '| `alpha` | Mail | None |\n| `beta` | Extra | None |\n')
+        errors = self.errors()
+        self.assertIn('skills/README.md Settings table lacks alpha: Folder', errors)
+        self.assertIn('skills/README.md Settings table lists beta: Extra, which CLAUDE.md lacks', errors)
+        self.assertIn('skills/README.md Settings table repeats alpha: Mail', errors)
+        self.replace_in('skills/README.md', '## Settings', '## Preferences')
+        self.assertIn('skills/README.md has no Settings section', self.errors())
+
+    def test_settings_section_has_its_own_budget_apart_from_the_entry_budget(self):
+        self.add_settings()
+        cap = checker.BUDGETS['AGENTS.md'][0]
+        self.write_entries('x' * (cap - 1) + '\n', self.SETTINGS)
+        self.assertGreater(len((self.root / 'AGENTS.md').read_bytes()), cap)
+        self.assertEqual(self.errors(), [])
+        self.write_entries('x' * cap + '\n', self.SETTINGS)
+        self.assertIn(f'AGENTS.md: {cap + 1} bytes exceeds local budget {cap}', self.errors())
+        self.write_entries('x\n', self.SETTINGS.replace('a@example.org.', 'y' * checker.SETTINGS_BUDGET[0]))
+        errors = self.errors()
+        self.assertTrue(any(e.startswith('AGENTS.md settings: ') and 'bytes exceeds local budget' in e for e in errors))
+        self.assertFalse(any(e.startswith('AGENTS.md: ') for e in errors))
+
+    def test_settings_section_ends_at_the_next_heading(self):
+        text = '# Entry\n\n## Skill settings\n\n### alpha\n\n- **A:** b.\n\n## After\n\nKept.\n'
+        core, section = checker.split_settings(text)
+        self.assertEqual(core, '# Entry\n\n## After\n\nKept.\n')
+        self.assertEqual(section, '## Skill settings\n\n### alpha\n\n- **A:** b.\n\n')
+        self.assertEqual(checker.split_settings('# Entry\n'), ('# Entry\n', ''))
 
 
 if __name__ == '__main__':
