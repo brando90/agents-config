@@ -85,7 +85,7 @@ An orientation map; the linked files are authoritative. `Kind` separates what ag
 | [`CATALOG.md`](CATALOG.md) | Index | Where every guide lives |
 | [`rules/`](rules/) | Executable policy | Detailed shared rules by topic |
 | [`skills/`](skills/README.md) | Executable workflows | On-demand skills, one folder each (the Pi installer reaches them through the `config/pi/skills` link) |
-| [`workflows/`](workflows/), [`writing/`](writing/) | Redirects | One-line stubs that send old links to the skill now holding each guide, plus two kept templates (`workflows/smart-job-agent-prompt.md`, `workflows/agent-board-design/`) |
+| [`workflows/`](workflows/), [`writing/`](writing/) | Redirects | Stubs that send old links to the skill now holding each guide, one image copy for an old URL and the kept files (`workflows/smart-job-agent-prompt.md`, `workflows/agent-sync-ping.yml`, `workflows/agent-board-design/`); [`redirects.tsv`](docs/instruction-audit/redirects.tsv) lists every path |
 | [`machine/`](machine/) | Host notes | Live per-host and cluster notes and setup guides |
 | [`config/`](config/pi/README.md) | Runtime config | Pi installer, accounts, sync |
 | [`dotfiles/`](dotfiles/README.md) | Runtime config | Shared app shortcuts and safe installer |
