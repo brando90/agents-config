@@ -46,6 +46,8 @@
 5. Pick one account by weighted random draw, with probability `score / sum(scores)` (uniform if every score is 0). `--greedy` picks the highest score; `--seed` makes the draw reproducible. Equal scores are ordered by `policy.order`, then `rank`.
 6. The other eligible accounts are the fallbacks, listed by score, highest first.
 
+The soon-reset boost favors credits that would expire unused. The tie order (personal, then Stanford, other, Vals) never overrides the score. The fixed-priority plan router (`tools/plan-router`, Vals and Stanford lanes first) is a separate tool with its own order; both honor reserves and the no-extra-charges rule. The picker reads numbers and never refreshes them: refresh a snapshot only from an account's own meter, and keep its read time.
+
 ## Exit codes
 
 `0` an account was picked. `3` nothing is available: stop or wait. `2` the snapshot is missing or malformed.
