@@ -1,12 +1,16 @@
 ---
 name: research-launch-stack
-description: Use when launching a research paper, dataset or benchmark with a project page, announcement thread and supporting assets.
+description: Use when launching a paper, dataset or benchmark, announcing a PhD defense, publishing talk recordings, slides or YouTube Shorts, or correcting released research materials.
 ---
 
 # Prepare a research launch
 
 Choose one claim a visitor can verify from the first figure. Check it
 against the paper, the results record and the actual release status.
+
+For a talk, defense or correction, follow the [publication checklist](references/defense-publication.md).
+Use the [Kesh examples](references/kesh-style-launch.md) for the opening and figures.
+Follow the speaker’s choices about what to publish and where.
 
 ## Write the brief first
 
