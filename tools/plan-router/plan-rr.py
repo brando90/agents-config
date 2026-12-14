@@ -12,6 +12,9 @@ The router itself gates both personal lanes at 80% used (reads the account's own
 Use: plan-rr --prompt-file /abs/job.md --workspace /abs/dir [--skip personal-agy,...] [--difficulty light|medium|heavy] [--urgent]
 Prompts go to every account as plain precise prompts (Brando 2026-11-24 11:31: no 'MY VOICE REQUEST' header or voice text to agy, Cursor or Grok; no timing tricks).
 Google plan (agy): last in the order; any job may use it, real experiment runs and heavy jobs included (Brando 2026-11-25 09:45); at most 10 a day (my cap, not his). Skips gated or limited plans, moves to the next.
+2026-12-14 (AT-4112; Brando: no extra charges, key projects never stall):
+  A lane that fails (non-zero exit, empty answer, timeout) is recorded in ~/.local/state/plan-router/lane-failures.jsonl, skipped, and the next eligible lane is tried; plan-rr exits only when a lane answers or none is left (exit 3, with the failed lanes listed).
+  Pay-per-call Pi keys (every `pi:` lane: Vals, Koyejo, STAIR bm, Allen) run only with --allow-paid, default off. Without it they are skipped, so a failover never reaches a key that bills per call.
 Uses configured subscriptions and explicitly bounded Pi provider routes; never buys credits. Foreground only."""
 import argparse, fcntl, hashlib, json, os, subprocess, sys, time, datetime as dt
 H = os.path.expanduser('~')
@@ -30,8 +33,26 @@ AGY_DAILY_CAP = 10  # Google-plan jobs a day (Brando 11:31: keep it to normal us
 STRONG = ('vals-codex', 'vals-claude-opus', 'stanford-codex', 'stanford-claude')  # the Vals and Stanford subscription lanes whose return time we can read
 SMALL = [('native:cursor', 'grok-4.7-high'), ('native:grok', 'grok-4.7'), ('pi:koyejolab-openai-bm', 'gpt-6.1-sol'), ('pi:vals-openai-bm', 'gpt-6.1-sol'), ('pi:stanford-stair-bm', 'gpt-6.1-sol'), ('pi:allen-google-veribench', 'gemini-4-argon')]
 WAIT_HOURS = 3
+FAILED = []  # (plan, model) lanes that failed in this run
 PERSONAL_SPARE = 50  # medium jobs leave a personal lane alone once it is this % used (Brando 11:09: balance the share left against the job)
 PI_PATH = '/dfs/scratch0/brando9/bin'
+FAIL_LOG = STATE_DIR + '/lane-failures.jsonl'
+
+
+def is_paid(plan):
+    """True for the pay-per-call key lanes (every Pi provider route): they run only with --allow-paid."""
+    return plan.startswith('pi:')
+
+
+def record_failure(plan, model, why):
+    """Note a failed lane (one line in lane-failures.jsonl) and say so on stderr; the caller then tries the next lane."""
+    why = ' '.join(str(why).split())[:200]
+    print('plan-rr: lane failed', plan, model or '', why, '- trying the next lane', file=sys.stderr)
+    try:
+        os.makedirs(STATE_DIR, exist_ok=True)
+        open(FAIL_LOG, 'a').write(json.dumps({'at': dt.datetime.now().isoformat(timespec='seconds'), 'plan': plan, 'model': model, 'why': why}) + '\n')
+    except OSError: pass
+    FAILED.append((plan, model))
 
 
 def order_for(difficulty, writing):
@@ -126,7 +147,7 @@ def queue_job(a, lane, t):
     os.makedirs(QUEUE, exist_ok=True)
     key = hashlib.sha256((os.path.abspath(a.prompt_file) + os.path.abspath(a.workspace)).encode()).hexdigest()[:10]
     rec = {'id': key, 'prompt_file': os.path.abspath(a.prompt_file), 'workspace': os.path.abspath(a.workspace), 'difficulty': a.difficulty, 'skip': a.skip,
-           'experiment': a.experiment, 'writing': a.writing, 'not_before': t, 'not_before_local': fmt(t) if t else None, 'lane': lane,
+           'experiment': a.experiment, 'writing': a.writing, 'allow_paid': a.allow_paid, 'not_before': t, 'not_before_local': fmt(t) if t else None, 'lane': lane,
            'queued_at': dt.datetime.now().isoformat(timespec='seconds')}
     json.dump(rec, open(QUEUE + '/' + key + '.json', 'w'))
     return key
@@ -139,6 +160,7 @@ ap.add_argument('--order', action='store_true')
 ap.add_argument('--writing', action='store_true')  # scientific-writing job: the Sundial slot is live
 ap.add_argument('--difficulty', choices=['light', 'medium', 'heavy'], default='medium')
 ap.add_argument('--urgent', action='store_true')
+ap.add_argument('--allow-paid', action='store_true')  # let the run fail over to pay-per-call Pi keys (default off)
 ap.add_argument('--queue', action='store_true'); ap.add_argument('--resume'); ap.add_argument('--force', action='store_true')
 a = ap.parse_args()
 if a.queue:
@@ -148,6 +170,7 @@ if a.queue:
 if a.resume:
     r = json.load(open(QUEUE + '/' + a.resume + '.json'))
     a.prompt_file, a.workspace, a.difficulty, a.skip, a.experiment, a.writing = r['prompt_file'], r['workspace'], r['difficulty'], r['skip'], r['experiment'], r['writing']
+    a.allow_paid = a.allow_paid or r.get('allow_paid', False)
     if r.get('not_before') and r['not_before'] > time.time() and not a.force and not a.urgent:
         print('plan-rr: WAIT until', r['not_before_local'], 'for', r.get('lane'), '(still queued: ' + a.resume + ')', file=sys.stderr); sys.exit(5)
 if not a.order and not (a.prompt_file and a.workspace): ap.error('--prompt-file and --workspace are required')
@@ -155,7 +178,7 @@ skip = set(filter(None, a.skip.split(',')))
 LIST = order_for(a.difficulty, a.writing)
 if a.order:
     print('difficulty', a.difficulty, '(wait rule: personal lanes only when no Vals/Stanford lane returns within %dh, or --urgent)' % WAIT_HOURS)
-    print('\n'.join(p + ' ' + (m or '') + (' (skipped)' if p in skip else '') for p, m in LIST)); sys.exit(0)
+    print('\n'.join(p + ' ' + (m or '') + (' (skipped)' if p in skip else '') + (' (pay-per-call: needs --allow-paid)' if is_paid(p) and not a.allow_paid else '') for p, m in LIST)); sys.exit(0)
 def agy_ready():
     r = subprocess.run(ROUTER + ['refresh', '--plan', 'personal-agy'], capture_output=True, text=True)
     if r.returncode: return False
@@ -172,6 +195,8 @@ checked = False
 personal_cleared = False
 for plan, model in LIST:
     if plan in skip: continue
+    if is_paid(plan) and not a.allow_paid:
+        print('plan-rr: skipped', plan, model or '', 'pay-per-call key (needs --allow-paid)', file=sys.stderr); continue
     if plan == 'sundial':
         if not a.writing: continue
         print('plan-rr: sundial slot reached: do this scientific-writing pass with the Sundial skill (curl -fsSL https://www.sundial.md/start); no model lane ran', file=sys.stderr); sys.exit(4)
@@ -194,12 +219,12 @@ for plan, model in LIST:
         # Same quota refresh, entitlement and read-only clamp as direct router jobs.
         plan = {'native:cursor': 'personal-cursor', 'native:grok': 'personal-grok'}[plan]
     if plan == 'pi:stanford-stair-bm':
-        r = subprocess.run([H + '/.local/bin/stair-bm-run', '--prompt-file', a.prompt_file, '--model', model], capture_output=True, text=True, cwd=a.workspace)
-        if r.returncode == 3:
-            print(r.stderr, file=sys.stderr); continue
-        pass
+        try: r = subprocess.run([H + '/.local/bin/stair-bm-run', '--prompt-file', a.prompt_file, '--model', model], capture_output=True, text=True, cwd=a.workspace)
+        except OSError as e: r = subprocess.CompletedProcess([], 1, '', type(e).__name__)
+        if r.returncode or not r.stdout.strip():
+            record_failure(plan, model, 'exit %s %s' % (r.returncode, r.stderr.strip()[-200:])); continue
         print('plan-rr: ran', plan, model, file=sys.stderr)
-        sys.stdout.write(r.stdout); sys.stderr.write(r.stderr); sys.exit(r.returncode)
+        sys.stdout.write(r.stdout); sys.stderr.write(r.stderr); sys.exit(0)
     if plan.startswith('pi:'):
         LOG = H + '/.local/state/plan-router/pi-spend-log.jsonl'
         today = dt.date.today().isoformat()
@@ -214,8 +239,7 @@ for plan, model in LIST:
             except subprocess.TimeoutExpired: r = subprocess.CompletedProcess([], 1, '', 'timeout')
             if not r.returncode and r.stdout.strip(): break
         if r.returncode or not r.stdout.strip():
-            print('plan-rr: skipped', plan, model, r.stderr.strip()[:200], file=sys.stderr); continue
-        pass
+            record_failure(plan, model, r.stderr.strip()[:200] or 'no answer'); continue
         open(LOG, 'a').write(json.dumps({'day': today, 'plan': plan, 'model': model, 'prompt_chars': len(open(a.prompt_file).read()), 'out_chars': len(r.stdout)}) + '\n')
         print('plan-rr: ran', plan, model, file=sys.stderr); sys.stdout.write(r.stdout); sys.exit(0)
     if plan == 'personal-agy':
@@ -232,8 +256,9 @@ for plan, model in LIST:
     out = r.stdout + r.stderr
     if '"skipped"' in out or 'no eligible plan' in out:
         print('plan-rr: skipped', plan, model or '', out.strip()[:200], file=sys.stderr); continue
-    pass
+    if r.returncode:
+        record_failure(plan, model, out.strip()[-200:] or 'exit %s' % r.returncode); continue
     if plan == 'personal-agy': open(STATE_DIR + '/agy-log.jsonl', 'a').write(json.dumps({'day': dt.date.today().isoformat(), 'model': model}) + '\n')
     print('plan-rr: ran', plan, model or '(plan default)', 'difficulty', a.difficulty, file=sys.stderr)
     sys.stdout.write(r.stdout); sys.stderr.write(r.stderr); sys.exit(r.returncode)
-print('plan-rr: no route ran', file=sys.stderr); sys.exit(3)
+print('plan-rr: no route ran' + (' (failed: ' + ', '.join(p + (' ' + m if m else '') for p, m in FAILED) + ')' if FAILED else ''), file=sys.stderr); sys.exit(3)

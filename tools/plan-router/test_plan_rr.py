@@ -216,5 +216,104 @@ class GateScript(unittest.TestCase):
         self.assertIn('unexpected account', r.stderr)
 
 
+ALL_LANES = ('vals-codex,vals-claude-opus,stanford-codex,stanford-claude,pi:stanford-stair-bm,pi:koyejolab-openai-bm,native:cursor,native:grok,'
+             'pi:vals-openai-bm,personal-codex,personal-claude,pi:allen-google-veribench,personal-agy').split(',')
+
+
+def only(*lanes):
+    """A --skip list that leaves just these lanes eligible."""
+    return ','.join(l for l in ALL_LANES if l not in lanes)
+
+
+class LaneFailureAndPaidKeys(Base):
+    """AT-4112: a failing lane is recorded and skipped, and failover never reaches a pay-per-call key unless --allow-paid."""
+
+    def fail_lanes(self, *failing):
+        (self.home / '.local/lib/plan-router/router.py').write_text(textwrap.dedent("""
+            import json, sys
+            a = sys.argv
+            if 'run' in a:
+                plan = a[a.index('--plan') + 1]
+                if plan in %r:
+                    print('login expired for ' + plan, file=sys.stderr); sys.exit(1)
+                print(json.dumps({"plan": plan, "status": "completed"}))
+        """ % (list(failing),)))
+
+    def fake_bin(self, name, body):
+        d = self.home / 'fakebin'; d.mkdir(exist_ok=True)
+        p = d / name; p.write_text('#!/bin/sh\n' + body); p.chmod(0o755)
+        return d
+
+    def rr_env(self, *args, skip, extra_path=None):
+        env = dict(os.environ, HOME=str(self.home))
+        if extra_path: env['PATH'] = str(extra_path) + os.pathsep + env['PATH']
+        cmd = [sys.executable, str(RR), '--prompt-file', str(self.prompt), '--workspace', str(self.ws), '--skip', skip, *args]
+        return subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=60)
+
+    def failures(self):
+        f = self.home / '.local/state/plan-router/lane-failures.jsonl'
+        return [json.loads(l) for l in f.read_text().splitlines()] if f.exists() else []
+
+    def test_failing_lane_is_recorded_and_the_next_lane_runs(self):
+        self.fail_lanes('vals-codex')
+        r = self.rr(skip=only('vals-codex', 'stanford-codex'))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('lane failed vals-codex', r.stderr)
+        self.assertIn('ran stanford-codex', r.stderr)
+        self.assertEqual([f['plan'] for f in self.failures()], ['vals-codex'])
+
+    def test_every_lane_failing_exits_3_and_lists_them(self):
+        self.fail_lanes('vals-codex', 'stanford-codex')
+        r = self.rr(skip=only('vals-codex', 'stanford-codex'))
+        self.assertEqual(r.returncode, 3, r.stderr)
+        self.assertIn('no route ran', r.stderr)
+        self.assertIn('vals-codex', r.stderr.split('no route ran')[1])
+        self.assertIn('stanford-codex', r.stderr.split('no route ran')[1])
+
+    def test_failing_stair_pi_lane_does_not_stop_the_run(self):
+        bin_dir = self.fake_bin('pi', 'echo pi-answer')
+        (self.home / '.local/bin/stair-bm-run').write_text('#!/bin/sh\necho "stair key rejected" >&2\nexit 1\n')
+        (self.home / '.local/bin/stair-bm-run').chmod(0o755)
+        r = self.rr_env('--allow-paid', skip=only('pi:stanford-stair-bm', 'personal-codex'), extra_path=bin_dir)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('lane failed pi:stanford-stair-bm', r.stderr)
+        self.assertIn('ran personal-codex', r.stderr)
+
+    def test_pay_per_call_keys_are_skipped_by_default(self):
+        marker = self.home / 'pi-called'
+        bin_dir = self.fake_bin('pi', 'touch %s\necho pi-answer' % marker)
+        self.fail_lanes('vals-codex')
+        r = self.rr_env(skip=only('vals-codex', 'pi:vals-openai-bm', 'pi:koyejolab-openai-bm', 'pi:allen-google-veribench'), extra_path=bin_dir)
+        self.assertEqual(r.returncode, 3, r.stderr)
+        self.assertIn('needs --allow-paid', r.stderr)
+        self.assertFalse(marker.exists(), 'a pay-per-call key was used without --allow-paid')
+        self.assertNotIn('ran pi:', r.stderr)
+
+    def test_pay_per_call_key_runs_only_with_allow_paid(self):
+        marker = self.home / 'pi-called'
+        bin_dir = self.fake_bin('pi', 'touch %s\necho pi-answer' % marker)
+        self.fail_lanes('vals-codex')
+        r = self.rr_env('--allow-paid', skip=only('vals-codex', 'pi:vals-openai-bm'), extra_path=bin_dir)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('ran pi:vals-openai-bm', r.stderr)
+        self.assertTrue(marker.exists())
+
+    def test_order_marks_the_paid_lanes(self):
+        env = dict(os.environ, HOME=str(self.home))
+        r = subprocess.run([sys.executable, str(RR), '--order'], capture_output=True, text=True, env=env)
+        paid = [l for l in r.stdout.splitlines() if l.startswith('pi:')]
+        self.assertTrue(paid)
+        self.assertTrue(all('needs --allow-paid' in l for l in paid), paid)
+        r = subprocess.run([sys.executable, str(RR), '--order', '--allow-paid'], capture_output=True, text=True, env=env)
+        self.assertNotIn('needs --allow-paid', r.stdout)
+
+    def test_queued_job_keeps_allow_paid_on_resume(self):
+        self.observe_claude('vals-claude-opus', 0.85, blocked_in=1800)
+        r = self.rr('--allow-paid')
+        self.assertEqual(r.returncode, 5, r.stderr)
+        rec = json.loads(next((self.home / '.local/state/plan-router/queue').glob('*.json')).read_text())
+        self.assertTrue(rec['allow_paid'])
+
+
 if __name__ == '__main__':
     unittest.main()
