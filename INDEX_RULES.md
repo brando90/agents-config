@@ -181,7 +181,7 @@ The [writing catalog](CATALOG.md#writing) routes paper, blog and announcement wo
 
 ## Heavy and unattended runs
 
-Before experiments, mega QA, overnight or autonomous work, load `round-robin` and run on the account it picks; never default to Cursor cloud credits.
+Before experiments, mega QA, overnight or autonomous work, load `round-robin` and run on the account it picks (spreads load by spare credits, Cursor/Grok included).
 
 ## Automatic jobs
 

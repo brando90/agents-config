@@ -6,7 +6,7 @@
 
 ## When it applies
 
-When a run is heavy or unattended (experiments, mega QA, overnight or autonomous work, a billed batch), load the `round-robin` skill and run on the account it picks. Never default to Cursor cloud credits. Grok bots and coworker sessions dispatch heavy work to the picked account's CLI and only monitor and report themselves.
+When a run is heavy or unattended (experiments, mega QA, overnight or autonomous work, a billed batch), load the `round-robin` skill and run on the account it picks, which spreads load by spare credits across all accounts, Cursor/Grok included. Grok bots and coworker sessions dispatch heavy work to the picked account's CLI and only monitor and report themselves.
 
 ## Failing over
 
