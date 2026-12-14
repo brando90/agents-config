@@ -15,6 +15,11 @@ Google plan (agy): last in the order; any job may use it, real experiment runs a
 2026-12-14 (AT-4112; Brando: no extra charges, key projects never stall):
   A lane that fails (non-zero exit, empty answer, timeout) is recorded in ~/.local/state/plan-router/lane-failures.jsonl, skipped, and the next eligible lane is tried; plan-rr exits only when a lane answers or none is left (exit 3, with the failed lanes listed).
   Pay-per-call Pi keys (every `pi:` lane: Vals, Koyejo, STAIR bm, Allen) run only with --allow-paid, default off. Without it they are skipped, so a failover never reaches a key that bills per call.
+2026-12-14 (AT-4126; Nora's review of d33914b, Brando: key projects never stall):
+  --key-project (vb, vb-priv, corr vs ce, anarres jobs) implies --urgent: the job never queues in the exit-5 WAIT, it takes the next lane with included usage at once. --wait sleeps until the WAIT time and runs the job itself instead of exiting 5.
+  Heavy jobs end on the Google plan (personal-agy, last): a personal lane that heavy jobs may not use without --urgent is skipped, not a stop, so the run reaches the Google plan before exit 3.
+  A STAIR call has a 240 s limit; a timeout is a failed lane.
+  A lane the router skips for a stale, unknown or missing reading is re-read once (router refresh, plus the attestation read for the Claude lanes; no prompt probe) and retried. Stale means re-read, never skip and never pay.
 Uses configured subscriptions and explicitly bounded Pi provider routes; never buys credits. Foreground only."""
 import argparse, fcntl, hashlib, json, os, subprocess, sys, time, datetime as dt
 H = os.path.expanduser('~')
@@ -33,6 +38,9 @@ AGY_DAILY_CAP = 10  # Google-plan jobs a day (Brando 11:31: keep it to normal us
 STRONG = ('vals-codex', 'vals-claude-opus', 'stanford-codex', 'stanford-claude')  # the Vals and Stanford subscription lanes whose return time we can read
 SMALL = [('native:cursor', 'grok-4.7-high'), ('native:grok', 'grok-4.7'), ('pi:koyejolab-openai-bm', 'gpt-6.1-sol'), ('pi:vals-openai-bm', 'gpt-6.1-sol'), ('pi:stanford-stair-bm', 'gpt-6.1-sol'), ('pi:allen-google-veribench', 'gemini-4-argon')]
 WAIT_HOURS = 3
+STAIR_TIMEOUT = int(os.environ.get('PLAN_RR_STAIR_TIMEOUT', 240))  # seconds for one stair-bm-run call (router lanes have 180 s); the env var is for tests
+STALE_WORDS = ('stale', 'unknown', 'missing')  # a router skip reason with one of these means the reading is old, not that the lane is empty
+CLAUDE_LANES = ('stanford-claude', 'vals-claude-opus')
 FAILED = []  # (plan, model) lanes that failed in this run
 PERSONAL_SPARE = 50  # medium jobs leave a personal lane alone once it is this % used (Brando 11:09: balance the share left against the job)
 PI_PATH = '/dfs/scratch0/brando9/bin'
@@ -61,7 +69,7 @@ def order_for(difficulty, writing):
         rest = [x for x in ROT if x not in SMALL and x[0] not in PERSONAL]
         return SMALL + rest
     if difficulty == 'heavy':
-        return [x for x in ROT if x[0] in STRONG or x == ('pi:stanford-stair-bm', 'claude-opus-5-5') or x[0] in ('sundial', 'native:cursor', 'native:grok')] + [x for x in ROT if x[0] in PERSONAL]
+        return [x for x in ROT if x[0] in STRONG or x == ('pi:stanford-stair-bm', 'claude-opus-5-5') or x[0] in ('sundial', 'native:cursor', 'native:grok')] + [x for x in ROT if x[0] in PERSONAL] + [x for x in ROT if x[0] == 'personal-agy']
     return list(ROT)
 
 
@@ -143,6 +151,16 @@ def decide_personal(plan, a):
     return None
 
 
+def reread(plan):
+    """Re-read a lane whose reading the router found stale: the router's own refresh (a usage read, no prompt) and, for the Claude lanes, the attestation read. True when the refresh ran."""
+    ok = False
+    try:
+        ok = subprocess.run(ROUTER + ['refresh', '--plan', plan], capture_output=True, text=True, timeout=90).returncode == 0
+        if plan in CLAUDE_LANES: subprocess.run([sys.executable, H + '/.local/bin/plan-attest-auto', '--plan', plan], stdout=sys.stderr, stderr=sys.stderr, timeout=150)
+    except Exception as e: print('plan-rr: re-read failed:', plan, type(e).__name__, file=sys.stderr)
+    return ok
+
+
 def queue_job(a, lane, t):
     os.makedirs(QUEUE, exist_ok=True)
     key = hashlib.sha256((os.path.abspath(a.prompt_file) + os.path.abspath(a.workspace)).encode()).hexdigest()[:10]
@@ -160,9 +178,12 @@ ap.add_argument('--order', action='store_true')
 ap.add_argument('--writing', action='store_true')  # scientific-writing job: the Sundial slot is live
 ap.add_argument('--difficulty', choices=['light', 'medium', 'heavy'], default='medium')
 ap.add_argument('--urgent', action='store_true')
+ap.add_argument('--key-project', action='store_true')  # vb, vb-priv, corr vs ce, anarres: never wait, same as --urgent
+ap.add_argument('--wait', action='store_true')  # sleep until the WAIT time and run the job here instead of exiting 5
 ap.add_argument('--allow-paid', action='store_true')  # let the run fail over to pay-per-call Pi keys (default off)
 ap.add_argument('--queue', action='store_true'); ap.add_argument('--resume'); ap.add_argument('--force', action='store_true')
 a = ap.parse_args()
+if a.key_project: a.urgent = True
 if a.queue:
     for f in sorted(os.listdir(QUEUE)) if os.path.isdir(QUEUE) else []:
         r = json.load(open(QUEUE + '/' + f)); print(r['id'], 'not before', r.get('not_before_local'), 'lane', r.get('lane'), r['difficulty'], r['prompt_file'])
@@ -209,8 +230,11 @@ for plan, model in LIST:
             if lane:
                 key = queue_job(a, lane, t)
                 print('plan-rr: WAIT until', fmt(t), 'for', lane, '(queued ' + key + '; run: plan-rr --resume ' + key + '). Personal lanes are kept for urgent jobs or when no Vals/Stanford lane returns within %dh.' % WAIT_HOURS, file=sys.stderr)
-                sys.exit(5)
-            print('plan-rr: no Vals or Stanford lane is back soon and this job is', a.difficulty + '; a personal lane is not used without --urgent', file=sys.stderr); sys.exit(3)
+                if not a.wait: sys.exit(5)
+                time.sleep(max(0, t - time.time()))
+                os.execv(sys.executable, [sys.executable, os.path.abspath(__file__), '--resume', key, '--force'])
+        if verdict is not None and verdict != 'skip' and not verdict[0]:
+            print('plan-rr: skipped', plan, 'no Vals or Stanford lane is back soon and this job is', a.difficulty + '; a personal lane is not used without --urgent', file=sys.stderr); continue
     if plan == 'vals-codex' and a.difficulty != 'light':
         for _ in range(24):  # the Vals Codex profile takes one job at a time: wait up to 2 minutes for it before using a lower lane
             if not vals_codex_busy(): break
@@ -219,7 +243,8 @@ for plan, model in LIST:
         # Same quota refresh, entitlement and read-only clamp as direct router jobs.
         plan = {'native:cursor': 'personal-cursor', 'native:grok': 'personal-grok'}[plan]
     if plan == 'pi:stanford-stair-bm':
-        try: r = subprocess.run([H + '/.local/bin/stair-bm-run', '--prompt-file', a.prompt_file, '--model', model], capture_output=True, text=True, cwd=a.workspace)
+        try: r = subprocess.run([H + '/.local/bin/stair-bm-run', '--prompt-file', a.prompt_file, '--model', model], capture_output=True, text=True, cwd=a.workspace, timeout=STAIR_TIMEOUT)
+        except subprocess.TimeoutExpired: r = subprocess.CompletedProcess([], 1, '', 'timeout after %ds' % STAIR_TIMEOUT)
         except OSError as e: r = subprocess.CompletedProcess([], 1, '', type(e).__name__)
         if r.returncode or not r.stdout.strip():
             record_failure(plan, model, 'exit %s %s' % (r.returncode, r.stderr.strip()[-200:])); continue
@@ -254,6 +279,12 @@ for plan, model in LIST:
     if model: cmd += ['--model', model]
     r = subprocess.run(cmd, capture_output=True, text=True)
     out = r.stdout + r.stderr
+    if '"skipped"' in out and any(w in out for w in STALE_WORDS):
+        # A stale, unknown or missing reading is not an empty lane: re-read it (no prompt probe) and try the lane once more.
+        print('plan-rr: re-reading', plan, 'after a stale reading:', out.strip()[:120], file=sys.stderr)
+        if reread(plan):
+            r = subprocess.run(cmd, capture_output=True, text=True)
+            out = r.stdout + r.stderr
     if '"skipped"' in out or 'no eligible plan' in out:
         print('plan-rr: skipped', plan, model or '', out.strip()[:200], file=sys.stderr); continue
     if r.returncode:

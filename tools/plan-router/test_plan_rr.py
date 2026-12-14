@@ -99,6 +99,29 @@ class WaitRule(Base):
         self.assertIn('still queued', r.stderr)
 
 
+class KeyProject(Base):
+    """AT-4126: key-project jobs never sit in the exit-5 WAIT."""
+
+    def test_key_project_goes_to_the_next_lane_at_once(self):
+        self.observe_claude('vals-claude-opus', 0.85, blocked_in=1800)
+        r = self.rr('--key-project')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('ran personal-codex', r.stderr)
+        self.assertFalse(list((self.home / '.local/state/plan-router/queue').glob('*.json')))
+
+    def test_heavy_key_project_runs_too(self):
+        self.observe_claude('vals-claude-opus', 0.85, blocked_in=1800)
+        r = self.rr('--key-project', '--difficulty', 'heavy')
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_wait_flag_sleeps_then_runs_the_queued_job(self):
+        self.observe_claude('vals-claude-opus', 0.85, blocked_in=3)
+        r = self.rr('--wait')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('WAIT until', r.stderr)
+        self.assertIn('ran personal-codex', r.stderr)
+
+
 class Difficulty(Base):
     def test_light_never_uses_personal(self):
         r = self.rr('--difficulty', 'light', skip=NON_PERSONAL + ',personal-agy')
@@ -123,7 +146,7 @@ class Difficulty(Base):
         self.assertLess(names.index('native:grok'), names.index('personal-codex'))
 
     def test_heavy_without_urgent_does_not_use_personal(self):
-        r = self.rr('--difficulty', 'heavy')
+        r = self.rr('--difficulty', 'heavy', skip=NON_PERSONAL + ',personal-agy')
         self.assertEqual(r.returncode, 3, r.stderr)
         self.assertNotIn('ran personal', r.stderr)
 
@@ -150,9 +173,9 @@ class Difficulty(Base):
 class Agy(Base):
     SKIP_ALL_BUT_AGY = NON_PERSONAL + ',personal-codex,personal-claude'
 
-    def test_light_and_medium_orders_end_with_agy_and_heavy_has_none(self):
+    def test_every_order_ends_with_agy(self):
         env = dict(os.environ, HOME=str(self.home))
-        for d, expect in (('light', True), ('medium', True), ('heavy', False)):
+        for d, expect in (('light', True), ('medium', True), ('heavy', True)):
             r = subprocess.run([sys.executable, str(RR), '--order', '--difficulty', d], capture_output=True, text=True, env=env)
             names = [l.split()[0] for l in r.stdout.splitlines()[1:]]
             self.assertEqual('personal-agy' in names, expect, d)
@@ -162,6 +185,13 @@ class Agy(Base):
         r = self.rr('--difficulty', 'light', skip=self.SKIP_ALL_BUT_AGY)
         self.assertNotIn('MY VOICE', r.stderr)
         self.assertNotIn('skipped personal-agy heavy', r.stderr)
+
+    def test_heavy_without_urgent_falls_back_to_the_google_plan_last(self):
+        r = self.rr('--difficulty', 'heavy')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('skipped personal-codex', r.stderr)
+        self.assertIn('ran personal-agy', r.stderr)
+        self.assertNotIn('ran personal-codex', r.stderr)
 
     def test_daily_cap_of_10_stops_agy(self):
         log = self.home / '.local/state/plan-router/agy-log.jsonl'
@@ -297,6 +327,48 @@ class LaneFailureAndPaidKeys(Base):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn('ran pi:vals-openai-bm', r.stderr)
         self.assertTrue(marker.exists())
+
+    def test_hung_stair_call_times_out_and_counts_as_a_failure(self):
+        (self.home / '.local/bin/stair-bm-run').write_text('#!/bin/sh\nsleep 30\n')
+        (self.home / '.local/bin/stair-bm-run').chmod(0o755)
+        env = dict(os.environ, HOME=str(self.home), PLAN_RR_STAIR_TIMEOUT='1')
+        cmd = [sys.executable, str(RR), '--prompt-file', str(self.prompt), '--workspace', str(self.ws), '--allow-paid',
+               '--skip', only('pi:stanford-stair-bm', 'personal-codex')]
+        r = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('lane failed pi:stanford-stair-bm', r.stderr)
+        self.assertIn('timeout', r.stderr)
+        self.assertIn('ran personal-codex', r.stderr)
+
+    def test_stale_reading_is_re_read_then_the_lane_runs(self):
+        marker = self.home / 'refreshed'
+        (self.home / '.local/lib/plan-router/router.py').write_text(textwrap.dedent("""
+            import json, sys, pathlib
+            a = sys.argv; m = pathlib.Path(%r)
+            if 'refresh' in a: m.write_text('1')
+            elif 'run' in a:
+                plan = a[a.index('--plan') + 1]
+                if plan == 'vals-codex' and not m.exists():
+                    print(json.dumps({'plan': plan, 'skipped': 'weekly quota unknown or stale'}), file=sys.stderr); sys.exit(0)
+                print(json.dumps({'plan': plan, 'status': 'completed'}))
+        """ % str(marker)))
+        r = self.rr(skip=only('vals-codex', 'stanford-codex'))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('re-reading vals-codex', r.stderr)
+        self.assertIn('ran vals-codex', r.stderr)
+
+    def test_stale_reading_that_stays_stale_is_skipped_never_paid(self):
+        marker = self.home / 'pi-called'
+        bin_dir = self.fake_bin('pi', 'touch %s\necho pi-answer' % marker)
+        (self.home / '.local/lib/plan-router/router.py').write_text(textwrap.dedent("""
+            import json, sys
+            a = sys.argv
+            if 'run' in a:
+                print(json.dumps({'plan': a[a.index('--plan') + 1], 'skipped': 'weekly quota unknown or stale'}), file=sys.stderr)
+        """))
+        r = self.rr_env(skip=only('vals-codex', 'pi:vals-openai-bm'), extra_path=bin_dir)
+        self.assertEqual(r.returncode, 3, r.stderr)
+        self.assertFalse(marker.exists())
 
     def test_order_marks_the_paid_lanes(self):
         env = dict(os.environ, HOME=str(self.home))
