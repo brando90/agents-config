@@ -179,6 +179,10 @@ The [workflow catalog](CATALOG.md#workflows) indexes procedures; [instruction ma
 
 The [writing catalog](CATALOG.md#writing) routes paper, blog and announcement work. Keep each project’s or event’s artifacts together, not split by file type.
 
+## Heavy and unattended runs
+
+Before experiments, mega QA, overnight or autonomous work, load `round-robin` and run on the account it picks; never default to Cursor cloud credits.
+
 ## Automatic jobs
 
 Unattended Claude/Codex jobs (cron, launchd, queues, loops, tmux): load `automatic-jobs` and list each in the [manifest](automation/manifest.md).

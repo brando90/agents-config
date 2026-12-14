@@ -60,6 +60,7 @@ Each skill is a folder here with a `SKILL.md`. **Adapted from** names the number
 | [`repo-leftovers`](repo-leftovers/SKILL.md) | Trigger Rules 18, 19 | Lands or removes leftover branches, pull requests and temporary copies |
 | [`repo-publish`](repo-publish/SKILL.md) | Hard Rule 2; Trigger Rules 7, 8, 81 | Commits, pushes and merges verified work straight to main |
 | [`repo-publish-remote`](repo-publish-remote/SKILL.md) | Trigger Rule 46 | Lands a remote worker’s finished result on main |
+| [`round-robin`](round-robin/SKILL.md) |   | Picks the AI account with allowance left for heavy or unattended work and fails over on limits |
 | [`repo-worktrees`](repo-worktrees/SKILL.md) |  | Gives each parallel agent its own git worktree and removes it once its work is preserved |
 | [`research-launch-stack`](research-launch-stack/SKILL.md) |  | Prepares a paper launch: project page, thread, blog draft and assets |
 | [`review-paper`](review-paper/SKILL.md) |  | Reviews a machine learning submission in Brando’s words |
@@ -157,6 +158,8 @@ A skill reads the block that its steps name (“your `mail` settings”); a valu
 | `repo-leftovers` | Evidence folder | None |
 | `repo-publish` | Read-only mirror | None |
 | `repo-publish-remote` | Token file | None |
+| `round-robin` | Snapshot path | `ROUND_ROBIN_SNAPSHOT`, else `~/agent-sync/round-robin/accounts.json` |
+| `round-robin` | Policy | Order personal, Vals, Stanford, other; 20% reserve; 12 hours stale |
 | `secrets` | Key directory | None |
 | `secrets` | Common non-model files | None |
 | `secrets` | Provider key files | None |

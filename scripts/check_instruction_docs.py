@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # Local maintenance budgets (bytes, words, lines), not claims about model context windows.
 # The entry files are budgeted without their `## Skill settings` section, which has its own cap.
 BUDGETS = {
-    'AGENTS.md': (6400, 770, 140),
-    'CLAUDE.md': (6400, 770, 140),
-    'INDEX_RULES.md': (22000, 2750, 240),
+    'AGENTS.md': (6600, 800, 140),
+    'CLAUDE.md': (6600, 800, 140),
+    'INDEX_RULES.md': (22000, 2800, 240),
 }
 SETTINGS_BUDGET = (7000, 780, 160)
 SETTINGS_HEADING = re.compile(r'(?m)^## Skill settings[ \t]*$')

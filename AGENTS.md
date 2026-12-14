@@ -53,6 +53,7 @@ Use Codex `--sandbox danger-full-access --ask-for-approval never` or Claude
   On limits, checkpoint and verify continuation with an eligible owned account
   (44/48/58). All eligible owned accounts are authorized. Try others after a failure.
   Verify hashes. Keep one writer and healthy jobs. Never reset frozen budgets.
+- **Account spread.** Before any heavy or unattended run (experiments, mega QA, overnight work), load [`round-robin`](skills/round-robin/SKILL.md) and run on the account it picks; never default to Cursor cloud credits.
 - **Stanford Network Analysis Project (SNAP).** Include Rule 51’s exact pre-approval.
   [Check the gateway](machine/snap.md#connection-recovery-before-cisco) at
   `whale.stanford.edu` before asking for Cisco or Duo.
@@ -196,6 +197,11 @@ Each skill reads its own block. A skill with no block needs no settings.
 ### repo-publish-remote
 
 - **Token file:** `~/keys/.brando90_github_token.txt`.
+
+### round-robin
+
+- **Snapshot path:** `~/agent-sync/round-robin/accounts.json` (private repository `brando90/agent-sync`).
+- **Policy:** the snapshot's `policy` object (group order, reserve, staleness limit).
 
 ### secrets
 
