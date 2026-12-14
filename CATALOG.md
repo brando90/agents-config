@@ -36,6 +36,7 @@ Choose the host you are using. Inspect current hardware with `uname -m` or `nvid
 | Report a result | [Statistics and uncertainty](skills/verdict-evidence/references/statistics-reporting.md) · [Separate daily decks](skills/daily-research-slides/SKILL.md) |
 | Capture “Q go” screenshots | [Question packet](skills/question-screenshot-ingest/SKILL.md) |
 | Launch a paper or dataset | [Launch workflow](skills/research-launch-stack/references/research-launch-stack.md) · [Launch skill](skills/research-launch-stack/SKILL.md) |
+| Deposit a paper in SDR | [SDR Google Scholar mirror](skills/sdr-scholar-mirror/SKILL.md) |
 | Find music | [Jazz play-alongs](archive/non-agent/jazz-playalongs/README.md) |
 
 **Before dispatch**, verify `~/dfs` on every SNAP node and follow Rule 48.

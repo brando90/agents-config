@@ -179,6 +179,10 @@ The [workflow catalog](CATALOG.md#workflows) indexes procedures; [instruction ma
 
 The [writing catalog](CATALOG.md#writing) routes paper, blog and announcement work. Keep each project’s or event’s artifacts together, not split by file type.
 
+## Stanford Digital Repository (SDR)
+
+Public non-blind `purl.stanford.edu` deposits: load `sdr-scholar-mirror` to mirror on Zenodo and `cs.stanford.edu` for Scholar.
+
 ## Heavy and unattended runs
 
 Before experiments, mega QA, overnight or autonomous work, load `round-robin` and run on the account it picks (spreads load by spare credits, Cursor/Grok included).
