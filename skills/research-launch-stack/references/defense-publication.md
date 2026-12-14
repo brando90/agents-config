@@ -43,8 +43,11 @@ reposting material they have already seen.
 3. Verify the public record and download separately. Compare the served file’s
    checksum and page count with the export. Inspect the corrected page. When
    the metadata changes before the file does, report the delay and recheck.
-   Avoid a duplicate deposit. For requested Scholar work, distinguish a profile
-   entry from independent indexing. Check for an existing citation first.
+   Avoid a duplicate deposit.
+4. On each upload or correction, load [sdr-scholar-mirror](../../sdr-scholar-mirror/SKILL.md).
+   Check that mirrors serve the current slides. For Scholar, [open the public
+   entry signed out](../../sdr-scholar-mirror/SKILL.md#check-the-public-scholar-entry)
+   and report whether readers can click through or only copy the address.
 
 ## Check the announcement as readers see it
 

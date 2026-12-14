@@ -181,7 +181,7 @@ The [writing catalog](CATALOG.md#writing) routes paper, blog and announcement wo
 
 ## Stanford Digital Repository (SDR)
 
-Public non-blind `purl.stanford.edu` deposits: load `sdr-scholar-mirror` to mirror on Zenodo and `cs.stanford.edu` for Scholar.
+Load [sdr-scholar-mirror](skills/sdr-scholar-mirror/SKILL.md) for public SDR uploads, revisions and missing Google Scholar links.
 
 ## Heavy and unattended runs
 

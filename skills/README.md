@@ -67,7 +67,7 @@ Each skill is a folder here with a `SKILL.md`. **Adapted from** names the number
 | [`sail-blog-writing`](sail-blog-writing/SKILL.md) | Trigger Rule 31 | Turns a paper into a Stanford AI Lab blog post or teaser |
 | [`sbsbz-cardinal-print-flyers`](sbsbz-cardinal-print-flyers/SKILL.md) |  | Prints Stanford Bachata Sensual & Brazilian Zouk flyers on Cardinal Print |
 | [`sbsbz-financial-officer`](sbsbz-financial-officer/SKILL.md) |  | Handles the club’s financial-officer tasks: invoices, quotes and funding requests |
-| [`sdr-scholar-mirror`](sdr-scholar-mirror/SKILL.md) |  | Mirrors public Stanford Digital Repository (SDR) deposits on Zenodo and `cs.stanford.edu` for Google Scholar |
+| [`sdr-scholar-mirror`](sdr-scholar-mirror/SKILL.md) |  | Publish Stanford Digital Repository (SDR) mirrors and verify public Google Scholar links |
 | [`scientific-terminology`](scientific-terminology/SKILL.md) | Trigger Rule 85 | Uses one term per concept across a paper |
 | [`secrets`](secrets/SKILL.md) | Hard Rule 1; Guidelines 18, 21 | Keeps credentials out of diffs and finds keys without printing them |
 | [`shared-state`](shared-state/SKILL.md) | Trigger Rule 71 | Reads agent-sync state at the start and logs one line at the end |
