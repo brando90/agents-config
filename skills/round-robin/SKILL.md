@@ -28,6 +28,12 @@ The picker reads numbers; it never refreshes them. Refresh a snapshot only from 
 
 Run `python3 ~/agents-config/skills/round-robin/scripts/test_pick_account.py` after changing the picker. It passes when every test reports `ok`.
 
+## Defaults (Brando, Dec 14 2026)
+
+- **"Included plan usage only"** means no overage, credits or top-ups on any account. It is a billing limit, never a cap on experiments. Brando, Dec 14: "experiments don't stall for key projects, especially if we have accounts that still have usage."
+- **Key projects never stall:** jobs for vb, vb-priv, corr vs ce and anarres run on any account that still has included usage and fail over to the next one that has room (step 4) instead of waiting. Where a router has an urgent flag (`plan-rr --urgent`), launch these jobs with it. Reserves still hold; a gated pool is skipped, not exceeded.
+- **Cursor/Grok is one ordinary lane** in the same rotation: its shared pool and its own reserve are in the snapshot. It gets no special routing; the picker takes it whenever it scores.
+
 ## Rules of engagement
 
 - **Authorized:** reading the snapshot, running the picker, and launching on an account it picks through that account's own CLI.
