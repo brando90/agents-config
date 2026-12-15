@@ -15,6 +15,7 @@ import selectors
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 
 
@@ -42,9 +43,17 @@ def validate(account, result, now):
 
 
 def read_account(env):
+    err = tempfile.TemporaryFile()
+    t0 = time.monotonic()
     p = subprocess.Popen(['codex', 'app-server', '--stdio'], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                         stderr=subprocess.DEVNULL, env=env, start_new_session=True)
+                         stderr=err, env=env, start_new_session=True)
     replies, pending = {}, b''
+    def fail(why):  # one line with the reason; exit 1 keeps the gate closed
+        err.seek(0)
+        tail = err.read()[-400:].decode(errors='replace').strip().replace('\n', ' | ')
+        print('vals-codex: %s; after %.0f s; replies %s; app-server exit %s; stderr: %s'
+              % (why, time.monotonic() - t0, sorted(replies), p.poll(), tail or 'none'), file=sys.stderr)
+        raise SystemExit(1)
     def send(v):
         p.stdin.write((json.dumps(v) + '\n').encode())
         p.stdin.flush()
@@ -52,8 +61,8 @@ def read_account(env):
         send({'id': 1, 'method': 'initialize', 'params': {'clientInfo': {'name': 'vals_plan_reserve', 'version': '1.0'}}})
         with selectors.DefaultSelector() as selector:
             selector.register(p.stdout, selectors.EVENT_READ)
-            deadline = time.monotonic() + 14
-            while time.monotonic() < deadline and len(replies) < 2:
+            deadline = time.monotonic() + 25  # a cold start on a network disk passed the old 14 s; plan-rr allows 30 s
+            while time.monotonic() < deadline and not (2 in replies and 3 in replies):
                 if not selector.select(.2):
                     continue
                 chunk = os.read(p.stdout.fileno(), 65536)
@@ -71,6 +80,11 @@ def read_account(env):
                         send({'id': 3, 'method': 'account/rateLimits/read', 'params': {}})
                     if v.get('id') in (2, 3):
                         replies[v['id']] = v
+        for i, name in ((2, 'account/read'), (3, 'account/rateLimits/read')):
+            if i not in replies:
+                fail('no reply to ' + name)
+            if 'error' in replies[i]:
+                fail(name + ' error: ' + str(replies[i]['error'].get('message'))[:200])
         return validate(replies[2]['result']['account'], replies[3]['result'], time.time())
     finally:
         try:
