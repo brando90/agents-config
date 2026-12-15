@@ -54,8 +54,8 @@ class RuntimeTests(unittest.TestCase):
     def test_shared_model_defaults_replace_local_choices_and_preserve_auth(self):
         shared = sync.read_json(Path(__file__).with_name('runtime.json'))['settings']
         expected = {
-            'defaultProvider': 'koyejolab-openai-bm',
-            'defaultModel': 'gpt-6-astra',
+            'defaultProvider': 'vals-codex',
+            'defaultModel': 'gpt-6.1-sol',
             'defaultThinkingLevel': 'medium',
             'modelThinkingLevels': {
                 'koyejolab-openai-bm/gpt-6-astra': 'medium',

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "settings": {
-    "defaultProvider": "koyejolab-openai-bm",
-    "defaultModel": "gpt-6-astra",
+    "defaultProvider": "vals-codex",
+    "defaultModel": "gpt-6.1-sol",
     "defaultThinkingLevel": "medium",
     "modelThinkingLevels": {
       "koyejolab-openai-bm/gpt-6-astra": "medium",
