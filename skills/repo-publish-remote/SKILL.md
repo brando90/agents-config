@@ -5,10 +5,16 @@ description: Use when a worker on SNAP or another host finishes a task or phase 
 
 # Land a remote worker's result on main
 
-When the worker finishes, load the `repo-publish` skill for the direct-push rules (no branch or pull request) and do these in order:
+Apply [Rule 81](../repo-publish/SKILL.md) throughout the run. Publish verified inputs
+before dispatch and each verified milestone as it lands. For each completed phase,
+follow these steps on `main` without a branch or pull request.
 
 1. **Record in `experiments/<name>/`:** a TLDR, the changes and reasons, verification commands with exit codes, any requested QA verdict, the actual model IDs ([Hard Rule 8](../model-budget/references/model-and-budget.md#hard-rule-8); both families for benchmark reference edits, [Rule 43](../qa-tiers/references/qa-tiers.md#trigger-rule-43)), and the `results.md` and `CKPT_<task>.md` paths.
-2. **Before the push,** run and record the deterministic checks. If the owner requested a QA tier, run the one the runbook names and record its verdict ([Hard Rule 3](../qa-tiers/references/qa-tiers.md#hard-rule-3)); otherwise mention no QA. Push only on `VERDICT: PASS` or `FIXED` with `CRITICAL_ISSUES: 0`. On `FAIL` or any critical issue, do not push: report the failed check and stop.
+2. **Before the push,** run and record the deterministic checks. Run any required or
+   requested review and record its verdict ([Hard Rule 3](../qa-tiers/references/qa-tiers.md#hard-rule-3)).
+   Otherwise omit QA. When review applies,
+   push the reviewed change only on `VERDICT: PASS` or `FIXED` with `CRITICAL_ISSUES: 0`.
+   On `FAIL` or any critical issue, hold that change and report the failed check.
 3. **Before each rebase,** fetch `origin/main`, record a worker-owned backup name, the old merge base and the fetched `main` commit in the checkpoint, commit that, then run `git branch <backup-name> HEAD`. The backup is local recovery, not a feature branch.
 4. **After the rebase,** run `git range-diff <old-base>..<saved-tip> <fetched-main>..HEAD` and `git diff <saved-tip> HEAD -- <task-owned-paths>`. Prove each dropped or changed patch is already upstream or preserved by its replacement, and restore accidental losses. Check the content itself, even after a clean rebase or compile.
 5. **Rerun the deterministic checks, then run `git push origin HEAD:main`.** If `main` moved, fetch, rebase, reverify and push again. Never force-push or force-update `main`. If branch protection rejects the push, say so and stop; a pull request opens only then.

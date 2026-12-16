@@ -71,10 +71,12 @@ VERDICT: DO-NOT-MERGE
 
 ## Reconcile the reports before merging
 
-1. Wait for every reviewer to report or fail. Record a crash, timeout or off-task response
+1. As coordinator, [publish verified inputs](../../repo-publish/SKILL.md) before dispatch
+   and save each shareable report on `main` as it arrives. Keep the review independent.
+   Wait for every reviewer to report or fail before deciding. Record a crash, timeout or off-task response
    as a missing seat. A second review from a provider already represented cannot fill it.
    Only Brando can waive a missing seat.
-2. Save the reports, then
+2. Verify the saved reports, then
    [remove the review worktrees](../../repo-leftovers/references/leftovers.md#trigger-rule-19). Deduplicate
    findings, drop those already fixed and name the reviewers who found each remaining issue.
 3. Fix valid issues on the branch under review. Reject a finding only with evidence. A

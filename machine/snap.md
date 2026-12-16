@@ -220,14 +220,20 @@ remote-tracking branch.
 
 ## Local ↔ DFS sync (Mac → SNAP)
 
-**Default after agent edits: backgrounded `rsync` to DFS + best-effort `git push`.** DFS is shared across every SNAP node, so one rsync into any node propagates everywhere. Both jobs are detached (`&`) so they never block the next agent turn, and both swallow failures — `rsync` is the operational sync (must succeed eventually but doesn't block now); `git push` is a cheap durability backstop (skip silently if it fails).
+**Push each verified milestone to `main`.** Follow [Rule 81](../skills/repo-publish/SKILL.md)
+in each project. Verify the commit and files before another agent depends on them.
+Retry recoverable push failures and report any remaining blocker.
+
+**Sync working files separately.** For a DFS-mirrored project, keep the background
+`rsync` for cluster visibility. Check its log and verify needed files on the target
+before use. A successful copy proves only that the files reached DFS.
 
 ```bash
 SNAP_HOST=skampere1.stanford.edu       # any open SNAP node — DFS handles fan-out
 REPO="${CLAUDE_PROJECT_DIR:-$PWD}"     # repo root; CLAUDE_PROJECT_DIR is set in hooks
 NAME=$(basename "$REPO")
 
-# 1) Backgrounded rsync to DFS (cluster-wide visibility, fire-and-forget)
+# Copy to the shared filesystem in the background.
 ( rsync -av --update \
     --exclude='.git/' --exclude='__pycache__/' --exclude='*.pyc' \
     --exclude='.venv/' --exclude='node_modules/' --exclude='.pytest_cache/' \
@@ -235,19 +241,12 @@ NAME=$(basename "$REPO")
     --exclude='.DS_Store' \
     "$REPO/" "brando9@${SNAP_HOST}:/dfs/scratch0/brando9/${NAME}/" \
     > "/tmp/snap-sync-${NAME}.log" 2>&1 ) &
-
-# 2) Best-effort git push (durability backstop; silent on failure)
-( cd "$REPO" && git push 2>/dev/null ) &
-
-# Both processes detach. Do NOT `wait` — they self-terminate when done.
 ```
 
-- `--update` skips files where the destination is newer → protects work edited directly on the cluster.
-- **Never use `--delete` or `git push --force`** in automated sync — either can nuke concurrent edits.
-- `git push` here pushes the current branch to its tracking remote. If push fails (no upstream, conflicts, branch protection, hooks), the rsync already landed the bytes — don't retry, don't error, don't escalate.
-- **Multiple repos in one turn run in parallel** — emit one backgrounded `rsync`+`git push` pair per edited repo and let them race to completion independently.
-- **Wire as a `Stop` hook in `~/.claude/settings.json`** so this fires automatically after every agent turn that touched a DFS-mirrored repo. The hook returns instantly because both jobs are backgrounded; `tail /tmp/snap-sync-*.log` if you ever want to audit. (Trigger Rule 6 still governs deliberate `agents-config` commits — that path is unaffected.)
-- ⚠ **Secrets ⨉ auto-push.** The auto-`git push` only ships *already-committed* work, so Hard Rule 1's commit-time scan is the real safety net here. If a secret ever slips into a commit, the Stop hook will leak it within seconds — there is no buffer to amend. Treat anything that auto-pushed as already public; rotate the credential rather than trying to scrub history. Run a project-level `gitleaks`/`pre-commit` hook for defense-in-depth.
+- Keep `--update` to preserve newer files on the cluster. Never use `--delete` or force-push.
+- Run independent copies in parallel. Check `/tmp/snap-sync-<name>.log` for failures.
+- Keep publication in the agent’s verified workflow. A background hook can miss
+  uncommitted files or push another agent’s commits.
 
 ---
 

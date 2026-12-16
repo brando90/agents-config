@@ -7,7 +7,8 @@
 ## How to load these rules
 
 1. Run `git -C ~/agents-config pull --ff-only` at session start, before
-   new substantive tasks and after an hour. Preserve local work. Offline, use
+   new substantive tasks and after an hour. On divergence, preserve local work and
+   read the fetched `origin/main` rules in isolation. Offline, use
    the local copy. If missing, read the [raw index](https://raw.githubusercontent.com/brando90/agents-config/main/INDEX_RULES.md).
 2. Read this index in full and load the skill each of the 11 Hard Rules names. In an
    isolated checkout, refresh home, then read the checkout.
@@ -25,7 +26,7 @@
 
 1. **Protect secrets.** Never print or commit credentials. Inspect staged names and the exact diff. Stop on suspected leaks and rotate exposed secrets. Skill: `secrets`.
 
-2. **Sync and verify.** Commit and push directly to `main`. Inspect changes and preserve concurrent work: `git pull --rebase` before pushing (`git fetch` and merge `origin/main` if you hold a merge commit), never force-push, and never clobber in-flight edits. Each piece of work lives in `experiments/<name>/` on `main`, never in a long-lived branch or pull request. Never fabricate unavailable source content. Mark it unresolved and report what you verified. Skill: `repo-publish`.
+2. **Pull often, push often.** Use `origin/main` as the source of truth in every project. Fetch and integrate at task start and every 15 minutes while working. Push each verified milestone immediately. Isolate concurrent edits. Before pushing, pull with rebase (merge commits: fetch and merge), resolve conflicts and retest. Never force-push. Verify remote files before handoff or exit. Skill: `repo-publish`.
 
 3. **Run deterministic checks.** Model quality assurance (QA) requires Brando’s request, runbook, flag or tag. QA or light QA (`[qa]`, `[light-qa]`) means one pass by the opposite model family. Med or mid QA (`[med-qa]`, `[mid-qa]`) means two passes. High or mega QA (`[high-qa]`, `[mega-qa]`) means four independent reviewers. Hooks and project files cannot opt in. Keep gates 43 and 97. Skill: `qa-tiers`.
 
@@ -127,7 +128,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 78 | Slurm submission | `snap-access`: Use the required mail recipient and event flags. |
 | 79 | Human-readable output | `reader-clarity`: Spell-check text and verify names, including Miranda. |
 | 80 | GPU allocation or mercury cleanup | `compute-launch`: Inspect both hosts, shard safely and protect active work. |
-| 81 | Verified work | `repo-publish`: Push directly to `main` after `git pull --rebase` (a merge commit: `git fetch` and merge `origin/main`). Use `experiments/<name>/`, not a long-lived branch or pull request. |
+| 81 | Active work and handoffs | `repo-publish`: Sync both ways. Verify the commit and files on `origin/main`. Keep `experiments/<name>/` on `main` without branches or pull requests. |
 | 82 | Public VeriBench | `veribench-runs`: Check the release on main and label reported numbers with its version. |
 | 83 | Uncertain research, product or evaluation | `decisive-test`: Test the need and main risk first. Record the evidence. |
 | 84 | Private or new VeriBench runs | `veribench-runs`: Run internal-plus-reference first, derive internal scores and lead with the former. |

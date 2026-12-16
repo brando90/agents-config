@@ -6,17 +6,18 @@
 
 ## Hard Rule 2
 
-**Fetch at task start and verify before pushing.**
+**Pull often, push often.** Apply the [sync procedure](../SKILL.md) in every project.
 
-1. Fetch at task start to base work on current `main` and catch overlapping work.
-   Each piece of work lives in `experiments/<name>/` on `main`, never in a
-   long-lived branch or pull request. [Trigger Rule 39](../../expt-folders/references/experiment-folders.md#trigger-rule-39)
-2. Before any `git push`, run `git fetch origin && git status -sb`. If upstream advanced,
-   run `git pull --rebase` or rebase onto the updated base, then rerun the relevant tests.
-   If you hold an unpushed merge commit, `git fetch` and merge `origin/main` instead,
-   because a rebase flattens the merge. This exception applies wherever another rule
-   says `git pull --rebase`.
-   Never force-push. Never clobber someone else's in-flight edits.
+1. At task start and every 15 minutes of active work, fetch and integrate `origin/main`
+   even if you have no changes. Use an isolated worktree for shared checkouts.
+   Fast-forward a clean, behind-only checkout. Rebase owned commits onto the fetched
+   tip. If a change is still in progress, integrate in a clean worktree, preserve
+   local edits and reconcile them before continuing. Never overwrite another agent's work.
+2. Push each verified milestone immediately. Before pushing, run
+   `git fetch origin && git status -sb` and `git pull --rebase origin main`.
+   With unpushed merge commits, fetch and merge `origin/main` instead at every sync.
+   Resolve conflicts, inspect the resulting diff and rerun affected checks. If `main`
+   advances, repeat. Never force-push.
 3. Check the diff for secrets, unintended changes and broken imports. Never fabricate
    unavailable source content. Mark it unresolved. Run the relevant deterministic checks and report observed
    results and limitations.
@@ -30,7 +31,7 @@
 
 ## Trigger Rule 81
 
-**Land finished work on `origin/main` immediately.**
+**Land each verified milestone on `origin/main` immediately.**
 
 _Trigger: work in any Brando repository, by any agent or host, passes deterministic checks
 and any requested QA returns PASS or FIXED with no critical issues._
@@ -62,6 +63,40 @@ Open a pull request only in that case. Honor an explicit "don't push to main",
 failed verification or requested QA FAIL, other owners' work, and Rule 43's
 two-family acceptance for benchmark references. Never bypass those requirements.
 A repository the owner does not push keeps that project's own review path.
+
+### Verify the handoff
+
+**Check the files the next agent needs.** List them from the task, including prompts,
+scripts, fixes and evidence. A clean checkout can omit ignored or external files.
+From the project root, pass the pushed commit and each required file to this Bash
+function. Use the project's actual default branch if different.
+
+```bash
+verify_published_files() (
+  test "$#" -ge 2 || exit 2
+  commit=$(git rev-parse --verify "$1^{commit}") || exit 1
+  shift
+  git fetch origin refs/heads/main:refs/remotes/origin/main || exit 1
+  tip=$(git rev-parse --verify refs/remotes/origin/main) || exit 1
+  git merge-base --is-ancestor "$commit" "$tip" || exit 1
+  for file in "$@"; do
+    local_blob=$(git hash-object -- "$file") || exit 1
+    pushed_blob=$(git rev-parse --verify "$commit:$file") || exit 1
+    remote_blob=$(git rev-parse --verify "$tip:$file") || exit 1
+    if test "$local_blob" != "$pushed_blob" || test "$remote_blob" != "$pushed_blob"; then
+      printf 'File differs: %s\n' "$file" >&2
+      exit 1
+    fi
+  done
+  printf 'Verified %s on main at %s\n' "$commit" "$tip"
+)
+```
+
+Run `verify_published_files "$(git rev-parse HEAD)" review/QUESTION.md review/scores.json` with your paths.
+With a Git hosting service, check the commit and read each file from the remote branch.
+If another agent changed a file, reconcile both versions and verify again. If a check
+still fails, report the blocker and the last verified commit. Never claim delivery
+from a local commit, a queued push or a copy on one machine.
 
 ## Trigger Rule 8
 

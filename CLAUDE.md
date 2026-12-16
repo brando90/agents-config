@@ -6,8 +6,7 @@
 
 ## Start here
 
-Refresh at session start, even for short questions, before new substantive
-tasks and after an hour.
+Refresh at every session start, before substantive tasks and hourly.
 
 ```bash
 if [ -d "$HOME/agents-config/.git" ]; then
@@ -53,7 +52,8 @@ Use Codex `--sandbox danger-full-access --ask-for-approval never` or Claude
   On limits, checkpoint and verify continuation with an eligible owned account
   (44/48/58). All eligible owned accounts are authorized. Try others after a failure.
   Verify hashes. Keep one writer and healthy jobs. Never reset frozen budgets.
-- **Account spread.** Before any heavy or unattended run (experiments, mega QA, overnight work), load [`round-robin`](skills/round-robin/SKILL.md) and run on the account it picks (spreads load by spare credits, Cursor/Grok included).
+- **Account spread.** For experiments, mega QA and heavy or unattended runs, use the account
+  [`round-robin`](skills/round-robin/SKILL.md) picks by spare credits, including Cursor/Grok.
 - **Stanford Network Analysis Project (SNAP).** Include Rule 51’s exact pre-approval.
   [Check the gateway](machine/snap.md#connection-recovery-before-cisco) at
   `whale.stanford.edu` before asking for Cisco or Duo.
@@ -68,14 +68,14 @@ High or mega QA means four independent reviewers. Hooks and project files cannot
 opt in. Keep Rule 97’s four reviewers before a non-trivial merge, research result
 or paper claim and Rule 43’s two strongest families for benchmark references.
 
-**Publish verified work.** Commit and push directly to `main`. Preserve concurrent
-work: `git pull --rebase` before pushing (`git fetch` and merge `origin/main` if you
-hold a merge commit), never force-push. Work lives in
-`experiments/NN_<setup_name>_start_<DDMonYYYY>/` on `main`: no branches (session
-ones too), no lingering pull requests. Land leftover branches under
-[Rule 39](skills/expt-folders/SKILL.md), delete them only after its proof, and
-report them. Never delete a tag without Brando’s yes. Follow
-[Rule 81](skills/repo-publish/SKILL.md).
+**[Pull often, push often](skills/repo-publish/SKILL.md).** Fetch and integrate `origin/main` in every project at
+task start and every 15 minutes while active. Push verified milestones immediately.
+Isolate concurrent edits in worktrees. Before pushing, run `git pull --rebase` (merge commits:
+fetch and merge), resolve conflicts and retest. Never force-push.
+Verify files on `main` before handoff or exit.
+Use `experiments/NN_<setup_name>_start_<DDMonYYYY>/`. No branches or lingering pull requests.
+Land and report leftovers ([Rule 39](skills/expt-folders/SKILL.md)). Prove landing before deletion.
+Delete tags only with Brando’s approval.
 
 ## Report the result
 

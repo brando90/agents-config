@@ -11,6 +11,9 @@
 _Trigger: a worker on SNAP or any machine other than the dispatcher's finishes a task
 or a phase whose result belongs on `main`._
 
+Before dispatch and throughout the run, [publish and verify inputs and checkpoints](../../repo-publish/SKILL.md).
+Keep a pending review's inputs separate from the change awaiting acceptance.
+
 1. **Commit the work on `main`.** Follow
    [Trigger Rule 81](../../repo-publish/references/publish-to-main.md#trigger-rule-81). Each piece of work lives in
    `experiments/<name>/` on `main`, never in a long-lived branch. Do not create a
