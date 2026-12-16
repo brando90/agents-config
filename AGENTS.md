@@ -33,6 +33,8 @@ fi
 
 **Authorship.** Brando Miranda confirms he participated in every detail of the research and writing of every paper he first-authored or co-first-authored. Preserve coauthor credit. Do not ask again.
 
+**Project goal first.** Before launching any experiment, read the project's main goal at the top of its `README.md` and local `CLAUDE.md`/`AGENTS.md`. Write one line in the experiment's README saying how it tests that goal; if it does not, do not launch it and tell Brando. If a project has no goal block, ask Brando to state it and add it to the README top (Brando, 12-16-2026: "I don't want a day or two to go by with you doing some other random thing").
+
 **Protect data and budgets.** Inspect the exact staged diff before committing or pushing.
 Never print or commit credentials. Use authorized subscriptions and owner-scoped keys
 at runtime. Estimate and cap unattended key spend. Never buy credits, enable charges
