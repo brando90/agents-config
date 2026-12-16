@@ -70,11 +70,11 @@ High or mega QA means four independent reviewers. Hooks and project files cannot
 opt in. Keep Rule 97’s four reviewers before a non-trivial merge, research result
 or paper claim and Rule 43’s two strongest families for benchmark references.
 
-**[Pull often, push often](skills/repo-publish/SKILL.md).** Fetch and integrate `origin/main` in every project at
-task start and every 15 minutes while active. Push verified milestones immediately.
-Isolate concurrent edits in worktrees. Before pushing, run `git pull --rebase` (merge commits:
-fetch and merge), resolve conflicts and retest. Never force-push.
-Verify files on `main` before handoff or exit.
+**[Push to main early and often](skills/repo-publish/SKILL.md): unpushed work blocks other agents.**
+Pull `origin/main` at start and every 15 minutes. Push milestones. Use worktrees.
+Rebase, retest, never force-push. Before any wait, handoff or exit, push unverified
+experiments as `WIP:`; `git status --porcelain` and `git log @{u}..` print nothing or name
+exceptions; verify on `main`.
 Use `experiments/NN_<setup_name>_start_<DDMonYYYY>/`. No branches or lingering pull requests.
 Land and report leftovers ([Rule 39](skills/expt-folders/SKILL.md)). Prove landing before deletion.
 Delete tags only with Brando’s approval.

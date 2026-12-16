@@ -19,6 +19,12 @@ if [ -n "${refresh_note}" ]; then
   echo "${refresh_note}"
 fi
 
+unpushed="$(python3 "${AC_DIR}/scripts/unpushed_work.py" --budget 8 2>/dev/null || true)"
+if [ -n "${unpushed}" ]; then
+  echo "WORK ON THIS MACHINE ONLY (Hard Rule 2): push it, or tell Brando why it can't go, before new work:"
+  echo "${unpushed}"
+fi
+
 if [ -f "${INDEX_FILE}" ]; then
   cat <<'EOF'
 MANDATORY SESSION-START CHECK (~/agents-config)

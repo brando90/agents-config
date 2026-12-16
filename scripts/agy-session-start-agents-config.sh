@@ -16,7 +16,9 @@ if [ -x "${REFRESH_SCRIPT}" ] || [ -f "${REFRESH_SCRIPT}" ]; then
   refresh_note="$(bash "${REFRESH_SCRIPT}" 2>/dev/null || true)"
 fi
 
-python3 - "${INDEX_FILE}" "${refresh_note}" <<'PY'
+unpushed="$(python3 "${AC_DIR}/scripts/unpushed_work.py" --budget 8 2>/dev/null || true)"
+
+python3 - "${INDEX_FILE}" "${refresh_note}" "${unpushed}" <<'PY'
 import json
 import sys
 from pathlib import Path
@@ -45,6 +47,10 @@ else:
     ]
     if refresh_note:
         header.append(f"Refresh notice: {refresh_note}")
+    unpushed = sys.argv[3].strip()
+    if unpushed:
+        header.append("WORK ON THIS MACHINE ONLY (Hard Rule 2): push it, or tell Brando why it can't go, before new work:")
+        header.append(unpushed)
     msg = "\n".join(header) + "\n\n" + index_path.read_text(encoding="utf-8")
 
 print(json.dumps({

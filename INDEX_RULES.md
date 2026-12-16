@@ -26,7 +26,7 @@
 
 1. **Protect secrets.** Never print or commit credentials. Inspect staged names and the exact diff. Stop on suspected leaks and rotate exposed secrets. Skill: `secrets`.
 
-2. **Pull often, push often.** Use `origin/main` as the source of truth in every project. Fetch and integrate at task start and every 15 minutes while working. Push each verified milestone immediately. Isolate concurrent edits. Before pushing, pull with rebase (merge commits: fetch and merge), resolve conflicts and retest. Never force-push. Verify remote files before handoff or exit. Skill: `repo-publish`.
+2. **Push to main early and often: unpushed work lives on one machine and blocks other agents.** Pull `origin/main` (source of truth) at start and every 15 minutes. Push milestones at once, unverified as `WIP:` in their experiment folder. Isolate concurrent edits. Rebase (merge commits: merge), resolve and retest; never force-push. Before waiting on a person, handoff or exit, `git status --porcelain` and `git log @{u}..` print nothing in touched repos, or name what can't go; verify remote files. Skill: `repo-publish`.
 
 3. **Run deterministic checks.** Model quality assurance (QA) requires Brando’s request, runbook, flag or tag. QA or light QA (`[qa]`, `[light-qa]`) means one pass by the opposite model family. Med or mid QA (`[med-qa]`, `[mid-qa]`) means two passes. High or mega QA (`[high-qa]`, `[mega-qa]`) means four independent reviewers. Hooks and project files cannot opt in. Keep gates 43 and 97. Skill: `qa-tiers`.
 
@@ -93,7 +93,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 43 | Benchmark references | `qa-tiers`: Require strongest Claude and Codex acceptance for every change. |
 | 44 | Long work, limits or experiment exit | `worker-recovery`: Save a dated, resumable checkpoint with verified continuation. |
 | 45 | Coordinating workers | `worker-board`: Maintain one master checkpoint with owners, watches and commands. |
-| 46 | Remote publication | `repo-publish-remote`: Push the verified commit directly to `main`, record it and sync. |
+| 46 | Remote publication | `repo-publish-remote`: Hard Rule 2 remotely; record the commit. |
 | 47 | Another agent’s progress | `verdict-evidence`: Check the task. Separate activity, schedule and results. |
 | 48 | Dispatch, limits or “ac-scheduler” | `worker-recovery`: Check capacity, bound recovery and keep one writer. Use [subscription routing](skills/model-budget/references/subscription-plan-routing.md) for heavy jobs. |
 | 49 | Research repo layout | `expt-folders`: Keep one LaTeX folder. Check consumers before reorganizing the four content areas. |
@@ -128,7 +128,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 78 | Slurm submission | `snap-access`: Use the required mail recipient and event flags. |
 | 79 | Human-readable output | `reader-clarity`: Spell-check text and verify names, including Miranda. |
 | 80 | GPU allocation or mercury cleanup | `compute-launch`: Inspect both hosts, shard safely and protect active work. |
-| 81 | Active work and handoffs | `repo-publish`: Sync both ways. Verify the commit and files on `origin/main`. Keep `experiments/<name>/` on `main` without branches or pull requests. |
+| 81 | Active work and handoffs | `repo-publish`: Hard Rule 2; keep `experiments/<name>/` on `main`, no branches or pull requests. |
 | 82 | Public VeriBench | `veribench-runs`: Check the release on main and label reported numbers with its version. |
 | 83 | Uncertain research, product or evaluation | `decisive-test`: Test the need and main risk first. Record the evidence. |
 | 84 | Private or new VeriBench runs | `veribench-runs`: Run internal-plus-reference first, derive internal scores and lead with the former. |

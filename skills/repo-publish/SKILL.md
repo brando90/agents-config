@@ -5,12 +5,15 @@ description: Use when editing a repository, preparing a handoff, pushing to main
 
 # Publish verified work to main
 
-**Pull often, push often.** Use `origin/main` as the source of truth for every project
-on every host. Substitute the owner's default branch if it differs.
+**Push to main early and often: unpushed work lives on one machine and blocks every
+other agent.** Use `origin/main` as the source of truth for every project on every host.
+Substitute the owner's default branch if it differs.
 
 1. **At task start and every 15 minutes while working**, fetch and integrate upstream
    changes in each active project, even with nothing to push. Repeat before dispatch,
-   a long wait, handoff or exit. Push each verified milestone immediately.
+   a long wait, handoff or exit. Push each verified milestone immediately. Before
+   dispatch, a wait on a person, handoff or exit, push unverified work too, as a
+   `WIP:` commit inside its experiment folder: never leave it only on this machine.
 2. **Protect parallel work.** Use an isolated worktree based on `origin/main` when
    agents share a checkout. Never pull into a shared or dirty tree, stash another
    agent's edits or force-push. Fetch first. Integrate in your clean, owned worktree.
@@ -20,7 +23,7 @@ on every host. Substitute the owner's default branch if it differs.
    Publish verified review inputs before dispatch and shareable reports as they arrive.
    Keep all acceptance gates on the change under review. Verify access to restricted
    or large files at their approved location. Report missing sources as unresolved. Never fabricate them.
-4. **Commit only your verified changes.** Keep work in
+4. **Commit only your own changes; start the message of unverified ones with `WIP:`.** Keep work in
    `experiments/NN_<setup_name>_start_<DDMonYYYY>/` on `main` ([Rule 39](../expt-folders/references/experiment-folders.md#trigger-rule-39)).
    Shared files stay in place. Inspect staged paths and the exact diff for secrets
    (load `secrets`), unintended changes and broken imports. Run deterministic checks.
@@ -31,7 +34,12 @@ on every host. Substitute the owner's default branch if it differs.
    Resolve conflicts, inspect the integrated diff and rerun affected checks. Push
    `git push origin HEAD:main` without asking. If `main` advanced, repeat this step.
    Skip empty commits.
-6. **After pushing and before handoff or exit**, [verify the commit and files](references/publish-to-main.md#verify-the-handoff)
+6. **After pushing and before a wait on a person, handoff or exit**, run the handoff check:
+   `git status --porcelain` and `git log @{u}..HEAD --oneline` print nothing in every repo
+   and worktree you touched, and `python3 ~/agents-config/scripts/unpushed_work.py` lists none
+   of them (it also lists loose files beside a checkout). If either prints, push first. Name anything that must not
+   go yet (a failed review, an unverified edit outside an experiment folder) and why.
+   Then [verify the commit and files](references/publish-to-main.md#verify-the-handoff)
    on freshly fetched `origin/main`. Give the next agent the commit link and paths.
    Retry recoverable failures. If blocked, mark delivery pending and name the missing
    files, cause, last verified commit and next step.

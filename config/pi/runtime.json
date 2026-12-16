@@ -16,7 +16,8 @@
     ],
     "extensions": [
       "${CONFIG_DIR}/extensions/config-sync.ts",
-      "${CONFIG_DIR}/extensions/sponsor-routes.ts"
+      "${CONFIG_DIR}/extensions/sponsor-routes.ts",
+      "${CONFIG_DIR}/extensions/unpushed-work.ts"
     ],
     "skills": [
       "${CONFIG_DIR}/skills"
@@ -30,6 +31,7 @@
   "trackedFiles": [
     "extensions/config-sync.ts",
     "extensions/sponsor-routes.ts",
+    "extensions/unpushed-work.ts",
     "claude-accounts/index.ts",
     "claude-accounts/accounts.json",
     "claude-accounts/launch.py",

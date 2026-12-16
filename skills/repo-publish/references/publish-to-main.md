@@ -6,14 +6,16 @@
 
 ## Hard Rule 2
 
-**Pull often, push often.** Apply the [sync procedure](../SKILL.md) in every project.
+**Push to main early and often: unpushed work lives on one machine and blocks every other agent.** Apply the [sync procedure](../SKILL.md) in every project.
 
 1. At task start and every 15 minutes of active work, fetch and integrate `origin/main`
    even if you have no changes. Use an isolated worktree for shared checkouts.
    Fast-forward a clean, behind-only checkout. Rebase owned commits onto the fetched
    tip. If a change is still in progress, integrate in a clean worktree, preserve
    local edits and reconcile them before continuing. Never overwrite another agent's work.
-2. Push each verified milestone immediately. Before pushing, run
+2. Push each verified milestone immediately. Before dispatch, a wait on a person,
+   handoff or exit, push unverified work too, as a `WIP:` commit inside its experiment
+   folder, and run the [handoff check](../SKILL.md). Before pushing, run
    `git fetch origin && git status -sb` and `git pull --rebase origin main`.
    With unpushed merge commits, fetch and merge `origin/main` instead at every sync.
    Resolve conflicts, inspect the resulting diff and rerun affected checks. If `main`

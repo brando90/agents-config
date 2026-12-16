@@ -44,7 +44,7 @@ Paste-in for assistants outside git (Dot, Grokbot, chat apps):
 
 ```text
 Shared state for all my agents lives in the private GitHub repo brando90/agent-sync. At the start of a task, read PRIORITIES.md and assistants/STATE.md and the last 20 lines of assistants/log.md. At the end, add one line to assistants/log.md: date | agent | what | link. Open a file in assistants/requests/ only if its name starts with your name. Never schedule inbox polling or put keys or private notes in it. Human-readable files for Brando (screenshots, plots, advisor feedback, slides, PDFs, notes) go in the Google Drive folder Agent Sync (human-readable) at https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6, in a subfolder per project, named YYYY-MM-DD_<source>_<what>.<ext>; the log link is that Drive link, and the file stays out of this repo.
-If you have write access, integrate main in each active project at start and every 15 minutes. Push verified milestones immediately. Verify the commit and files on GitHub before handoff or exit. Give the next agent the commit link and paths.
+If you have write access, integrate main in each active project at start and every 15 minutes. Push each milestone immediately, and unverified experiment work as a `WIP:` commit before any wait on a person or handoff ([Hard Rule 2](../../repo-publish/SKILL.md)). Verify the commit and files on GitHub before handoff or exit. Give the next agent the commit link and paths.
 ```
 
 Paste-in for read-only web/mobile chat apps (ChatGPT GitHub connector, Claude.ai Project GitHub integration, Gemini Import code):
