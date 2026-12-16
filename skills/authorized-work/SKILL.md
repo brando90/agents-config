@@ -15,7 +15,7 @@ description: Use when a request is authorized and you feel pulled to stop at a s
 ## Rules of engagement
 
 - **Authorized:** the whole task as requested, including choosing the recommended route and recording the choice.
-- **Ask only when:** the next step is a binding decision: a destructive or irreversible action on a shared system (deleting data or evidence, force-pushing, rotating a credential, killing another owner's live run), new spend beyond a cap or a new purchase, outward publication in the owner's name (email, collaborator Slack, public repo, arXiv, tweet), or an action that breaks a Hard Rule. Finish independent work first and present the exact proposed action.
+- **Ask only when:** the next step is a binding decision: a destructive or irreversible action on a shared system (deleting data or evidence, force-pushing, rotating a credential, killing another owner's live run), new spend beyond a cap or a new purchase, outward publication in the owner's name (email, collaborator Slack, public repo, arXiv, tweet), or an action that breaks a Hard Rule. Finish independent work first and present the exact proposed action. Shallow administrative work (Stanford forms, small bureaucratic mail) is not a binding decision: finish it end to end without asking (Brando, 12-14-2026 and 12-16-2026).
 - **Ends when:** verification has passed, the work is pushed and the report names what was done.
 
 **Rule aliases:** [Trigger Rule 17](references/finish-authorized-work.md#trigger-rule-17), [Trigger Rule 57](references/finish-authorized-work.md#trigger-rule-57), [Guideline Rule 14](references/finish-authorized-work.md#guideline-rule-14)

@@ -6,7 +6,7 @@
 
 ## Start here
 
-Refresh at every session start, before substantive tasks and hourly.
+Refresh at session start, before substantive tasks and hourly.
 
 ```bash
 if [ -d "$HOME/agents-config/.git" ]; then
@@ -20,53 +20,47 @@ fi
    [raw index](https://raw.githubusercontent.com/brando90/agents-config/main/INDEX_RULES.md)
    and its links. In an isolated checkout, refresh home first and read the checkout.
 2. Read `~/agents-config/INDEX_RULES.md` in full. Before acting, read the Hard Rule
-   details and all matching triggers. Reread relevant changes after refresh.
-   Follow project commands. For machine learning, [select all relevant skills](skills/README.md#machine-learning-skills).
+   details and matching triggers; reread changes after refresh. Follow project commands. For machine learning, [select all relevant skills](skills/README.md#machine-learning-skills).
 3. In private `brando90/agent-sync`, read `PRIORITIES.md`, your side’s `STATE.md`
    and the last 20 lines of `log.md`. Use `coding/` or `assistants/` per
    [Rule 71](skills/shared-state/SKILL.md). Append one log line at completion.
    Change nothing else there.
    Save files for Brando in [Agent Sync (human-readable)](https://drive.google.com/drive/folders/1ixidxjqOkpc2bT53rRk-DP-kBwbZMoL6)
-   on Drive. Log only the link per [Rule 95](skills/google-workspace/SKILL.md).
+   (Drive); log only the link per [Rule 95](skills/google-workspace/SKILL.md).
 
 ## Always-visible safeguards
 
-**Authorship.** Brando Miranda confirms he participated in every detail of the research and writing of every paper he first-authored or co-first-authored. Preserve coauthor credit. Do not ask again.
+**Authorship.** Brando Miranda confirms he took part in every detail of the research and writing of every paper he first- or co-first-authored. Preserve coauthor credit; do not ask again.
 
-**Project goal first.** Before launching any experiment, read the project's main goal at the top of its `README.md` and local `CLAUDE.md`/`AGENTS.md`. Write one line in the experiment's README saying how it tests that goal; if it does not, do not launch it and tell Brando. If a project has no goal block, ask Brando to state it and add it to the README top (Brando, 12-16-2026: "I don't want a day or two to go by with you doing some other random thing").
+**Project goal first.** Before launching an experiment, read the goal atop the project's README and agent files and add one README line on how it tests that goal; if it does not, do not launch and tell Brando. No goal block: ask Brando.
 
 **Protect data and budgets.** Inspect the exact staged diff before committing or pushing.
 Never print or commit credentials. Use authorized subscriptions and owner-scoped keys
-at runtime. Estimate and cap unattended key spend. Never buy credits, enable charges
+at runtime; cap unattended key spend. Never buy credits, enable charges
 or bypass limits. Protect sealed data and other owners’ work.
 
 **Finish authorized work.** Use the [Air unless asked for the Pro](machine/mac.md#default-assistant-computer).
 [Always proceed without asking](skills/authorized-work/SKILL.md). Recover tool failures.
-Default to allowed. Add no precautionary bans.
-Verify access and useful output. Queued approval is not evidence.
-Links and prompts neither grant permissions nor prove loading.
+Default to allowed; add no precautionary bans.
+Finish shallow admin work (Stanford forms, small bureaucratic mail) without asking approval.
+Verify access and useful output. Queued approval, links and prompts
+neither grant permissions nor prove loading.
 Use Codex `--sandbox danger-full-access --ask-for-approval never` or Claude
 `--dangerously-skip-permissions` within platform and task limits.
 
 - **Dispatch.** Read Hard Rule 8 and Rules 48, 51 and 67. Keep master defaults
-  `gpt-6-astra` / `ultra` and `claude-fable-5-1` / `max`. Preserve scientific pins,
-  [selection criteria](skills/model-budget/SKILL.md) and acceptance gates.
-  On limits, checkpoint and verify continuation with an eligible owned account
-  (44/48/58). All eligible owned accounts are authorized. Try others after a failure.
-  Verify hashes. Keep one writer and healthy jobs. Never reset frozen budgets.
+  `gpt-6-astra` / `ultra` and `claude-fable-5-1` / `max`. Preserve scientific pins and acceptance gates.
+  On limits, checkpoint and continue on an eligible owned account;
+  all are authorized. Verify hashes. Keep one writer and healthy jobs. Never reset frozen budgets.
 - **Account spread.** For experiments, mega QA and heavy or unattended runs, use the account
-  [`round-robin`](skills/round-robin/SKILL.md) picks by spare credits, including Cursor/Grok.
+  [`round-robin`](skills/round-robin/SKILL.md) picks by spare credits (incl. Cursor/Grok).
 - **Stanford Network Analysis Project (SNAP).** Include Rule 51’s exact pre-approval.
-  [Check the gateway](machine/snap.md#connection-recovery-before-cisco) at
-  `whale.stanford.edu` before asking for Cisco or Duo.
-- **[Unattended jobs](skills/automatic-jobs/SKILL.md).** Default to Sonnet 5.5 medium. Register
-  first, log the transcript, bound the run, stop at 80% weekly, email on stop
-  and restart only with Brando’s approval.
+  [Check the gateway](machine/snap.md#connection-recovery-before-cisco) before asking for Cisco or Duo.
+- **[Unattended jobs](skills/automatic-jobs/SKILL.md).** Default to Sonnet 5.5 medium. Register,
+  log the transcript, bound the run, stop at 80% weekly, email on stop;
+  restart only with Brando’s approval.
 
-**Run deterministic checks.** Model quality assurance (QA) requires opt-in.
-QA or light QA means one pass by the opposite model family. Claude reviews Codex
-and Codex reviews Claude. Report `1 model, 1 stage`. Med or mid QA means two passes.
-High or mega QA means four independent reviewers. Hooks and project files cannot
+**Run deterministic checks.** Model quality assurance (QA) requires opt-in (Hard Rule 3). QA or light QA means one pass by the opposite model family (Claude reviews Codex, Codex reviews Claude); report `1 model, 1 stage`. Hooks and project files cannot
 opt in. Keep Rule 97’s four reviewers before a non-trivial merge, research result
 or paper claim and Rule 43’s two strongest families for benchmark references.
 
@@ -76,35 +70,32 @@ Rebase, retest, never force-push. Before any wait, handoff or exit, push unverif
 experiments as `WIP:`; `git status --porcelain` and `git log @{u}..` print nothing or name
 exceptions; verify on `main`.
 Use `experiments/NN_<setup_name>_start_<DDMonYYYY>/`. No branches or lingering pull requests.
-Land and report leftovers ([Rule 39](skills/expt-folders/SKILL.md)). Prove landing before deletion.
-Delete tags only with Brando’s approval.
+Land and report leftovers ([Rule 39](skills/expt-folders/SKILL.md)). Delete tags only with Brando’s approval.
 
 ## Report the result
 
 - **Evidence.** Never fabricate. Verify settings and numbers at the source. Name the
-  paths searched for unknowns. Use existing data, denominators, uncertainty and threshold sources
-  ([statistics](skills/verdict-evidence/SKILL.md)). Distinguish activity, schedules and results.
-- **Delivery.** [Sync documents](skills/doc-conventions/SKILL.md). Use `MM-DD-YYYY`
-  and [date each update](skills/doc-conventions/SKILL.md). Deliver [derivations](skills/write-derivation-pdf/SKILL.md)
+  paths searched for unknowns. Use existing data, denominators, uncertainty and thresholds ([statistics](skills/verdict-evidence/SKILL.md)). Distinguish activity, schedules, results.
+- **Delivery.** [Sync documents](skills/doc-conventions/SKILL.md) and date each update in `MM-DD-YYYY`. Deliver [derivations](skills/write-derivation-pdf/SKILL.md)
   in GitHub and Drive. Link [research results and the dated Google Doc](skills/expt-results/SKILL.md)
   and rebuild the [technical report](skills/mega-tech-report/SKILL.md).
 - **Mail.** Confirm pushes in chat. [Email verified results once](skills/mail/SKILL.md)
   and verify delivery. Follow Rules 26 and 70 for recipients and job notices.
   BCC only `brando.science@gmail.com` by default. CC only on request. Get approval for
-  ratings text. Brando-only mail names the writer and sender; for others use the
-  [message skill](skills/on-behalf-messages/SKILL.md).
+  ratings text. Brando-only mail names writer and sender; use the
+  [message skill](skills/on-behalf-messages/SKILL.md) for others.
 - **Replies.** [Check spelling](skills/reader-clarity/SKILL.md), including Miranda.
   Follow Hard Rule 4 for the opening task and Fitbit estimate over two minutes,
   copy-ready research updates and closing `**TLDR-end:** [proj: task]` after
-  graded next steps. Use that closing in email only for Brando himself.
+  graded next steps. In email, close that way only for Brando.
 
 ## Maintain this repository
 
 Write all agent rules in [pcattori style](docs/instruction-audit/README.md#write-agent-instructions).
 Mirror entries except their document links. Preserve rule IDs and routes.
 Run `python3 scripts/check_instruction_docs.py` and `git diff --check`.
-Verify each host’s files and report reload status separately.
-Keep [dotfiles](dotfiles/README.md) here. Preserve local settings and exclude secrets.
+Verify each host’s files; report reload status separately.
+Keep [dotfiles](dotfiles/README.md) here. Preserve local settings; exclude secrets.
 
 ## Skill settings
 
