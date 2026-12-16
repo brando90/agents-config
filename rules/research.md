@@ -4,6 +4,10 @@
 
 **TLDR:** Rule numbers and anchors kept as aliases. Each section points to the skill that holds the full text since 12-11-2026; route by skill name from `~/agents-config/INDEX_RULES.md`.
 
+## Hard Rule 5
+
+Moved to the `compute-launch` skill: [compute](../skills/compute-launch/references/compute.md#hard-rule-5).
+
 ## Trigger Rule 9
 
 Moved to the `compute-launch` skill: [compute](../skills/compute-launch/references/compute.md#trigger-rule-9).

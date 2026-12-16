@@ -4,6 +4,23 @@
 
 **TLDR:** Full rule text for the `compute-launch` skill, moved from `rules/` on 12-11-2026; the rule headings stay as anchors.
 
+## Hard Rule 5
+
+**Launch without waiting.** Brando, 12-16-2026: "Please please don't stall things."
+He waived launch approval for vb, vb-priv, corr vs ce and anarres experiments, so
+his waiver is the go.
+
+1. Experiments, mega QA and heavy, overnight or unattended runs use the account
+   `round-robin` picks (spare credits, Cursor/Grok included). Run to the real limit,
+   then fail over to the next account or host.
+2. Use free or already-allocated hardware. Stop only for cost (a paid key, overage,
+   top-ups or paid cloud) or a missing credential (no login or allocation for that
+   host), and report that one blocker with a ready launcher.
+3. vb-priv stays on Vals accounts.
+4. Before writing "waiting on Brando", name the exact approval needed and the
+   message where he asked for it. If there is none, launch. Pick and record a label,
+   name or estimate yourself (Rule 57).
+
 ## Trigger Rule 9
 
 **Size, verify and release graphics processing unit (GPU) allocations.** Before launching
@@ -15,9 +32,9 @@ of the [experiment workflow](../../expt-results/references/expts-and-results.md)
    or that it is unknown. If the job is mostly bound by the central processing unit
    (CPU) or input/output, or has brief compute bursts, say so and suggest a smaller
    machine or a CPU-only node.
-2. **Show the allocation per device and wait for approval.** On the Stanford Network
-   Analysis Project (SNAP) cluster, record the plan in the checkpoint and proceed under
-   Rule 51's pre-approval. A small footprint on a shared device is fine. Avoid spreading
+2. **Record the allocation per device and launch.** Wait for approval only when it
+   costs money or needs a missing login or allocation (Hard Rule 5). The Stanford
+   Network Analysis Project (SNAP) cluster is also covered by Rule 51's pre-approval. A small footprint on a shared device is fine. Avoid spreading
    low-utilization work across devices or holding them idle for long periods.
 3. **Isolate and verify the run.** Set `export CUDA_VISIBLE_DEVICES=<chosen_ids>` in Bash
    before executing any Python script. Check `nvidia-smi` within a few minutes of launch.

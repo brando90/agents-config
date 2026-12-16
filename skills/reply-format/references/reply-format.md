@@ -94,7 +94,7 @@ sub-step result. Never open with `**TLDR-start:**` or another TLDR label
   [on-behalf messaging skill](../../on-behalf-messages/SKILL.md).
   Omit `TLDR-end:` and `Assistant:`.
 
-## Hard Rule 5
+## Retired Snapshot section
 
 **Leave out the retired `Snapshot` section (11-30-2026).** Omit placeholders
 too. Put useful evidence in the reply under Hard Rules 2 and 11, and before

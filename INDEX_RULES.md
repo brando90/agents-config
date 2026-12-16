@@ -32,7 +32,7 @@
 
 4. **Format replies.** Over two minutes, open once with task and Fitbit estimate. Open research updates with copy-ready text. End substantive replies with ranked actions (41), then `**TLDR-end:** [proj: task]`. Never open with a summary label. Skill: `reply-format`.
 
-5. **Retired.** Omit the `Snapshot` section. Skill: `reply-format`.
+5. **Don’t stall.** Launch on the `round-robin` pick, run to the real limit, fail over. vb, vb-priv, corr vs ce and anarres need no go; stop only for cost or a missing credential. Name the awaited approval and Brando’s message. Skill: `compute-launch`.
 
 6. **Refresh instructions.** Follow the loading steps above. Keep shared entries in sync. Skill: `instructions-maintain`.
 
@@ -56,7 +56,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 6 | Editing agents-config | `instructions-maintain`: Mirror entries, verify routing, reread and publish owned changes. |
 | 7 | Creating a PR | `repo-publish`: Include Summary, Test plan and evidence links. |
 | 8 | Checks and requested reviews pass | `repo-publish`: Commit and push. Stop on failed review or critical findings. |
-| 9 | Launching graphics processing unit (GPU) work | `compute-launch`: Estimate, allocate with approval, verify and clean up. |
+| 9 | Launching graphics processing unit (GPU) work | `compute-launch`: Estimate, launch, verify and clean up. |
 | 10 | Super, extra careful, deep, final, pre-arXiv or pre-submission QA | `qa-tiers`: Follow the three-stage chain. See 97 for mega QA. |
 | 11 | Reviewed ultimate-utils change on master | `python-release`: Bump, build and publish. |
 | 12 | New session, background work or monitor | `worker-dispatch`: Inspect workers. Remove only confirmed idle processes over 24 hours old. |
@@ -102,7 +102,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 52 | Jobs on the board | `worker-board`: Verify fresh run evidence, process health and board entry. |
 | 53 | Dates | `doc-conventions`: Use `MM-DD-YYYY` in prose. Preserve frozen formats and see 88 for folders. |
 | 54 | Experiments or paper numbers | `doc-conventions`: Give full folder names and paper titles. |
-| 55 | Compute jobs | `compute-launch`: Prefer remote hosts. Bounded local CPU fallback needs no approval. Verify execution. |
+| 55 | Compute jobs | `compute-launch`: Prefer remote hosts, else bounded local CPU. Verify execution. |
 | 56 | New day, planning or pasted tasks | `weekly-notes`: Check weekly notes. Edit additively only on request. |
 | 57 | Uncertainty or approvals | `authorized-work`: Always proceed without asking. Pick the recommended option, record it and add no gates. |
 | 58 | Capacity or tool failure | `worker-recovery`: Checkpoint and verify continuation on an eligible route. |
@@ -183,10 +183,6 @@ The [writing catalog](CATALOG.md#writing) routes paper, blog and announcement wo
 ## Stanford Digital Repository (SDR)
 
 Load [sdr-scholar-mirror](skills/sdr-scholar-mirror/SKILL.md) for public SDR uploads, revisions and missing Google Scholar links.
-
-## Heavy and unattended runs
-
-Before experiments, mega QA, overnight or autonomous work, load `round-robin` and run on the account it picks (spreads load by spare credits, Cursor/Grok included).
 
 ## Automatic jobs
 

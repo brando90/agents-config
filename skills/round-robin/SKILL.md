@@ -13,6 +13,7 @@ Pick the account first, then launch. A picker script reads a snapshot of each ac
 - **Keys as extra lanes (Brando, Dec 16 13:19):** the Koyejo lab key and the Vals key (Pi harness) run after the plan lanes without `--allow-paid`, 6 small jobs a day each; `plan-rr --spend` prints their use per lane. Other keys still need `--allow-paid`. Overage and credit purchases stay off.
 - **Never stall:** launch on the picker's pick and fail over to the next on a limit. Never wait while any account has included usage. Brando: "experiments don't stall for key projects, especially if we have accounts that still have usage."
 - **Key projects:** vb, vb-priv, corr vs ce and anarres jobs launch with `plan-rr --key-project` (implies `--urgent`) when the plan router (`tools/plan-router`) is in use, so they never sit in the exit-5 WAIT; other jobs may add `--wait` to sleep until the WAIT time and run.
+- **vb-priv stays on Vals accounts:** exclude every other account from its pick.
 - **Included usage only:** no overage, credits or top-ups on any account. It is a billing limit, never a cap on experiments.
 - **Stale is not empty:** a stale or missing reading is not "no allowance": `plan-rr` re-reads the lane (router refresh, login or usage read, never a prompt probe) before skipping it, and never pays because of it; heavy jobs may end on the Google plan.
 - **Cursor/Grok is an ordinary lane:** the picker takes it when it scores. No special routing.

@@ -127,7 +127,7 @@ A skill reads the block that its steps name (“your `mail` settings”); a valu
 | `automatic-jobs` | Max-effort models | None |
 | `automatic-jobs` | Weekly meters | None |
 | `collaborators` | Canonical roster file | None |
-| `compute-launch` | Pre-approved cluster | None, so wait for approval before each run |
+| `compute-launch` | Pre-approved cluster | None; launch anyway, waiting only for cost or a missing credential (Hard Rule 5) |
 | `compute-launch` | Reachable clusters | None |
 | `compute-launch` | Free-GPU hosts | None |
 | `devices` | Own contact name | None |

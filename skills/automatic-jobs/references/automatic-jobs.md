@@ -38,6 +38,8 @@ headless and background agents, and anything that restarts them.
 - **Use the unattended defaults and stop rules.** They take precedence over Hard Rule 8's
   master defaults and Rules 44, 48 and 58's automatic account continuation. On a limit,
   stop the job and send the stop email. Do not transfer work automatically to another account.
+  Experiments in vb, vb-priv, corr vs ce and anarres are the exception: they follow Hard
+  Rule 5 (run to the real limit, fail over, resume without a yes).
 - **Keep interactive transcripts.** A session where Brando or an agent he is talking to
   types each turn is interactive. Its transcript still needs to be saved, as it is by default.
 - **Keep secrets out of logs and the manifest.** Follow Hard Rule 1.

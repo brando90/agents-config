@@ -441,7 +441,7 @@ After any training, eval, or QA run completes, check that no GPU processes are l
 
 Devices on the cluster are shared. The goal is not "never share" — cooperative sharing is fine — but rather "do not reserve more capacity than the job actually needs, especially for long-running, low-utilization work."
 
-### Before launching: baseline, estimate, suggest, and ask
+### Before launching: baseline, estimate, suggest, and record
 
 1. **The 1-Device Baseline:** Prefer a short 1-device baseline first (e.g., a ≤5 minute slice) whenever practical.
    Record: throughput, VRAM used, compute utilization, and signs of CPU or IO bottlenecks.
@@ -450,9 +450,9 @@ Devices on the cluster are shared. The goal is not "never share" — cooperative
    * Expected utilization pattern.
    * Estimated duration (or explicitly state if unknown).
 3. **Suggest the right-sized machine.**
-   If the workload is small, bursty, or strictly data-bound, suggest a CPU run or a smaller node. If the user approves the current machine, proceed.
-4. **Ask before scaling.**
-   Never silently claim 2+ devices. Show which devices, estimated memory per device, expected utilization per device, and wait for approval.
+   If the workload is small, bursty, or strictly data-bound, suggest a CPU run or a smaller node, then proceed.
+4. **Record before scaling.**
+   Never silently claim 2+ devices. Record which devices, estimated memory per device and expected utilization per device in the checkpoint, then launch. Wait for approval only for cost or a missing login or allocation ([Hard Rule 5](../../compute-launch/references/compute.md#hard-rule-5)).
 5. **Hard Sandboxing:**
    You MUST isolate the environment using `export CUDA_VISIBLE_DEVICES=<id>` before running the code. Do not rely on framework defaults.
 

@@ -8,10 +8,6 @@
 
 Moved to the `reply-format` skill: [reply-format](../skills/reply-format/references/reply-format.md#hard-rule-4).
 
-## Hard Rule 5
-
-Moved to the `reply-format` skill: [reply-format](../skills/reply-format/references/reply-format.md#hard-rule-5).
-
 ## Hard Rule 10
 
 Moved to the `reader-clarity` skill: [reader-clarity](../skills/reader-clarity/references/reader-clarity.md#hard-rule-10).

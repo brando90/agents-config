@@ -12,7 +12,7 @@ appropriate when one study needs it. Keep useful work running and release idle j
 retry a failed run until it succeeds or its failure is clear. Record failed experiments so
 no one repeats them.
 
-Public VeriBench open-weight runs wait for Brando’s go-ahead. The Gemini setup is the prover
+Public VeriBench open-weight runs need no go-ahead (Hard Rule 5, 12-16-2026). The Gemini setup is the prover
 default only. Select the judge separately (11-04-2026). Keep a private benchmark and its
 mirror synchronized.
 
