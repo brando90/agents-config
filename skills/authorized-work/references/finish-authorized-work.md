@@ -23,12 +23,18 @@ Stop after the smoke check only on an explicit request such as "smoke only" or
 _Trigger: about to gate work on clarification, approval, an `AskUserQuestion` menu,
 an A/B choice, or a worker's routing, configuration or scope escalation._
 
-- **Make and record the decision.** Choose what you would label **(Recommended)**.
-  Say what you chose and why in one or two lines, keep going and record it in the
-  experiment ledger, `CKPT_<task>.md`, commit message or worker state. If the choice
-  requires judgment you lack, delegate the choice to a subagent with the options,
-  evidence and constraints. Ask it for a pick and one paragraph of rationale, then
-  act on the pick.
+- **Make and verify reversible decisions.** Choose the best supported option within
+  scope. Try to disprove it with a concrete counterexample or a deterministic check.
+  Record the reason, evidence and remaining uncertainty in the commit or experiment
+  log. If unsure, ask a subagent to compare the options against the evidence,
+  then decide. Run model review under Hard Rule 3. Push checked progress under Hard Rule 2.
+- **Preserve scientific comparisons.** If an adapter, assumption or scoring change
+  could change a verdict, keep the original result and test the alternative separately.
+  Report both outcomes and what determines the difference. Continue the draft and
+  independent cases while a check runs.
+- **Reuse approval for the same action and limits.** If a check requires a quote,
+  use Brando's actual words and their context. If it still fails, fix the cause or
+  name the exact restriction. Never invent approval or bypass a check.
 - **Use the route that needs no human step first.** Try an available desktop connector,
   authorized account or Rule 58 agent before asking for OAuth approval, sign-in or
   CAPTCHA. Fix recurring causes, such as a Google OAuth app in Testing mode issuing

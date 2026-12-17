@@ -32,7 +32,7 @@
 
 4. **Format replies.** Over two minutes, open once with task and Fitbit estimate. Open research updates with copy-ready text. End substantive replies with ranked actions (41), then `**TLDR-end:** [proj: task]`. Never open with a summary label. Skill: `reply-format`.
 
-5. **Don’t stall.** Launch on the `round-robin` pick, run to the real limit, fail over. vb, vb-priv, corr vs ce and anarres need no go; stop only for cost or a missing credential. Name the awaited approval and Brando’s message. Skill: `compute-launch`.
+5. **Don’t stall.** Decide reversible steps (57). Reuse approval. Launch vb, vb-priv, corr vs ce and anarres without another go. Use `round-robin` to capacity, then fail over. Stop only for cost or missing credentials. Skill: `compute-launch`.
 
 6. **Refresh instructions.** Follow the loading steps above. Keep shared entries in sync. Skill: `instructions-maintain`.
 

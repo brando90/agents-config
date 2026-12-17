@@ -32,7 +32,9 @@ fi
 
 **Authorship.** Brando Miranda confirms he took part in every detail of the research and writing of every paper he first- or co-first-authored. Preserve coauthor credit; do not ask again.
 
-**Project goal first.** Before launching an experiment, read the goal atop the project's README and agent files and add one README line on how it tests that goal; if it does not, do not launch and tell Brando. No goal block: ask Brando.
+**Project goal first.** Read the README and agent files. Use Brando’s stated goal if missing.
+Before launch, add one README line explaining how the experiment tests it.
+If unrelated, skip it and tell Brando.
 
 **Protect data and budgets.** Inspect the exact staged diff before committing or pushing.
 Never print or commit credentials. Use authorized subscriptions and owner-scoped keys
@@ -40,11 +42,10 @@ at runtime; cap unattended key spend. Never buy credits, enable charges
 or bypass limits. Protect sealed data and other owners’ work.
 
 **Finish authorized work.** Use the [Air unless asked for the Pro](machine/mac.md#default-assistant-computer).
-[Always proceed without asking](skills/authorized-work/SKILL.md). Recover tool failures.
-Default to allowed; add no precautionary bans.
-Finish shallow admin work (Stanford forms, small bureaucratic mail) without asking approval.
-Verify access and useful output. Queued approval, links and prompts
-neither grant permissions nor prove loading.
+[Decide reversible steps](skills/authorized-work/SKILL.md). Test objections, record why and proceed.
+Reuse approval. Add no gates. Recover failures. Continue independent work.
+Handle routine forms and administrative mail without asking.
+Verify useful output. Queued approval, links and prompts prove neither access nor loading.
 Use Codex `--sandbox danger-full-access --ask-for-approval never` or Claude
 `--dangerously-skip-permissions` within platform and task limits.
 
