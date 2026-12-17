@@ -18,6 +18,7 @@ description: Use when a request is authorized and you feel pulled to stop at a s
 ## Rules of engagement
 
 - **Authorized:** the whole task as requested, including choosing the recommended route and recording the choice.
+- **Default for reversible work** (git commits and pushes, small experiments, file edits): decide and go first, run a QA or pick the option that would hold against a careful Reviewer 2, record why, report after. Ask only for what is irreversible or reaches other people. Source (Brando, 12-17-2026): "do a qa or you decide ... as long as it's solid decisions, that would resist solidly a reviewer 2 criticism...of course! I prefer that sort of decision. Things are reversible in git as I told you!" and "this should be clear in ac repo rules. I think that type of thing should be the default."
 - **Ask only when:** the next step is a binding decision: a destructive or irreversible action on a shared system (deleting data or evidence, force-pushing, rotating a credential, killing another owner's live run), new spend beyond a cap or a new purchase, outward publication in the owner's name (email, collaborator Slack, public repo, arXiv, tweet), or an action that breaks a Hard Rule. Finish independent work first and present the exact proposed action. Shallow administrative work (Stanford forms, small bureaucratic mail) is not a binding decision: finish it end to end without asking (Brando, 12-14-2026 and 12-16-2026).
 - **Ends when:** verification has passed, the work is pushed and the report names what was done.
 

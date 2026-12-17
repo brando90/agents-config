@@ -18,9 +18,9 @@
    `<skill>` settings” are its block in the `## Skill settings` section of CLAUDE.md.
    Paths start at `~/agents-config/`; use raw GitHub paths if missing.
 4. Follow platform constraints and explicit user instructions. Hard rules win
-   over older procedures. A link alone neither loads instructions nor grants access.
+   over older procedures.
 5. Rule numbers are aliases: each skill's **Rule aliases** line links the original
-   text in its `references/`, and old `rules/` links resolve to stubs.
+   text in its `references/`.
 
 ## Hard Rules (every response, never skip)
 
@@ -32,7 +32,7 @@
 
 4. **Format replies.** Over two minutes, open once with task and Fitbit estimate. Open research updates with copy-ready text. End substantive replies with ranked actions (41), then `**TLDR-end:** [proj: task]`. Never open with a summary label. Skill: `reply-format`.
 
-5. **Don’t stall.** Decide reversible steps (57). Reuse approval. Launch vb, vb-priv, corr vs ce and anarres without another go. Use `round-robin` to capacity, then fail over. Stop only for cost or missing credentials. Skill: `compute-launch`.
+5. **Don’t stall.** Decide reversible steps (57) and go first. Reuse approval. Launch vb, vb-priv, corr vs ce and anarres without another go. Use `round-robin` to capacity, then fail over. Stop only for cost or missing credentials. Skill: `compute-launch`.
 
 6. **Refresh instructions.** Follow the loading steps above. Keep shared entries in sync. Skill: `instructions-maintain`.
 
@@ -104,7 +104,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 54 | Experiments or paper numbers | `doc-conventions`: Give full folder names and paper titles. |
 | 55 | Compute jobs | `compute-launch`: Prefer remote hosts, else bounded local CPU. Verify execution. |
 | 56 | New day, planning or pasted tasks | `weekly-notes`: Check weekly notes. Edit additively only on request. |
-| 57 | Uncertainty or approvals | `authorized-work`: Always proceed without asking. Pick the recommended option, record it and add no gates. |
+| 57 | Uncertainty or approvals | `authorized-work`: Reversible (git, small experiments, edits): go first, QA or pick what survives Reviewer 2, report after. Ask only for irreversible or outward acts (emails, payments, deletions, sharing, passwords). |
 | 58 | Capacity or tool failure | `worker-recovery`: Checkpoint and verify continuation on an eligible route. |
 | 59 | Mac freezes or Chrome zombies | `devices`: Diagnose and repair the parent process. |
 | 60 | Technical teaching | `technical-explainer-style`: Use the explainer guide. |
