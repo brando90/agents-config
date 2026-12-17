@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 RR = HERE / 'plan-rr.py'
 USAGE = HERE / 'codex-usage.py'
 NON_PERSONAL = ('vals-codex,stanford-codex,stanford-claude,vals-claude-opus,pi:stanford-stair-bm,pi:koyejolab-openai-bm,'
-                'native:cursor,native:grok,pi:vals-openai-bm,pi:allen-google-veribench')
+                'native:cursor,native:grok,pi:vals-openai-bm,pi:allen-google-veribench,personal-agy')  # agy is a tier-0 lane since AT-4191
 
 
 def iso(offset_seconds):
@@ -131,14 +131,14 @@ class Difficulty(Base):
     def test_light_order_starts_with_small_lanes(self):
         env = dict(os.environ, HOME=str(self.home))
         r = subprocess.run([sys.executable, str(RR), '--order', '--difficulty', 'light'], capture_output=True, text=True, env=env)
-        lines = r.stdout.splitlines()[1:]
+        lines = r.stdout.splitlines()[2:]
         self.assertTrue(lines[0].startswith('native:cursor'))
         self.assertFalse(any(l.startswith(('personal-codex', 'personal-claude')) for l in lines))
 
     def test_heavy_order_includes_cursor_and_grok_but_not_the_small_keys(self):
         env = dict(os.environ, HOME=str(self.home))
         r = subprocess.run([sys.executable, str(RR), '--order', '--difficulty', 'heavy'], capture_output=True, text=True, env=env)
-        names = [l.split()[0] for l in r.stdout.splitlines()[1:]]
+        names = [l.split()[0] for l in r.stdout.splitlines()[2:]]
         self.assertIn('native:cursor', names)
         self.assertIn('native:grok', names)
         self.assertNotIn('pi:koyejolab-openai-bm', names)
@@ -171,27 +171,32 @@ class Difficulty(Base):
 
 
 class Agy(Base):
-    SKIP_ALL_BUT_AGY = NON_PERSONAL + ',personal-codex,personal-claude'
+    SKIP_ALL_BUT_AGY = NON_PERSONAL.replace(',personal-agy', '') + ',personal-codex,personal-claude'
 
-    def test_every_order_ends_with_agy(self):
+    def test_every_order_has_agy_in_the_rotation_before_personal_and_keys(self):
         env = dict(os.environ, HOME=str(self.home))
-        for d, expect in (('light', True), ('medium', True), ('heavy', True)):
+        for d in ('light', 'medium', 'heavy'):
             r = subprocess.run([sys.executable, str(RR), '--order', '--difficulty', d], capture_output=True, text=True, env=env)
-            names = [l.split()[0] for l in r.stdout.splitlines()[1:]]
-            self.assertEqual('personal-agy' in names, expect, d)
-            if expect: self.assertEqual(names[-1].split()[0], 'personal-agy')
+            names = [l.split()[0] for l in r.stdout.splitlines()[2:]]
+            self.assertIn('personal-agy', names, d)
+            if 'personal-codex' in names: self.assertLess(names.index('personal-agy'), names.index('personal-codex'), d)
+            self.assertLess(names.index('personal-agy'), max(i for i, n in enumerate(names) if n.startswith('pi:')), d)
 
     def test_plain_prompt_is_not_refused_for_lacking_a_voice_header(self):
         r = self.rr('--difficulty', 'light', skip=self.SKIP_ALL_BUT_AGY)
         self.assertNotIn('MY VOICE', r.stderr)
         self.assertNotIn('skipped personal-agy heavy', r.stderr)
 
-    def test_heavy_without_urgent_falls_back_to_the_google_plan_last(self):
-        r = self.rr('--difficulty', 'heavy')
+    def test_heavy_without_urgent_uses_agy_in_the_rotation_never_personal(self):
+        r = self.rr('--difficulty', 'heavy', skip=NON_PERSONAL.replace(',personal-agy', ''))
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn('skipped personal-codex', r.stderr)
         self.assertIn('ran personal-agy', r.stderr)
         self.assertNotIn('ran personal-codex', r.stderr)
+
+    def test_heavy_without_urgent_skips_personal_when_agy_is_out(self):
+        r = self.rr('--difficulty', 'heavy')
+        self.assertEqual(r.returncode, 3, r.stderr)
+        self.assertIn('skipped personal-codex', r.stderr)
 
     def test_daily_cap_of_10_stops_agy(self):
         log = self.home / '.local/state/plan-router/agy-log.jsonl'
@@ -304,16 +309,16 @@ class LaneFailureAndPaidKeys(Base):
         bin_dir = self.fake_bin('pi', 'echo pi-answer')
         (self.home / '.local/bin/stair-bm-run').write_text('#!/bin/sh\necho "stair key rejected" >&2\nexit 1\n')
         (self.home / '.local/bin/stair-bm-run').chmod(0o755)
-        r = self.rr_env('--allow-paid', skip=only('pi:stanford-stair-bm', 'personal-codex'), extra_path=bin_dir)
+        r = self.rr_env('--allow-paid', skip=only('pi:stanford-stair-bm', 'pi:allen-google-veribench'), extra_path=bin_dir)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn('lane failed pi:stanford-stair-bm', r.stderr)
-        self.assertIn('ran personal-codex', r.stderr)
+        self.assertIn('ran pi:allen-google-veribench', r.stderr)
 
     def test_pay_per_call_keys_are_skipped_by_default(self):
         marker = self.home / 'pi-called'
         bin_dir = self.fake_bin('pi', 'touch %s\necho pi-answer' % marker)
         self.fail_lanes('vals-codex')
-        r = self.rr_env(skip=only('vals-codex', 'pi:vals-openai-bm', 'pi:koyejolab-openai-bm', 'pi:allen-google-veribench'), extra_path=bin_dir)
+        r = self.rr_env(skip=only('vals-codex', 'pi:stanford-stair-bm', 'pi:allen-google-veribench'), extra_path=bin_dir)
         self.assertEqual(r.returncode, 3, r.stderr)
         self.assertIn('needs --allow-paid', r.stderr)
         self.assertFalse(marker.exists(), 'a pay-per-call key was used without --allow-paid')
@@ -323,22 +328,23 @@ class LaneFailureAndPaidKeys(Base):
         marker = self.home / 'pi-called'
         bin_dir = self.fake_bin('pi', 'touch %s\necho pi-answer' % marker)
         self.fail_lanes('vals-codex')
-        r = self.rr_env('--allow-paid', skip=only('vals-codex', 'pi:vals-openai-bm'), extra_path=bin_dir)
+        r = self.rr_env('--allow-paid', skip=only('vals-codex', 'pi:allen-google-veribench'), extra_path=bin_dir)
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn('ran pi:vals-openai-bm', r.stderr)
+        self.assertIn('ran pi:allen-google-veribench', r.stderr)
         self.assertTrue(marker.exists())
 
     def test_hung_stair_call_times_out_and_counts_as_a_failure(self):
         (self.home / '.local/bin/stair-bm-run').write_text('#!/bin/sh\nsleep 30\n')
         (self.home / '.local/bin/stair-bm-run').chmod(0o755)
-        env = dict(os.environ, HOME=str(self.home), PLAN_RR_STAIR_TIMEOUT='1')
+        bin_dir = self.fake_bin('pi', 'echo pi-answer')
+        env = dict(os.environ, HOME=str(self.home), PLAN_RR_STAIR_TIMEOUT='1', PATH=str(bin_dir) + os.pathsep + os.environ['PATH'])
         cmd = [sys.executable, str(RR), '--prompt-file', str(self.prompt), '--workspace', str(self.ws), '--allow-paid',
-               '--skip', only('pi:stanford-stair-bm', 'personal-codex')]
+               '--skip', only('pi:stanford-stair-bm', 'pi:allen-google-veribench')]
         r = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=60)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn('lane failed pi:stanford-stair-bm', r.stderr)
         self.assertIn('timeout', r.stderr)
-        self.assertIn('ran personal-codex', r.stderr)
+        self.assertIn('ran pi:allen-google-veribench', r.stderr)
 
     def test_stale_reading_is_re_read_then_the_lane_runs(self):
         marker = self.home / 'refreshed'
@@ -366,18 +372,20 @@ class LaneFailureAndPaidKeys(Base):
             if 'run' in a:
                 print(json.dumps({'plan': a[a.index('--plan') + 1], 'skipped': 'weekly quota unknown or stale'}), file=sys.stderr)
         """))
-        r = self.rr_env(skip=only('vals-codex', 'pi:vals-openai-bm'), extra_path=bin_dir)
+        r = self.rr_env(skip=only('vals-codex', 'pi:allen-google-veribench'), extra_path=bin_dir)
         self.assertEqual(r.returncode, 3, r.stderr)
         self.assertFalse(marker.exists())
 
     def test_order_marks_the_paid_lanes(self):
         env = dict(os.environ, HOME=str(self.home))
         r = subprocess.run([sys.executable, str(RR), '--order'], capture_output=True, text=True, env=env)
-        paid = [l for l in r.stdout.splitlines() if l.startswith('pi:')]
+        paid = [l for l in r.stdout.splitlines() if l.startswith('pi:') and not l.startswith(('pi:koyejolab', 'pi:vals'))]
         self.assertTrue(paid)
         self.assertTrue(all('needs --allow-paid' in l for l in paid), paid)
         r = subprocess.run([sys.executable, str(RR), '--order', '--allow-paid'], capture_output=True, text=True, env=env)
         self.assertNotIn('needs --allow-paid', r.stdout)
+        r = subprocess.run([sys.executable, str(RR), '--order'], capture_output=True, text=True, env=env)
+        self.assertNotIn('pi:koyejolab-openai-bm gpt-6.1-sol (pay', r.stdout)  # approved by Brando 2026-12-16 13:19
 
     def test_queued_job_keeps_allow_paid_on_resume(self):
         self.observe_claude('vals-claude-opus', 0.85, blocked_in=1800)
@@ -385,6 +393,58 @@ class LaneFailureAndPaidKeys(Base):
         self.assertEqual(r.returncode, 5, r.stderr)
         rec = json.loads(next((self.home / '.local/state/plan-router/queue').glob('*.json')).read_text())
         self.assertTrue(rec['allow_paid'])
+
+
+class Rotation(LaneFailureAndPaidKeys):
+    """AT-4191: per-request rotation across the included-plan lanes, personal last, keys after."""
+    TIER0 = ('vals-codex', 'stanford-codex', 'stanford-claude')
+
+    def rot_log(self):
+        f = self.home / '.local/state/plan-router/rotation-log.jsonl'
+        return [json.loads(l) for l in f.read_text().splitlines()] if f.exists() else []
+
+    def test_consecutive_requests_rotate_across_the_lanes(self):
+        ran = []
+        for _ in range(6):
+            r = self.rr('--urgent', skip=only(*self.TIER0, 'personal-codex', 'personal-claude'))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            ran.append(next(l.split()[2] for l in r.stderr.splitlines() if l.startswith('plan-rr: ran')))
+        self.assertEqual(ran[:3], list(self.TIER0))
+        self.assertEqual(ran[3:], list(self.TIER0))
+        self.assertEqual([x['plan'] for x in self.rot_log()], ran)
+
+    def test_personal_lanes_stay_last_even_when_urgent(self):
+        for _ in range(4):
+            r = self.rr('--urgent', skip=only(*self.TIER0, 'personal-codex', 'personal-claude'))
+            self.assertNotIn('ran personal', r.stderr)
+
+    def test_a_gated_lane_is_passed_over_and_the_rotation_goes_on(self):
+        self.observe_claude('stanford-claude', 0.95, blocked_in=7200)
+        r = self.rr('--urgent', skip=only(*self.TIER0))
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_vals_only_keeps_a_job_on_the_vals_lanes(self):
+        env = dict(os.environ, HOME=str(self.home))
+        r = subprocess.run([sys.executable, str(RR), '--order', '--vals-only'], capture_output=True, text=True, env=env)
+        names = [l.split()[0] for l in r.stdout.splitlines()[2:]]
+        self.assertTrue(names and all(n.startswith('vals-') or n == 'pi:vals-openai-bm' for n in names), names)
+
+    def test_approved_keys_follow_the_plan_lanes_without_allow_paid(self):
+        marker = self.home / 'pi-called'
+        bin_dir = self.fake_bin('pi', 'touch %s\necho pi-answer' % marker)
+        self.fail_lanes('vals-codex')
+        r = self.rr_env(skip=only('vals-codex', 'pi:koyejolab-openai-bm', 'pi:vals-openai-bm'), extra_path=bin_dir)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('ran pi:koyejolab-openai-bm', r.stderr)
+        self.assertTrue(marker.exists())
+        spend = subprocess.run([sys.executable, str(RR), '--spend'], capture_output=True, text=True, env=dict(os.environ, HOME=str(self.home)))
+        self.assertIn('pi:koyejolab-openai-bm jobs 1', spend.stdout)
+
+    def test_no_keys_flag_skips_every_key(self):
+        bin_dir = self.fake_bin('pi', 'echo pi-answer')
+        self.fail_lanes('vals-codex')
+        r = self.rr_env('--no-keys', skip=only('vals-codex', 'pi:koyejolab-openai-bm'), extra_path=bin_dir)
+        self.assertEqual(r.returncode, 3, r.stderr)
 
 
 if __name__ == '__main__':
