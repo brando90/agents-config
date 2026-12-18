@@ -1,6 +1,6 @@
 ---
 name: snap-access
-description: Use when connecting to or launching on SNAP hosts, submitting a Slurm job, or repairing a node's watcher or required symlinks.
+description: Use when connecting to SNAP over SSH, checking Whale before Cisco VPN or Duo, launching jobs, submitting to Slurm or repairing watchers or symlinks.
 ---
 
 # Reach SNAP and submit Slurm jobs

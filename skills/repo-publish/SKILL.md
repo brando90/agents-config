@@ -1,6 +1,6 @@
 ---
 name: repo-publish
-description: Use when editing a repository, preparing a handoff, pushing to main, merging work or opening a pull request.
+description: Use when editing a repository, committing, pushing to main, preparing a handoff, checking for unpushed work before a wait or exit, merging or opening a pull request.
 ---
 
 # Publish verified work to main

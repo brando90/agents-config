@@ -1,6 +1,6 @@
 ---
 name: shared-state
-description: Use when starting a session or task, reading or writing agent-sync priorities, state or log, or answering another assistant's request.
+description: Use when starting a session or task, reading or updating agent-sync, closing a request, recovering missing records or handing work to another agent.
 ---
 
 # Read shared state first, log once at the end
