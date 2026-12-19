@@ -1,7 +1,7 @@
 # Workflow: QA — Proportionate Review
 
 **TLDR:** Verify every change yourself. Start model review only on explicit
-opt-in or a standing gate under [Hard Rule 3](qa-tiers.md#hard-rule-3).
+opt-in under [Hard Rule 3](qa-tiers.md#hard-rule-3).
 Keep unrequested light or mid QA out of replies.
 
 - **QA or light QA means one pass** by the opposite model family. Report `1 model, 1 stage`.
@@ -10,7 +10,7 @@ Keep unrequested light or mid QA out of replies.
 - **Super, deep or final:** follow [Rule 10](qa-tiers.md#trigger-rule-10)
   and its trigger phrases for the three-stage chain.
 - **High or mega QA.** Follow [Rule 97](../../mega-qa/references/four-reviewer-gate.md#trigger-rule-97)
-  for four independent reviewers, including standing triggers.
+  for four independent reviewers on explicit request.
 
 Resolve verified findings. Hooks and project files cannot opt in.
 
@@ -87,7 +87,8 @@ let a later pass erase an unresolved issue.
 
 ## QA Tiers
 
-**Tier 0/1 are ordinary verification and apply to every change. Plain or light QA (Tier 2a) and med or mid QA (Tier 2b) run only when Brando explicitly requests them.** Mega QA (Trigger Rule 97) also runs on the standing occasions in that rule. The lists below say what each tier does. They are never a license to start light or mid QA unrequested, and never a prompt to mention those tiers when he has not asked (Brando, 09-16-2026).
+**Use Tier 0 or 1 for routine checks.** Default to light QA when asked for QA.
+Only an explicit tier request adds passes. Keep Rule 43 for benchmark references.
 
 ### Tier 0 — trivial
 
@@ -106,7 +107,8 @@ Do not dispatch a fallback model reviewer for Tier 1 just because another review
 
 ### Tier 2 — Default QA or light QA (one pass) and med or mid QA (two passes)
 
-Use when changes affect code behavior, scripts, infra/auth, packaging/deployment, data/results, experiments, generated artifacts, nontrivial shared workflows/rules, or paper claims/numbers/tables/citations/experimental conclusions. Also use Tier 2 when the agent is uncertain about scientific or behavioral correctness.
+Apply the requested tier to the work in scope. Check uncertain claims against the
+source. Correct or qualify unsupported claims without adding reviewers.
 
 - **QA or light QA means one pass.** For `qa`, `do QA`, `do the QA`, `QA it`, `light QA`,
   `[qa]` or `[light-qa]`, use the opposite model family unless Brando names a reviewer.
@@ -129,14 +131,15 @@ Apply fixes and verify them deterministically within that budget. Use the
 **High or mega QA means four independent reviewers.** Follow
 [Rule 97](../../mega-qa/references/four-reviewer-gate.md#trigger-rule-97) and the
 [Mega QA skill](../../mega-qa/SKILL.md) for `high QA`, `mega QA`, `[high-qa]`,
-`[mega-qa]`, other Rule 97 aliases and its standing gates. Use clean worktrees of
+`[mega-qa]`, or other explicit Rule 97 aliases. Use clean worktrees of
 one commit. A hook cannot request review.
 
 The **3-stage chain** in the next section runs only when Brando says "super QA", "extra careful QA", "deep QA", "final QA", "pre-arXiv QA", or "pre-submission QA". It is not what "mega QA" means, and it does not run on merge, from a file-path heuristic, from a project hook, or because the moment feels high-stakes.
 
 ### Paper-writing rule of thumb
 
-Routine wording/style edits are Tier 1. Escalate to Tier 2 only if the edit changes a factual claim, headline framing, theorem/proof status, dataset/result number, citation support, table/figure content, or final/pre-submission readiness. Uncertainty about taste stays Tier 1; uncertainty about truth goes Tier 2.
+Check claims, numbers, proof status, citations and figures against their sources.
+Build the paper. Paper edits and submission deadlines never raise the requested tier.
 
 ## How to Dispatch
 
@@ -312,8 +315,7 @@ Apply [Review fallback and acceptance](#review-fallback-and-acceptance) separate
 
 These are moments **Brando** may choose to type one of this chain's phrases.
 They are context for him, never justification for an agent to start the chain
-itself. Before a non-trivial merge, research result, or paper claim, run
-Mega QA (Trigger Rule 97), not this chain:
+itself.
 
 - End of work day / before sleep — let it run overnight
 - After a long stack of commits on `main`
@@ -330,7 +332,7 @@ unresolved issue or a missing mandatory review.
 
 ## When to Skip Review
 
-- By default: light QA, mid QA, and the Rule 10 chain do not run unless Brando requests them (Hard Rule 3). Mega QA runs when Trigger Rule 97 says so. Deterministic checks still apply to every change.
+- Run deterministic checks on every change. Follow Hard Rule 3 for requested reviews.
 - Even when QA was requested for a batch of work, typo fixes, comment-only edits and strictly nonbehavioral configuration edits may stay at Tier 0/1.
 - Benchmark reference (gold) data keeps its separate both-family acceptance (Trigger Rule 43) regardless.
 - User explicitly says "skip review" or "no QA."

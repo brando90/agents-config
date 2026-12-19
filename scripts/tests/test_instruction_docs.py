@@ -506,6 +506,31 @@ class InstructionDocsTests(unittest.TestCase):
         for tag in ('[light-qa]', '[qa]', '[med-qa]', '[mid-qa]', '[high-qa]', '[mega-qa]'):
             self.assertIn(tag, index)
 
+    def test_plain_qa_stays_light_for_papers_results_and_merges(self):
+        for name in ('AGENTS.md', 'CLAUDE.md', 'INDEX_RULES.md',
+                     'skills/qa-tiers/SKILL.md', 'skills/qa-tiers/references/qa-tiers.md',
+                     'skills/qa-tiers/references/qa-correctness.md',
+                     'skills/mega-qa/references/four-reviewer-gate.md',
+                     'skills/mega-qa/references/procedure.md',
+                     'skills/fork-sync/assets/AGENTS_CLAUDE.md.tmpl',
+                     'skills/fork-sync/assets/merge-to-main.mdc.tmpl'):
+            with self.subTest(name=name):
+                text = ' '.join((checker.ROOT / name).read_text().split())
+                self.assertIn('Default to light QA', text)
+                self.assertNotRegex(text, r'(?i)before (?:a )?non-trivial (?:merge|pull request)|'
+                                          r'standing (?:mega QA|trigger|gate|occasion)')
+        index = (checker.ROOT / 'INDEX_RULES.md').read_text()
+        self.assertIn('| 97 | Explicit high or mega QA |', index)
+        self.assertIn('| 43 | Benchmark references |', index)
+
+    def test_completed_work_needs_no_unsolicited_suggestions(self):
+        for name in ('AGENTS.md', 'CLAUDE.md', 'INDEX_RULES.md', 'skills/reply-format/SKILL.md',
+                     'skills/reply-format/references/reply-format.md'):
+            with self.subTest(name=name):
+                text = (checker.ROOT / name).read_text()
+                self.assertIn('Skip unsolicited suggestions', text)
+                self.assertNotIn('three to six items', text)
+
     def test_qa_tiers_keep_plain_qa_with_light_and_opposite_family(self):
         for name in ('AGENTS.md', 'CLAUDE.md', 'INDEX_RULES.md',
                      'skills/qa-tiers/references/qa-tiers.md', 'skills/qa-tiers/references/qa-correctness.md'):

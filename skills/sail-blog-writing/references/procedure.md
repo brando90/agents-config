@@ -125,8 +125,8 @@ labels and margins, and the one-to-one correspondence between footnotes and
 citations. Include artifact links in both the explainer’s TL;DR and conclusion.
 [Spelling rule](../../reader-clarity/references/reader-clarity.md#trigger-rule-79)
 
-Drafting a post does not itself call for a model review. When a requested tier
-or standing Mega QA occasion applies, follow the [tier definitions](../../qa-tiers/references/qa-tiers.md#hard-rule-3)
+Drafting a post does not itself call for a model review. If Brando requests QA,
+follow the [tier definitions](../../qa-tiers/references/qa-tiers.md#hard-rule-3)
 and [Mega QA rule](../../mega-qa/references/four-reviewer-gate.md#trigger-rule-97). Omit
 review commentary when none was requested.
 

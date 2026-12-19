@@ -9,16 +9,10 @@ whether to merge. [Rule 97](four-reviewer-gate.md#trigger-rule-97)
 
 ## Identify what calls for four reviewers
 
-Brando’s standing instruction of 12-02-2026 covers changes to behavior, results,
-experiments, shared policy, or a paper’s claims, numbers or citations. He can also ask
-explicitly with “high QA,” “mega QA,” “mega^2 QA,” “mega2 QA” or “mega squared QA,” or set the
-corresponding tag or flag. A hook alone cannot start a review. For typo, comment or
-formatting changes alone, deterministic checks suffice unless he requests review.
-
-Light and mid quality assurance (QA) require their own request. Leave them out of replies
-unless requested. The
-[three-stage review chain](../../qa-tiers/references/qa-tiers.md#trigger-rule-10) has its own
-trigger phrases.
+Use four reviewers only for an explicit [Rule 97 request](four-reviewer-gate.md#trigger-rule-97).
+Default to light QA when asked for QA, including papers, results, policy and merges.
+Follow the [tier definitions](../../qa-tiers/references/qa-tiers.md#hard-rule-3) for
+other requests. A hook cannot start a review.
 
 <a id="reviewers"></a>
 

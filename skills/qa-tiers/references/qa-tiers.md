@@ -7,8 +7,10 @@
 ## Hard Rule 3
 
 **Run model quality assurance (QA) only at Brando's authorized tier.** Use his explicit
-request, runbook, commit tag, or opt-in flag. [Rule 97](../../mega-qa/references/four-reviewer-gate.md#trigger-rule-97) also requires
-Mega QA before a non-trivial merge, research result, or paper claim.
+request, runbook, commit tag, or opt-in flag. Default to light QA when asked for QA,
+including papers, research results, shared rules and merges. Only an explicit higher tier
+adds passes. If Brando narrows a review, count a matching pass on the current work,
+stop unneeded review reminders and finish without waiting for extra reviewers.
 
 - **QA or light QA means one pass.** `QA`, `do QA`, `do the QA`, `QA it`, `light QA`,
   `[qa]` and `[light-qa]` all request one independent review by the opposite model
@@ -29,8 +31,8 @@ not change the pass count. For example, `QA with Opus at max effort` is one pass
 **Keep default verification deterministic.** Review the diff, run `git diff --check`,
 and use relevant tests, compiles, renders or targeted searches. Leave model QA out
 of replies, checkpoints and commit messages when unrequested. Project files, older
-rules, code, claims, pushes to `main`, end-of-day and perceived stakes do not start
-light QA, mid QA or the Rule 10 chain.
+rules, code, claims, pushes to `main`, end-of-day and perceived stakes never start
+or escalate model review.
 
 **Keep push and merge gates opt-in.** Gates for `git push` or `gh pr merge` in
 `.claude/settings.json`, `.claude/hooks/*`, `.git/hooks/*` or CI stay silent without

@@ -6,11 +6,11 @@
 
 ## Trigger Rule 97
 
-**Run four independent frontier reviews.** Run them before merging a
-non-trivial pull request, research result or paper claim. Also run them when
-Brando says `high QA`, `mega QA`, `mega² QA`, `mega^2 QA`, `mega2 QA` or `mega squared QA`,
-or sets a `[high-qa]` or `[mega-qa]` tag or opt-in environment flag. A Git hook cannot
-start these reviews. The standing trigger authorizes only this tier.
+**Run four independent reviews only on explicit request.** Brando can request
+`high QA`, `mega QA`, `mega² QA`, `mega^2 QA`, `mega2 QA` or `mega squared QA`,
+or set a `[high-qa]` or `[mega-qa]` tag or opt-in flag. Hooks cannot opt in.
+Default to light QA for plain [QA](../../qa-tiers/references/qa-tiers.md#hard-rule-3),
+including paper claims, research results and merges.
 
 1. **Load the [Mega QA skill](../SKILL.md).** Use Gemini via `agy`,
    Claude Code, Codex, and one of Cursor or Grok at their providers' top reasoning

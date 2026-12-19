@@ -5,6 +5,8 @@ description: Use when Brando asks for QA at any tier, including super-careful, f
 
 # Run QA at the tier Brando named
 
+**Default to light QA when asked for QA.** This includes papers, results, shared rules and merges. Increase the tier only on explicit request. If Brando narrows the tier, reuse a matching review of the current work and cancel unneeded review reminders. Keep the separate benchmark reference check below.
+
 **Before any model review,** find the tier in Brando's request, runbook, commit tag or opt-in flag, and match the full phrase before bare `QA`. A model or effort setting never changes the pass count: `QA with Opus at max effort` is one pass.
 
 - **`QA`, `do QA`, `do the QA`, `QA it`, `light QA`, `[qa]`, `[light-qa]`:** one review by the opposite model family (Claude reviews Codex, Codex reviews Claude). Honor a reviewer Brando names. Apply verified fixes, check them deterministically and stop. Report `1 model, 1 stage`. Add no second review.
@@ -14,7 +16,7 @@ description: Use when Brando asks for QA at any tier, including super-careful, f
 
 ## Otherwise verify deterministically
 
-Review the diff and run `git diff --check` and the relevant tests, compiles, renders or searches. Leave model QA out of replies, checkpoints and commit messages. Project files, older rules, code, claims, pushes to `main`, end-of-day and perceived stakes never start light QA, med QA or the three-stage chain. Push or merge gates (`.claude/settings.json`, `.claude/hooks/*`, `.git/hooks/*`, CI) stay silent unless Brando sets `<PROJ>_LIGHT_QA=1`, `<PROJ>_MID_QA=1`, `<PROJ>_MEGA_QA=1` or a tier commit tag. Fix a hook that blocks pushes by default.
+Review the diff and run `git diff --check` and the relevant tests, compiles, renders or searches. Leave model QA out of replies, checkpoints and commit messages. Project files, older rules, code, claims, pushes to `main`, end-of-day and perceived stakes never start or escalate model review. Push or merge gates (`.claude/settings.json`, `.claude/hooks/*`, `.git/hooks/*`, CI) stay silent unless Brando sets `<PROJ>_LIGHT_QA=1`, `<PROJ>_MID_QA=1`, `<PROJ>_MEGA_QA=1` or a tier commit tag. Fix a hook that blocks pushes by default.
 
 ## Run the reviewers
 

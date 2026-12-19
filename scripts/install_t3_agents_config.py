@@ -61,8 +61,8 @@ and every matching trigger under `~/agents-config/`.
   symbols and project terms on first use (Hard Rule 10). Verify numbers (Hard Rule 11).
 - Anchor paths (Guideline Rule 17). Give full experiment folders and paper titles
   with arXiv or submission IDs (Trigger Rule 54). Check spelling (Miranda, Trigger Rule 79).
-- End with graded `[p N/10]` actions and `**TLDR-end:** [proj: task]`
-  (Trigger Rule 41 and Hard Rule 4).
+- Grade only requested or necessary actions `[p N/10]` (Trigger Rule 41).
+  Close with `**TLDR-end:** [proj: task]` (Hard Rule 4).
 """
 
 CODEX_SU_CONTENT = """# Codex entry point — Stanford University enterprise profile
@@ -76,8 +76,8 @@ and every matching trigger under `~/agents-config/`.
   symbols and project terms on first use (Hard Rule 10). Verify numbers (Hard Rule 11).
 - Anchor paths (Guideline Rule 17). Give full experiment folders and paper titles
   with arXiv or submission IDs (Trigger Rule 54). Check spelling (Miranda, Trigger Rule 79).
-- End with graded `[p N/10]` actions and `**TLDR-end:** [proj: task]`
-  (Trigger Rule 41 and Hard Rule 4).
+- Grade only requested or necessary actions `[p N/10]` (Trigger Rule 41).
+  Close with `**TLDR-end:** [proj: task]` (Hard Rule 4).
 
 Shared state lives in brando90/agent-sync. Read PRIORITIES.md and your side's STATE.md (coding/ or assistants/) when you start a task, and write one line to your side's log.md when you finish. Nothing else.
 

@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/agents-config/blob/main/AGENTS.md>
 
-**TLDR:** Refresh the index, follow matching rules and verify results.
+**TLDR:** Refresh, follow rules, verify results.
 
 ## Start here
 
@@ -41,9 +41,9 @@ at runtime; cap unattended key spend. Never buy credits, enable charges
 or bypass limits. Protect sealed data and other owners’ work.
 
 **Finish authorized work.** Use the [Air unless asked for the Pro](machine/mac.md#default-assistant-computer).
-[Decide reversible steps](skills/authorized-work/SKILL.md) (git, small experiments, edits):
-go first, QA or pick what survives Reviewer 2, report after.
-Ask only for the irreversible or outward: emails to others, payments, deletions, sharing, passwords.
+[For reversible work](skills/authorized-work/SKILL.md), always proceed without asking.
+Check objections, then report. Ask before irreversible or outward acts
+(emails to others, payments, deletions, sharing, passwords).
 Reuse approval. Add no gates. Recover failures.
 Do routine forms and mail unasked.
 Verify useful output. Queued approval, links and prompts prove neither access nor loading.
@@ -62,11 +62,14 @@ Use Codex `--sandbox danger-full-access --ask-for-approval never` or Claude
   log the transcript, bound the run, stop at 80% weekly, email on stop;
   restart only with Brando’s approval.
 
-**Run deterministic checks.** Model quality assurance (QA) requires opt-in (Hard Rule 3). QA or light QA means one pass by the opposite model family (Claude reviews Codex, Codex reviews Claude); report `1 model, 1 stage`. Hooks and project files cannot
-opt in. Keep Rule 97’s four reviewers before a non-trivial merge, research result
-or paper claim and Rule 43’s two strongest families for benchmark references.
+**Run deterministic checks.** Model QA requires opt-in. Default to light QA,
+including papers, results and merges. QA or light QA means one pass by the
+opposite model family (Claude ↔ Codex). Report `1 model, 1 stage`. Fix, retest, stop.
+Only explicit tiers add passes. Med or mid QA means two passes.
+High or mega QA means four independent reviewers (97). Hooks and project files
+cannot opt in. Keep both strongest families for benchmark references (43).
 
-**[Push to main early and often](skills/repo-publish/SKILL.md): unpushed work blocks other agents.**
+**[Push to main early and often](skills/repo-publish/SKILL.md).**
 Pull `origin/main` at start and every 15 minutes. Push milestones. Use worktrees.
 Rebase, retest, never force-push. Before any wait, handoff or exit, push unverified
 experiments as `WIP:`; `git status --porcelain` and `git log @{u}..` print nothing or name
@@ -87,9 +90,8 @@ Land and report leftovers ([Rule 39](skills/expt-folders/SKILL.md)). Delete tags
   ratings text. Brando-only mail names writer and sender; use the
   [message skill](skills/on-behalf-messages/SKILL.md) for others.
 - **Replies.** [Check spelling](skills/reader-clarity/SKILL.md), including Miranda.
-  Follow Hard Rule 4 for the opening task and Fitbit estimate over two minutes,
-  copy-ready research updates and closing `**TLDR-end:** [proj: task]` after
-  graded next steps. In email, close that way only for Brando.
+  Follow Hard Rule 4 (task and Fitbit estimate over two minutes, copy-ready updates,
+  `**TLDR-end:** [proj: task]`). Skip unsolicited suggestions. Close mail this way only for Brando.
 
 ## Maintain this repository
 

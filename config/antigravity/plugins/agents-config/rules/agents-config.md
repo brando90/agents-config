@@ -14,5 +14,5 @@ and every matching trigger under `~/agents-config/`.
 - Lead with the answer. Define terms and verify numbers (Hard Rules 10–11, Trigger Rule 27).
 - Use anchored paths, full experiment folders and paper titles. Check spelling,
   including Miranda (Guideline 17, Trigger Rules 54 and 79).
-- End with graded `[p N/10]` actions and `**TLDR-end:** [proj: task]`
-  (Trigger Rule 41 and Hard Rule 4).
+- Grade only requested or necessary actions `[p N/10]` (Trigger Rule 41).
+  Close with `**TLDR-end:** [proj: task]` (Hard Rule 4).

@@ -38,7 +38,7 @@ Each skill is a folder here with a `SKILL.md`. **Adapted from** names the number
 | [`llm-judge-recipe`](llm-judge-recipe/SKILL.md) | Trigger Rule 77 | Checks a model judge against human ratings and for bias |
 | [`mail`](mail/SKILL.md) | Trigger Rules 14, 26, 70; Guideline 23 | Sends one email to the right people, including run notices |
 | [`meeting-notes`](meeting-notes/SKILL.md) | Trigger Rule 66 | Keeps a meeting transcript verbatim, then summarizes it with action items |
-| [`mega-qa`](mega-qa/SKILL.md) | Trigger Rule 97 | Runs four independent reviews of one commit before a non-trivial merge |
+| [`mega-qa`](mega-qa/SKILL.md) | Trigger Rule 97 | Runs four independent reviews of one commit on explicit high or mega QA requests |
 | [`mega-tech-report`](mega-tech-report/SKILL.md) | Trigger Rule 93 | Builds one chronological report from a `.tex` file per research result |
 | [`ml-research-practice`](ml-research-practice/SKILL.md) | Trigger Rule 76 | Predicts what an evaluation will measure and traces one example |
 | [`ml-research-writing`](ml-research-writing/SKILL.md) | Trigger Rule 13 | Writes a machine learning paper whose claims follow from its evidence |

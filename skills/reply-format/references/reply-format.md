@@ -35,9 +35,8 @@ sub-step result. Never open with `**TLDR-start:**` or another TLDR label
   runs. If the run exceeds N + E, say so in the next message and give a
   revised estimate. Record predicted versus actual time in the final message
   or `results.md` (Rules 37/44).
-- **Grade next steps.** Put Rule 41's `[p N/10]` list in descending order
-  immediately before the closing summary in substantive replies. Execute
-  9s and 10s per Rule 74. Skip it for a one-line answer with no follow-up.
+- **Skip unsolicited suggestions.** Only list requested next steps or actions needed
+  to finish. Rank them per Rule 41 and act on authorized 9s and 10s per Rule 74.
 - **Open substantial research updates with a copy-ready status sentence.**
   Include the experiment, essential setup and latest verified result or
   pending status. Aim for one rendered line, two at most. Leave secondary
@@ -128,7 +127,7 @@ sign-off and signature. Keep ordinary clarification and diagnosis in chat.
 
 **Grade and order every proposed next step.** Apply when presenting Brando
 with tasks, options, follow-ups, open items or quality assurance findings
-you are handing back, and when closing a substantive reply. Assess what
+you are handing back. Assess what
 slips, what the step unblocks, its relative cost and your confidence.
 Score what matters next and give the deciding reason in one sentence per
 item. Start each with `[p N/10]` (predicted priority), highest first, cheaper
@@ -148,9 +147,9 @@ across replies.
 - **3–5** Worth doing, with no dependency yet.
 - **1–2** Close, archive or drop.
 
-**Close with three to six items before `TLDR-end`.** Omit the list only
-for a one-line acknowledgment or when no action remains. Never invent
-work to fill it. Put the priority tag before Rule 36's model and effort
+**Include only requested or necessary next steps.** When the task is complete,
+report the result and stop. For remaining work, surface real blockers and decisions
+Brando must make. Put the priority tag before Rule 36's model and effort
 recommendation. Example:
 `[p 8/10] experiment 76 judge selection, because the paper's headline metric depends on it -- Claude Code Fable 5.1 max`.
 
@@ -158,8 +157,7 @@ recommendation. Example:
 
 **Grade next steps out of 10 and complete the 9s and 10s in the same turn.**
 
-_Trigger: suggesting next steps, options or follow-ups to Brando, including each
-substantive coordinator report._
+_Trigger: presenting requested or necessary next steps to Brando._
 
 Grade how clearly each action is right and worth doing now. Act without asking on
 every 9/10 or higher and report what you completed. List remaining items in descending

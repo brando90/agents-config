@@ -155,10 +155,9 @@ line (plus update `coding/STATE.md` if state changed) at task end.
   (or `.venv/bin/python -m pytest -q`) when tests exist, `ruff check .` (when Python
   files change), `cmp -s CLAUDE.md AGENTS.md`, link resolution on edited Markdown
   docs, and `git diff --check`.
-- **Model-reviewer QA (Hard Rule 3):** Run Light QA (one fresh-context cross-agent
-  diff review) or Mid QA (two stages) only when Brando asks. Mega QA is agents-config
-  Trigger Rule 97: four independent frontier reviewers before a non-trivial merge,
-  result, or paper claim, and when he says mega QA.
+- **Model QA requires opt-in (Hard Rule 3).** Default to light QA when asked for QA,
+  including merges, results and papers. Use one opposite-family pass. Only explicit
+  tiers add passes. Mid QA uses two. High or mega QA uses four reviewers (Rule 97).
 - **SNAP / cluster GPUs:** Follow `~/agents-config/machine/snap.md`, kill zombie processes,
   and verify GPUs are freed (`nvidia-smi`) after completion.
 

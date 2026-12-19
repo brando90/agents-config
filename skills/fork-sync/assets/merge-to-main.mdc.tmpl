@@ -25,6 +25,6 @@ When writing agent rules, follow the [pcattori authoring guide](https://github.c
 - Run mandatory deterministic checks before pushing: `python -m pytest -q` (if tests
   exist), `ruff check .` (when Python changes), `cmp -s CLAUDE.md AGENTS.md`, link
   resolution on edited Markdown files, and `git diff --check`.
-- Light QA and Mid QA are explicit opt-in only per `agents-config` Hard Rule 3. Mega
-  QA is Trigger Rule 97 (four independent reviewers) before a non-trivial merge, result,
-  or paper claim, and when Brando says mega QA.
+- **Model QA requires opt-in (Hard Rule 3).** Default to light QA when asked for QA,
+  including merges, results and papers. Use one opposite-family pass. Only explicit
+  tiers add passes. Mid QA uses two. High or mega QA uses four reviewers (Rule 97).

@@ -44,9 +44,8 @@ or renaming an experiment in any repo.
      any branch with an active owner ([Rule 19](../../repo-leftovers/references/leftovers.md#trigger-rule-19): live
      processes, open worktrees, scheduled consumers). Record when to revisit it. List
      other people's pull requests and leave them open. Get Brando's yes before merging
-     a change to benchmark data, golds or scored results. Finish the reviews that
-     [Rule 43](../../qa-tiers/references/qa-tiers.md#trigger-rule-43) and
-     [Rule 97](../../mega-qa/references/four-reviewer-gate.md#trigger-rule-97) require before the merge.
+     a change to benchmark data, golds or scored results. Finish any requested reviews before the merge.
+     Keep [Rule 43](../../qa-tiers/references/qa-tiers.md#trigger-rule-43) for benchmark references.
   2. Merge it into `main` with a merge commit that names the branch and its tip SHA.
      Land a chain of branches as its tip only. If two experiment numbers collide,
      keep the number already on `main`, move the incoming folder to the next free

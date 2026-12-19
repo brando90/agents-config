@@ -28,9 +28,9 @@
 
 2. **Push to main early and often: unpushed work lives on one machine and blocks other agents.** Pull `origin/main` (source of truth) at start and every 15 minutes. Push milestones at once, unverified as `WIP:` in their experiment folder. Isolate concurrent edits. Rebase (merge commits: merge), resolve and retest; never force-push. Before waiting on a person, handoff or exit, `git status --porcelain` and `git log @{u}..` print nothing in touched repos, or name what can't go; verify remote files. Skill: `repo-publish`.
 
-3. **Run deterministic checks.** Model quality assurance (QA) requires Brando’s request, runbook, flag or tag. QA or light QA (`[qa]`, `[light-qa]`) means one pass by the opposite model family. Med or mid QA (`[med-qa]`, `[mid-qa]`) means two passes. High or mega QA (`[high-qa]`, `[mega-qa]`) means four independent reviewers. Hooks and project files cannot opt in. Keep gates 43 and 97. Skill: `qa-tiers`.
+3. **Run deterministic checks.** Model quality assurance (QA) requires Brando’s request, runbook, flag or tag. QA or light QA (`[qa]`, `[light-qa]`) means one pass by the opposite model family. Med or mid QA (`[med-qa]`, `[mid-qa]`) means two passes. High or mega QA (`[high-qa]`, `[mega-qa]`) means four independent reviewers. Hooks and project files cannot opt in. Default to light QA even for papers, results and merges. Preserve Rule 43. Skill: `qa-tiers`.
 
-4. **Format replies.** Over two minutes, open once with task and Fitbit estimate. Open research updates with copy-ready text. End substantive replies with ranked actions (41), then `**TLDR-end:** [proj: task]`. Never open with a summary label. Skill: `reply-format`.
+4. **Format replies.** Over two minutes, open once with task and Fitbit estimate. Open research updates with copy-ready text. Skip unsolicited suggestions. Rank needed actions (41). Close with `**TLDR-end:** [proj: task]`. Never open with a summary label. Skill: `reply-format`.
 
 5. **Don’t stall.** Decide reversible steps (57) and go first. Reuse approval. Launch vb, vb-priv, corr vs ce and anarres without another go. Use `round-robin` to capacity, then fail over. Stop only for cost or missing credentials. Skill: `compute-launch`.
 
@@ -88,7 +88,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 38 | SNAP connection or launch | `snap-access`: Check the official gateway before Cisco or Duo. Automatic reconnect is allowed. Respect the shared five-host cooldown and run health checks. |
 | 39 | Starting, continuing or finishing experiments, or finding leftover branches or pull requests | `expt-folders`: Use numbered folders on `main`, never branches. Land leftovers, delete only after proof, keep every tag. Preserve evidence and index the work. |
 | 40 | Committing slides | `slides-commit`: Verify required exports and hash manifest. |
-| 41 | Substantive replies | `reply-format`: Rank next steps `[p N/10]` and act on authorized 9s and 10s. |
+| 41 | Necessary or requested next steps | `reply-format`: Rank next steps `[p N/10]` and act on authorized 9s and 10s. |
 | 42 | Dispatch beyond short lookups | `worker-dispatch`: Name and verify sessions, isolate work, monitor and clean up. |
 | 43 | Benchmark references | `qa-tiers`: Require strongest Claude and Codex acceptance for every change. |
 | 44 | Long work, limits or experiment exit | `worker-recovery`: Save a dated, resumable checkpoint with verified continuation. |
@@ -104,7 +104,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 54 | Experiments or paper numbers | `doc-conventions`: Give full folder names and paper titles. |
 | 55 | Compute jobs | `compute-launch`: Prefer remote hosts, else bounded local CPU. Verify execution. |
 | 56 | New day, planning or pasted tasks | `weekly-notes`: Check weekly notes. Edit additively only on request. |
-| 57 | Uncertainty or approvals | `authorized-work`: Reversible (git, small experiments, edits): go first, QA or pick what survives Reviewer 2, report after. Ask only for irreversible or outward acts (emails, payments, deletions, sharing, passwords). |
+| 57 | Uncertainty or approvals | `authorized-work`: For reversible work, always proceed without asking. Check objections. Ask before irreversible or outward acts. |
 | 58 | Capacity or tool failure | `worker-recovery`: Checkpoint and verify continuation on an eligible route. |
 | 59 | Mac freezes or Chrome zombies | `devices`: Diagnose and repair the parent process. |
 | 60 | Technical teaching | `technical-explainer-style`: Use the explainer guide. |
@@ -144,7 +144,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 94 | Adding, copying or moving events | `google-workspace`: Include Brando’s required guest addresses. Add others only on request. |
 | 95 | Saving, receiving or looking for files for Brando | `google-workspace`: Use Agent Sync (human-readable) on Drive. Put only the link in agent-sync. Search both before reporting it missing. |
 | 96 | Websites | `web-access`: Try a connector first, then the agent browser. Close personal tabs you opened. |
-| 97 | High or mega QA or non-trivial merge, research result or paper claim | `mega-qa`: Run four independent top-tier reviews. |
+| 97 | Explicit high or mega QA | `mega-qa`: Run four independent top-tier reviews. |
 | 98 | Training, fine-tuning or tuning against an evaluation | `ml-training-recipe`: Load it first. |
 
 ## Guidelines (best practices)
