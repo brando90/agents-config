@@ -146,6 +146,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 96 | Websites | `web-access`: Try a connector first, then the agent browser. Close personal tabs you opened. |
 | 97 | Explicit high or mega QA | `mega-qa`: Run four independent top-tier reviews. |
 | 98 | Training, fine-tuning or tuning against an evaluation | `ml-training-recipe`: Load it first. |
+| 99 | Payment, bill, fine, citation, refund or time-sensitive personal request | `time-sensitive-requests`: Never drop payments. Extract it immediately, open the request file, check double-pay safety, act to approval or escalate the blocker, and log the confirmation. |
 
 ## Guidelines (best practices)
 

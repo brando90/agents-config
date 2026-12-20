@@ -75,6 +75,7 @@ Each skill is a folder here with a `SKILL.md`. **Adapted from** names the number
 | [`slides-commit`](slides-commit/SKILL.md) | Trigger Rule 40 | Commits each slide deck with regenerated PDF and Markdown siblings |
 | [`snap-access`](snap-access/SKILL.md) | Trigger Rules 38, 78 | Reaches SNAP hosts and submits Slurm jobs |
 | [`technical-explainer-style`](technical-explainer-style/SKILL.md) | Trigger Rule 60 | Explains a technical idea through claims, definitions and examples |
+| [`time-sensitive-requests`](time-sensitive-requests/SKILL.md) | Trigger Rule 99 | Extracts and finishes a payment, bill, fine, citation, refund or other time-sensitive personal request |
 | [`valkyrie`](valkyrie/SKILL.md) |  | Sets up and diagnoses Vals Valkyrie, its benchmark services and its model gateway |
 | [`verdict-evidence`](verdict-evidence/SKILL.md) | Hard Rule 11; Trigger Rule 47 | Shows the measurements behind every verdict, comparison or result |
 | [`veribench-runs`](veribench-runs/SKILL.md) | Trigger Rules 82, 84; Guideline 25 | Labels every VeriBench number with its release |
