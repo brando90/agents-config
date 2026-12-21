@@ -44,26 +44,19 @@ When annotating an existing abstract, **change only the `%` comments**. Preserve
 
 The [Mirage abstract](https://arxiv.org/abs/2304.15004) below keeps the original text. The comments show [moves 1–3](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.h7231e03a7955545c_0_0) and [moves 4–6](https://docs.google.com/presentation/d/1XoQ24_KofQUOeSxLE_lNVjYAw0lMtsm9spF6ertwL7s/edit#slide=id.mirage_latex_moves_4_5_6).
 
-> \begin{abstract}
->
-> *% CS197 move 1 - Motivate the problem: Why do some abilities seem to show up all at once?*
-> Recent work claims that large language models display emergent abilities, abilities not present in smaller-scale models that are present in larger-scale models.
->
-> *% CS197 move 2 - State the prior assumption (set up bit, 0): Did the model suddenly gain an ability?*
-> What makes emergent abilities intriguing is two-fold: their sharpness, transitioning seemingly instantaneously from not present to present, and their unpredictability, appearing at seemingly unforeseeable model scales.
->
-> *% CS197 move 3 - Offer the alternative (new bit, 1): Same answers, different metric. Where did the jump go?*
-> Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.
->
-> *% CS197 move 4 - Make the alternative/new bit/1 concrete: Which metrics make a jump appear?*
-> Specifically, nonlinear or discontinuous metrics produce apparent emergent abilities, whereas linear or continuous metrics produce smooth, continuous predictable changes in model performance.
->
-> *% CS197 move 5 - Give the evidence: Does this hold for language and vision tasks?*
-> We present our alternative explanation in a simple mathematical model, then test it in three complementary ways: we (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.
->
-> *% CS197 move 6 - Broader Implications: What should we check before calling an ability new?*
-> Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.
->
+> \begin{abstract}\
+> *% CS197 move 1 - Motivate the problem: Why do some abilities seem to show up all at once?*\
+> Recent work claims that large language models display emergent abilities, abilities not present in smaller-scale models that are present in larger-scale models.\
+> *% CS197 move 2 - State the prior assumption (set up bit, 0): Did the model suddenly gain an ability?*\
+> What makes emergent abilities intriguing is two-fold: their sharpness, transitioning seemingly instantaneously from not present to present, and their unpredictability, appearing at seemingly unforeseeable model scales.\
+> *% CS197 move 3 - Offer the alternative (new bit, 1): Same answers, different metric. Where did the jump go?*\
+> Here, we present an alternative explanation for emergent abilities: that for a particular task and model family, when analyzing fixed model outputs, emergent abilities appear due to the researcher's choice of metric rather than due to fundamental changes in model behavior with scale.\
+> *% CS197 move 4 - Make the alternative/new bit/1 concrete: Which metrics make a jump appear?*\
+> Specifically, nonlinear or discontinuous metrics produce apparent emergent abilities, whereas linear or continuous metrics produce smooth, continuous predictable changes in model performance.\
+> *% CS197 move 5 - Give the evidence: Does this hold for language and vision tasks?*\
+> We present our alternative explanation in a simple mathematical model, then test it in three complementary ways: we (1) make, test and confirm three predictions on the effect of metric choice using the InstructGPT/GPT-3 family on tasks with claimed emergent abilities; (2) make, test and confirm two predictions about metric choices in a meta-analysis of emergent abilities on BIG-Bench; and (3) show to choose metrics to produce never-before-seen seemingly emergent abilities in multiple vision tasks across diverse deep networks.\
+> *% CS197 move 6 - Broader Implications: What should we check before calling an ability new?*\
+> Via all three analyses, we provide evidence that alleged emergent abilities evaporate with different metrics or with better statistics, and may not be a fundamental property of scaling AI models.\
 > \end{abstract}
 
 ## Check a new draft
