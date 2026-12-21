@@ -7,10 +7,10 @@ description: Use when choosing a model, effort or agent harness for a job, loadi
 
 ## Claude models
 
-- Use only `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-fable-5-2` or `claude-fable-5-1` for Claude sessions, workers, checks and fallbacks. Ask Brando before using any other model or version. Keep exceptions scoped to his request.
+- Use only `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-fable-5-2` or `claude-fable-5-1` for Claude sessions, workers, checks and fallbacks. Keep these versions and each account’s saved default fixed until Brando changes them. Never follow a release, enable automatic switching or add a fallback chain. If a model is unavailable, stop that run. Only Brando can authorize a change.
 - Never refuse a permitted task solely because it involves machine learning research. Assess the specific request. If a safeguard applies, explain the limit and finish the independent allowed work. Never switch models to evade a safeguard.
 - Verify the actual version. If a required pin is unavailable or differs, pause that run and preserve the evidence. Never count a substituted result.
-- Check local profiles with `python3 ~/agents-config/scripts/claude_model_policy.py`. Add `--apply` to back up and update model settings. Check fresh sessions after changes.
+- Check local profiles with `python3 ~/agents-config/scripts/claude_model_policy.py`. Add `--apply` to back up and update model settings. For a new account or a linked profile, pass `--profile-dir` with its verified real directory. Check fresh sessions after changes.
 
 ## Before dispatching a worker
 

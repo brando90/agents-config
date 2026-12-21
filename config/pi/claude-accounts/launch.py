@@ -38,7 +38,9 @@ def transport_args(args):
     allowed = policy["availableModels"]
     for n, arg in enumerate(args):
         flag, sep, value = arg.partition("=")
-        if flag in ("--model", "--fallback-model"):
+        if flag == "--fallback-model":
+            raise ValueError("Automatic Claude model fallback is disabled")
+        if flag == "--model":
             if not sep:
                 value = args[n + 1] if n + 1 < len(args) else ""
             if value.removesuffix("[1m]") not in allowed:
@@ -46,6 +48,8 @@ def transport_args(args):
     if '--settings' in args:
         i = args.index('--settings') + 1
         settings = json.loads(args[i])
+        if settings.get("fallbackModel") or settings.get("modelOverrides"):
+            raise ValueError("Automatic Claude model fallback and overrides are disabled")
         # This transport disables user settings. Pass only the model policy.
         settings.update(availableModels=allowed, switchModelsOnFlag=False)
         settings.setdefault('env', {}).update(policy['env'])

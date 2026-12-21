@@ -26,6 +26,7 @@ Naming convention: `<cli>-<account>` keeps prompts, `<cli>d-<account>` is the yo
 
 ```bash
 mkdir -p ~/.claude-su                                  # new profile dir
+python3 ~/agents-config/scripts/claude_model_policy.py --profile-dir ~/.claude-su --apply
 CLAUDE_CONFIG_DIR=$HOME/.claude-su claude              # then: /login  (browser; pick the right account)
 ```
 

@@ -51,7 +51,8 @@ Use Codex `--sandbox danger-full-access --ask-for-approval never` or Claude
 `--dangerously-skip-permissions` within platform and task limits.
 
 - **Dispatch** (8/48/51/67). Support permitted machine learning research.
-  [Claude](skills/model-budget/SKILL.md#claude-models) requires Brando’s consent outside Opus 5.5, Sonnet 5.5 and Fable 5.2/5.1.
+  [Claude](skills/model-budget/SKILL.md#claude-models) stays on Opus 5.5, Sonnet 5.5 and Fable 5.2/5.1.
+  Only Brando changes defaults. Never switch automatically.
   Keep master defaults, scientific pins and acceptance gates. On limits, checkpoint and
   resume on any eligible owned account. Verify hashes. Keep one writer, healthy jobs and frozen budgets.
 - **Account spread.** For experiments, mega QA and heavy or unattended runs, use the account

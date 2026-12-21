@@ -32,9 +32,12 @@ For a new Mac, use the [setup prompt and interaction checklist](new-mac-setup.md
 # Clone agents-config if not present
 git clone git@github.com:brando90/agents-config.git ~/agents-config 2>/dev/null || true
 
-# Symlink Claude Code settings (model=claude-fable-5-1, effortLevel=max)
+# Keep Claude Code defaults in each account so a repository refresh cannot change them.
 mkdir -p ~/.claude
-ln -sf ~/agents-config/claude-code-settings.json ~/.claude/settings.json
+if [ ! -e ~/.claude/settings.json ] && [ ! -L ~/.claude/settings.json ]; then
+  cp ~/agents-config/claude-code-settings.json ~/.claude/settings.json
+fi
+python3 ~/agents-config/scripts/claude_model_policy.py --apply
 
 # Install the canonical Claude and Codex instruction entry points.
 ln -sf ~/agents-config/CLAUDE.md ~/CLAUDE.md

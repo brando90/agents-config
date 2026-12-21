@@ -37,7 +37,9 @@ class AccountsTest(unittest.TestCase):
         policy = json.loads(args[1])
         self.assertIs(policy["switchModelsOnFlag"], False)
         self.assertEqual(len(policy["availableModels"]), 4)
-        for bad in (["--model", "claude-haiku-4-5"], ["--fallback-model=claude-sonnet-5"]):
+        for bad in (["--model", "claude-haiku-4-5"], ["--fallback-model=claude-sonnet-5"],
+                    ["--fallback-model", "claude-fable-5-1"],
+                    ["--settings", '{"fallbackModel":"claude-opus-5-5"}']):
             with self.assertRaises(ValueError):
                 launch.transport_args(bad)
 

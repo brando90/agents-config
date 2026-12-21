@@ -41,8 +41,9 @@ fi
 "$runtime/claude" --version
 profile="$node_home/.claude-personal-node"
 if [ ! -e "$profile/settings.json" ]; then
-  printf '%s\n' '{"model":"claude-fable-5-1","modelSettings":{"claude-fable-5-1":{"effortLevel":"max"}},"skipDangerousModePermissionPrompt":true,"availableModels":["claude-opus-5-5","claude-sonnet-5-5","claude-fable-5-2","claude-fable-5-1"],"switchModelsOnFlag":false,"env":{"ANTHROPIC_DEFAULT_OPUS_MODEL":"claude-opus-5-5","ANTHROPIC_DEFAULT_SONNET_MODEL":"claude-sonnet-5-5","ANTHROPIC_DEFAULT_FABLE_MODEL":"claude-fable-5-1","ANTHROPIC_DEFAULT_HAIKU_MODEL":"claude-sonnet-5-5","CLAUDE_CODE_DISABLE_MODEL_ACCESS_FALLBACK":"1","ANTHROPIC_DEFAULT_MODEL":"claude-fable-5-1"}}' > "$profile/settings.json"
+  printf '%s\n' '{"model":"claude-fable-5-1","modelSettings":{"claude-fable-5-1":{"effortLevel":"max"}},"skipDangerousModePermissionPrompt":true}' > "$profile/settings.json"
 fi
+python3 "$HOME/agents-config/scripts/claude_model_policy.py" --profile-dir "$profile" --apply
 if [ ! -e "$profile/.claude.json" ]; then
   printf '%s\n' '{"hasCompletedOnboarding":true,"theme":"dark"}' > "$profile/.claude.json"
 fi

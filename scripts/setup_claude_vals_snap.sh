@@ -48,9 +48,6 @@ write_if_needed() {  # $1=path, stdin=content
 write_if_needed "$VALS_DIR/settings.json" <<'EOF'
 {
   "model": "claude-opus-5-5[1m]",
-  "availableModels": ["claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-fable-5-1"],
-  "switchModelsOnFlag": false,
-  "env": {"ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5", "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-5", "ANTHROPIC_DEFAULT_FABLE_MODEL": "claude-fable-5-1", "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-sonnet-5-5", "CLAUDE_CODE_DISABLE_MODEL_ACCESS_FALLBACK": "1", "ANTHROPIC_DEFAULT_MODEL": "claude-opus-5-5[1m]"},
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "xhigh"
@@ -76,6 +73,7 @@ write_if_needed "$VALS_DIR/settings.json" <<'EOF'
   }
 }
 EOF
+python3 "$HOME/agents-config/scripts/claude_model_policy.py" --profile-dir "$VALS_DIR" --apply
 
 write_if_needed "$VALS_DIR/CLAUDE.md" <<'EOF'
 This profile is for Vals AI work, kept separate from the personal Claude Code login.
