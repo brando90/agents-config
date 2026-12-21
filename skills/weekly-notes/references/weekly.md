@@ -63,5 +63,5 @@ team”. Ordinary status replies follow their usual format.
 4. **Publish and return both forms.** Commit and push the folder (Rule 8). Mirror
    knowledge into the relevant Google document or deck under
    [Rule 16](../../doc-conventions/references/documents.md#trigger-rule-16) and preserve Brando's task-list text under
-   Rule 56. The repo folder is canonical. Open the reply with Hard Rule 4's copy-ready
+   Rule 56. The repo folder is canonical. Lead the answer body with Hard Rule 4's copy-ready
    weekly status sentence, include the clickable folder path and paste all of Part 1.

@@ -34,6 +34,21 @@ AUTHORING_RULE = (
     "docs/instruction-audit/README.md#write-agent-instructions)."
 )
 
+CHAT_OPEN = (
+    "- Per prompt, open once before tools with `**TLDR-start:** [proj: task]` and the request.\n"
+    "  No intermediate recaps (Trigger Rule 27)."
+)
+CHAT_CLOSE = "  End only the final message with `**TLDR-end:** [proj: task]` and the outcome (Hard Rule 4)."
+ACTION_RULE = "- Grade only requested or necessary actions `[p N/10]` (Trigger Rule 41)."
+
+CLIENT_RULES = f"""{CHAT_OPEN}
+- Expand acronyms, symbols and project terms on first use (Hard Rule 10). Verify numbers (Hard Rule 11).
+- Anchor paths (Guideline Rule 17). Give full experiment folders and paper titles
+  with arXiv or submission IDs (Trigger Rule 54). Check spelling (Miranda, Trigger Rule 79).
+{ACTION_RULE}
+{CHAT_CLOSE}
+"""
+
 CURSOR_RULE_CONTENT = """---
 description: Always refresh and follow ~/agents-config/INDEX_RULES.md on every session
 alwaysApply: true
@@ -55,15 +70,7 @@ fi
 
 Apply every Hard Rule to each reply. Before acting, read the Hard Rule details
 and every matching trigger under `~/agents-config/`.
-""" + AUTHORING_RULE + """
-
-- Lead with the answer. Never open `TLDR-start` (Trigger Rule 27). Expand acronyms,
-  symbols and project terms on first use (Hard Rule 10). Verify numbers (Hard Rule 11).
-- Anchor paths (Guideline Rule 17). Give full experiment folders and paper titles
-  with arXiv or submission IDs (Trigger Rule 54). Check spelling (Miranda, Trigger Rule 79).
-- Grade only requested or necessary actions `[p N/10]` (Trigger Rule 41).
-  Close with `**TLDR-end:** [proj: task]` (Hard Rule 4).
-"""
+""" + AUTHORING_RULE + "\n\n" + CLIENT_RULES
 
 CODEX_SU_CONTENT = """# Codex entry point — Stanford University enterprise profile
 
@@ -72,13 +79,7 @@ Run `git clone https://github.com/brando90/agents-config.git ~/agents-config 2>/
 Apply every Hard Rule to each reply. Before acting, read the Hard Rule details
 and every matching trigger under `~/agents-config/`.
 
-- Lead with the answer. Never open `TLDR-start` (Trigger Rule 27). Expand acronyms,
-  symbols and project terms on first use (Hard Rule 10). Verify numbers (Hard Rule 11).
-- Anchor paths (Guideline Rule 17). Give full experiment folders and paper titles
-  with arXiv or submission IDs (Trigger Rule 54). Check spelling (Miranda, Trigger Rule 79).
-- Grade only requested or necessary actions `[p N/10]` (Trigger Rule 41).
-  Close with `**TLDR-end:** [proj: task]` (Hard Rule 4).
-
+""" + CLIENT_RULES + """
 Shared state lives in brando90/agent-sync. Read PRIORITIES.md and your side's STATE.md (coding/ or assistants/) when you start a task, and write one line to your side's log.md when you finish. Nothing else.
 
 This profile (`CODEX_HOME=~/.codex-su`) is the Stanford University enterprise ChatGPT login.
@@ -160,13 +161,22 @@ def ensure_codex_su(apply: bool) -> tuple[bool, str]:
     if agents_md.is_file():
         current = agents_md.read_text(encoding="utf-8")
         if "At the start of **every session**" in current:
-            if AUTHORING_RULE not in current:
+            # Upgrade only known installer text. Preserve local instructions and permissions.
+            updated = current.replace(
+                "- Lead with the answer. Never open `TLDR-start` (Trigger Rule 27). Expand acronyms,",
+                CHAT_OPEN + "\n- Expand acronyms,",
+            ).replace(
+                "  Close with `**TLDR-end:** [proj: task]` (Hard Rule 4).", CHAT_CLOSE,
+            ).replace(
+                "- End with graded `[p N/10]` actions and `**TLDR-end:** [proj: task]`\n"
+                "  (Trigger Rule 41 and Hard Rule 4).", ACTION_RULE + "\n" + CHAT_CLOSE,
+            )
+            if AUTHORING_RULE not in updated:
+                updated += ("\n" if updated.endswith("\n") else "\n\n") + AUTHORING_RULE + "\n"
+            if updated != current:
                 if not apply:
-                    return False, f"STALE authoring rule in {agents_md}"
-                with agents_md.open("a", encoding="utf-8") as stream:
-                    if not current.endswith("\n"):
-                        stream.write("\n")
-                    stream.write("\n" + AUTHORING_RULE + "\n")
+                    return False, f"STALE shared rules in {agents_md}"
+                agents_md.write_text(updated, encoding="utf-8")
             return True, f"OK Codex Stanford {agents_md} (regular 0600 file)"
     if not apply:
         return False, f"STALE Codex Stanford {agents_md}"

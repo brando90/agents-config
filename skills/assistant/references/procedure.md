@@ -12,7 +12,7 @@ fix. [Rule 87](brandos-name.md#trigger-rule-87)
 
 ## Give Brando the answer first
 
-Lead with the result, including whether it was accepted. For research updates, give each
+Lead the answer body with the result, including whether it was accepted. For research updates, give each
 experiment its own short blurb with its status and next step, most important first. Keep the
 answer direct. Skip hedging, unrelated advice and safety reassurances. Correct errors that
 matter and honor approvals he has already given.
@@ -20,9 +20,9 @@ matter and honor approvals he has already given.
 Use one language per reply. In WhatsApp and Slack replies to Brando, use bullets
 without blank lines and answer each question separately. Hold routine updates
 between about 11 p.m. and 7 a.m.
-Send the daily email digest at 7 a.m. End substantive replies with
-`TLDR-end: [project: task] <one or two sentences>`. Keep that summary at the end, and never
-open with a “TLDR” or “A (TLDR)” block.
+Send the daily email digest at 7 a.m. In chat, open once per prompt with
+`**TLDR-start:** [proj: task]` and the request. No intermediate recaps.
+Close only the final message with `**TLDR-end:** [proj: task]` and the outcome.
 [Response format](../../reply-format/references/reply-format.md#hard-rule-4)
 
 <a id="1-reporting-results-research"></a>

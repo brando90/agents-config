@@ -523,6 +523,39 @@ class InstructionDocsTests(unittest.TestCase):
         self.assertIn('| 97 | Explicit high or mega QA |', index)
         self.assertIn('| 43 | Benchmark references |', index)
 
+    def assert_chat_rule(self, text):
+        self.assertEqual(text.count('**TLDR-start:** [proj: task]'), 1)
+        self.assertEqual(text.count('**TLDR-end:** [proj: task]'), 1)
+        self.assertIn('No intermediate recaps', text)
+        self.assertNotRegex(text, r'Never open.*(?:TLDR|summary)|without a summary label|Keep TLDR labels out')
+
+    def test_one_pair_per_prompt_in_shared_rules_and_client_templates(self):
+        import install_t3_agents_config as installer
+
+        for name in ('AGENTS.md', 'CLAUDE.md', 'INDEX_RULES.md', 'skills/reply-format/SKILL.md',
+                     'skills/assistant/SKILL.md', 'skills/assistant/references/procedure.md',
+                     'skills/fork-sync/assets/AGENTS_CLAUDE.md.tmpl',
+                     'skills/fork-sync/assets/result-clarity.mdc.tmpl',
+                     'config/antigravity/plugins/agents-config/rules/agents-config.md',
+                     'scripts/setup_claude_vals_snap.sh'):
+            with self.subTest(name=name):
+                self.assert_chat_rule((checker.ROOT / name).read_text())
+        self.assert_chat_rule(installer.CURSOR_RULE_CONTENT)
+        self.assert_chat_rule(installer.CODEX_SU_CONTENT)
+
+    def test_reply_examples_have_one_matching_pair_across_messages(self):
+        guide = (checker.ROOT / 'skills/reply-format/references/reply-format.md').read_text()
+        for heading, count in [('Short answer example', 1), ('Example with tool calls', 3)]:
+            with self.subTest(heading=heading):
+                example = guide.split('### ' + heading + '\n', 1)[1].split('\n### ', 1)[0]
+                messages = [part for part in example.strip().split('\n\n') if part.startswith('>')]
+                self.assertEqual(len(messages), count)
+                first = re.match(r'^> \*\*TLDR-start:\*\* (\[[^\]]+\]) ', messages[0])
+                self.assertIsNotNone(first)
+                last = messages[-1].splitlines()[-1]
+                self.assertTrue(last.startswith('> **TLDR-end:** ' + first[1] + ' '))
+                self.assertEqual(example.count('TLDR'), 2)
+
     def test_completed_work_needs_no_unsolicited_suggestions(self):
         for name in ('AGENTS.md', 'CLAUDE.md', 'INDEX_RULES.md', 'skills/reply-format/SKILL.md',
                      'skills/reply-format/references/reply-format.md'):
@@ -607,6 +640,32 @@ class InstructionDocsTests(unittest.TestCase):
         self.assertEqual(profile.read_text(), original + '\n\n' + installer.AUTHORING_RULE + '\n')
         self.assertEqual(profile.stat().st_mode & 0o777, 0o600)
 
+    def test_stanford_profile_replaces_obsolete_reply_rules_only(self):
+        import install_t3_agents_config as installer
+
+        profile = self.root / '.codex-su' / 'AGENTS.md'
+        profile.parent.mkdir()
+        for ending in ('  Close with `**TLDR-end:** [proj: task]` (Hard Rule 4).',
+                       '- End with graded `[p N/10]` actions and `**TLDR-end:** [proj: task]`\n'
+                       '  (Trigger Rule 41 and Hard Rule 4).'):
+            old = ('At the start of **every session**, read the shared rules.\n'
+                   '- Lead with the answer. Never open `TLDR-start` (Trigger Rule 27). Expand acronyms,\n'
+                   '  symbols and project terms.\n' + ending + '\nKeep local settings.\n' +
+                   installer.AUTHORING_RULE + '\n')
+            profile.write_text(old)
+            profile.chmod(0o600)
+            with patch.object(installer, 'HOME', self.root):
+                self.assertFalse(installer.ensure_codex_su(False)[0])
+                self.assertEqual(profile.read_text(), old)
+                self.assertTrue(installer.ensure_codex_su(True)[0])
+                updated = profile.read_text()
+                self.assert_chat_rule(updated)
+                self.assertIn('Keep local settings.', updated)
+                self.assertTrue(installer.ensure_codex_su(False)[0])
+                self.assertTrue(installer.ensure_codex_su(True)[0])
+                self.assertEqual(profile.read_text(), updated)
+                self.assertEqual(profile.stat().st_mode & 0o777, 0o600)
+
     def test_startup_hooks_route_with_or_without_an_index(self):
         home = self.root / 'home'
         clone = home / 'agents-config'
@@ -624,6 +683,7 @@ class InstructionDocsTests(unittest.TestCase):
                 if not present:
                     self.assertIn('clone', msg.lower())
                     continue
+                self.assert_chat_rule(msg)
                 for rule in ('Hard Rule 4', 'Hard Rule 10', 'Trigger Rule 27', 'Trigger Rule 41',
                              'Trigger Rule 54', 'Trigger Rule 79', 'Guideline Rule 17'):
                     self.assertIn(rule, msg)

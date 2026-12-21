@@ -45,7 +45,7 @@ keep their usual format:
    ([Hard Rule 10](../reader-clarity/references/reader-clarity.md#hard-rule-10)).
 4. Commit and push the folder ([Rule 8](../repo-publish/references/publish-to-main.md#trigger-rule-8)),
    mirror knowledge into the relevant Google document or deck, and keep his task-list text.
-   The repo folder is canonical. Open the reply with the copy-ready weekly status sentence
+   The repo folder is canonical. Lead the answer body with the copy-ready weekly status sentence
    ([Hard Rule 4](../reply-format/references/reply-format.md#hard-rule-4)), the clickable
    folder path and all of Part 1.
 

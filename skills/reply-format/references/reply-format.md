@@ -6,24 +6,28 @@
 
 ## Hard Rule 4
 
-**Close with the core deliverable.** All agents end each response with one
-`**TLDR-end:** [proj: task]` line of 1–2 sentences. Write it last from the
-finished response. Put the short project name first (e.g., `vb` or
-`beyond-scale`) and name the current experiment or deliverable as Brando
-would in his weekly doc. Use `[proj]`
-when there is no clear task and keep the tag outside the sentence budget.
-Change the task only when the core work changes. An optional sub-step can
-follow `›`, as in `[vb: expt106 fake-human panel, leave-one-agent-out judge test › Argon smoke test]`.
-Restate the core work in plain words in the first clause, before the
-sub-step result. Never open with `**TLDR-start:**` or another TLDR label
-(Rule 27).
+**Use one pair per user prompt.** Count all visible messages for the request together,
+including progress before the final answer. Use the same short project and task tag
+on both lines. Use `[proj]` if there is no distinct task.
 
-- **Open long runs once with the task and timer.** Use the same tag as the
-  closing line when you expect over 2 minutes of tool work. Quick edits and
-  short answers open with a plain first sentence (Rule 27).
+1. **First line.** Before tools or a preamble, write `**TLDR-start:** [proj: task]`
+   and restate what Brando asked for. Keep the goal, requested format and essential
+   constraints. Resolve short follow-ups from context. Leave plans and outcomes out.
+2. **No intermediate recaps.** Give useful progress directly. Tool calls, waits,
+   retries and context changes never restart the pair. If the opener appeared in
+   a progress message, start the final message directly with the answer.
+3. **Last line.** End the final message with `**TLDR-end:** [proj: task]` and say
+   what was verified, what changed and any real blocker. Put links and next steps
+   before it. Write nothing after it.
+
+Keep each summary to 1–2 short sentences unless a key detail needs more room.
+For a one-message reply, put both around the answer. For a new user prompt,
+start a fresh pair. Keep chat labels outside documents, code and messages to others.
+
+- **For work over two minutes,** use the opener as the task description and put
+  the estimate immediately below it, once.
 
   ```text
-  **TASK [proj: task]:** <1–2 sentences: what is being done and what done looks like>
   **PREDICTED TIME [proj: task]:** <one-clause rationale naming the slowest steps> **Set Fitbit timer: N mins (± E mins)**
   ```
 
@@ -37,7 +41,7 @@ sub-step result. Never open with `**TLDR-start:**` or another TLDR label
   or `results.md` (Rules 37/44).
 - **Skip unsolicited suggestions.** Only list requested next steps or actions needed
   to finish. Rank them per Rule 41 and act on authorized 9s and 10s per Rule 74.
-- **Open substantial research updates with a copy-ready status sentence.**
+- **Lead the body of substantial research updates with a copy-ready status sentence.**
   Include the experiment, essential setup and latest verified result or
   pending status. Aim for one rendered line, two at most. Leave secondary
   settings and operational details out and use a plain sentence without a
@@ -101,17 +105,39 @@ the closing summary in email under Hard Rule 4.
 
 ## Trigger Rule 27
 
-**Answer directly on the first line.** In chat, use a plain first sentence
-without `**A (TLDR):**`, `**TLDR-start:**` or any other opening summary label.
-Use the required `TASK` and `PREDICTED TIME` header for runs over two minutes
-and put the chat summary at the end (Hard Rule 4).
+**Answer directly after the request reminder.** Check the whole exchange since
+the user prompt for one opener first and one closer last (Hard Rule 4).
+Keep progress updates free of recaps even when the task spans many tool calls.
+
+### Short answer example
+
+> **TLDR-start:** [docs: sample count] You asked how many samples are in the file.
+>
+> The first row is a header. I counted the rows below it.
+>
+> **TLDR-end:** [docs: sample count] The file contains 12 samples.
+
+### Example with tool calls
+
+For a request to fix a Markdown example without changing the wording, the user
+sees the following across three messages. Tools run between messages.
+
+> **TLDR-start:** [docs: example] You asked me to put each line of the example
+> on its own row and keep the wording unchanged.
+
+> The preview still merges two lines. I’ll fix the remaining line break.
+
+> The preview now shows all four rows. I compared the words with the original.
+>
+> **TLDR-end:** [docs: example] All four lines render separately and the wording is unchanged.
+
+### Explainer documents
 
 **Format each substantive answer inside an explainer doc.** In a
 `concepts.md`, FAQ or design-decision write-up, start the answer with
 `**A (TLDR):** <one sentence direct answer>`, then `**Detail.**` or
 equivalent. Fit the direct answer on one line without hedging or restating
-the question. Rule 16's file header and Hard Rule 4's `**TLDR-end:**` line
-still apply when writing an explainer in a chat response.
+the question. Keep these labels inside the document. In chat, follow Hard Rule 4.
 [Format example](../../../archive/experiments/01_self_hosted_openclaw/concepts.md)
 
 ## Trigger Rule 15

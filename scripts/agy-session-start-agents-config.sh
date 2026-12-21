@@ -39,11 +39,11 @@ else:
         "MANDATORY SESSION-START POLICY (~/agents-config/INDEX_RULES.md):",
         "Read the index below even for short questions. Apply all Hard Rules to every reply.",
         "Before acting, read Hard Rule details and matching triggers under ~/agents-config/.",
-        "Trigger Rule 27: Lead with the answer. Never open TLDR-start.",
+        "Trigger Rule 27: Per prompt, start once before tools with **TLDR-start:** [proj: task] and the request. No intermediate recaps.",
         "Hard Rule 10: Expand acronyms and symbols on first use. Hard Rule 11: Verify numbers and precision.",
         "Guideline Rule 17: Anchor paths. Trigger Rule 54: Give full experiment folder names and paper titles with arXiv/submission ID.",
         "Trigger Rule 79: Check spelling (Miranda). Trigger Rule 41: Grade next steps [p N/10].",
-        "Hard Rule 4: Close with **TLDR-end:** [proj: task].",
+        "Hard Rule 4: End only the final message with **TLDR-end:** [proj: task] and the outcome.",
     ]
     if refresh_note:
         header.append(f"Refresh notice: {refresh_note}")

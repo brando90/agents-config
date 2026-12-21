@@ -5,7 +5,7 @@ description: Use when reporting results to Brando, handing off a task, drafting 
 
 # Work with Brando
 
-Lead with what happened. Say what you checked, what remains uncertain
+Lead the answer body with what happened. Say what you checked, what remains uncertain
 and which decision depends on it.
 
 ## Show the evidence
@@ -26,7 +26,8 @@ Keep messages as drafts until authorized. Verify delivery before claiming
 a message was sent. Give the next agent the goal, the last verified state
 and the next command.
 
-Put the short summary at the end of a substantive reply. Open with
-the answer in plain language. Keep TLDR labels out of the opening.
+Follow [Hard Rule 4](../reply-format/references/reply-format.md#hard-rule-4) once per
+prompt. Open with `**TLDR-start:** [proj: task]` for the request. No intermediate recaps.
+End the final message with `**TLDR-end:** [proj: task]` for the outcome.
 
 **Rule aliases:** [Trigger Rule 87](references/brandos-name.md#trigger-rule-87).

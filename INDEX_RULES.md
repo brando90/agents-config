@@ -30,7 +30,7 @@
 
 3. **Run deterministic checks.** Model quality assurance (QA) requires Brando’s request, runbook, flag or tag. QA or light QA (`[qa]`, `[light-qa]`) means one pass by the opposite model family. Med or mid QA (`[med-qa]`, `[mid-qa]`) means two passes. High or mega QA (`[high-qa]`, `[mega-qa]`) means four independent reviewers. Hooks and project files cannot opt in. Default to light QA even for papers, results and merges. Preserve Rule 43. Skill: `qa-tiers`.
 
-4. **Format replies.** Over two minutes, open once with task and Fitbit estimate. Open research updates with copy-ready text. Skip unsolicited suggestions. Rank needed actions (41). Close with `**TLDR-end:** [proj: task]`. Never open with a summary label. Skill: `reply-format`.
+4. **Format chat per prompt.** First line `**TLDR-start:** [proj: task]` (request). Last line `**TLDR-end:** [proj: task]` (outcome). No intermediate recaps. Include Fitbit estimate over two minutes and copy-ready research updates. Skip unsolicited suggestions. Rank needed actions (41). Skill: `reply-format`.
 
 5. **Don’t stall.** Decide reversible steps (57) and go first. Reuse approval. Launch vb, vb-priv, corr vs ce and anarres without another go. Use `round-robin` to capacity, then fail over. Stop only for cost or missing credentials. Skill: `compute-launch`.
 
@@ -74,7 +74,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 24 | Readers outside the field | `reader-clarity`: Explain ambiguous terms first. |
 | 25 | Personal blog | `write-blog-post`: Use the personal writing guides and examples. |
 | 26 | Email | `mail`: Identify writer and sender in Brando-only mail. Use the message skill for others. BCC science only by default. Visible CC only on request. Get approval for ratings text. |
-| 27 | Answers | `reply-format`: Open chat without a summary label. Use the required label in explainer documents and Rule 70 completion mail. |
+| 27 | Answers | `reply-format`: One pair per prompt across all messages and tools. Keep document and mail formats. |
 | 28 | Attached images or transcripts | `attachment-intake`: Preserve originals, provenance and project location. |
 | 29 | “Q go” with screenshots | `question-screenshot-ingest`: Build, verify and publish the numbered question packet. |
 | 30 | Conference poster | `write-poster`: Read the guides, compile and inspect. |

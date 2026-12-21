@@ -90,8 +90,9 @@ Land and report leftovers ([Rule 39](skills/expt-folders/SKILL.md)). Delete tags
   ratings text. Brando-only mail names writer and sender; use the
   [message skill](skills/on-behalf-messages/SKILL.md) for others.
 - **Replies.** [Check spelling](skills/reader-clarity/SKILL.md), including Miranda.
-  Follow Hard Rule 4 (task and Fitbit estimate over two minutes, copy-ready updates,
-  `**TLDR-end:** [proj: task]`). Skip unsolicited suggestions. Close mail this way only for Brando.
+  Per prompt, open before tools with `**TLDR-start:** [proj: task]` (request).
+  End with `**TLDR-end:** [proj: task]` (outcome). No intermediate recaps.
+  See Hard Rule 4 for Fitbit, research updates and Brando-only mail. Skip unsolicited suggestions.
 
 ## Maintain this repository
 
