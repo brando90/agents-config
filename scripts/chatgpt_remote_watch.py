@@ -30,6 +30,8 @@ PLIST = HOME / "Library/LaunchAgents" / (LABEL + ".plist")
 APP = "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"
 ENV_KEY = "electron-local-remote-control-environment-id"
 INTERVAL = 300
+# The installed monitor runs standalone, without a checkout. Keep in sync with Rule 26.
+DEFAULT_CC = ("brandojazz@gmail.com", "brando.science@gmail.com", "brando@vals.ai", "brando9@stanford.edu")
 REASONS = {
     "off": "Allow connections is off.",
     "closed": "The ChatGPT desktop app is closed.",
@@ -106,6 +108,11 @@ def notify(kind):
     sender, recipient = config["sender"], config["recipient"]
     message = EmailMessage()
     message["From"], message["To"] = sender, recipient
+    copies = list(DEFAULT_CC)
+    sender_address = message["From"].addresses[0].addr_spec
+    if sender_address.lower() not in copies:
+        copies.append(sender_address)
+    message["Cc"] = ", ".join(copies)
     message["Date"], message["Message-ID"] = formatdate(localtime=True), make_msgid()
     if kind == "started":
         subject = "[RUN START] ChatGPT remote access monitor"
@@ -132,10 +139,11 @@ def notify(kind):
         f"Assistant: Codex wrote this notice. The Mac sent it from {sender}."
     )
     # The scheduled process has no chat connector. Use the owner's existing Gmail route.
-    # To and the blind copy are the same address, so deliver once to that envelope recipient.
+    # Keep every visible copy, but deliver once per mailbox, even when To overlaps Cc.
+    envelope = {a.addr_spec.lower(): a.addr_spec for a in message["To"].addresses + message["Cc"].addresses}
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=12, context=ssl.create_default_context()) as mail:
         mail.login(sender, (HOME / "keys/gmail_app_password.txt").read_text().strip())
-        mail.send_message(message, from_addr=sender, to_addrs=[recipient])
+        mail.send_message(message, from_addr=sender, to_addrs=list(envelope.values()))
 
 
 def save(path, state):

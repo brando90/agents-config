@@ -25,10 +25,9 @@ The same repo also exposes `email_collaborator(...)` in `~/ultimate-utils/py_src
 
 ## Brando Addresses
 
-When sending any email on Brando's behalf or to Brando, apply the routing rule from `INDEX_RULES.md` Trigger Rule 26:
-
-- Every outgoing agent email defaults to BCC `brando.science@gmail.com` only; add other Brando inboxes only when he asks (11-13-2026).
-- Internal notifications retain `To: brando.science@gmail.com`; preserve other primary recipients and requested collaborator copies. Visible CC requires an explicit request and does not replace the default BCC unless Brando explicitly overrides that requirement. Omit the former CC note.
+Use the [four default CC addresses](../AGENTS.md#mail) for every email,
+including the sender. Follow [Rule 26](../skills/mail/references/mail.md#trigger-rule-26)
+for explicit overrides. Other aliases below are for identity lookup.
 
 Also recognize `brando9@cs.stanford.edu`, `brando90@mit.edu`, `miranda9@illinois.edu`, `miranda9@ibm.com`, and `miranebr@amazon.com` as Brando aliases in the collaborator registry.
 

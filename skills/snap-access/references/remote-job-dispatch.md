@@ -105,7 +105,7 @@ never load provider billing keys. Record the actual model in the results.
 --smart|--direct     wrap in agent (default) | plain bash (no retries, no email)
 --tmux-prefix STR    tmux session prefix (default: ssh_job)
 --notify-email ADDR  override primary recipient; use brando.science@gmail.com for tracked internal notifications
---notify-cc ADDR     explicit CC only; omit for internal notifications unless Brando named extra recipients
+--notify-cc ADDR     add recipients to the four default CC addresses when notifications are enabled
 ```
 
 ### Watch live

@@ -143,6 +143,7 @@ A skill reads the block that its steps name (“your `mail` settings”); a valu
 | `mail` | Sender | None |
 | `mail` | Password file | None |
 | `mail` | Notification address | None |
+| `mail` | Default CC | None |
 | `meeting-notes` | Template | None |
 | `model-budget` | Master (strongest) models and efforts | None |
 | `model-budget` | Key restrictions | None |

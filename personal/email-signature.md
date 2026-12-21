@@ -2,9 +2,10 @@
 
 ## Default send address
 - **From:** whichever of Brando's accounts the agent already has signed in: the client's mail connector if it has one, otherwise SMTP from `brandojazz@gmail.com` (or a configured alias such as `brando.science@gmail.com`). Never hold an email for a particular sender address.
-- **Every outgoing email:** default BCC is only `brando.science@gmail.com`. Do not add Brando's other inboxes unless he asks (Brando, 11-13-2026).
-- **Primary recipients:** preserve intended addressees and collaborators' requested copies. Internal notifications use `To: brando.science@gmail.com`; existing notification triggers remain unchanged.
-- **Visible copies:** CC requires an explicit request for that message and does not replace the default BCC unless Brando explicitly says so. Omit the former CC reply note; BCC does not automatically include recipients on later replies. Do not resend old emails merely to apply this policy. See Trigger Rule 26.
+- **Every email:** Apply [Rule 26](../skills/mail/references/mail.md#trigger-rule-26).
+  Visibly CC all [four accounts](../AGENTS.md#mail) by default, including the sender.
+  Preserve primary recipients and requested copies. Send internal notices to
+  `brando.science@gmail.com`. Omit the CC note. Do not resend old mail to change its headers.
 - **Alias:** `brando9@cs.stanford.edu` is a Brando alias, but automation should follow `~/agents-config/INDEX_RULES.md` Trigger Rule 26 for routing.
 
 ## Assistant attribution

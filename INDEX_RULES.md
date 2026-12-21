@@ -73,7 +73,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 23 | Reader-facing writing | `reader-clarity`: Remove internal course and lab shorthand. |
 | 24 | Readers outside the field | `reader-clarity`: Explain ambiguous terms first. |
 | 25 | Personal blog | `write-blog-post`: Use the personal writing guides and examples. |
-| 26 | Email | `mail`: Identify writer and sender in Brando-only mail. Use the message skill for others. BCC science only by default. Visible CC only on request. Get approval for ratings text. |
+| 26 | Email | `mail`: Identify writer and sender in Brando-only mail. Use the message skill for others. CC all four Brando accounts by default, including the sender. Get approval for ratings text. |
 | 27 | Answers | `reply-format`: One pair per prompt across all messages and tools. Keep document and mail formats. |
 | 28 | Attached images or transcripts | `attachment-intake`: Preserve originals, provenance and project location. |
 | 29 | “Q go” with screenshots | `question-screenshot-ingest`: Build, verify and publish the numbered question packet. |

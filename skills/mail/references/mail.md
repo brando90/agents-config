@@ -40,11 +40,18 @@ only on request. A request to push authorizes the Git operation.
 
 ## Trigger Rule 26
 
-**Use authorized email routing.** Send from Brando's signed-in account and
-verify delivery. Internal notices go to `brando.science@gmail.com`.
-Default BCC is only `brando.science@gmail.com`. Add other Brando inboxes or
-visible CC only when requested. Preserve the intended primary recipients
-and requested collaborator copies.
+**CC all four Brando accounts by default (12-21-2026).** Apply this to every
+agent-prepared email, including drafts, replies, forwards and internal notices.
+
+1. Keep the intended To recipients and requested copies. For internal notices,
+   use `brando.science@gmail.com` in To.
+2. Put all four addresses from [Default CC](../../../AGENTS.md#mail) in the visible Cc header, including
+   the sender and any address also in To. List each address once in Cc.
+   Send one message. Leave Bcc empty unless requested.
+3. Follow Brando's explicit routing instructions for a particular message.
+   Send only when authorized. Verify the saved draft or sent headers before
+   reporting success. If a copy is missing after sending, avoid resending to
+   the original recipients.
 
 - **Identify the assistant in Brando-only mail.** Include
   `Assistant: <actual assistant name>` in the body, even in signature-free
@@ -67,8 +74,8 @@ Send START only when the job launches. Keep ordinary chat, quick edits,
 short commands and routine pushes in chat under Rule 14 regardless of
 elapsed time. Inline this rule for clients without repo access.
 
-- **Address both emails** To and BCC `brando.science@gmail.com`.
-  Add other Brando inboxes or visible CC only on request under Rule 26.
+- **Address both emails** to `brando.science@gmail.com` with the visible
+  [Rule 26 copies](#trigger-rule-26), including the sender.
 - **At launch**, use subject `[RUN START] <short run name>`. In 2–5 plain
   lines, give the experiment folder or script and model ID, machine or
   cluster, job ID and tmux session, command or config, expected duration
@@ -101,7 +108,14 @@ elapsed time. Inline this rule for clients without repo access.
   [email signature](../../../personal/email-signature.md)). Otherwise use:
 
   ```python
-  from uutils.emailing import send_email_smtp; send_email_smtp(to="brando.science@gmail.com", bcc="brando.science@gmail.com", subject=subject, body=body, from_addr="brandojazz@gmail.com", smtp_pass_file="~/keys/gmail_app_password.txt")
+  from uutils.emailing import send_email_smtp
+
+  send_email_smtp(
+      to="brando.science@gmail.com",
+      cc="brandojazz@gmail.com, brando.science@gmail.com, brando@vals.ai, brando9@stanford.edu",
+      subject=subject, body=body, from_addr="brandojazz@gmail.com",
+      smtp_pass_file="~/keys/gmail_app_password.txt",
+  )
   ```
 
   If `import uutils` fails, run `pip install ultimate-utils` in the run's
@@ -116,8 +130,6 @@ connector, or `uutils.emailing.send_email_smtp()` from `~/ultimate-utils/` with
 `smtp_pass_file="~/keys/gmail_app_password.txt"`. Send when asked without waiting for
 a preferred sender.
 
-Follow Trigger Rule 26, including on Rule 70 run notices. Default BCC to
-`brando.science@gmail.com` only. Add other Brando inboxes or visible CC only on request.
-Preserve primary addressees and collaborator copies. For external mail,
-use the [on-behalf messaging skill](../../on-behalf-messages/SKILL.md).
+Apply [Rule 26](#trigger-rule-26) to every draft and send, including Rule 70 notices.
+For external mail, use the [on-behalf messaging skill](../../on-behalf-messages/SKILL.md).
 [Email signature](../../../personal/email-signature.md) · [Contacts](../../../personal/contacts.md)

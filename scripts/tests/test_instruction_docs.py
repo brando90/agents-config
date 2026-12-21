@@ -430,15 +430,29 @@ class InstructionDocsTests(unittest.TestCase):
                      'skills/automatic-jobs/references/automatic-jobs.md',
                      'skills/worker-dispatch/references/reliable-agent-dispatch.md',
                      'skills/expt-results/references/expts-and-results.md',
-                     'skills/assistant/references/procedure.md', 'automation/manifest.md'):
+                     'skills/assistant/references/procedure.md', 'automation/manifest.md',
+                     'skills/mail/SKILL.md', 'skills/mail/references/mail.md',
+                     'skills/sail-blog-writing/references/sail-format-and-examples.md',
+                     'skills/shared-state/SKILL.md', 'skills/shared-state/references/agent-sync.md',
+                     'skills/sbsbz-financial-officer/references/procedure.md',
+                     'personal/email-signature.md', 'personal/contacts.md',
+                     'workflows/smart-job-agent-prompt.md'):
             text = (checker.ROOT / name).read_text()
             if name == 'automation/manifest.md':
                 text = text.split('## Columns', 1)[0]
             self.assertIn('#trigger-rule-26)', text, name)
-            self.assertNotRegex(' '.join(text.lower().split()), r'(all four inboxes|email both inboxes)', name)
-            if name in ('skills/automatic-jobs/references/automatic-jobs.md',
-                        'skills/assistant/references/procedure.md', 'automation/manifest.md'):
-                self.assertNotIn('brandojazz@gmail.com', text, name)
+            self.assertNotRegex(' '.join(text.lower().split()),
+                                r'(default to bcc|only that address for bcc|visible cc only on request|'
+                                r'blind carbon copy only|omit cc,|skipping the sender|bcc only)', name)
+
+    def test_mail_default_matches_standalone_monitor(self):
+        from chatgpt_remote_watch import DEFAULT_CC
+        self.assertEqual(set(DEFAULT_CC), {'brandojazz@gmail.com', 'brando.science@gmail.com',
+                                           'brando@vals.ai', 'brando9@stanford.edu'})
+        for name in ('AGENTS.md', 'CLAUDE.md'):
+            mail = (checker.ROOT / name).read_text().split('### mail\n')[1].split('### ')[0]
+            row = '- **Default CC:** ' + ', '.join(f'`{address}`' for address in DEFAULT_CC) + '.'
+            self.assertIn(row, mail, name)
 
     def test_internal_email_examples_identify_the_assistant(self):
         source = (checker.ROOT / 'skills/expt-results/references/expts-and-results.md').read_text()

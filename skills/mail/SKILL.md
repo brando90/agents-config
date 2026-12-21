@@ -13,8 +13,9 @@ in chat and save the draft with `uutils.emailing.get_notifier(dry_run=True)` in
 `artifacts/email_outbox/`.
 
 **Before addressing,** resolve names with the `collaborators` skill. Keep the intended
-primary recipients and requested collaborator copies. BCC only the notification address in your
-`mail` settings; add other Brando inboxes or a visible CC only on request.
+primary recipients and requested copies. On drafts, replies, forwards and notifications,
+visibly CC all four addresses in the `mail` settings by default, including the sender.
+Follow [Rule 26](references/mail.md#trigger-rule-26) for overrides and verification.
 
 **Before writing,**
 - **To Brando only:** put `Assistant: <actual assistant name>` in the body, even in a
@@ -43,7 +44,7 @@ whatever their duration; email a push receipt only on request.
 
 **When launching a training or evaluation run, a `nohup`, `tmux`, `sbatch` or Modal
 job, or a task expected to take more than roughly 15–30 minutes (use 15 if uncertain),**
-email To and BCC the notification address in your `mail` settings, filling every field
+send to the notification address with the Rule 26 copies. Fill in every field
 [Rule 70](references/mail.md#trigger-rule-70) lists; inline it in prompts for clients
 without repo access:
 - **At launch:** subject `[RUN START] <short run name>`; 2-5 plain lines;

@@ -31,8 +31,7 @@
 #
 # Returns immediately after ssh-spawn; does NOT wait for the job.
 # No email is sent by default. Use --notify-email brando.science@gmail.com only
-# for explicitly tracked jobs. --notify-cc is opt-in only; internal
-# notifications must not CC Brando aliases unless the request named them.
+# for explicitly tracked jobs. --notify-cc adds recipients to the Rule 26 copies.
 #
 # For live visibility: `ssh <node> "tmux attach -t <prefix>_<name>_<stamp>"`
 # To list active jobs on a node:    `ssh <node> "tmux ls | grep <prefix>_"`
@@ -135,29 +134,32 @@ if [[ "$MODE" == "smart" ]]; then
     TMPL_PATH="$LOCAL_PROMPT_TMPL" \
     python3 - > "$LOCAL_PROMPT_FILE" <<'PY'
 import os, sys
+from email.utils import getaddresses
 with open(os.environ["TMPL_PATH"]) as f:
     txt = f.read()
-marker = "## The Prompt"
-i = txt.find(marker)
+i = txt.find("## Legacy prompt")
 if i < 0:
-    sys.stderr.write("template missing '## The Prompt' section\n"); sys.exit(1)
+    i = txt.find("## The Prompt")
+if i < 0:
+    sys.stderr.write("template missing the prompt section\n"); sys.exit(1)
 rest = txt[i:]
 start = rest.find("```")
 end   = rest.find("```", start + 3)
 if start < 0 or end < 0:
     sys.stderr.write("template prompt not in fenced block\n"); sys.exit(1)
 prompt = rest[start+3:end].lstrip("\n").rstrip() + "\n"
-notify_cc = os.environ["NOTIFY_CC_FILLED"].strip()
-if notify_cc:
-    notify_cc_instructions = f"   CC: {notify_cc}\n"
-else:
-    notify_cc_instructions = (
-        "   Omit the CC header entirely; do not add brandojazz@gmail.com "
-        "or brando9@stanford.edu unless the original request explicitly named them.\n"
-    )
 sub = {k: os.environ[k + "_FILLED"] for k in
        ("HOSTNAME","JOB_PATH","ORIGINAL_NAME","LOG_PATH","EXEC_CMD","NOTIFY_EMAIL","NOTIFY_CC")}
-sub["NOTIFY_CC_INSTRUCTIONS"] = notify_cc_instructions.rstrip("\n")
+if sub["NOTIFY_EMAIL"].strip():
+    copies = ["brandojazz@gmail.com", "brando.science@gmail.com", "brando@vals.ai", "brando9@stanford.edu"]
+    seen = set(copies)
+    for _, address in getaddresses([sub["NOTIFY_CC"]]):
+        if address and address.lower() not in seen:
+            copies.append(address)
+            seen.add(address.lower())
+    sub["NOTIFY_CC_INSTRUCTIONS"] = "   CC: " + ", ".join(copies)
+else:
+    sub["NOTIFY_CC_INSTRUCTIONS"] = "   Notifications disabled. Do not send email."
 for k, v in sub.items():
     prompt = prompt.replace("{{" + k + "}}", v)
 sys.stdout.write(prompt)

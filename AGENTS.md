@@ -85,10 +85,10 @@ Land and report leftovers ([Rule 39](skills/expt-folders/SKILL.md)). Delete tags
   in GitHub and Drive. Link [research results and the dated Google Doc](skills/expt-results/SKILL.md)
   and rebuild the [technical report](skills/mega-tech-report/SKILL.md).
 - **Mail.** Confirm pushes in chat. [Email verified results once](skills/mail/SKILL.md)
-  and verify delivery. Follow Rules 26 and 70 for recipients and job notices.
-  BCC only `brando.science@gmail.com` by default. CC only on request. Get approval for
-  ratings text. Brando-only mail names writer and sender; use the
-  [message skill](skills/on-behalf-messages/SKILL.md) for others.
+  and verify delivery. Follow Rules 26 and 70. By default, CC all four accounts
+  in the `mail` settings, including the sender. Get approval for ratings text.
+  Brando-only mail names writer and sender. For others, use the
+  [message skill](skills/on-behalf-messages/SKILL.md).
 - **Replies.** [Check spelling](skills/reader-clarity/SKILL.md), including Miranda.
   Per prompt, open before tools with `**TLDR-start:** [proj: task]` (request).
   End with `**TLDR-end:** [proj: task]` (outcome). No intermediate recaps.
@@ -148,7 +148,8 @@ Each skill reads its own block. A skill with no block needs no settings.
 
 - **Sender:** `brandojazz@gmail.com`.
 - **Password file:** `~/keys/gmail_app_password.txt`.
-- **Notification address:** `brando.science@gmail.com` (To, and the only BCC).
+- **Notification address:** `brando.science@gmail.com` (To).
+- **Default CC:** `brandojazz@gmail.com`, `brando.science@gmail.com`, `brando@vals.ai`, `brando9@stanford.edu`.
 
 ### meeting-notes
 

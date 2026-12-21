@@ -73,7 +73,8 @@ work with a project `SYNC.md` or report a shared count, gate or status.
   done means. Then wake the assistant with one email To
   `brando.science@gmail.com`, subject matching the first line, body
   `TLDR-end: [proj: task] <brief ask>; <comment link>`. Use the Rule 70
-  send route and omit CC, sign-off and signature (Hard Rule 4).
+  send route with [Rule 26 copies](../../mail/references/mail.md#trigger-rule-26).
+  Omit the sign-off and signature (Hard Rule 4).
 - **Answer and close in the issue.** The assistant posts
   `[FROM-UB9] <repo or experiment>: <answer or result>` and links the ask.
   Whoever finishes posts `[DONE] <one line>`. Keep comments short.

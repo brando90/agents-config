@@ -549,7 +549,7 @@ TLDR-end: [<project>: <task>] <Verified outcome in 1–2 sentences; include a re
 ### Rules
 
 1. **Send only when Trigger Rule 14 fires.** Default QA, ordinary edits, routine experiment runs, and exploratory reads do not email by default.
-2. **Follow [Rule 26](../../mail/references/mail.md#trigger-rule-26).** Send to `brando.science@gmail.com`. Use only that address for BCC by default. Add other copies only on request.
+2. **Follow [Rule 26](../../mail/references/mail.md#trigger-rule-26).** Send to `brando.science@gmail.com`. CC all four Brando accounts by default, including the sender.
 3. **Subject line** must include the experiment number, name, pass rate, and a short takeaway. Keep it scannable from a phone notification.
 4. **[PASS]/[FAIL] tags** on every individual item — Brando skims these first.
 5. **Exact model IDs** in the Config section — never "Claude" or "GPT", always the full ID.
@@ -616,7 +616,7 @@ TLDR-end: [<project>: <task>] <Verified outcome in 1–2 sentences; include a re
 ### Rules (explicitly tracked-task emails)
 
 1. **Send only for explicitly tracked significant tasks** — after the final commit/push/QA, not before.
-2. **Follow [Rule 26](../../mail/references/mail.md#trigger-rule-26).** Send to `brando.science@gmail.com`. Use only that address for BCC by default. Add other copies only on request.
+2. **Follow [Rule 26](../../mail/references/mail.md#trigger-rule-26).** Send to `brando.science@gmail.com`. CC all four Brando accounts by default, including the sender.
 3. **Subject line** must be scannable from a phone lock screen — task in 5-8 words, outcome tag (DONE / PARTIAL / BLOCKED).
 4. **List every touched file** under WHAT CHANGED with a one-liner. No walls of prose.
 5. **Include commit SHAs and push status** so Brando can pull/verify from any machine.

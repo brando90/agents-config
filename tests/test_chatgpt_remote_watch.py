@@ -96,6 +96,24 @@ class RemoteWatchTests(unittest.TestCase):
         watch.advance(state, "enabled", 13300)
         self.assertEqual(watch.advance(state, "off", 13600), "off")
 
+    def test_visible_copies_keep_sender_and_to_with_one_delivery_per_mailbox(self):
+        (self.folder / "keys").mkdir()
+        (self.folder / "keys/gmail_app_password.txt").write_text("test-only")
+        for sender, recipient in ((watch.DEFAULT_CC[0], watch.DEFAULT_CC[1]),
+                                  ("alias@example.org", "person@example.org")):
+            watch.save(self.folder / "mail.json", {"sender": sender, "recipient": recipient})
+            with patch.object(watch, "HOME", self.folder), patch.object(watch, "BASE", self.folder), \
+                    patch.object(watch.smtplib, "SMTP_SSL") as smtp:
+                watch.notify("started")
+            send = smtp.return_value.__enter__.return_value.send_message
+            send.assert_called_once()
+            message = send.call_args.args[0]
+            self.assertEqual(message["To"], recipient)
+            self.assertIsNone(message["Bcc"])
+            copies = set(watch.DEFAULT_CC) | {sender}
+            self.assertCountEqual([a.addr_spec for a in message["Cc"].addresses], copies)
+            self.assertCountEqual(send.call_args.kwargs["to_addrs"], copies | {recipient})
+
     def test_mail_failure_retries_once_then_deduplicates_and_stops(self):
         with patch.object(watch, "BASE", self.folder), patch.object(watch, "LOGS", self.folder), \
                 patch.object(watch, "sample", return_value="off") as sample, \

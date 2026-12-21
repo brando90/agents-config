@@ -99,8 +99,7 @@ Prior work showed that unfaithful reasoning can diverge from what drives final a
 Check the latest SAIL call or the `StanfordVL/sail-blog` repository for
 current editors. The Fall 2026 call listed Leon, Nitya, Jessica, Max and
 Joachim. Send from Brando’s signed-in account in his concise first-person
-voice. Blind carbon copy only `brando.science@gmail.com` and add a visible
-copy only on request. Use the greeting and closing block in the
+voice. Use [Rule 26](../../mail/references/mail.md#trigger-rule-26) for all copies. Use the greeting and closing block in the
 [on-behalf messages skill](../../on-behalf-messages/SKILL.md).
 Omit `TLDR-end:` and `Assistant:` lines.
 [Email signature](../../../personal/email-signature.md) · [Mail rule](../../mail/references/mail.md#trigger-rule-26)

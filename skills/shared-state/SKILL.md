@@ -30,7 +30,7 @@ mark the handoff pending and name the blocker. Keep the single completion log be
 ## When you need the assistant, or it asks you
 
 - **Ask in the pinned inbox issue,** one ask per comment, with `gh issue comment <inbox> -R <repo> --body "<text>"`. Use the repo's own pinned inbox of the same title for private work; keep it out of the public one, and open no extra issues. Start `[TO-<tag>] <repo or experiment>: <the ask in one line>`, then 1-5 lines of context, links (PR, CKPT, report), the deadline and what done means.
-- **Wake the assistant with one email** To the notification address in your `mail` settings. Subject matches the first line; body is `TLDR-end: [proj: task] <brief ask>; <comment link>`. Use [Rule 70](../mail/references/mail.md#trigger-rule-70)'s send route and omit CC, sign-off and signature.
+- **Wake the assistant with one email** To the notification address in your `mail` settings. Subject matches the first line; body is `TLDR-end: [proj: task] <brief ask>; <comment link>`. Use [Rule 70](../mail/references/mail.md#trigger-rule-70)'s send route with [Rule 26 copies](../mail/references/mail.md#trigger-rule-26). Omit the sign-off and signature.
 - **Answer in the issue:** `[FROM-<tag>] <repo or experiment>: <answer or result>` linking the ask. Whoever finishes posts `[DONE] <one line>`. Keep comments short; omit thanks and acknowledgment-only replies; keep secrets and sealed data out.
 - **Track open asks** in the checkpoint under `Stuck / blocked` with their comment links. Use `Brando to-do` only when Brando must act.
 - **Skip routine `[PUSH]` pings** that `.github/workflows/agent-sync-ping.yml` posts on pushes to `codex/*` or `claude/*`, unless one names a conflict.
