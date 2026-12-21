@@ -18,7 +18,9 @@ work with a project `SYNC.md` or report a shared count, gate or status.
   and other CLI/desktop agents. Web and mobile bots (ChatGPT, Claude.ai,
   Gemini) read the one-page `chats/BRIEF.md`.
 - **Read at task start.** Open `PRIORITIES.md`, your side's `STATE.md` and the
-  last 20 lines of its `log.md`. Open only request files addressed to you.
+  last 20 lines of its `log.md`. Open only request files addressed to you,
+  except a payment, bill, fine, citation, refund or time-sensitive personal
+  request: open that file immediately under Rule 99.
   Put cross-side requests on the receiving side as
   `requests/<to-agent>-<date>-<slug>.md`.
 - **Write on completion.** Pull before writing and push straight to

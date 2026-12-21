@@ -50,6 +50,13 @@ Verify useful output. Queued approval, links and prompts prove neither access no
 Use Codex `--sandbox danger-full-access --ask-for-approval never` or Claude
 `--dangerously-skip-permissions` within platform and task limits.
 
+**Never drop payments or time-sensitive requests.** Scan every prompt, handoff,
+email and `agent-sync` message for a payment, bill, fine, citation, refund or
+time-sensitive personal request, including one line at the bottom. Extract it,
+open any referenced request file, check double-pay safety, act to the payment
+approval step or escalate the blocker, then log the confirmation. Skill:
+[`time-sensitive-requests`](skills/time-sensitive-requests/SKILL.md) (Rule 99).
+
 - **Dispatch.** Read Hard Rule 8 and Rules 48, 51 and 67. Keep master defaults
   `gpt-6-astra` / `ultra` and `claude-fable-5-1` / `max`. Preserve scientific pins and acceptance gates.
   On limits, checkpoint and continue on an eligible owned account;

@@ -128,14 +128,25 @@ These are repository-chosen growth guardrails, not vendor guarantees:
 
 | File | Bytes at most | Whitespace words at most | Lines at most |
 |---|---:|---:|---:|
-| Each entry point, without its `## Skill settings` section | 6,400 | 770 | 140 |
+| Each entry point, without its `## Skill settings` section | 7,200 | 880 | 140 |
 | The `## Skill settings` section of each entry point | 7,000 | 780 | 160 |
-| Index | 22,000 | 2,750 | 240 |
+| Index | 22,000 | 2,900 | 240 |
 
 Read the index explicitly. Never import all the detail pages into a startup file.
 Add the trigger to the index and keep the procedure in one place. If a safeguard
 requires more space, document the size change and its effect on loading.
 These budgets apply to maintained entry points. Leave historical measurements intact.
+
+### Effect of the payment and time-sensitive request safeguard on loading
+
+As of 12-20-2026. Rule 99 adds an always-visible reminder to each entry point
+and one trigger row to the index, so a payment, bill, fine, citation, refund
+or time-sensitive personal request is not left in a research prompt. Each
+entry core grew from 6,443 bytes, 785 words and 103 lines to 6,911 bytes,
+844 words and 109 lines. The index grew from 18,948 bytes, 2,787 words and
+201 lines to 19,219 bytes, 2,826 words and 202 lines. The checker caps sit
+about 4% above those sizes. Codex still has room under its 32 KiB combined
+default, and Antigravity still has room under its 24,000-byte file cap.
 
 ### Effect of the Skill settings section on loading
 

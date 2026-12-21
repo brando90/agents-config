@@ -509,7 +509,8 @@ class InstructionDocsTests(unittest.TestCase):
         for name in ('AGENTS.md', 'CLAUDE.md', 'INDEX_RULES.md'):
             text = checker.prose((checker.ROOT / name).read_text()).lower()
             for phrase in ('never fabricate', 'always proceed without asking',
-                           'agent sync (human-readable)', 'git -c ~/agents-config pull --ff-only'):
+                           'agent sync (human-readable)', 'git -c ~/agents-config pull --ff-only',
+                           'never drop payments'):
                 # Entries carry the executable refresh command in a fenced block.
                 if phrase.startswith('git ') and name != 'INDEX_RULES.md':
                     self.assertIn('git -C "$HOME/agents-config" pull --ff-only',

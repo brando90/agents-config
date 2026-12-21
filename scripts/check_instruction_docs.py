@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # Local maintenance budgets (bytes, words, lines), not claims about model context windows.
 # The entry files are budgeted without their `## Skill settings` section, which has its own cap.
 BUDGETS = {
-    'AGENTS.md': (6600, 800, 140),
-    'CLAUDE.md': (6600, 800, 140),
-    'INDEX_RULES.md': (22000, 2800, 240),
+    'AGENTS.md': (7200, 880, 140),
+    'CLAUDE.md': (7200, 880, 140),
+    'INDEX_RULES.md': (22000, 2900, 240),
 }
 SETTINGS_BUDGET = (7000, 780, 160)
 SETTINGS_HEADING = re.compile(r'(?m)^## Skill settings[ \t]*$')
@@ -21,7 +21,7 @@ SETTING_BULLET = re.compile(r'^- \*\*([^*]+?):\*\* \S')
 SETTINGS_POINTER = re.compile(r'\byour (?:`([a-z0-9-]+)` )?settings\b')
 SETTINGS_ROW = re.compile(r'^\| `([a-z0-9-]+)` \| ([^|]+?) \| ([^|]+?) \|$')
 UNRESOLVED = re.compile(r'\b(?:UNRESOLVED|TODO|TBD)\b')
-EXPECTED = {'hard': set(range(1, 12)), 'trigger': set(range(6, 99)),
+EXPECTED = {'hard': set(range(1, 12)), 'trigger': set(range(6, 100)),
             'guideline': set(range(14, 26))}
 LINK = re.compile(r'\]\((?:<([^>]+)>|([^\s)]+))(?:\s+"[^"]*")?\)')
 

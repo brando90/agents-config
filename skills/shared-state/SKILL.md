@@ -7,7 +7,7 @@ description: Use when starting a session or task, reading or updating agent-sync
 
 ## At session start or before a non-trivial task
 
-1. **Read your side of the state repo** in your `shared-state` settings: `PRIORITIES.md`, your side's `STATE.md` and the last 20 lines of its `log.md`. Coding CLI and desktop agents use `coding/`, assistants use `assistants/`, and web or mobile bots read the one-page `chats/BRIEF.md`. Open only request files addressed to you.
+1. **Read your side of the state repo** in your `shared-state` settings: `PRIORITIES.md`, your side's `STATE.md` and the last 20 lines of its `log.md`. Coding CLI and desktop agents use `coding/`, assistants use `assistants/`, and web or mobile bots read the one-page `chats/BRIEF.md`. Open only request files addressed to you, except a payment, bill, fine, citation, refund or time-sensitive personal request: open that file immediately under [Rule 99](../time-sensitive-requests/SKILL.md).
 2. **Read the inbox** for this repo and for the public inbox in your settings, since your last session start. Act on comments for your repo, experiment or `all`. Without `gh`, use the web page and say so once.
 
    ```sh

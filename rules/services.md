@@ -79,3 +79,7 @@ Moved to the `google-workspace` skill: [google](../skills/google-workspace/refer
 ## Trigger Rule 96
 
 Moved to the `web-access` skill: [web](../skills/web-access/references/web.md#trigger-rule-96).
+
+## Trigger Rule 99
+
+Moved to the `time-sensitive-requests` skill: [time-sensitive-requests](../skills/time-sensitive-requests/references/time-sensitive-requests.md#trigger-rule-99).
