@@ -28,6 +28,7 @@ Move 2 names the assumption. Move 3 argues for the alternative.
 
 ## Writing notes
 
+- **[Preserve the author's question](../ml-research-writing/references/guide.md#preserve-the-research-question)** — Apply writing Rule 7 when making the motivation concrete.
 - **Abstract and introduction** — Give each move 1–2 sentences in the abstract and a paragraph in the introduction.
 - **Use active voice** — The [Mirage paper](https://arxiv.org/abs/2304.15004) uses “we present an alternative explanation.”
 - **Brando’s preferred close** — End the abstract with a short, concrete list of contributions.

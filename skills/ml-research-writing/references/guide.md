@@ -134,10 +134,20 @@ Persona-level guidance ("crisply", "active voice") is necessary but not sufficie
    - ✗ *"performance of the agent on evaluation of held-out tasks"*
    - ✓ *"the agent's performance on held-out tasks"*
 
-7. **Audience-calibrated terminology — translate subfield jargon to the reader's vocabulary.** A term that's clear in your subfield can mislead an ML reader. *Specification* in formal methods means a logical property to prove; an ML reader hears *prompt spec*, *API spec*, or product spec. *Soundness* in FM means "no false positives" — alien to most ML reviewers. Default-translate to vocabulary the audience already owns. For each technical noun in the abstract / intro, ask "what would an ML reviewer assume this means?" — if that's wrong, swap. Mirrored at `INDEX_RULES.md` Trigger Rule 24.
+7. **Translate jargon without narrowing the research question.** <a id="preserve-the-research-question"></a>
+   Ask what a machine learning reader would understand by each technical term.
+   Use familiar words when they preserve the meaning (`INDEX_RULES.md` Trigger Rule 24).
+   Keep terms that name the author's ideas. Define them in plain language on first use,
+   then use them consistently. Preserve the scope of the motivating question.
+   Limit empirical claims to what the study tested.
    - ✗ *"We benchmark agents on specification generation."* (ML reader: prompt spec? API spec?)
    - ✓ *"We benchmark agents on theorem formulation: extracting a provable mathematical property from raw source."*
    - ✗ *"sound and complete"* → ✓ *"every accepted proof is correct; every correct proof is accepted."*
+   - ✗ “AI coding agents write both software and tests.” This reduces the question to one example.
+   - ✓ “When we delegate entire tasks to AI agents, we also ask them to produce *trust artifacts*,
+     the evidence we rely on to trust their work. When can we trust that evidence?
+     We study this question in formal code verification.”
+   - **Check:** Did making the prose more concrete narrow the author's question or erase a contribution?
 
 8. **Bridge before escalating stakes — no abrupt domain pivots.** Don't jump from a general problem to a high-stakes domain (security, kernels, finance) without a bridging sentence that names the *mechanism* tying them together. Without the bridge, "tests miss bugs → therefore: kernel exploits" reads as a non-sequitur. The bridge names *why* the general problem forces the escalation.
    - ✗ *"Tests miss bugs. In safety-critical kernels, this is unacceptable."* (escalation without mechanism)
