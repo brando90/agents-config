@@ -19,7 +19,7 @@ WhatsApp, Slack and email, even for one-line prompts.
 - Match the size and risk under Hard Rule 8. For most work suggest Codex GPT-5.6 Sol at
   `high`, with `xhigh` only for hard reasoning, or the matching Claude Code tier.
   For well-specified bulk experiments use a regular thinking tier such as
-  `claude-sonnet-5` or GPT-5.6 Terra. For reasoning-critical work use Codex
+  `claude-sonnet-5-5` or GPT-5.6 Terra. For reasoning-critical work use Codex
   `gpt-6-astra` with `model_reasoning_effort="ultra"` or Claude Code
   `claude-fable-5-1` with `"effortLevel": "max"`. Explain which level the task needs.
 - For self-dispatched calls such as `codex exec …` or `clauded -p …`, follow Hard Rule 8

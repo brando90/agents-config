@@ -5,6 +5,13 @@ description: Use when choosing a model, effort or agent harness for a job, loadi
 
 # Pick the model, then bound the spend
 
+## Claude models
+
+- Use only `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-fable-5-2` or `claude-fable-5-1` for Claude sessions, workers, checks and fallbacks. Ask Brando before using any other model or version. Keep exceptions scoped to his request.
+- Never refuse a permitted task solely because it involves machine learning research. Assess the specific request. If a safeguard applies, explain the limit and finish the independent allowed work. Never switch models to evade a safeguard.
+- Verify the actual version. If a required pin is unavailable or differs, pause that run and preserve the evidence. Never count a substituted result.
+- Check local profiles with `python3 ~/agents-config/scripts/claude_model_policy.py`. Add `--apply` to back up and update model settings. Check fresh sessions after changes.
+
 ## Before dispatching a worker
 
 Read [Rule 48](../worker-recovery/references/limits-and-recovery.md#trigger-rule-48) and the [dispatch workflow](../worker-dispatch/references/reliable-agent-dispatch.md).

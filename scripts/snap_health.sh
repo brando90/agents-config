@@ -435,7 +435,7 @@ smoke_test() {
       # A liveness ping, not reasoning work: Hard Rule 8's regular tier, pinned so the probe is
       # reproducible. Probing the flagship here would report a healthy node as broken whenever
       # the flagship's weekly allowance is spent, which is a quota fact, not a node fact.
-      _out="$(timeout 120 claude -p --model claude-sonnet-5 'Reply exactly SNAP_CLAUDE_OK' 2>"$_smoke_err")"
+      _out="$(timeout 120 claude -p --model claude-sonnet-5-5 'Reply exactly SNAP_CLAUDE_OK' 2>"$_smoke_err")"
       _smoke_rc=$?
       _out="$(printf '%s' "$_out" | tr -d '\r')"
       _marker=SNAP_CLAUDE_OK

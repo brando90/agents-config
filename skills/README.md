@@ -116,7 +116,7 @@ Each skill reads its own block. A skill with no block needs no settings.
 ### worker-prompt
 
 - **Default tier:** Codex GPT-5.6 Sol at `high` (`xhigh` only for hard reasoning), or the matching Claude Code tier.
-- **Bulk-experiment tier:** for well-specified bulk experiments, a regular thinking tier such as `claude-sonnet-5` or GPT-5.6 Terra.
+- **Bulk-experiment tier:** for well-specified bulk experiments, a regular thinking tier such as `claude-sonnet-5-5` or GPT-5.6 Terra.
 ```
 
 A skill reads the block that its steps name (“your `mail` settings”); a value two skills need lives in one block. `scripts/check_instruction_docs.py` checks that every block is read by a skill, that every pointer has a block, and that this table lists each setting once.

@@ -13,7 +13,7 @@ import { resolveSession, sessionRegistry } from "pi-claude-code-provider/src/ses
 import { normalizeClaudeOverflow } from "pi-claude-code-provider/src/errors.ts";
 
 const exec = promisify(execFile);
-const MODEL_IDS = ["claude-fable-5-1", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-4-5"];
+const MODEL_IDS = ["claude-fable-5-1", "claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2"];
 
 export default async function (pi: ExtensionAPI) {
   const config = JSON.parse(await readFile(join(getAgentDir(), "claude-accounts.json"), "utf8"));
@@ -37,10 +37,10 @@ export default async function (pi: ExtensionAPI) {
     const models = getModels("anthropic").filter(m => MODEL_IDS.includes(m.id)).map(m => ({
       id: m.id, name: `${m.name} · ${account.label}`,
       // CLI transport uses its own effort support and output limits.
-      reasoning: m.id !== "claude-haiku-4-5", input: m.input,
+      reasoning: true, input: m.input,
       contextWindow: m.contextWindow,
-      maxTokens: m.id === "claude-haiku-4-5" ? 32000 : m.id === "claude-opus-5-5" ? 128000 : 64000,
-      thinkingLevelMap: m.id === "claude-haiku-4-5" ? undefined : { off: null, minimal: null, low: "low", medium: "medium", high: "high", xhigh: "xhigh", max: "max" },
+      maxTokens: m.id === "claude-opus-5-5" ? 128000 : 64000,
+      thinkingLevelMap: { off: null, minimal: null, low: "low", medium: "medium", high: "high", xhigh: "xhigh", max: "max" },
       // Catalog-equivalent estimates, NOT subscription billing or remaining quota.
       cost: m.cost,
     }));

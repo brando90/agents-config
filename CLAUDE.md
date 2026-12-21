@@ -50,10 +50,10 @@ Verify useful output. Queued approval, links and prompts prove neither access no
 Use Codex `--sandbox danger-full-access --ask-for-approval never` or Claude
 `--dangerously-skip-permissions` within platform and task limits.
 
-- **Dispatch.** Read Hard Rule 8 and Rules 48, 51 and 67. Keep master defaults
-  `gpt-6-astra` / `ultra` and `claude-fable-5-1` / `max`. Preserve scientific pins and acceptance gates.
-  On limits, checkpoint and continue on an eligible owned account;
-  all are authorized. Verify hashes. Keep one writer and healthy jobs. Never reset frozen budgets.
+- **Dispatch** (8/48/51/67). Support permitted machine learning research.
+  [Claude](skills/model-budget/SKILL.md#claude-models) requires Brando’s consent outside Opus 5.5, Sonnet 5.5 and Fable 5.2/5.1.
+  Keep master defaults, scientific pins and acceptance gates. On limits, checkpoint and
+  resume on any eligible owned account. Verify hashes. Keep one writer, healthy jobs and frozen budgets.
 - **Account spread.** For experiments, mega QA and heavy or unattended runs, use the account
   [`round-robin`](skills/round-robin/SKILL.md) picks by spare credits (incl. Cursor/Grok).
 - **Stanford Network Analysis Project (SNAP).** Include Rule 51’s exact pre-approval.
@@ -251,7 +251,7 @@ Each skill reads its own block. A skill with no block needs no settings.
 ### worker-prompt
 
 - **Default tier:** Codex GPT-5.6 Sol at `high` (`xhigh` only for hard reasoning), or the matching Claude Code tier.
-- **Bulk-experiment tier:** for well-specified bulk experiments, a regular thinking tier such as `claude-sonnet-5` or GPT-5.6 Terra.
+- **Bulk-experiment tier:** for well-specified bulk experiments, a regular thinking tier such as `claude-sonnet-5-5` or GPT-5.6 Terra.
 
 ### worker-recovery
 

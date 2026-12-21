@@ -53,13 +53,13 @@ def main():
         print('PASS: 3 providers registered, models discoverable')
         if not args.live: return
         # Expected text under 100 output tokens per call. At most five model
-        # requests in normal execution, using Haiku; no API keys/billing changes.
+        # requests in normal execution, using Sonnet 5.5; no API keys/billing changes.
         common = ['pi', '--offline', '--no-mcp', '--no-skills', '--no-prompt-templates', '--no-context-files', '--no-session', '--mode', 'json', '--thinking', 'off', '--system-prompt', 'This is an integration test. Follow the request exactly.']
         guard = root/'limit.ts'
         guard.write_text('export default function(pi) { let n = 0; pi.on("before_provider_request", () => { if (++n > 3) throw new Error("Verification request cap reached"); }); }')
         common += ['--extension', str(guard)]
         for account in ([] if args.tool_only else ([args.account] if args.account else ['personal', 'vals', 'stanford'])):
-            code, out, err = run(common + ['--no-tools', '--model', f'{account}-claude-code/claude-haiku-4-5', '-p', 'Reply with exactly ACCOUNT_OK'], env=env, cwd=work)
+            code, out, err = run(common + ['--no-tools', '--model', f'{account}-claude-code/claude-sonnet-5-5', '-p', 'Reply with exactly ACCOUNT_OK'], env=env, cwd=work)
             events = [json.loads(line) for line in out.splitlines() if line.startswith('{')]
             messages = [e['message'] for e in events if e.get('type') == 'message_end' and e.get('message', {}).get('role') == 'assistant']
             if code or not messages or messages[-1].get('stopReason') == 'error':
@@ -69,7 +69,7 @@ def main():
         if args.account and not args.tool_only: return
         (work/'probe.txt').write_text('PI_TOOL_BRIDGE_OK_7139')
         tool_account = args.account or 'personal'
-        code, out, err = run(common + ['--tools', 'read', '--model', f'{tool_account}-claude-code/claude-haiku-4-5', '-p', 'Use the read tool once to read probe.txt. Then reply with exactly its contents.'], env=env, cwd=work)
+        code, out, err = run(common + ['--tools', 'read', '--model', f'{tool_account}-claude-code/claude-sonnet-5-5', '-p', 'Use the read tool once to read probe.txt. Then reply with exactly its contents.'], env=env, cwd=work)
         if code: raise RuntimeError(err or 'Pi tool test failed')
         events = [json.loads(line) for line in out.splitlines() if line.startswith('{')]
         assert any(e.get('type') == 'tool_execution_end' and e.get('toolName') == 'read' and not e.get('isError') for e in events), 'No successful Pi read tool event'

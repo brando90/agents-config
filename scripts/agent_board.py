@@ -1702,7 +1702,7 @@ def _child_env():
     return e
 
 
-def summarize(rows, limit=6, min_growth=40_000, max_age=1800, model="claude-sonnet-5",
+def summarize(rows, limit=6, min_growth=40_000, max_age=1800, model="claude-sonnet-5-5",
               verbose=False):
     """Top up ~/.agent-board/summaries.json. Out of band: never called by the render loop."""
     cache = load_summaries()

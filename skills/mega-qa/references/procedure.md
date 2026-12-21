@@ -26,7 +26,7 @@ the substitution.
 | Seat | Launch from its worktree |
 |---|---|
 | Gemini | `agy -p <prompt> --model gemini-4-carbon --effort high` (or `xhigh` where available). Use `agy` without `--new-project`. There is no `max` setting. The deprecated Gemini CLI is excluded. |
-| Claude Code | `claude -p <prompt> --model opus --effort max` |
+| Claude Code | `claude -p <prompt> --model claude-opus-5-5 --effort max` |
 | Codex | `codex exec -c model_reasoning_effort=xhigh <prompt>` |
 | Cursor or Grok | Use `agent` in print mode when signed in, otherwise `grok` in print mode. Check that CLI’s help for its highest model and effort. Together these tools fill one seat. |
 

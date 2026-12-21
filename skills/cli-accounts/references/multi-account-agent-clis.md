@@ -47,10 +47,9 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-su claude -p 'reply with exactly: SU_OK'
 
 **A different account entitles different models.** On the Stanford enterprise plan (probed
 09-16-2026): `claude-opus-5` ✅ and `claude-sonnet-5` ✅, but `claude-fable-5-1` answers
-`Usage credits are required for this model` ❌. So Hard Rule 8's "smartest available" resolves to
-**opus-5** on this profile, not Fable — and `deploy_cc.sh --profile ccs`, which defaults to
-`claude-fable-5-1`, must be launched with an explicit `--model claude-opus-5`. Probe a new profile
-before you dispatch a worker onto it; a missing entitlement looks exactly like a broken launch.
+`Usage credits are required for this model` ❌. Those results describe the earlier probe. Verify access to the
+[approved version](../../model-budget/SKILL.md#claude-models) before dispatch.
+For an unpinned Stanford task, use `deploy_cc.sh --profile ccs --model claude-opus-5-5`.
 
 **Driving the login when you are an agent without a browser.** Both flows are browser OAuth, but
 they are scriptable from a pty: run the CLI under `pty.fork()`, tee its output to a log, and poll a

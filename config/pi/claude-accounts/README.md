@@ -12,7 +12,7 @@ In ordinary Pi, run `/reload`, then `/model` and search:
 - `vals-claude-code`
 - `stanford-claude-code`
 
-Each has `claude-fable-5-1`, `claude-opus-5-5`, `claude-sonnet-5-5`, and `claude-haiku-4-5`. These are actual upstream IDs, not model-renaming aliases. Model availability can still differ by plan; live acceptance used Haiku, not every model. The default model/effort is unchanged.
+Each account lists the [approved Claude versions](../../../skills/model-budget/SKILL.md#claude-models) available in the installed catalog. Verify account access before dispatch. Earlier Haiku probes are historical.
 
 Switch manually when a plan is exhausted. `/scoped-models` chooses the routes used by Ctrl+P. `/claude-accounts` checks identity and the local tool bridge without inference. That command reports cached sign-in, not guaranteed server acceptance or remaining allowance. No automatic cross-sponsor fallback is installed. Only use each sponsor for work it authorizes.
 

@@ -117,6 +117,14 @@ sys.exit(0)
         self.assertEqual(actual[1], commands[1][1:])
         self.assertEqual(actual[2], ["send-keys", "-t", "=qa-probe:", "Enter"])
 
+    def test_claude_model_consent(self):
+        for model in ("claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-fable-5-1[1m]"):
+            self.assertEqual(self.deploy("--model", model, "--dry-run").returncode, 0)
+        for model in ("opus", "claude-haiku-4-5", "claude-sonnet-5", "claude-opus-5-6", "claude-fable-5-1-extra"):
+            result = self.deploy("--model", model, "--dry-run")
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("Ask Brando", result.stderr)
+
     def test_deploy_profiles_and_invalid_flags(self):
         for profile, wrapper in [("cc", "clauded"), ("ccv", "clauded-vals"), ("ccs", "clauded-su")]:
             result = self.deploy("--profile", profile, "--no-rc", "--model", "claude-fable-5-1[1m]", "--effort", "max", "--dry-run")
@@ -466,7 +474,7 @@ else: print("SNAP_CLAUDE_OK")
         claude = json.loads((self.root / "claude.args").read_text())
         # A liveness ping is not reasoning work, so it runs on Hard Rule 8's regular tier;
         # pinning the flagship here fails the whole node whenever its allowance is spent.
-        self.assertEqual(claude[claude.index("--model")+1], "claude-sonnet-5")
+        self.assertEqual(claude[claude.index("--model")+1], "claude-sonnet-5-5")
         self.assertNotIn("--effort", claude)
         codex = json.loads((self.root / "codex.args").read_text())
         self.assertEqual(codex[codex.index("-m")+1], "gpt-5.6-terra")

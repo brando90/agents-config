@@ -59,8 +59,8 @@ with nothing after it."""
 DEFAULT_SEATS = {
     "agy": [{"label": "Gemini via agy, model gemini-4-carbon, effort high (requested)",
              "cmd": ["agy", "-p", "{prompt}", "--model", "gemini-4-carbon", "--effort", "high"]}],
-    "claude": [{"label": "Claude Code, model opus, effort max (requested)",
-                "cmd": ["claude", "-p", "--model", "opus", "--effort", "max"], "stdin": True}],
+    "claude": [{"label": "Claude Code, model claude-opus-5-5, effort max (requested)",
+                "cmd": ["claude", "-p", "--model", "claude-opus-5-5", "--effort", "max"], "stdin": True}],
     "codex": [{"label": "Codex, model_reasoning_effort=xhigh (requested)",
                "cmd": ["codex", "exec", "--skip-git-repo-check", "-c", "model_reasoning_effort=xhigh", "-"], "stdin": True}],
     "cursor-grok": [{"label": "Cursor agent, print mode (requested)",

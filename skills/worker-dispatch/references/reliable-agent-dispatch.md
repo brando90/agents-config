@@ -28,7 +28,7 @@ Keep the strongest configured model for the master and reasoning-critical decisi
 | Phase | Selection heuristic |
 |---|---|
 | Proven command, polling, transfer, compilation, deterministic scoring | Run the command directly where possible; do not spend a model turn per item or poll. |
-| Bounded implementation or research execution with clear inputs, examples and tests | Start with a capable regular reasoning worker, for example `gpt-5.6-terra` at `medium` or `high`, or `claude-sonnet-5` at a supported suitable effort. Verify target support before using these examples. |
+| Bounded implementation or research execution with clear inputs, examples and tests | Start with a capable regular reasoning worker, for example `gpt-5.6-terra` at `medium` or `high`, or `claude-sonnet-5-5` at a supported suitable effort. Verify target support before using these examples. |
 | Tiny mechanical transformation with a decisive check | A smaller supported model at low effort can suffice; use the check as the acceptance criterion. |
 | Ambiguous design, difficult proof, subtle diagnosis, critical decisions | Use the strongest suitable model, or send only this narrow decision back to the master. |
 | Acceptance review | Apply the existing [review policy](../../qa-tiers/references/qa-correctness.md#review-fallback-and-acceptance); critical acceptance retains its capability floor, and benchmark reference changes retain both required strongest families. |

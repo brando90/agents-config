@@ -67,6 +67,10 @@ done
 case "$NAME" in *[!A-Za-z0-9_-]*) die "--name may use letters, digits, _ and - only (it is a tmux target)" ;; esac
 case "$PROFILE" in
   cc|ccv|ccs) MODEL=${MODEL:-claude-fable-5-1}; EFFORT=${EFFORT:-max}
+          case "${MODEL%\[1m\]}" in
+            claude-opus-5-5|claude-sonnet-5-5|claude-fable-5-2|claude-fable-5-1) ;;
+            *) die "Claude model outside the approved list. Ask Brando before changing it." ;;
+          esac
           case "$EFFORT" in low|medium|high|xhigh|max) ;; *) die "--effort must be one of low medium high xhigh max (got '$EFFORT')" ;; esac ;;
   codex|codex-vals)  MODEL=${MODEL:-gpt-6-astra}; EFFORT=${EFFORT:-ultra}
           case "$EFFORT" in low|medium|high|xhigh|ultra) ;; *) die "--effort for $PROFILE must be one of low medium high xhigh ultra (got '$EFFORT')" ;; esac ;;
@@ -149,7 +153,7 @@ if [ "$PREFLIGHT" -eq 1 ] && [ "$PROFILE" != codex ] && [ "$PROFILE" != "codex-v
     *)
       echo "deploy_cc.sh: $MODEL did not answer a probe -- not deploying '$NAME'." >&2
       echo "  probe said: $(printf '%s' "$probe" | tr '\n' ' ' | cut -c1-160)" >&2
-      echo "  if that is a usage/credit limit, try another Claude model (--model claude-opus-5) or" >&2
+      echo "  if that is a usage/credit limit, try an eligible account with the pinned model or" >&2
       echo "  --profile codex, per Hard Rule 8; never fall back to API keys. If the probe itself is" >&2
       echo "  broken (empty answer, hung shell), re-run with --no-preflight." >&2
       exit 3 ;;

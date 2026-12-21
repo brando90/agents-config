@@ -32,6 +32,15 @@ class AccountsTest(unittest.TestCase):
         self.assertEqual(stanford['CLAUDE_CONFIG_DIR'], '/home/test/.claude-su')
         self.assertEqual(source['CLAUDE_CONFIG_DIR'], '/wrong')
 
+    def test_model_policy_without_profile_settings(self):
+        args = launch.transport_args(["--settings", "{}", "--model", "claude-sonnet-5-5"])
+        policy = json.loads(args[1])
+        self.assertIs(policy["switchModelsOnFlag"], False)
+        self.assertEqual(len(policy["availableModels"]), 4)
+        for bad in (["--model", "claude-haiku-4-5"], ["--fallback-model=claude-sonnet-5"]):
+            with self.assertRaises(ValueError):
+                launch.transport_args(bad)
+
     def test_native_plugin_setting_is_scoped_to_child(self):
         args = ['-p', '--settings', '{"enabledPlugins":{"existing":true}}']
         patched = launch.transport_args(args)

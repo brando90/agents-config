@@ -34,9 +34,21 @@ def validate_identity(account, status):
 
 def transport_args(args):
     args = list(args)
+    policy = json.loads((ROOT.parents[2] / "claude-code-settings.json").read_text())
+    allowed = policy["availableModels"]
+    for n, arg in enumerate(args):
+        flag, sep, value = arg.partition("=")
+        if flag in ("--model", "--fallback-model"):
+            if not sep:
+                value = args[n + 1] if n + 1 < len(args) else ""
+            if value.removesuffix("[1m]") not in allowed:
+                raise ValueError("Claude model requires approval from Brando")
     if '--settings' in args:
         i = args.index('--settings') + 1
         settings = json.loads(args[i])
+        # This transport disables user settings. Pass only the model policy.
+        settings.update(availableModels=allowed, switchModelsOnFlag=False)
+        settings.setdefault('env', {}).update(policy['env'])
         # Claude 2.1.309 adds this built-in plugin even with empty setting sources.
         # Keep the upstream proposal-only transport's no-hidden-customization contract.
         settings.setdefault('enabledPlugins', {})['plugin-authoring@builtin'] = False

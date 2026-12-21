@@ -47,9 +47,12 @@ write_if_needed() {  # $1=path, stdin=content
 # keeps the agent CLIs fresh (agents-config INDEX_RULES.md Hard Rule 7).
 write_if_needed "$VALS_DIR/settings.json" <<'EOF'
 {
-  "model": "opus[1m]",
+  "model": "claude-opus-5-5[1m]",
+  "availableModels": ["claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-fable-5-1"],
+  "switchModelsOnFlag": false,
+  "env": {"ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5", "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-5", "ANTHROPIC_DEFAULT_FABLE_MODEL": "claude-fable-5-1", "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-sonnet-5-5", "CLAUDE_CODE_DISABLE_MODEL_ACCESS_FALLBACK": "1", "ANTHROPIC_DEFAULT_MODEL": "claude-opus-5-5[1m]"},
   "modelSettings": {
-    "claude-opus-5": {
+    "claude-opus-5-5": {
       "effortLevel": "xhigh"
     }
   },

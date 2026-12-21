@@ -52,7 +52,7 @@ KEY_VARS = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "CODEX_API_KEY", "XAI_API_KEY
 def model_command(client, timeout):
     """Return the one-shot command for a client, or None if it is not installed."""
     commands = {
-        "claude": ["claude", "-p", PROMPT, "--model", "sonnet", "--effort", "low",
+        "claude": ["claude", "-p", PROMPT, "--model", "claude-sonnet-5-5", "--effort", "low",
                    "--tools", "Skill", "--setting-sources", "project,local",
                    "--no-session-persistence", "--output-format", "stream-json", "--verbose"],
         "codex": ["codex", "exec", "--json", "--ephemeral", "-s", "read-only",

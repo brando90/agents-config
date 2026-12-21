@@ -91,7 +91,7 @@ The launcher:
 For a review worker, put an explicit command such as
 `codex exec --dangerously-bypass-approvals-and-sandbox -m gpt-6-astra -c 'model_reasoning_effort="ultra"' "$JOB_PROMPT"`
 in the job. An experiment workload instead uses its declared regular model,
-for example `claude --dangerously-skip-permissions --model claude-sonnet-5 -p "$JOB_PROMPT"`.
+for example `claude --dangerously-skip-permissions --model claude-sonnet-5-5 -p "$JOB_PROMPT"`.
 Set `JOB_PROMPT` from the validated runbook first. For remote Claude workers,
 follow Trigger Rule 46's authentication and private-binary instructions;
 never load provider billing keys. Record the actual model in the results.

@@ -125,7 +125,7 @@ deterministic verification, then fast-forward `main`. Never force-update `main`.
 
 **Prepare Claude Code on SNAP.** Run Rule 38's health check before dispatch. For a
 dispatch already authorized to spend, check authentication on the regular tier with
-`claude --model claude-sonnet-5 -p PONG`. A flagship probe can fail on allowance alone.
+`claude --model claude-sonnet-5-5 -p PONG`. A flagship probe can fail on allowance alone.
 Verify entitlement to the selected model by starting the worker.
 
 - Use the long-lived `claude setup-token` credential:

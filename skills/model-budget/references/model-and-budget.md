@@ -19,8 +19,9 @@ verified handoff and cross-provider recovery.
   codex exec --dangerously-bypass-approvals-and-sandbox -m gpt-6-astra -c 'model_reasoning_effort="ultra"' "$QA_PROMPT"
   ```
 
-- **Claude Code.** Pin `claude-fable-5-1` with `"effortLevel": "max"` in
-  `~/.claude/settings.json` ([template](../../../claude-code-settings.json)). Use
+- **Claude Code.** Follow the [approved versions](../SKILL.md#claude-models).
+  For master work, explicitly pin `claude-fable-5-1` at max effort.
+  Keep [profile defaults](../../../claude-code-settings.json) separate. Use
   `claude-fable-5-1[1m]` for one-million-token context. Dispatch with the following command.
 
   ```bash

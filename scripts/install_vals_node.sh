@@ -40,7 +40,7 @@ fi
 "$runtime/claude" --version
 profile="$node_home/.claude-vals-node"
 if [ ! -e "$profile/settings.json" ]; then
-  printf '%s\n' '{"model":"opus","modelSettings":{"claude-opus-5":{"effortLevel":"xhigh"}},"skipDangerousModePermissionPrompt":true}' > "$profile/settings.json"
+  printf '%s\n' '{"model":"claude-opus-5-5","modelSettings":{"claude-opus-5-5":{"effortLevel":"xhigh"}},"skipDangerousModePermissionPrompt":true,"availableModels":["claude-opus-5-5","claude-sonnet-5-5","claude-fable-5-2","claude-fable-5-1"],"switchModelsOnFlag":false,"env":{"ANTHROPIC_DEFAULT_OPUS_MODEL":"claude-opus-5-5","ANTHROPIC_DEFAULT_SONNET_MODEL":"claude-sonnet-5-5","ANTHROPIC_DEFAULT_FABLE_MODEL":"claude-fable-5-1","ANTHROPIC_DEFAULT_HAIKU_MODEL":"claude-sonnet-5-5","CLAUDE_CODE_DISABLE_MODEL_ACCESS_FALLBACK":"1","ANTHROPIC_DEFAULT_MODEL":"claude-opus-5-5"}}' > "$profile/settings.json"
 fi
 if [ ! -e "$profile/.claude.json" ]; then
   printf '%s\n' '{"hasCompletedOnboarding":true,"theme":"dark"}' > "$profile/.claude.json"

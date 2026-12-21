@@ -198,7 +198,7 @@ REMOTE
   echo "NOTE: CLAUDE_CREDS='present' only means a credentials file exists, not that the token is valid."
   # Regular tier (Hard Rule 8): a spent flagship allowance is not a credential problem, and probing
   # the flagship here would report a working node as broken.
-  echo "      Verify liveness with:  ssh <node>.stanford.edu 'bash -lc \"claude --model claude-sonnet-5 -p PONG\"'"
+  echo "      Verify liveness with:  ssh <node>.stanford.edu 'bash -lc \"claude --model claude-sonnet-5-5 -p PONG\"'"
 }
 
 case "${1:-}" in

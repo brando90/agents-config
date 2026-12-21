@@ -415,7 +415,7 @@ Never print it or put it in a command argument, repository, log, or message.
   [the setup report](../archive/reports/vals-snap-20260914/results.md). Installation on one node does not
   prove another node's access or budget. Use full `.stanford.edu` hostnames from the Mac.
 
-Example bounded one-shot check: `clauded-vals --model claude-sonnet-5 --effort low -p "Reply OK"`.
+Example bounded one-shot check: `clauded-vals --model claude-sonnet-5-5 --effort low -p "Reply OK"`.
 Long jobs still require a private checkout, named persistent terminal session, resource/budget
 checks, and a recovery plan under [reliable dispatch](../skills/worker-dispatch/references/reliable-agent-dispatch.md).
 This installer provides a working client, not automatic renewal or provider failover.
