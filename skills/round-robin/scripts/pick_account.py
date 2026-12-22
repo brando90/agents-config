@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import random
+import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -58,6 +59,25 @@ def load_snapshot(path):
     if not isinstance(data, dict) or not isinstance(data.get("accounts"), list):
         raise SnapshotError(f"snapshot {path} needs an 'accounts' list")
     return data
+
+
+def add_local_copilot(snapshot):
+    """Only the native login on this machine can establish Copilot availability."""
+    adapter = Path.home() / ".local/bin/copilot-rr"
+    accounts = snapshot["accounts"]
+    accounts[:] = [a for a in accounts if a.get("id") != "github-copilot"]
+    if not os.access(adapter, os.X_OK):
+        return
+    try:
+        result = subprocess.run([str(adapter), "--snapshot-row"], check=True,
+                                capture_output=True, text=True, timeout=25)
+        account = json.loads(result.stdout)
+        if not isinstance(account, dict) or account.get("id") != "github-copilot":
+            raise ValueError("unexpected account")
+    except (OSError, ValueError, subprocess.SubprocessError):
+        account = {"id": "github-copilot", "enabled": False,
+                   "disabled_reason": "local login, plan or allowance unavailable"}
+    accounts.append(account)
 
 
 def ago(delta):
@@ -220,6 +240,8 @@ def main(argv=None):
     path = args.snapshot or os.environ.get(ENV_SNAPSHOT) or DEFAULT_SNAPSHOT
     try:
         snapshot = load_snapshot(path)
+        if not args.now and Path(path).expanduser().resolve() == Path(DEFAULT_SNAPSHOT).expanduser().resolve():
+            add_local_copilot(snapshot)
         now = parse_time(args.now, "--now") if args.now else datetime.now(timezone.utc)
         usable, skipped, policy, notes = choose(snapshot, now, args.job, {s for s in args.exclude.split(",") if s}, args.stale_hours)
     except SnapshotError as err:

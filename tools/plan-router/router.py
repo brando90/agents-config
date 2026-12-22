@@ -42,6 +42,8 @@ def save(path, data):
 
 def private_dir(path, forbidden=None):
     path = Path(path).expanduser().resolve()
+    if forbidden:  # macOS aliases /tmp to /private/tmp. Compare canonical paths.
+        forbidden = Path(forbidden).expanduser().resolve()
     if forbidden and (path == forbidden or forbidden in path.parents):
         raise ValueError('private state must be outside a Git checkout')
     path.mkdir(mode=0o700, parents=True, exist_ok=True)

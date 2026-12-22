@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -27,6 +28,27 @@ def acct(name, group, rank, left, resets=LATER, **extra):
 
 def snap(*accounts, **policy):
     return {"policy": policy, "accounts": list(accounts)}
+
+
+class LocalCopilotTest(unittest.TestCase):
+    def test_only_one_local_account_and_missing_quota_disables_it(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(Path, "home", return_value=Path(folder)):
+            adapter = Path(folder) / ".local/bin/copilot-rr"
+            adapter.parent.mkdir(parents=True)
+            row = acct("github-copilot", "other", 1, 90, jobs=["light"])
+            snapshot = {"accounts": [row, row]}
+            pa.add_local_copilot(snapshot)
+            self.assertEqual(snapshot["accounts"], [])
+            adapter.write_text("#!/bin/sh\necho '" + json.dumps(row) + "'\n")
+            adapter.chmod(0o700)
+            for _ in range(2):
+                pa.add_local_copilot(snapshot)
+            self.assertEqual(snapshot["accounts"], [row])
+            self.assertEqual(len(pa.choose(snapshot, NOW, "light")[0]), 1)
+            self.assertEqual(len(pa.choose(snapshot, NOW, "heavy")[0]), 0)
+            adapter.write_text("#!/bin/sh\nexit 3\n")
+            pa.add_local_copilot(snapshot)
+            self.assertFalse(snapshot["accounts"][0]["enabled"])
 
 
 class PickAccountTest(unittest.TestCase):

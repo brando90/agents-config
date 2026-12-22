@@ -68,6 +68,34 @@ class Base(unittest.TestCase):
         return subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=60)
 
 
+class CopilotRoute(Base):
+    def setUp(self):
+        super().setUp()
+        self.client = self.home / '.local/bin/copilot-rr'
+        self.client.write_text('#!/bin/sh\necho received\n')
+        self.client.chmod(0o700)
+
+    def test_answer_logged(self):
+        r = self.rr('--no-keys', '--difficulty', 'light')
+        self.assertEqual((r.returncode, r.stdout.strip()), (0, 'received'), r.stderr)
+        state = json.loads((self.home / '.local/state/plan-router/rotation.json').read_text())
+        self.assertEqual(state['github-copilot']['n'], 1)
+        order = self.rr('--order', '--no-keys', '--difficulty', 'light', skip='').stdout
+        self.assertLess(order.index('native:cursor'), order.index('github-copilot'))
+
+    def test_no_ineligible_job(self):
+        for opts in (['--experiment'], ['--writing'], ['--difficulty', 'heavy'],
+                     ['--vals-only'], ['--workspace', str(self.home / 'vb-priv-bmg')]):
+            self.assertNotIn('github-copilot', self.rr('--order', *opts).stdout)
+
+    def test_missing_quota_or_skip_on_standalone_mac(self):
+        (self.home / '.local/lib/plan-router/router.py').unlink()
+        self.assertEqual(self.rr('--no-keys', skip='github-copilot').returncode, 3)
+        self.client.write_text('#!/bin/sh\nexit 3\n')
+        self.assertEqual(self.rr('--no-keys').returncode, 3)
+        self.assertFalse((self.home / '.local/state/plan-router/rotation.json').exists())
+
+
 class WaitRule(Base):
     def test_medium_waits_for_a_lane_back_within_3_hours(self):
         self.observe_claude('vals-claude-opus', 0.85, blocked_in=1800)

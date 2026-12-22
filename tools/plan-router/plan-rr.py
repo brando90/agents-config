@@ -27,6 +27,7 @@ Google plan (agy): last in the order; any job may use it, real experiment runs a
 Uses configured subscriptions and explicitly bounded Pi provider routes; never buys credits beyond the approved Koyejo and Vals keys. Foreground only."""
 import argparse, fcntl, hashlib, json, os, subprocess, sys, time, datetime as dt
 H = os.path.expanduser('~')
+COPILOT = H + '/.local/bin/copilot-rr'
 ROUTER = [sys.executable, H + '/.local/lib/plan-router/router.py', '--config', H + '/.config/plan-router/config.json']
 STATE_DIR = H + '/.local/state/plan-router'
 QUEUE = STATE_DIR + '/queue'
@@ -103,7 +104,7 @@ def arrange(lst, vals_only=False, no_keys=False):
     idx = {g[0]: i for i, g in enumerate(groups)}
     t0 = [g for g in groups if tier(g[0]) == 0 and g[0] != 'sundial']
     light = bool(lst) and lst[0] in SMALL  # light jobs keep Cursor and Grok ahead of the big Vals and Stanford lanes
-    t0.sort(key=lambda g: (0 if light and g[0] in ('native:cursor', 'native:grok') else 1, (rot.get(g[0]) or {}).get('last', 0), idx[g[0]]))
+    t0.sort(key=lambda g: (0 if light and g[0] in ('native:cursor', 'native:grok', 'github-copilot') else 1, (rot.get(g[0]) or {}).get('last', 0), idx[g[0]]))
     sundial = [g for g in groups if g[0] == 'sundial']
     t1 = sorted([g for g in groups if tier(g[0]) == 1], key=lambda g: ((rot.get(g[0]) or {}).get('last', 0), idx[g[0]]))
     t2 = sorted([g for g in groups if tier(g[0]) == 2], key=lambda g: (g[0] not in APPROVED_KEYS, (rot.get(g[0]) or {}).get('last', 0), idx[g[0]]))
@@ -223,6 +224,7 @@ def queue_job(a, lane, t):
     os.makedirs(QUEUE, exist_ok=True)
     key = hashlib.sha256((os.path.abspath(a.prompt_file) + os.path.abspath(a.workspace)).encode()).hexdigest()[:10]
     rec = {'id': key, 'prompt_file': os.path.abspath(a.prompt_file), 'workspace': os.path.abspath(a.workspace), 'difficulty': a.difficulty, 'skip': a.skip,
+           'vals_only': a.vals_only, 'no_keys': a.no_keys,
            'experiment': a.experiment, 'writing': a.writing, 'allow_paid': a.allow_paid, 'not_before': t, 'not_before_local': fmt(t) if t else None, 'lane': lane,
            'queued_at': dt.datetime.now().isoformat(timespec='seconds')}
     json.dump(rec, open(QUEUE + '/' + key + '.json', 'w'))
@@ -258,12 +260,22 @@ if a.queue:
 if a.resume:
     r = json.load(open(QUEUE + '/' + a.resume + '.json'))
     a.prompt_file, a.workspace, a.difficulty, a.skip, a.experiment, a.writing = r['prompt_file'], r['workspace'], r['difficulty'], r['skip'], r['experiment'], r['writing']
+    a.vals_only = a.vals_only or r.get('vals_only', False)
+    a.no_keys = a.no_keys or r.get('no_keys', False)
     a.allow_paid = a.allow_paid or r.get('allow_paid', False)
     if r.get('not_before') and r['not_before'] > time.time() and not a.force and not a.urgent:
         print('plan-rr: WAIT until', r['not_before_local'], 'for', r.get('lane'), '(still queued: ' + a.resume + ')', file=sys.stderr); sys.exit(5)
 if not a.order and not (a.prompt_file and a.workspace): ap.error('--prompt-file and --workspace are required')
 skip = set(filter(None, a.skip.split(',')))
-LIST = arrange(order_for(a.difficulty, a.writing), a.vals_only, a.no_keys)
+candidates = order_for(a.difficulty, a.writing)
+if os.access(COPILOT, os.X_OK):
+    if not os.path.isfile(ROUTER[1]):
+        candidates = []  # Standalone Mac without the other router clients.
+    private = any(part.startswith('vb-priv') for path in (a.workspace, a.prompt_file)
+                  if path for part in os.path.realpath(path).split(os.sep))
+    if not (a.vals_only or a.experiment or a.writing or a.difficulty == 'heavy' or private):
+        candidates.append(('github-copilot', 'auto'))
+LIST = arrange(candidates, a.vals_only, a.no_keys)
 if a.order:
     print('difficulty', a.difficulty, '(wait rule: personal lanes only when no Vals/Stanford lane returns within %dh, or --urgent)' % WAIT_HOURS)
     print('rotation: tier 0 least recently served first, then personal, then keys')
@@ -276,7 +288,7 @@ def agy_ready():
                              '--source', 'native agy /usage answered'], capture_output=True, text=True)
     return True
 for _ap in ('stanford-claude', 'vals-claude-opus'):
-    if _ap in skip: continue
+    if _ap in skip or not any(plan == _ap for plan, _ in LIST): continue
     # AT-3467/AT-3415: the Claude lanes' attestations lapse every 24 h; renew each from a fresh native read (overage rejected, under 80% used) when under 6 h are left.
     try: subprocess.run([sys.executable, H + '/.local/bin/plan-attest-auto', '--plan', _ap], stdout=sys.stderr, stderr=sys.stderr, timeout=150)
     except Exception as e: print('plan-rr: attest-auto skipped:', _ap, type(e).__name__, file=sys.stderr)
@@ -308,6 +320,21 @@ for plan, model in LIST:
         for _ in range(24):  # the Vals Codex profile takes one job at a time: wait up to 2 minutes for it before using a lower lane
             if not vals_codex_busy(): break
             time.sleep(5)
+    if plan == 'github-copilot':
+        try:
+            r = subprocess.run([COPILOT, '--prompt-file', os.path.abspath(a.prompt_file)],
+                               cwd=a.workspace, capture_output=True, text=True, timeout=215)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            record_failure(plan, model, type(exc).__name__)
+            continue
+        if r.returncode or not r.stdout.strip():
+            record_failure(plan, model, 'unavailable or empty answer')
+            continue
+        note_served(plan, model, a)
+        print('plan-rr: ran', plan, model, file=sys.stderr)
+        sys.stdout.write(r.stdout)
+        sys.stderr.write(r.stderr)
+        sys.exit(0)
     if plan.startswith('native:'):
         # Same quota refresh, entitlement and read-only clamp as direct router jobs.
         plan = {'native:cursor': 'personal-cursor', 'native:grok': 'personal-grok'}[plan]

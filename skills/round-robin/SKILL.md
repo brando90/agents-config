@@ -18,6 +18,24 @@ Pick the account first, then launch. A picker script reads a snapshot of each ac
 - **Stale is not empty:** a stale or missing reading is not "no allowance": `plan-rr` re-reads the lane (router refresh, login or usage read, never a prompt probe) before skipping it, and never pays because of it; heavy jobs may end on the Google plan.
 - **Cursor/Grok is an ordinary lane:** the picker takes it when it scores. No special routing.
 
+## GitHub Copilot on Macs
+
+Use `github-copilot` for self-contained prompts that allow automatic model selection.
+Skip it for fixed models, tool use, heavy jobs, experiments, writing and Vals-only work.
+Pass the job type to the picker and add `--skip github-copilot` to the router for other
+ineligible jobs. The picker reads a local allowance alongside the default snapshot.
+The router checks the signed-in account and live allowance before each request.
+It reserves 20% plus a rounding margin and a 30-credit job cap.
+
+On each Mac, run `tools/plan-router/install-copilot-mac.sh` from the repo root.
+Sign in locally with `copilot-su login --web-flow` if needed. Check GitHub for
+the current plan and confirm paid usage is off. Run
+`copilot-rr --verify free --account LOGIN --included-only` with the actual login.
+Use `student` when GitHub shows an active Student plan. Repeat after a plan change
+or 30 days. The check sends a small coding prompt and requires the correct answer.
+Use `copilot-rr --status` to refresh the meter without sending a prompt.
+Never copy sign-in credentials between Macs.
+
 ## Steps
 
 1. **Find the snapshot:** use the path in your `round-robin` settings or `ROUND_ROBIN_SNAPSHOT`, and `git pull --rebase` its repository. If it is missing or unreadable, stop and report it; never guess an account.
