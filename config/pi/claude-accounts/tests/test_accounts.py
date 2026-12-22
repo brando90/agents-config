@@ -1,8 +1,10 @@
 import importlib.util
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -80,6 +82,20 @@ class AccountsTest(unittest.TestCase):
                 path = root/'claude-account-bin'/a['id']
                 self.assertEqual(path.stat().st_mode & 0o777, 0o700)
                 self.assertIn(a['id'], path.read_text())
+
+    def test_claude_hold_stops_before_sign_in_check_or_inference(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            hold = Path(tmp) / '.config/claude-guard/HOLD'
+            hold.parent.mkdir(parents=True)
+            hold.write_text('Brando 12-22-2026: hold\n')
+            argv = ['launch.py', ACCOUNTS[1]['id'], '/bin/false', '-p', 'hi']
+            with mock.patch.object(launch.Path, 'home', return_value=Path(tmp)), \
+                    mock.patch.object(sys, 'argv', argv), \
+                    mock.patch.object(launch.subprocess, 'run') as run, \
+                    mock.patch.object(launch.os, 'execve') as execve:
+                self.assertEqual(launch.main(), 1)
+            run.assert_not_called()
+            execve.assert_not_called()
 
 
 if __name__ == '__main__':

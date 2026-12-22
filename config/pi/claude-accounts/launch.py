@@ -65,6 +65,13 @@ def main():
     account = next(a for a in json.loads((ROOT / "accounts.json").read_text()) if a["id"] == account_id)
     env = account_env(account)
     # Version/help never generate. All other calls verify the intended payer first.
+    if args not in (["--version"], ["--help"]) and args != ["auth", "status"]:
+        # Brando's Claude protection hold (12-22-2026). Only Brando removes the file.
+        for hold in (ROOT.parents[2] / "holds" / "claude.hold",
+                     Path.home() / ".config" / "claude-guard" / "HOLD"):
+            if hold.is_file():
+                print(f"{account_id}: Claude protection hold on ({hold}); not started.", file=sys.stderr)
+                return 1
     if args not in (["--version"], ["--help"]):
         result = subprocess.run([executable, "auth", "status"], env=env,
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, timeout=20)

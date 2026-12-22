@@ -732,6 +732,12 @@ def list_models(plans, plan_id=None):
                 print(json.dumps({'plan': plan['id'], **model, 'pinned_default': model['id'] == plan['model']}))
 
 
+def claude_holds():
+    """Brando's Claude protection hold (12-22-2026): repo-wide or one-host file. Only Brando removes it."""
+    paths = [Path.home() / 'agents-config/holds/claude.hold', Path.home() / '.config/claude-guard/HOLD']
+    return [p for p in paths if p.is_file()]
+
+
 def run(args, data, state):
     plans = data['plans']
     selected = args.plan or data.get('default_plan', plans[0]['id'])
@@ -740,9 +746,13 @@ def run(args, data, state):
         raise ValueError('unknown plan')
     if args.allow_fallback and not args.generic:
         raise ValueError('fallback requires --generic; scientific jobs stay pinned')
+    held = claude_holds()
+    if held and primary['provider'] == 'claude':
+        raise ValueError('Claude protection hold on (%s); not started' % held[0])
     candidates = [primary]
     if args.allow_fallback:
-        candidates += [p for p in plans if p['id'] != selected and p.get('generic_fallback', False)]
+        candidates += [p for p in plans if p['id'] != selected and p.get('generic_fallback', False)
+                       and not (held and p['provider'] == 'claude')]
     workspace = Path(args.workspace).expanduser().resolve(strict=True)
     if not workspace.is_dir():
         raise ValueError('workspace must be a directory')

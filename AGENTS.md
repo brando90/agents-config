@@ -61,7 +61,7 @@ Use Codex `--sandbox danger-full-access --ask-for-approval never` or Claude
   [Check the gateway](machine/snap.md#connection-recovery-before-cisco) before asking for Cisco or Duo.
 - **[Unattended jobs](skills/automatic-jobs/SKILL.md).** Default to Sonnet 5.5 medium. Register,
   log the transcript, bound the run, stop at 80% weekly, email on stop;
-  restart only with Brando’s approval.
+  restart only with Brando’s approval. Obey `holds/claude.hold`.
 
 **Run deterministic checks.** Model QA requires opt-in. Default to light QA,
 including papers, results and merges. QA or light QA means one pass by the

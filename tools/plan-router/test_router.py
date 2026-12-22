@@ -100,6 +100,19 @@ print(json.dumps({'usage':{'input_tokens':7, 'output_tokens':3},'received':value
         self.assertEqual((Path(result['logs']) / 'stdout').stat().st_mode & 0o777, 0o600)
         self.assertEqual(self.state.stat().st_mode & 0o777, 0o700)
 
+    def test_claude_hold_stops_claude_plans_until_removed(self):
+        home = self.base / 'home'
+        (home / 'agents-config/holds').mkdir(parents=True)
+        (home / 'agents-config/holds/claude.hold').write_text('Brando 12-22-2026: hold\n')
+        with mock.patch.dict(os.environ, {'HOME': str(home)}):
+            held = self.call(*self.run_args())
+            self.assertNotEqual(held.returncode, 0)
+            self.assertIn('Claude protection hold', held.stderr)
+            self.assertEqual(self.receipts(), [])
+            (home / 'agents-config/holds/claude.hold').unlink()
+            released = self.call(*self.run_args())
+        self.assertEqual(released.returncode, 0, released.stderr)
+
     def test_quota_thresholds_unknown_and_expiry_fail_closed(self):
         obs = r.observations(self.state)
         for window, value in [('weekly', 80), ('short', 100)]:

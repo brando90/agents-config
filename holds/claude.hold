@@ -1,0 +1,4 @@
+Claude protection hold, set 12-22-2026 at Brando's request ("make sure we are always protected from anthropic ... Always means too if ub cw is using Claude").
+Held: every automated Claude writing, review or retry job on every account (personal, Stanford, Vals), including the Vals writing-job relaunch, the two pending Stanford Opus 5.5 reviews and the Claude selections of the twice-daily priority work. plan-router Claude plans, the Pi Claude account launchers and scripts/claude_session_guard.py refuse to start while this file exists.
+Continues: non-Claude work and read-only recovery. No provider account setting was changed.
+Release: only Brando, by removing this file (git rm holds/claude.hold). One guarded session (the canary): his written yes in ~/.config/claude-guard/RELEASE-ONCE, used up by that run.

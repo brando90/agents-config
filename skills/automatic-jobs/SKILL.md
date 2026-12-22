@@ -15,6 +15,10 @@ These steps cover every unattended Claude or Codex call by any agent: cron, laun
 4. **Start with logging on** and confirm the first log line exists. Save each call's transcript and JSON result (model, effort, tokens, cost) in the job's log folder. Never use `--no-session-persistence`, `--ephemeral` or an equivalent flag.
 5. **Put the stop email in the exit path** (a trap or final step), so it still runs after a kill where the host allows.
 
+## Claude protection hold (Brando, 12-22-2026)
+
+While `holds/claude.hold` (repository) or `~/.config/claude-guard/HOLD` (one host) exists, start no Claude writing, review or retry job on any account, and do not fail a Claude lane over to another Claude account; this overrides Hard Rule 5 for Claude. Non-Claude work and read-only recovery continue. Only Brando releases it. Once released, run each unattended Claude writing session through `scripts/claude_session_guard.py run` with `--output-format stream-json --verbose`, its `--scope`, `--expect-model`, a `--canary` workspace and the profile's `--config-dir`. Accept output only on `PASS`; a `HOLD` keeps the files for an opposite-family review plus tests (and a benchmark against the old version for performance code).
+
 ## While it runs
 
 **Before every launch,** read both weekly meters named in your settings (all-model and top-model). Stop launching new calls when either reaches 80%.
