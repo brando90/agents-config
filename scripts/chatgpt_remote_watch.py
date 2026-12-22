@@ -3,6 +3,10 @@
 
 Install with the system Python on macOS. The local config holds only mail addresses.
 App data is read-only. A passing sample is never proof that a phone can connect.
+With --reopen, check every minute and launch the signed app in the background
+only if closed and already registered. Touch PAUSE-REOPEN in BASE for maintenance.
+This setting also reopens the app after an ordinary Quit. Never interrupt a live
+app, re-enable permissions, perform login or restart model jobs.
 """
 import argparse
 import contextlib
@@ -29,7 +33,11 @@ LOGS = HOME / "Library/Logs/ChatGPT Remote Watch"
 PLIST = HOME / "Library/LaunchAgents" / (LABEL + ".plist")
 APP = "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"
 ENV_KEY = "electron-local-remote-control-environment-id"
-INTERVAL = 300
+INTERVAL = 300  # Warning window and minimum interval between launch attempts.
+REOPEN_INTERVAL = 60
+BUNDLE = str(Path(APP).parents[2])
+REQUIREMENT = ('anchor apple generic and identifier "com.openai.codex" '
+               'and certificate leaf[subject.OU] = "2DC432GLL2"')
 # The installed monitor runs standalone, without a checkout. Keep in sync with Rule 26.
 DEFAULT_CC = ("brandojazz@gmail.com", "brando.science@gmail.com", "brando@vals.ai", "brando9@stanford.edu")
 REASONS = {
@@ -87,6 +95,29 @@ def sample():
         return "unknown"
 
 
+def reopen_if_closed(state, status, now):
+    """Use the normal macOS launch service. A launch request is not a connection."""
+    if status != "closed" or (BASE / "PAUSE-REOPEN").exists() or (BASE / "STOP").exists():
+        return
+    if 0 <= now - state.get("last_launch", -INTERVAL) < INTERVAL:
+        return
+    try:
+        permission = settings_status(HOME / ".codex", now)
+        if permission not in ("enabled", "failed"):
+            logging.info("reopen=skipped registration=%s", permission)
+            return
+        state["last_launch"] = now
+        subprocess.run(["/usr/bin/codesign", "--verify", "--strict", "-R=" + REQUIREMENT, BUNDLE],
+                       check=True, capture_output=True, timeout=10)
+        if (BASE / "STOP").exists() or (BASE / "PAUSE-REOPEN").exists():
+            return
+        subprocess.run(["/usr/bin/open", "-g", "-j", BUNDLE],
+                       check=True, capture_output=True, timeout=8)
+        logging.info("reopen=requested")
+    except (OSError, ValueError, TypeError, sqlite3.Error, subprocess.SubprocessError) as exc:
+        logging.warning("reopen=unavailable reason=%s", type(exc).__name__)
+
+
 def advance(state, status, now):
     """Debounce transient exits, require two clean samples to rearm, limit mail on flaps."""
     if state.get("status") != status:
@@ -117,16 +148,16 @@ def notify(kind):
     if kind == "started":
         subject = "[RUN START] ChatGPT remote access monitor"
         body = (
-            "The MacBook Pro now checks ChatGPT every five minutes while you are logged in and the Mac is awake.\n"
+            "This Mac now checks ChatGPT regularly while you are logged in and the Mac is awake.\n"
             "Codex installed chatgpt_remote_watch.py as com.brando.chatgpt-remote-watch for Brando. "
             "It runs locally until stopped, without a model or paid calls ($0).\n"
             "It checks the app, saved setting and repeated connection failures. Only a phone test confirms access."
         )
     elif kind == "stopped":
         subject = "[RUN DONE] ChatGPT remote access monitor: stopped"
-        body = "The MacBook Pro monitor saw its stop file. Checks have stopped. Remote permissions are unchanged."
+        body = "The Mac monitor saw its stop file. Checks have stopped. Remote permissions are unchanged."
     else:
-        subject = "Check ChatGPT remote access on your MacBook Pro"
+        subject = "Check ChatGPT remote access on your Mac"
         body = (
             REASONS[kind] + " If you did this intentionally, no action is needed. "
             "Otherwise, open ChatGPT on the Mac and check Settings > Connections > Control this Mac. "
@@ -134,7 +165,7 @@ def notify(kind):
         )
     message["Subject"] = subject
     message.set_content(
-        f"{body}\nLog on MacBook Pro: ~/Library/Logs/ChatGPT Remote Watch/watch.log\n"
+        f"{body}\nLog on this Mac: ~/Library/Logs/ChatGPT Remote Watch/watch.log\n"
         f"TLDR-end: [Codex: reliable remote access] {REASONS.get(kind, 'Monitoring ' + kind + '.')}\n"
         f"Assistant: Codex wrote this notice. The Mac sent it from {sender}."
     )
@@ -152,7 +183,7 @@ def save(path, state):
     tmp.replace(path)
 
 
-def check():
+def check(reopen=False):
     handler = logging.handlers.RotatingFileHandler(LOGS / "watch.log", maxBytes=256000, backupCount=2)
     logging.basicConfig(handlers=[handler], level=logging.INFO, format="%(asctime)s %(message)s")
     path = BASE / "state.json"
@@ -167,7 +198,10 @@ def check():
         return
     else:
         status = sample()
-        event = advance(state, status, int(time.time()))
+        now = int(time.time())
+        if reopen:
+            reopen_if_closed(state, status, now)
+        event = advance(state, status, now)
         if not event and not state.get("started") and status == "enabled":
             event = "started"
     logging.info("status=%s event=%s", status, event or "none")
@@ -194,7 +228,7 @@ def check():
     logging.info("mail accepted event=%s", event)
 
 
-def install(sender, recipient):
+def install(sender, recipient, reopen=False):
     script = BASE / "chatgpt_remote_watch.py"
     if PLIST.exists() or BASE.exists():
         raise SystemExit("Existing installation found. No files changed.")
@@ -204,8 +238,8 @@ def install(sender, recipient):
     save(BASE / "mail.json", {"sender": sender, "recipient": recipient})
     with PLIST.open("xb") as fp:
         plistlib.dump({
-            "Label": LABEL, "ProgramArguments": ["/usr/bin/python3", "-I", str(script), "check"],
-            "RunAtLoad": True, "StartInterval": INTERVAL, "ProcessType": "Background",
+            "Label": LABEL, "ProgramArguments": ["/usr/bin/python3", "-I", str(script), "check"] + (["--reopen"] if reopen else []),
+            "RunAtLoad": True, "StartInterval": REOPEN_INTERVAL if reopen else INTERVAL, "ProcessType": "Background",
             "LimitLoadToSessionType": "Aqua", "Umask": 0o077,
         }, fp)
     subprocess.run(["/usr/bin/plutil", "-lint", str(PLIST)], check=True)
@@ -218,14 +252,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     actions.add_parser("status", help="Print one local check without sending mail")
-    actions.add_parser("check", help="Run one scheduled check")
+    run = actions.add_parser("check", help="Run one scheduled check")
     setup = actions.add_parser("install", help="Install once for this macOS user")
     setup.add_argument("sender")
     setup.add_argument("recipient")
+    for action in (run, setup):
+        action.add_argument("--reopen", action="store_true", help="Reopen the previously authorized desktop app after exit")
     args = parser.parse_args()
     if args.action == "install":
-        install(args.sender, args.recipient)
+        install(args.sender, args.recipient, args.reopen)
     elif args.action == "status":
         print(sample())
     else:
-        check()
+        check(args.reopen)

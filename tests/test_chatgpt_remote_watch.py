@@ -43,6 +43,38 @@ class RemoteWatchTests(unittest.TestCase):
                               [(stamp, text) for stamp in timestamps])
         self.logs.commit()
 
+    def test_reopen_only_when_closed_and_already_authorized(self):
+        state = {}
+        with patch.object(watch, "BASE", self.folder), patch.object(watch, "settings_status", return_value="enabled") as reg, \
+                patch.object(watch.subprocess, "run") as run:
+            for status in ("enabled", "off", "failed", "unknown"):
+                watch.reopen_if_closed(state, status, 10000)
+            reg.assert_not_called()
+            for reason in ("off", "unknown"):
+                reg.return_value = reason
+                watch.reopen_if_closed(state, "closed", 10000)
+            run.assert_not_called()
+            reg.return_value = "enabled"
+            watch.reopen_if_closed(state, "closed", 10000)
+            self.assertEqual(run.call_args_list[0].args[0][0], "/usr/bin/codesign")
+            self.assertEqual(run.call_args_list[1].args[0], ["/usr/bin/open", "-g", "-j", "/Applications/ChatGPT.app"])
+            watch.reopen_if_closed(state, "closed", 10120)
+            self.assertEqual(run.call_count, 2)
+            watch.reopen_if_closed(state, "closed", 10300)
+            self.assertEqual(run.call_count, 4)
+
+    def test_pause_or_bad_signature_prevents_launch(self):
+        with patch.object(watch, "BASE", self.folder), patch.object(watch, "settings_status", return_value="enabled"), \
+                patch.object(watch.subprocess, "run", side_effect=OSError()), patch.object(watch.logging, "warning"):
+            for flag in ("STOP", "PAUSE-REOPEN"):
+                (self.folder / flag).touch()
+                watch.reopen_if_closed({}, "closed", 10000)
+                (self.folder / flag).unlink()
+            watch.subprocess.run.assert_not_called()
+            watch.reopen_if_closed({}, "closed", 10000)
+            watch.subprocess.run.assert_called_once()
+            self.assertEqual(watch.subprocess.run.call_args.args[0][0], "/usr/bin/codesign")
+
     def test_other_account_and_brief_failure(self):
         self.warnings("old", [9840, 9880, 9960])
         self.warnings("live", [9960, 9970, 9980])
