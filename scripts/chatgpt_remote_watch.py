@@ -55,7 +55,7 @@ def reader(path):
         yield db
 
 
-def settings_status(folder, now):
+def settings_status(folder, now, *, registration_only=False):
     # The app can retain several registrations on one Mac, including stale accounts.
     with reader(folder / ".codex-global-state.sqlite") as db:
         row = db.execute("SELECT value FROM settings WHERE scope='global' AND key=?", (ENV_KEY,)).fetchone()
@@ -71,6 +71,8 @@ def settings_status(folder, now):
         return "off"
     if rows != [(1,)]:
         return "unknown"
+    if registration_only:
+        return "enabled"
     # Count only warnings for this registration. Never export log bodies or identifiers.
     with reader(folder / "logs_2.sqlite") as db:
         count, first, last = db.execute(
@@ -90,8 +92,13 @@ def sample():
         )
         if APP not in (line.strip() for line in processes.splitlines()):
             return "closed"
-        return settings_status(HOME / ".codex", int(time.time()))
-    except (OSError, ValueError, TypeError, sqlite3.Error, subprocess.SubprocessError):
+        try:
+            return settings_status(HOME / ".codex", int(time.time()))
+        except sqlite3.OperationalError:
+            time.sleep(0.5)
+            return settings_status(HOME / ".codex", int(time.time()))
+    except (OSError, ValueError, TypeError, sqlite3.Error, subprocess.SubprocessError) as exc:
+        logging.info("sample=unavailable reason=%s", type(exc).__name__)
         return "unknown"
 
 
@@ -102,8 +109,10 @@ def reopen_if_closed(state, status, now):
     if 0 <= now - state.get("last_launch", -INTERVAL) < INTERVAL:
         return
     try:
-        permission = settings_status(HOME / ".codex", now)
-        if permission not in ("enabled", "failed"):
+        # A closed app may have rotated away its diagnostic log. Permissions
+        # must still be explicitly enabled in the current desktop registration.
+        permission = settings_status(HOME / ".codex", now, registration_only=True)
+        if permission != "enabled":
             logging.info("reopen=skipped registration=%s", permission)
             return
         state["last_launch"] = now

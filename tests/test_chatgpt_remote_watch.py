@@ -75,6 +75,25 @@ class RemoteWatchTests(unittest.TestCase):
             watch.subprocess.run.assert_called_once()
             self.assertEqual(watch.subprocess.run.call_args.args[0][0], "/usr/bin/codesign")
 
+    def test_registration_independent_of_log_availability(self):
+        self.logs.execute("DROP TABLE logs")
+        self.logs.commit()
+        self.assertEqual(watch.settings_status(self.folder, 10000, registration_only=True), "enabled")
+        with self.assertRaises(sqlite3.OperationalError):
+            self.status()
+        self.state.execute("UPDATE remote_control_enrollments SET remote_control_enabled=0")
+        self.state.commit()
+        self.assertEqual(watch.settings_status(self.folder, 10000, registration_only=True), "off")
+
+    def test_one_retry_for_transient_read_failure(self):
+        with patch.object(watch.subprocess, "check_output", return_value=watch.APP + "\n"), \
+                patch.object(watch.time, "sleep"), patch.object(watch, "settings_status",
+                    side_effect=[sqlite3.OperationalError(), "enabled", sqlite3.OperationalError(),
+                                 sqlite3.OperationalError()]) as status:
+            self.assertEqual(watch.sample(), "enabled")
+            self.assertEqual(watch.sample(), "unknown")
+            self.assertEqual(status.call_count, 4)
+
     def test_other_account_and_brief_failure(self):
         self.warnings("old", [9840, 9880, 9960])
         self.warnings("live", [9960, 9970, 9980])
