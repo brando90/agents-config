@@ -71,6 +71,28 @@ For Sanmi's Mac, pull this repository and run `install_agent_clis.sh` as above. 
 
 Full-access SNAP launchers stay the Claude/Codex ones in Trigger Rule 51. Cursor/Grok/Antigravity are extra eligible executors under Trigger Rule 48 once the target host shows an authenticated client — verify with `--status` before dispatching work onto them.
 
+## Check Muse Code and Mistral Vibe on a Mac or Linux host
+
+As of 12-22-2026, run the checks from a fresh login shell on each authorized host.
+Use `--install` only for missing clients. Check the site's software rules and available
+modules first. The installer needs Python 3, Bash and curl for Muse and
+[uv](https://docs.astral.sh/uv/getting-started/installation/) for Vibe.
+
+```bash
+bash ~/agents-config/scripts/muse_vibe.sh --check
+bash ~/agents-config/scripts/muse_vibe.sh --install
+```
+
+The command keeps existing clients, profiles and startup files. It runs Muse's
+offline echo and prints the Vibe version. If it reports a missing PATH entry, add
+the indicated directory to the login shell, start a new shell and repeat the check.
+
+Sign in on the target host with [Muse Code](https://dev.meta.ai/docs/muse-code/auth)
+or [Vibe](https://docs.mistral.ai/vibe/code/cli). Keep account files on that host.
+Check Muse subscription access with `muse usage` and Vibe integrations with
+[`/connectors`](https://docs.mistral.ai/vibe/code/cli/connectors). Record startup,
+account access and working integrations separately. Leave billing settings unchanged.
+
 ## Meta Muse Code — optional, no new spending
 
 Install on a Mac or each compute node with:
