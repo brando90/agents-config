@@ -115,7 +115,8 @@ class ReconnectTest(unittest.TestCase):
     def test_config_only_changes_five_hosts_and_survives_gateway_refresh(self):
         config = self.directory / "config"
         original = ("Host unrelated\n HostName other.example.org\n ProxyCommand /usr/bin/false\n"
-                    "Host *\n ServerAliveInterval 42\n")
+                    "Host *\n ServerAliveInterval 42\n ControlPersist 8h\n"
+                    " ServerAliveCountMax 2\n TCPKeepAlive no\n")
         config.write_text(original)
         gateway.install(config, "brando9", "whale.stanford.edu")
         unaffected = ("unrelated", "whale.stanford.edu", "ampere1", "farmshare", "sherlock")
@@ -133,6 +134,10 @@ class ReconnectTest(unittest.TestCase):
                         settings = effective(config, name, command)
                         self.assertIn("snap_reconnect.py", settings["proxycommand"])
                         self.assertEqual(settings["controlmaster"], "auto")
+                        self.assertEqual(settings["controlpersist"], "yes")
+                        self.assertEqual(settings["serveraliveinterval"], "60")
+                        self.assertEqual(settings["serveralivecountmax"], "10")
+                        self.assertEqual(settings["tcpkeepalive"], "yes")
                         self.assertEqual(settings["hostname"], host + ".stanford.edu")
             self.assertEqual(before, {h: effective(config, h) for h in unaffected})
             self.assertEqual(gateway.route_problems("brando9", "whale.stanford.edu", ["-F", str(config)]), [])

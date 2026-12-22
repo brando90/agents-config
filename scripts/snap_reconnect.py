@@ -158,7 +158,8 @@ def block(script, python):
     return (f"{BEGIN}\n# Shared cooldown for fresh SNAP connections; existing masters are reused.\n"
             f"Host {' '.join(names)}\n"
             f"    ProxyCommand {command} %h %p\n"
-            "    ControlMaster auto\n    ControlPersist 8h\n"
+            "    ControlMaster auto\n    ControlPersist yes\n"
+            "    ServerAliveInterval 60\n    ServerAliveCountMax 10\n    TCPKeepAlive yes\n"
             "    ControlPath ~/.ssh/%r@%h:%p\n"
             f"{END}\nHost *\n")
 

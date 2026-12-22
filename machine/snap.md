@@ -90,6 +90,13 @@ After route setup, run the ordinary health preflight and obey failures relevant 
   short names and `.stanford.edu`. Use one lock, cooldown and failure count.
   Admit one fresh target connection per 10 minutes across all five hosts.
   Reuse target and gateway sockets with `ControlMaster auto` and `ControlPersist`.
+- **Keep idle connections open (12-21-2026).** On each Mac, run
+  `PATH=/usr/bin:/bin:/usr/sbin:/sbin /usr/bin/python3 ~/agents-config/scripts/snap_reconnect.py --install`
+  with the system Python to avoid a project environment dependency.
+  New connections to these five targets use `ControlPersist yes` and send
+  SSH keepalives after 60 seconds of silence. Ten missed replies indicate a
+  dead connection. Leave existing connections running with their original
+  settings. The app schedules retries through the shared limit.
 - **Back off before a greeting.** Wait 15, 20, 30 and then 60 minutes on failures
   or interruptions. Cap at 60. Reset on the target SSH greeting, which proves
   transport only. These are conservative local limits. Keep one watcher per
