@@ -93,6 +93,22 @@ Check Muse subscription access with `muse usage` and Vibe integrations with
 [`/connectors`](https://docs.mistral.ai/vibe/code/cli/connectors). Record startup,
 account access and working integrations separately. Leave billing settings unchanged.
 
+### Personal Vibe connectors
+
+If a key limits Vibe to shared connectors, use the [personal launcher](../scripts/vibe-personal)
+with a current browser-login-capable Vibe on PATH. Run setup once per host from a
+private terminal. Keep sign-in links and codes out of shared job logs.
+
+```bash
+~/agents-config/scripts/vibe-personal --setup
+~/agents-config/scripts/vibe-personal
+```
+
+Choose Mistral AI and sign in to the personal workspace. Open `/connectors` to verify
+the intended services. The launcher uses `~/.local/share/vibe-personal` and unsets
+`MISTRAL_API_KEY` and `VIBE_AUTH_MECHANISM` only in the child process. Plain `vibe`
+keeps its existing settings.
+
 ## Meta Muse Code — optional, no new spending
 
 Install on a Mac or each compute node with:

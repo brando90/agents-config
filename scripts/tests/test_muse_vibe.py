@@ -67,6 +67,41 @@ chmod +x "$UV_TOOL_BIN_DIR/vibe"
         self.assertIn("vibe 2.25.0", out)
         self.assertFalse((self.home / "installed").exists())
 
+    def personal(self, *args, expected=0):
+        launcher = Path(__file__).resolve().parents[1] / "vibe-personal"
+        result = subprocess.run(
+            [str(launcher), *args],
+            env={"HOME": str(self.home), "PATH": f"{self.bin}:/usr/bin:/bin",
+                 "VIBE_HOME": str(self.home / "other"), "MISTRAL_API_KEY": "test-only",
+                 "VIBE_AUTH_MECHANISM": "api_key"},
+            text=True, capture_output=True, timeout=10,
+        )
+        self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+        return result.stdout
+
+    def test_personal_profile_and_arguments(self):
+        self.stub(self.bin / "vibe", """
+test -z "${MISTRAL_API_KEY+x}"
+test -z "${VIBE_AUTH_MECHANISM+x}"
+test "$VIBE_HOME" = "$HOME/.local/share/vibe-personal"
+test "$#" = 2 && test "$1" = "--prompt" && test "$2" = "one argument"
+echo ready
+""")
+        self.assertEqual(self.personal("--prompt", "one argument"), "ready\n")
+        self.assertEqual((self.home / ".local/share/vibe-personal").stat().st_mode & 0o777, 0o700)
+        self.assertFalse((self.home / "other").exists())
+
+    def test_personal_missing_cli_leaves_no_profile(self):
+        self.personal("--setup", expected=1)
+        self.assertFalse((self.home / ".local/share/vibe-personal").exists())
+
+    def test_personal_does_not_follow_a_link_to_another_profile(self):
+        self.stub(self.bin / "vibe", "exit 7")
+        profile = self.home / ".local/share/vibe-personal"
+        profile.parent.mkdir()
+        profile.symlink_to(self.home)
+        self.personal("--setup", expected=1)
+
     def test_reject_extra_arguments(self):
         self.check("--install", "--force", expected=2)
         self.assertFalse((self.home / "installed").exists())

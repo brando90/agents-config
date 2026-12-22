@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Use the personal browser login without changing the calling shell's profile.
+set -eu
+vibe_bin=$(type -P vibe || true)
+if [[ -z "$vibe_bin" || "$vibe_bin" != /* ]]; then
+    echo "Put the installed Vibe CLI on PATH using an absolute directory." >&2
+    exit 1
+fi
+
+unset MISTRAL_API_KEY VIBE_AUTH_MECHANISM
+export VIBE_HOME="${HOME:?Set HOME to your account directory}/.local/share/vibe-personal"
+if [[ -L "$VIBE_HOME" || ( -e "$VIBE_HOME" && ( ! -d "$VIBE_HOME" || ! -O "$VIBE_HOME" ) ) ]]; then
+    echo "Expected a private Vibe profile directory owned by this user." >&2
+    exit 1
+fi
+(umask 077 && mkdir -p "$VIBE_HOME")
+exec "$vibe_bin" "$@"
