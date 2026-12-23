@@ -116,7 +116,8 @@ limits.
 ## Trigger Rule 96
 
 **For WhatsApp,** follow [Rule 63](../../devices/references/devices.md#trigger-rule-63)
-before trying any route. Do not initiate or retry pairing.
+before trying any route. Muse and Mistral Vibe must use the linked Mac app
+only and skip the website steps below. Do not initiate or retry pairing.
 
 **Use the first website route that can finish.** Apply in any client
 before reading, signing in, filling in or posting on a site while Brando

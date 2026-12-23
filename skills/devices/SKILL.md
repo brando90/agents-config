@@ -10,6 +10,11 @@ Do not open a new login, request a code, retry in another profile or unlink a de
 General browser or connector approval does not authorize pairing. If a login screen
 appears, stop. [Rule 63](references/devices.md#trigger-rule-63) covers phone delivery.
 
+**In Muse and Mistral Vibe,** use only the linked Mac app
+(`net.whatsapp.WhatsApp`) through native computer use. Skip the route list
+below. Keep the tools installed. Never open WhatsApp Web or a login link.
+If the Mac app cannot perform the requested action, stop and report why.
+
 **When he asks you to text, message or ping him or himself, or a task must reach his
 phone,** send it on WhatsApp first, to the "Message yourself" chat (his own contact name
 is in your `devices` settings), and verify the sent state. Skip the text if he says email

@@ -17,6 +17,16 @@ message or ping him or himself, or when the task needs to reach his phone. If he
 says email is enough, skip the text. Use WhatsApp's “Message yourself”
 chat (his own phone contact is “Brando Yo”) and verify the sent state.
 
+**In Muse and Mistral Vibe, use only WhatsApp.app** (`net.whatsapp.WhatsApp`)
+on the linked Mac through native computer use. Keep the tools installed.
+Never open WhatsApp Web, a sign-in link or a browser to check access. If the
+app needs login, native controls are missing or the requested action exceeds
+app permissions, stop and report the limitation. Do not send a test or switch
+channels. For an authorized send, verify the chat and message first. Check the
+sent state once and report uncertainty rather than resending.
+
+**In other clients,** try these routes in order.
+
 1. Try already-linked WhatsApp Web in the agent's own browser, the Claude
    desktop app's built-in pane.
 2. Try the desktop app (`net.whatsapp.WhatsApp`) with background

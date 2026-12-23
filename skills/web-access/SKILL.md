@@ -6,7 +6,8 @@ description: Use when opening a website, signing in, filling a form, or a connec
 # Reach a site by the first route that finishes
 
 **For WhatsApp,** follow [Rule 63](../devices/references/devices.md#trigger-rule-63)
-before opening a browser. Use only existing links. Stop at a login prompt.
+before opening a browser. Muse and Mistral Vibe use the linked Mac app only.
+Skip all browser routes for them. Stop at a login prompt.
 
 **Before reading, signing in, filling in or posting on a site** while Brando may be
 using his Mac, take the first route that can finish:
