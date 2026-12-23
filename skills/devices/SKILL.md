@@ -1,9 +1,14 @@
 ---
 name: devices
-description: Use when Brando asks to text or ping him, files should open in an editor, a Mac freezes or Chrome processes pile up, or a shell picks the wrong Node.
+description: Use when handling WhatsApp, phone delivery, opening files in an editor, Mac freezes, Chrome process buildup or a shell picking the wrong Node.
 ---
 
 # Reach his phone, editor, Mac and shell
+
+**Use existing WhatsApp links only.** Stop pending pairing and send tests.
+Do not open a new login, request a code, retry in another profile or unlink a device.
+General browser or connector approval does not authorize pairing. If a login screen
+appears, stop. [Rule 63](references/devices.md#trigger-rule-63) covers phone delivery.
 
 **When he asks you to text, message or ping him or himself, or a task must reach his
 phone,** send it on WhatsApp first, to the "Message yourself" chat (his own contact name
@@ -15,9 +20,8 @@ is enough. Take the first route that works:
 3. WhatsApp Web in his real Chrome, only if already linked there and routes 1 and 2 fail.
 
 Bring an app forward or take over the screen while he works only if no background route
-exists and he approves. If linking needs a phone QR scan, report that human-only step as
-the blocker. Use SMS/RCS through Google Messages for web, or iMessage, only if WhatsApp is
-unreachable; name the channel used and surface any linking blocker before switching.
+exists and he approves. For a requested phone ping, use SMS/RCS through Google
+Messages for web or iMessage only if WhatsApp is unreachable. Name the channel used.
 
 **When opening files for him to read, rate or edit,** run
 `cursor -n <project root> <file> ...` once with every file needed and verify the window.

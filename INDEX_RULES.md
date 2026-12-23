@@ -110,7 +110,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 60 | Technical teaching | `technical-explainer-style`: Use the explainer guide. |
 | 61 | Solver or agent evaluation | `eval-runs`: Freeze and complete all declared cases within budget. Retain failures. |
 | 62 | Connectors, host setup or tool errors | `web-access`: Verify capability and try alternatives. Never fabricate unavailable content. Mark it unresolved. |
-| 63 | “Text me”, “ping me” or phone delivery | `devices`: Use WhatsApp self-chat and verify delivery. |
+| 63 | WhatsApp, “text me”, “ping me” | `devices`: Existing links only. No pairing. Verify delivery. |
 | 64 | Explicit weekly update | `weekly-notes`: Save full text, evidence and links newest first. Keep sealed data private. |
 | 65 | Opening files in an editor | `devices`: Open project and files together in a new Cursor window. |
 | 66 | Meeting notes or Fathom link | `meeting-notes`: Preserve the verbatim transcript before summary and actions. |

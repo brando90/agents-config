@@ -6,6 +6,12 @@
 
 ## Trigger Rule 63
 
+**Preserve existing WhatsApp links.** As of 12-23-2026, cancel outstanding
+pairing and send tests. Use only a device or browser already known to be linked.
+Never start a login, ask for a scan or code, retry pairing, switch profiles to
+sign in or disconnect a device. Stop at a login prompt. Only a new, explicit
+request from Brando to link a specific device changes this rule.
+
 **Text Brando on WhatsApp first.** Apply when he asks you to text,
 message or ping him or himself, or when the task needs to reach his phone. If he
 says email is enough, skip the text. Use WhatsApp's “Message yourself”
@@ -19,10 +25,9 @@ chat (his own phone contact is “Brando Yo”) and verify the sent state.
    and the first two routes fail.
 
 Bring an app forward or take over the screen while he works only if no
-background route exists and he approves. If linking needs a phone QR scan,
-report the human-only step as the blocker. Use SMS/RCS through Google
-Messages for web, or iMessage, only if WhatsApp is unreachable. Name the
-channel used and surface any linking blocker before switching.
+background route exists and he approves. For a requested phone ping, use
+SMS/RCS through Google Messages for web or iMessage only if WhatsApp is
+unreachable. Name the channel used.
 
 ## Trigger Rule 65
 
