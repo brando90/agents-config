@@ -4,6 +4,16 @@
 
 **TLDR:** `agents-config` is now the canonical repository for shared agent instructions, dotfiles and app shortcuts; do not add new configuration to `brando90/.dotfiles`. Cursor and Ghostty running Herdr share Control+Command+Down/Right for splits, keeping Herdr's machines-and-agents sidebar intact.
 
+## Codex Vals in Correlation Is Not Trust (12-26-2026)
+
+The [launcher](vals-reset/launcher.zsh) gives `codexd-vals` and `codexdvals` the same Vals profile. The [local helper](vals-reset/recover.py) waits for included usage on an ordinary interactive launch from the project root. It never redeems a credit. The existing model and effort stay fixed. Headless jobs, maintenance commands and other projects keep their original behavior.
+
+While that terminal stays open, the helper checks the latest turn header every three minutes for up to eight days. A failed turn must have the explicit usage-limit code and a matching exhausted Vals window. After the scheduled reset it checks the account, spending controls, 80 percent reserve, thread owner and failed turn again. It asks the original thread to continue once. The queue command can succeed before delivery, so the helper records whether a new turn appeared. It never repeats an uncertain delivery. A closed terminal, a different turn, a cancellation or an unverified account prevents recovery.
+
+On the original Mac, install the helper at `~/.local/share/vals-codex-reset/recover.py` with owner-only permissions. Replace only the old `codexd-vals` function in `~/.zshrc` with the launcher definitions. Open a fresh terminal. Check the account without starting a task with `/usr/local/bin/python3 -I ~/.local/share/vals-codex-reset/recover.py --check`. Run the offline tests with `python3 -m unittest discover -s dotfiles/vals-reset`.
+
+To stop monitoring and disable future waits, run `touch ~/Library/Logs/vals-codex-reset/STOP`. The [manifest](../automation/manifest.md) lists the log and scope. The native transcript keeps the original thread history.
+
 ## One shortcut vocabulary
 
 | Action | Cursor editor groups | Ghostty running Herdr |
