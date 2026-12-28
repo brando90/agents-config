@@ -18,7 +18,7 @@ provider-handoff or exhausted-recovery events (Rule 48).
    links. Label preliminary, partial, failed and pending-validation results
    accurately.
 2. **Notify in both channels.** Ping the originating chat and send one email
-   To `brando.science@gmail.com` with copies under Rule 26. Reply in Telegram
+   To `brando.science@gmail.com` only (no Cc or Bcc, Rule 26 exception). Reply in Telegram
    too if the task originated there. For requested phone, text or ping
    notices, follow [Rule 63](../../devices/references/devices.md#trigger-rule-63), WhatsApp first. Send Rule 48
    recovery notices promptly.
@@ -48,7 +48,15 @@ agent-prepared email, including drafts, replies, forwards and internal notices.
 2. Put all four addresses from [Default CC](../../../AGENTS.md#mail) in the visible Cc header, including
    the sender and any address also in To. List each address once in Cc.
    Send one message. Leave Bcc empty unless requested.
-3. Follow Brando's explicit routing instructions for a particular message.
+3. **Exception (12-28-2026): automated experiment and run-status notices go
+   To `brando.science@gmail.com` only, with no Cc and no Bcc.** Brando, 12-28-2026:
+   his personal Gmail was being spammed and "we need to tell all my agents to only
+   send the brando science gmail". This covers `[RUN START]`, `[RUN DONE]`, Rule 14
+   results-ready mail, Rule 48 recovery notices, job END/FAIL notices, watcher and
+   monitor alerts, and similar status mail an agent or script sends for a run.
+   Mail to other people (rooms, offices, collaborators) and ordinary
+   agent-prepared drafts keep the four-address Cc of step 2.
+4. Follow Brando's explicit routing instructions for a particular message.
    Send only when authorized. Verify the saved draft or sent headers before
    reporting success. If a copy is missing after sending, avoid resending to
    the original recipients.
@@ -74,8 +82,8 @@ Send START only when the job launches. Keep ordinary chat, quick edits,
 short commands and routine pushes in chat under Rule 14 regardless of
 elapsed time. Inline this rule for clients without repo access.
 
-- **Address both emails** to `brando.science@gmail.com` with the visible
-  [Rule 26 copies](#trigger-rule-26), including the sender.
+- **Address both emails** To `brando.science@gmail.com` only: no Cc, no Bcc
+  ([Rule 26](#trigger-rule-26) exception, 12-28-2026).
 - **At launch**, use subject `[RUN START] <short run name>`. In 2–5 plain
   lines, give the experiment folder or script and model ID, machine or
   cluster, job ID and tmux session, command or config, expected duration
@@ -111,8 +119,7 @@ elapsed time. Inline this rule for clients without repo access.
   from uutils.emailing import send_email_smtp
 
   send_email_smtp(
-      to="brando.science@gmail.com",
-      cc="brandojazz@gmail.com, brando.science@gmail.com, brando@vals.ai, brando9@stanford.edu",
+      to="brando.science@gmail.com",  # To only: no cc, no bcc
       subject=subject, body=body, from_addr="brandojazz@gmail.com",
       smtp_pass_file="~/keys/gmail_app_password.txt",
   )

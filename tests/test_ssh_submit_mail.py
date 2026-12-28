@@ -19,15 +19,16 @@ def render(to, cc=""):
 
 
 class PromptMailTests(unittest.TestCase):
-    def test_copies_are_visible_and_additions_are_deduplicated(self):
-        for extra, expected in [("", DEFAULT_CC),
-                                ("Brando <BRANDO@vals.ai>, extra@example.org", (*DEFAULT_CC, "extra@example.org"))]:
-            text = render(DEFAULT_CC[1], extra)
-            self.assertIn("To: " + DEFAULT_CC[1], text)
-            self.assertNotIn("{{NOTIFY_", text)
-            self.assertNotIn("Bcc:", text)
-            headers = [s.strip() for s in text.splitlines() if s.strip().startswith("CC:")]
-            self.assertEqual(headers, ["CC: " + ", ".join(expected)])
+    def test_job_notices_are_to_only_and_explicit_copies_are_deduplicated(self):
+        text = render(DEFAULT_CC[1], "")
+        self.assertIn("To: " + DEFAULT_CC[1], text)
+        self.assertNotIn("{{NOTIFY_", text)
+        self.assertNotIn("Bcc:", text)
+        self.assertNotIn("CC:", text)
+        self.assertIn("Add no Cc and no Bcc.", text)
+        text = render(DEFAULT_CC[1], "extra@example.org, Extra <EXTRA@example.org>")
+        headers = [s.strip() for s in text.splitlines() if s.strip().startswith("CC:")]
+        self.assertEqual(headers, ["CC: extra@example.org"])
 
     def test_cc_alone_does_not_enable_email(self):
         text = render("", "extra@example.org")

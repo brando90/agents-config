@@ -247,7 +247,6 @@ def notify(reason):
     sys.path.insert(0, str(HOME / "ultimate-utils/py_src"))
     from uutils.emailing import send_email_smtp
     send_email_smtp(to="brando.science@gmail.com",
-        cc="brandojazz@gmail.com, brando.science@gmail.com, brando@vals.ai, brando9@stanford.edu",
         subject="[RUN DONE] Codex Vals quota recovery — correlation-is-not-trust",
         body=("A (TLDR): Vals quota recovery stopped. " + reason +
               ".\nCheck the active terminal before retrying. The log is at " + str(STATE) +

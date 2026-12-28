@@ -31,7 +31,7 @@
 #
 # Returns immediately after ssh-spawn; does NOT wait for the job.
 # No email is sent by default. Use --notify-email brando.science@gmail.com only
-# for explicitly tracked jobs. --notify-cc adds recipients to the Rule 26 copies.
+# for explicitly tracked jobs. --notify-cc adds explicit Cc recipients (none by default).
 #
 # For live visibility: `ssh <node> "tmux attach -t <prefix>_<name>_<stamp>"`
 # To list active jobs on a node:    `ssh <node> "tmux ls | grep <prefix>_"`
@@ -151,13 +151,13 @@ prompt = rest[start+3:end].lstrip("\n").rstrip() + "\n"
 sub = {k: os.environ[k + "_FILLED"] for k in
        ("HOSTNAME","JOB_PATH","ORIGINAL_NAME","LOG_PATH","EXEC_CMD","NOTIFY_EMAIL","NOTIFY_CC")}
 if sub["NOTIFY_EMAIL"].strip():
-    copies = ["brandojazz@gmail.com", "brando.science@gmail.com", "brando@vals.ai", "brando9@stanford.edu"]
-    seen = set(copies)
+    copies = []  # job notices go To brando.science only; Cc only what was explicitly requested
+    seen = set()
     for _, address in getaddresses([sub["NOTIFY_CC"]]):
         if address and address.lower() not in seen:
             copies.append(address)
             seen.add(address.lower())
-    sub["NOTIFY_CC_INSTRUCTIONS"] = "   CC: " + ", ".join(copies)
+    sub["NOTIFY_CC_INSTRUCTIONS"] = ("   CC: " + ", ".join(copies)) if copies else "   Add no Cc and no Bcc."
 else:
     sub["NOTIFY_CC_INSTRUCTIONS"] = "   Notifications disabled. Do not send email."
 for k, v in sub.items():

@@ -15,6 +15,8 @@ in chat and save the draft with `uutils.emailing.get_notifier(dry_run=True)` in
 **Before addressing,** resolve names with the `collaborators` skill. Keep the intended
 primary recipients and requested copies. On drafts, replies, forwards and notifications,
 visibly CC all four addresses in the `mail` settings by default, including the sender.
+Exception: automated experiment and run-status mail (`[RUN START]`, `[RUN DONE]`,
+results-ready, recovery, job END/FAIL) goes To `brando.science@gmail.com` only, no Cc or Bcc.
 Follow [Rule 26](references/mail.md#trigger-rule-26) for overrides and verification.
 
 **Before writing,**

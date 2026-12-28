@@ -26,7 +26,8 @@ The same repo also exposes `email_collaborator(...)` in `~/ultimate-utils/py_src
 ## Brando Addresses
 
 Use the [four default CC addresses](../AGENTS.md#mail) for every email,
-including the sender. Follow [Rule 26](../skills/mail/references/mail.md#trigger-rule-26)
+including the sender, except automated experiment and run-status mail, which
+goes To `brando.science@gmail.com` only with no Cc or Bcc. Follow [Rule 26](../skills/mail/references/mail.md#trigger-rule-26)
 for explicit overrides. Other aliases below are for identity lookup.
 
 Also recognize `brando9@cs.stanford.edu`, `brando90@mit.edu`, `miranda9@illinois.edu`, `miranda9@ibm.com`, and `miranebr@amazon.com` as Brando aliases in the collaborator registry.

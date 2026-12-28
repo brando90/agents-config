@@ -5,7 +5,8 @@
 - **Every email:** Apply [Rule 26](../skills/mail/references/mail.md#trigger-rule-26).
   Visibly CC all [four accounts](../AGENTS.md#mail) by default, including the sender.
   Preserve primary recipients and requested copies. Send internal notices to
-  `brando.science@gmail.com`. Omit the CC note. Do not resend old mail to change its headers.
+  `brando.science@gmail.com`. Automated experiment and run-status mail goes To
+  `brando.science@gmail.com` only, with no Cc and no Bcc (12-28-2026). Omit the CC note. Do not resend old mail to change its headers.
 - **Alias:** `brando9@cs.stanford.edu` is a Brando alias, but automation should follow `~/agents-config/INDEX_RULES.md` Trigger Rule 26 for routing.
 
 ## Assistant attribution
