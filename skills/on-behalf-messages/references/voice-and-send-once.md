@@ -37,3 +37,23 @@ message went three days with no reminder: "It was urgent", "you forgot to remind
    everything waiting on his yes.
 
 **TLDR:** Held send: due date, ask when to re-raise, re-show in full with `send`, last reminder says "has not gone", daily list.
+
+## Trigger Rule 100
+
+**An invite or send naming people needs a checked guest list.** (Brando, 12-29-2026: an invite went to the wrong Lorena and left out Maya Venkatraman; "you fucked it up".)
+
+1. **Show the final list with the ask.** When you ask for his go, list each recipient
+   as a full address with its source, e.g. `Lorena Martin Rodriguez, lmaro@stanford.edu
+   (leadership form, Dec 28)`. His `send` approves that exact list.
+2. **Match the people he named.** Each person he named is either on the list with an
+   address from a record, or named as missing in the same message. An address picked
+   between candidates never counts as found.
+3. **Do not change guests after it goes.** Every change sends a notice. Change guests
+   only with his go.
+
+**Missing address, look in this order:** all Gmail including Spam (`in:anywhere`);
+every Mailman owner notice; Calendar, Contacts and Drive; the live leadership form
+responses; the list roster (needs Stanford sign-in). Then ask him, or have the person
+fill the form.
+
+**TLDR:** Ask with full addresses and sources; every named person listed or missing; no guest change after sending without his go; look up a missing address in that order.

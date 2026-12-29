@@ -41,4 +41,6 @@ website: https://brando90.github.io/brandomiranda/
 
 **Held for Brando's yes?** Follow [Rule 99](references/voice-and-send-once.md#trigger-rule-99): record the due date, re-show it in full with `send`, and say "has not gone" on the last reminder.
 
-**Rule aliases:** [Guideline Rule 20](references/voice-and-send-once.md#guideline-rule-20), [Trigger Rule 99](references/voice-and-send-once.md#trigger-rule-99).
+**Invite or send naming people?** Follow [Rule 100](references/voice-and-send-once.md#trigger-rule-100): full addresses with sources, none missing unannounced, no guest change after sending without his go.
+
+**Rule aliases:** [Guideline Rule 20](references/voice-and-send-once.md#guideline-rule-20), [Trigger Rule 99](references/voice-and-send-once.md#trigger-rule-99), [Trigger Rule 100](references/voice-and-send-once.md#trigger-rule-100).

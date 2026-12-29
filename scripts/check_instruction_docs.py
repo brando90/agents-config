@@ -21,7 +21,7 @@ SETTING_BULLET = re.compile(r'^- \*\*([^*]+?):\*\* \S')
 SETTINGS_POINTER = re.compile(r'\byour (?:`([a-z0-9-]+)` )?settings\b')
 SETTINGS_ROW = re.compile(r'^\| `([a-z0-9-]+)` \| ([^|]+?) \| ([^|]+?) \|$')
 UNRESOLVED = re.compile(r'\b(?:UNRESOLVED|TODO|TBD)\b')
-EXPECTED = {'hard': set(range(1, 12)), 'trigger': set(range(6, 100)),
+EXPECTED = {'hard': set(range(1, 12)), 'trigger': set(range(6, 101)),
             'guideline': set(range(14, 26))}
 LINK = re.compile(r'\]\((?:<([^>]+)>|([^\s)]+))(?:\s+"[^"]*")?\)')
 

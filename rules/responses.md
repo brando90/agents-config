@@ -71,3 +71,7 @@ Moved to the `on-behalf-messages` skill: [voice-and-send-once](../skills/on-beha
 ## Trigger Rule 99
 
 Moved to the `on-behalf-messages` skill: [voice-and-send-once](../skills/on-behalf-messages/references/voice-and-send-once.md#trigger-rule-99).
+
+## Trigger Rule 100
+
+Moved to the `on-behalf-messages` skill: [voice-and-send-once](../skills/on-behalf-messages/references/voice-and-send-once.md#trigger-rule-100).
