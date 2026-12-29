@@ -23,6 +23,11 @@ of the [machine learning writing guide](../SKILL.md).
   `\input` list in `main.tex` so parallel editors can work in separate files.
 - **Pick and name the template** when starting or reframing the paper.
   [Neel Guha's eight paper archetypes](paper-archetypes.md)
+- **For ICML 2027, answer the p-hacking question.** If the paper has
+  statistical analyses on newly collected data (human, LLM-generated or
+  synthetic), commit the analysis plan before the final runs and keep an
+  anonymous OSF or AsPredicted link ready for the optional form field
+  (Scientific Rigor 12).
 - **Load the terminology skill too.** Define one term per concept and
   reuse it exactly (Rule 85).
   [Scientific terminology skill](../../scientific-terminology/SKILL.md)

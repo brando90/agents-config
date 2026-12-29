@@ -60,7 +60,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 10 | Super, extra careful, deep, final, pre-arXiv or pre-submission QA | `qa-tiers`: Follow the three-stage chain. See 97 for mega QA. |
 | 11 | Reviewed ultimate-utils change on master | `python-release`: Bump, build and publish. |
 | 12 | New session, background work or monitor | `worker-dispatch`: Inspect workers. Remove only confirmed idle processes over 24 hours old. |
-| 13 | Paper work or validity questions | `ml-research-writing`: Read the research writing guide and preserve the evidence. |
+| 13 | Paper work or validity questions | `ml-research-writing`: Read the research writing guide and preserve the evidence. ICML 2027: answer the p-hacking question and keep the optional pre-registration ready (Rigor 12). |
 | 14 | New verified results from any agent, any duration | `mail`: Notify Brando in chat and by email once. Verify delivery. |
 | 15 | Substantive questions | `reply-format`: Answer in chat. Email only on request. |
 | 16 | Documents or saved knowledge | `doc-conventions`: Use headers, sync findings and keep daily audience decks separate. |
