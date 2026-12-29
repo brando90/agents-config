@@ -67,3 +67,7 @@ Moved to the `reader-clarity` skill: [reader-clarity](../skills/reader-clarity/r
 ## Guideline Rule 20
 
 Moved to the `on-behalf-messages` skill: [voice-and-send-once](../skills/on-behalf-messages/references/voice-and-send-once.md#guideline-rule-20).
+
+## Trigger Rule 99
+
+Moved to the `on-behalf-messages` skill: [voice-and-send-once](../skills/on-behalf-messages/references/voice-and-send-once.md#trigger-rule-99).

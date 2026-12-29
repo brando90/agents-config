@@ -146,6 +146,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 96 | Websites | `web-access`: Try a connector first, then the agent browser. Close personal tabs you opened. |
 | 97 | Explicit high or mega QA | `mega-qa`: Run four independent top-tier reviews. |
 | 98 | Training, fine-tuning or tuning against an evaluation | `ml-training-recipe`: Load it first. |
+| 99 | A message held for Brando's yes | `on-behalf-messages`: Set the date it affects as its due date. Re-show it in full with `send`. The last reminder says it has not gone. Daily list. |
 
 ## Guidelines (best practices)
 

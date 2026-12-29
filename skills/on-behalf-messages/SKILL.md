@@ -39,4 +39,6 @@ brando9@stanford.edu
 website: https://brando90.github.io/brandomiranda/
 ```
 
-**Rule aliases:** [Guideline Rule 20](references/voice-and-send-once.md#guideline-rule-20).
+**Held for Brando's yes?** Follow [Rule 99](references/voice-and-send-once.md#trigger-rule-99): record the due date, re-show it in full with `send`, and say "has not gone" on the last reminder.
+
+**Rule aliases:** [Guideline Rule 20](references/voice-and-send-once.md#guideline-rule-20), [Trigger Rule 99](references/voice-and-send-once.md#trigger-rule-99).
