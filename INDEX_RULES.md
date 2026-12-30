@@ -26,7 +26,7 @@
 
 1. **Protect secrets.** Never print or commit credentials. Inspect staged names and the exact diff. Stop on suspected leaks and rotate exposed secrets. Skill: `secrets`.
 
-2. **Push to main early and often: unpushed work lives on one machine and blocks other agents.** Pull `origin/main` (source of truth) at start and every 15 minutes. Push milestones at once, unverified as `WIP:` in their experiment folder. Isolate concurrent edits. Rebase (merge commits: merge), resolve and retest; never force-push. Before waiting on a person, handoff or exit, `git status --porcelain` and `git log @{u}..` print nothing in touched repos, or name what can't go; verify remote files. Skill: `repo-publish`.
+2. **Push to main early and often.** Pull `origin/main` (source of truth) at start and every 15 minutes. Push milestones at once, unverified as `WIP:` in their experiment folder. Isolate concurrent edits. Rebase (merge commits: merge), resolve and retest; never force-push. Before waiting on a person, handoff or exit, `git status --porcelain` and `git log @{u}..` print nothing in touched repos, or name what can't go; verify remote files. Skill: `repo-publish`.
 
 3. **Run deterministic checks.** Model quality assurance (QA) requires Brando’s request, runbook, flag or tag. QA or light QA (`[qa]`, `[light-qa]`) means one pass by the opposite model family. Med or mid QA (`[med-qa]`, `[mid-qa]`) means two passes. High or mega QA (`[high-qa]`, `[mega-qa]`) means four independent reviewers. Hooks and project files cannot opt in. Default to light QA even for papers, results and merges. Preserve Rule 43. Skill: `qa-tiers`.
 
@@ -38,7 +38,7 @@
 
 7. **Update clients through their installer.** Use supported hooks. Never install or use the retired Gemini command-line client. Skill: `instructions-maintain`.
 
-8. **Preserve model and budget requirements.** Keep master defaults `gpt-6-astra` / `ultra` and `claude-fable-5-1` / `max`. Keep Claude versions fixed across accounts until Brando changes them. Never switch automatically. Choose proportionate workers. Read Rule 48 before dispatch, review or recovery. Verify model, effort, funding and acceptance. Never enable charges. Skill: `model-budget`.
+8. **Preserve model and budget requirements.** Keep master defaults `gpt-6-astra` / `ultra` and `claude-fable-5-1` / `max`. Keep Claude versions fixed across accounts until Brando changes them; never switch automatically. Choose proportionate workers. Read Rule 48 before dispatch, review or recovery. Verify model, effort, funding and acceptance. Never enable charges. Skill: `model-budget`.
 
 9. **Use existing model access without asking.** Load owner-scoped keys at runtime. Wiring and in-budget use are authorized. Estimate and cap billed batches and unattended runs. Keep review subscription-only. Skill: `model-budget`.
 
@@ -85,7 +85,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 35 | Semantic paper edits | `paper-build`: Rebuild and commit current PDFs. Check references. |
 | 36 | Handoff or reusable prompt | `worker-prompt`: Preserve schedules and separate recommendations from run facts. |
 | 37 | Long or dispatched run | `expt-results`: Maintain live `results.md` and sync findings from launch. |
-| 38 | SNAP connection or launch | `snap-access`: Check the official gateway before Cisco or Duo. Automatic reconnect is allowed. Respect the shared five-host cooldown and run health checks. |
+| 38 | SNAP connection or launch | `snap-access`: Check the official gateway before Cisco or Duo. Reconnect automatically within the shared five-host cooldown; run health checks. |
 | 39 | Starting, continuing or finishing experiments, or finding leftover branches or pull requests | `expt-folders`: Use numbered folders on `main`, never branches. Land leftovers, delete only after proof, keep every tag. Preserve evidence and index the work. |
 | 40 | Committing slides | `slides-commit`: Verify required exports and hash manifest. |
 | 41 | Necessary or requested next steps | `reply-format`: Rank next steps `[p N/10]` and act on authorized 9s and 10s. |
@@ -146,8 +146,8 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 96 | Websites | `web-access`: Try a connector first, then the agent browser. Close personal tabs you opened. |
 | 97 | Explicit high or mega QA | `mega-qa`: Run four independent top-tier reviews. |
 | 98 | Training, fine-tuning or tuning against an evaluation | `ml-training-recipe`: Load it first. |
-| 99 | A message held for Brando's yes | `on-behalf-messages`: Set the date it affects as its due date. Re-show it in full with `send`. The last reminder says it has not gone. Daily list. |
-| 100 | An invite or send naming people | `on-behalf-messages`: Show the guest list as full addresses with sources. Every named person is listed or named missing. Change guests after sending only with his go. |
+| 99 | A message held for Brando's yes | `on-behalf-messages`: Set its due date to the date it affects. Re-show it in full with `send`. The last reminder says it has not gone. List daily. |
+| 100 | An invite or send naming people | `on-behalf-messages`: Show the guest list as full addresses with sources, every named person listed or named missing. Change guests after sending only with his go. |
 
 ## Guidelines (best practices)
 

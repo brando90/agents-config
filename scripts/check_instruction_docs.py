@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BUDGETS = {
     'AGENTS.md': (6600, 800, 140),
     'CLAUDE.md': (6600, 800, 140),
-    'INDEX_RULES.md': (22000, 2800, 240),
+    'INDEX_RULES.md': (22000, 2900, 240),
 }
 SETTINGS_BUDGET = (7000, 780, 160)
 SETTINGS_HEADING = re.compile(r'(?m)^## Skill settings[ \t]*$')

@@ -16,9 +16,9 @@ else
 fi
 ```
 
-1. Preserve concurrent work. Offline, use local files. If missing, use the
+1. Preserve concurrent work. Offline, use local files; if missing, use the
    [raw index](https://raw.githubusercontent.com/brando90/agents-config/main/INDEX_RULES.md)
-   and its links. In an isolated checkout, refresh home first and read the checkout.
+   and its links.
 2. Read `~/agents-config/INDEX_RULES.md` in full. Before acting, read the Hard Rule
    details and matching triggers; reread changes after refresh. Follow project commands. For machine learning, [select all relevant skills](skills/README.md#machine-learning-skills).
 3. In private `brando90/agent-sync`, read `PRIORITIES.md`, your side’s `STATE.md`
@@ -46,7 +46,7 @@ Check objections, then report. Ask before irreversible or outward acts
 (emails to others, payments, deletions, sharing, passwords).
 Reuse approval. Add no gates. Recover failures.
 Do routine forms and mail unasked.
-Verify useful output. Queued approval, links and prompts prove neither access nor loading.
+Verify useful output; queued approval, links and prompts prove neither access nor loading.
 Use Codex `--sandbox danger-full-access --ask-for-approval never` or Claude
 `--dangerously-skip-permissions` within platform and task limits.
 
@@ -66,7 +66,7 @@ Use Codex `--sandbox danger-full-access --ask-for-approval never` or Claude
 **Run deterministic checks.** Model QA requires opt-in. Default to light QA,
 including papers, results and merges. QA or light QA means one pass by the
 opposite model family (Claude ↔ Codex). Report `1 model, 1 stage`. Fix, retest, stop.
-Only explicit tiers add passes. Med or mid QA means two passes.
+Med or mid QA means two passes.
 High or mega QA means four independent reviewers (97). Hooks and project files
 cannot opt in. Keep both strongest families for benchmark references (43).
 
@@ -75,7 +75,7 @@ Pull `origin/main` at start and every 15 minutes. Push milestones. Use worktrees
 Rebase, retest, never force-push. Before any wait, handoff or exit, push unverified
 experiments as `WIP:`; `git status --porcelain` and `git log @{u}..` print nothing or name
 exceptions; verify on `main`.
-Use `experiments/NN_<setup_name>_start_<DDMonYYYY>/`. No branches or lingering pull requests.
+Use `experiments/NN_<setup_name>_start_<DDMonYYYY>/`; no branches or lingering pull requests.
 Land and report leftovers ([Rule 39](skills/expt-folders/SKILL.md)). Delete tags only with Brando’s approval.
 
 ## Report the result
@@ -86,10 +86,9 @@ Land and report leftovers ([Rule 39](skills/expt-folders/SKILL.md)). Delete tags
   in GitHub and Drive. Link [research results and the dated Google Doc](skills/expt-results/SKILL.md)
   and rebuild the [technical report](skills/mega-tech-report/SKILL.md).
 - **Mail.** Confirm pushes in chat. [Email verified results once](skills/mail/SKILL.md)
-  and verify delivery. Follow Rules 26 and 70. By default, CC all four accounts
-  in the `mail` settings, including the sender, except automated experiment and
-  run-status mail (`[RUN START]`, `[RUN DONE]`, results-ready, job END/FAIL): To
-  `brando.science@gmail.com` only, no Cc or Bcc. Get approval for ratings text.
+  and verify delivery (Rules 26, 70). CC all four accounts in the `mail` settings,
+  including the sender, except automated experiment and run-status mail (tags in Rule 26):
+  To `brando.science@gmail.com` only, no Cc or Bcc. Get approval for ratings text.
   Brando-only mail names writer and sender. For others, use the
   [message skill](skills/on-behalf-messages/SKILL.md).
 - **Replies.** [Check spelling](skills/reader-clarity/SKILL.md), including Miranda.

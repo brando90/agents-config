@@ -128,14 +128,16 @@ These are repository-chosen growth guardrails, not vendor guarantees:
 
 | File | Bytes at most | Whitespace words at most | Lines at most |
 |---|---:|---:|---:|
-| Each entry point, without its `## Skill settings` section | 6,400 | 770 | 140 |
+| Each entry point, without its `## Skill settings` section | 6,600 | 800 | 140 |
 | The `## Skill settings` section of each entry point | 7,000 | 780 | 160 |
-| Index | 22,000 | 2,750 | 240 |
+| Index | 22,000 | 2,900 | 240 |
 
 Read the index explicitly. Never import all the detail pages into a startup file.
 Add the trigger to the index and keep the procedure in one place. If a safeguard
 requires more space, document the size change and its effect on loading.
 These budgets apply to maintained entry points. Leave historical measurements intact.
+
+Size change 12-30-2026: Rules 99 and 100 and the run-status mail exception grew the index to 2,890 words, so its cap moved from 2,800 to 2,900 words. The entry points stayed within 6,600 bytes and 800 words by moving the run-status mail tags to Rule 26 and dropping a sentence the index already carries.
 
 ### Effect of the Skill settings section on loading
 
