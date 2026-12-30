@@ -33,6 +33,31 @@ flows.** Make them self-contained and state that no external rules file
 exists for the worker to look up. Cowork, Claude in Chrome and computer-use
 sessions generally lack `~/agents-config` access.
 
+### Venue requirement verification
+
+**Verify the venue's own status row.** Apply when fixing a profile, identifier,
+registration or submission requirement. Keep private requirement text and account
+details in the authorized task record, outside this public repository.
+
+1. **Record the requirement before editing.** Copy the venue's exact wording and
+   status-page link into the task. Use that status row as the completion criterion.
+2. **Reload and quote the result.** After the edit, open the row, reload it and
+   record its exact text with the observation time and time zone. Keep a screenshot
+   or pasted text as proof. "Saved" alone does not confirm the venue's requirement.
+3. **Resolve an incomplete result.** Wait a few minutes and reload. If incomplete,
+   reread the venue's field instructions and try another supported route, such as
+   its help page or an authorized support request, before handing back. Respect
+   rate limits, access controls and approval requirements for messages.
+4. **Hand back an inaccessible row once.** If no supported route opens it, give
+   Brando the exact link and the single status item he must check. State the access
+   error. Never delegate it vaguely as "have someone else recheck" or claim it passed.
+
+For an external identifier, also read the saved profile link's target and compare
+the identifier and name on its public record. In the result, give one line per
+requirement: link, quoted status and observation time. Distinguish the time you
+reloaded the page from the venue's own data-update time. Confirm only the specific
+requirement the row proves; unrelated provisional states remain separate.
+
 ### Authorized sign-in and verification codes
 
 **Complete routine sign-in for a user-authorized account task.** Use available

@@ -1,6 +1,6 @@
 ---
 name: web-access
-description: Use when opening a website, signing in, filling a form, or a connector or tool fails.
+description: Use when opening a website, signing in, filling a form, verifying a venue requirement, or a connector or tool fails.
 ---
 
 # Reach a site by the first route that finishes
@@ -60,6 +60,10 @@ authorized tools and no permission question:
 - Stanford Duo codes, the Duo portal's no-SMS exception and Google Messages on the Mac:
   [sign-in steps](references/web.md#authorized-sign-in-and-verification-codes); sender
   numbers and the Messages page are in your `web-access` settings.
+
+**For a venue requirement,** follow the [venue-status check](references/web.md#venue-requirement-verification)
+before editing and through the final readback. Quote the reloaded status with its link
+and time; a saved profile field does not prove the requirement passed.
 
 ## Rules of engagement
 

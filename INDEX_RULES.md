@@ -81,7 +81,7 @@ A pull request (PR) proposes a change. PDF means Portable Document Format.
 | 31 | Lab blog | `sail-blog-writing`: Draft in the paper repo and get coauthor approval before publishing. |
 | 32 | Research thread on X | `write-tweet-thread`: Verify numbers, length, privacy and publication authority. |
 | 33 | LinkedIn announcement | `write-linkedin-post`: Verify claims, credit and publication authority. |
-| 34 | Browser, sign-in or form | `web-access`: Verify account, finish authorized steps and apply approval to the pending action. |
+| 34 | Browser, sign-in, form or venue requirement | `web-access`: Finish authorized steps; verify account and venue status. |
 | 35 | Semantic paper edits | `paper-build`: Rebuild and commit current PDFs. Check references. |
 | 36 | Handoff or reusable prompt | `worker-prompt`: Preserve schedules and separate recommendations from run facts. |
 | 37 | Long or dispatched run | `expt-results`: Maintain live `results.md` and sync findings from launch. |
