@@ -17,6 +17,16 @@ Plan six to nine numbered posts. Move from the problem to the insight and
 mechanism. Give each result family its own post with the metric, comparison
 and caveat. Finish with verified public links. Omit handles unless supplied.
 
+## Put a picture on every post
+
+Brando's preferred model is his
+[Beyond Benchmark Scores thread](https://x.com/BrandoHablando/status/2132580586376315087).
+Every post there has its own image. Each one is a clean 16:9 slide or plot
+(about 1600x900) with a short plain headline, one idea, large fonts and
+one-sentence alt text. Make one image per post, including the hook, caveats
+and links posts, and check every image visually before posting. This
+overrides the older "1–2 figures" guidance in the references.
+
 ## Measure the final text
 
 Count each post programmatically after adding numbering, links and emoji.

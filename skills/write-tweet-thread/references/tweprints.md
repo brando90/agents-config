@@ -25,7 +25,7 @@ A "tweprint" is a tweet thread (typically 4–8 tweets) that announces a researc
 
 - **Emojis:** Use them — tweprints are informal and attention-grabbing. Prefer 🚨📢📊⚡💨📈🔍🛑 over obscure ones.
 - **Numbers over vague claims:** "64% of sorry's closed" beats "significant progress." Always include the concrete metric.
-- **Figures:** Attach 1–2 key figures as images. The hook tweet or a result tweet should have a visual.
+- **Figures:** Attach one image or plot to every post, in the style of the Beyond Benchmark Scores thread (https://x.com/BrandoHablando/status/2132580586376315087).
 - **Thread length:** 4–8 tweets. Shorter is better. Each tweet must standalone — readers may see only one in their feed.
 - **Tone:** Enthusiastic but honest. Don't oversell. If something is a limitation, frame it as an open challenge.
 - **Tags:** Tag co-authors, relevant researchers, and the lab (`@StanfordAILab`). Tag people whose work you build on.

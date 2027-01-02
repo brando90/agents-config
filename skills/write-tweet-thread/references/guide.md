@@ -30,7 +30,7 @@ File header: title line `# <Paper> — EN Twitter / X Thread`, then blockquote r
 5. **5–7/N Results 📊📈** — one tweet per result family, exact numbers, lead with the metric.
 6. **N/N Links 🤝** — 📄 paper, 🐙/💻 code, venue, "feedback welcome"; credits/handles when supplied.
 
-Each tweet must stand alone; shorter thread beats padded thread. 1–2 tweets should name a figure to attach (note it in an HTML comment).
+Each tweet must stand alone; shorter thread beats padded thread. Every tweet should name its own figure or picture to attach (note it in an HTML comment); see SKILL.md.
 
 ## Deliverable
 
